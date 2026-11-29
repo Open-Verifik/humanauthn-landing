@@ -1,0 +1,755 @@
+/**
+ * Renders the learning library from a content bundle.
+ * The generator writes real index.html files so cleanUrls can serve them
+ * without rewrites. Sample copy stays noindex while bundle.draft is true.
+ */
+import { esc, logo, IA } from "../pageA.js";
+import { learningEn } from "./content.js";
+
+const SOCIAL = [
+	["facebook", "https://www.facebook.com/verifik.co", "Facebook"],
+	["instagram", "https://www.instagram.com/verifik.co/", "Instagram"],
+	["linkedin", "https://www.linkedin.com/company/verifik/", "LinkedIn"],
+	["youtube", "https://www.youtube.com/@Verifik", "YouTube"],
+];
+
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+
+const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
+function slugify(value) {
+	const slug = String(value)
+		.toLowerCase()
+		.replace(/&/g, " and ")
+		.replace(/[^a-z0-9]+/g, "-")
+		.replace(/^-|-$/g, "");
+	return slug || "section";
+}
+
+function formatDate(iso) {
+	const [year, month, day] = iso.split("-").map(Number);
+	if (!year || !month || !day || month < 1 || month > 12) throw new Error(`Bad draft date: ${iso}`);
+	return `${MONTHS[month - 1]} ${day}, ${year}`;
+}
+
+function wordsOf(article) {
+	const parts = [article.summary, article.description];
+	for (const section of article.sections) {
+		parts.push(section.heading, ...(section.paragraphs || []), ...(section.bullets || []), section.note || "");
+	}
+	return parts.join(" ").trim().split(/\s+/).filter(Boolean).length;
+}
+
+function pageFile(urlPath) {
+	const clean = urlPath.replace(/^\//, "").replace(/\/$/, "");
+	return `${clean}/index.html`;
+}
+
+function abs(bundle, path) {
+	return `${bundle.origin}${path}`;
+}
+
+export function prepare(bundle = learningEn) {
+	if (!bundle.sample) throw new Error("Refusing to render a learning bundle that is not marked sample.");
+	const categories = bundle.categories.map((category) => ({ ...category }));
+	const byCategory = new Map(categories.map((category) => [category.id, category]));
+	for (const category of categories) {
+		if (!SLUG.test(category.id)) throw new Error(`Bad category id: ${category.id}`);
+	}
+
+	const seenSlugs = new Set();
+	const articles = bundle.articles.map((article, index) => {
+		if (!SLUG.test(article.slug)) throw new Error(`Bad article slug: ${article.slug}`);
+		if (seenSlugs.has(article.slug)) throw new Error(`Duplicate article slug: ${article.slug}`);
+		seenSlugs.add(article.slug);
+		if (!article.sample) throw new Error(`Article ${article.slug} is missing sample: true`);
+		const category = byCategory.get(article.category);
+		if (!category) throw new Error(`Article ${article.slug} uses unknown category ${article.category}`);
+		const ids = new Set();
+		const sections = article.sections.map((section) => {
+			let id = slugify(section.heading);
+			let n = 2;
+			while (ids.has(id)) id = `${slugify(section.heading)}-${n++}`;
+			ids.add(id);
+			return { ...section, id };
+		});
+		const href = `${bundle.basePath}/${article.category}/${article.slug}/`;
+		return {
+			...article,
+			sections,
+			href,
+			index: String(index + 1).padStart(2, "0"),
+			minutes: Math.max(1, Math.round(wordsOf(article) / 200)),
+			categoryLabel: category.label,
+			dateLabel: formatDate(bundle.draftDate),
+		};
+	});
+
+	const featuredList = articles.filter((article) => article.featured);
+	if (featuredList.length !== 1) throw new Error("Mark exactly one article as featured.");
+	const featured = featuredList[0];
+
+	for (const article of articles) {
+		for (const slug of article.related || []) {
+			if (slug === article.slug || !seenSlugs.has(slug)) throw new Error(`Article ${article.slug} related slug is missing: ${slug}`);
+		}
+	}
+
+	const seenTerms = new Set();
+	const glossary = bundle.glossary.map((term) => {
+		if (term.sample) throw new Error(`Glossary term ${term.id} is still marked sample`);
+		if (!SLUG.test(term.id)) throw new Error(`Bad glossary id: ${term.id}`);
+		if (seenTerms.has(term.id)) throw new Error(`Duplicate glossary id: ${term.id}`);
+		seenTerms.add(term.id);
+		if (!term.title || !term.description || !term.definition) throw new Error(`Glossary term ${term.id} is missing publication fields`);
+		const letter = term.term.trim().charAt(0).toUpperCase();
+		if (!/^[A-Z0-9]$/.test(letter)) throw new Error(`Glossary term ${term.id} needs an A–Z label`);
+		const ids = new Set();
+		const sections = (term.sections || []).map((section) => {
+			let id = slugify(section.heading);
+			let n = 2;
+			while (ids.has(id)) id = `${slugify(section.heading)}-${n++}`;
+			ids.add(id);
+			return { ...section, id };
+		});
+		return { ...term, sections, letter, href: `${bundle.basePath}/glossary/${term.id}/` };
+	});
+	const glossaryTeaser = [...glossary];
+	const byLabel = new Map();
+	for (const term of glossary) {
+		byLabel.set(term.term.trim().toLowerCase(), term);
+		byLabel.set(term.id, term);
+		for (const alias of term.aliases || []) byLabel.set(alias.trim().toLowerCase(), term);
+	}
+	const resolveLabel = (label) => byLabel.get(String(label).trim().toLowerCase()) || null;
+	for (const term of glossary) {
+		term.relatedItems = (term.related || []).map((label) => {
+			const match = resolveLabel(label);
+			return { label, href: match ? match.href : null };
+		});
+	}
+	glossary.sort((a, b) => a.term.localeCompare(b.term, bundle.htmlLang));
+
+	for (const article of articles) {
+		article.terms = (article.glossaryTerms || []).map((id) => {
+			const term = glossary.find((item) => item.id === id);
+			if (!term) throw new Error(`Article ${article.slug} glossary term missing: ${id}`);
+			return term;
+		});
+	}
+
+	const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").map((letter) => ({
+		letter,
+		terms: glossary.filter((term) => term.letter === letter),
+	}));
+
+	return { ...bundle, categories, articles, featured, glossary, glossaryTeaser, letters, dateLabel: formatDate(bundle.draftDate) };
+}
+
+function jsonScript(data) {
+	const json = JSON.stringify(data).replace(/</g, "\\u003c");
+	return `<script type="application/ld+json">${json}</script>`;
+}
+
+function crumbs(items) {
+	return {
+		"@type": "BreadcrumbList",
+		itemListElement: items.map((item, index) => ({
+			"@type": "ListItem",
+			position: index + 1,
+			name: item.name,
+			...(item.url ? { item: item.url } : {}),
+		})),
+	};
+}
+
+function graph(nodes) {
+	return { "@context": "https://schema.org", "@graph": nodes };
+}
+
+function searchBlob(parts) {
+	return parts.filter(Boolean).join(" ").replace(/\s+/g, " ").trim().toLowerCase();
+}
+
+function arrow() {
+	return `<span class="ln-arrow" aria-hidden="true">${IA.arrowR}</span>`;
+}
+
+function header(bundle, path) {
+	const { ui } = bundle;
+	const learning = `${bundle.basePath}/`;
+	const glossary = `${bundle.basePath}/glossary/`;
+	const current = (href) => {
+		if (path === href) return ' aria-current="page"';
+		if (href === `${bundle.basePath}/glossary/` && path.startsWith(href)) return ' aria-current="true"';
+		return "";
+	};
+	const link = (href, label) => `<a href="${esc(href)}"${current(href)}>${esc(label)}</a>`;
+	return `
+	<header class="ln-header">
+		<div class="va-container ln-header__inner">
+			<a class="va-logo" href="${esc(bundle.homeHref)}" aria-label="${esc(ui.homeLabel)}">${logo}</a>
+			<nav class="ln-nav" aria-label="${esc(ui.navLabel)}">
+				${link(learning, ui.navLearning)}
+				${link(glossary, ui.navGlossary)}
+			</nav>
+			<div class="ln-header__actions">
+				<a class="va-btn va-btn--violet va-btn--sm ln-book" href="${esc(bundle.bookHref)}">${esc(ui.navBook)}</a>
+				<button type="button" class="ln-burger" aria-expanded="false" aria-controls="ln-mobile" data-menu data-label-open="${esc(ui.menu)}" data-label-close="${esc(ui.closeMenu)}">
+					<span class="ln-sr">${esc(ui.menu)}</span>
+					${IA.menu}
+				</button>
+			</div>
+		</div>
+		<div class="ln-mobile" id="ln-mobile" data-mobile-menu hidden>
+			${link(learning, ui.navLearning)}
+			${link(glossary, ui.navGlossary)}
+			<a class="va-btn va-btn--violet" href="${esc(bundle.bookHref)}">${esc(ui.navBook)}</a>
+		</div>
+	</header>`;
+}
+
+function footer(bundle) {
+	const { ui } = bundle;
+	const year = new Date().getFullYear();
+	const learningLinks = bundle.categories
+		.map(
+			(category) =>
+				`<a href="${esc(`${bundle.basePath}/?category=${category.id}`)}">${esc(category.label)}</a>`,
+		)
+		.join("");
+	return `
+	<footer class="va-foot">
+		<div class="va-container va-foot__inner">
+			<div class="va-foot__brand">
+				<a class="va-logo va-logo--lg" href="${esc(bundle.homeHref)}" aria-label="${esc(ui.homeLabel)}">${logo}</a>
+				<p>${esc(ui.footerBrand)}</p>
+				<div class="va-foot__social">${SOCIAL.map(([key, url, name]) => `<a href="${esc(url)}" target="_blank" rel="noopener" aria-label="${esc(name)}">${IA[key]}</a>`).join("")}</div>
+			</div>
+			<div class="va-foot__cols">
+				<div class="va-foot__col">
+					<h4>${esc(ui.footerLearning)}</h4>
+					${learningLinks}
+					<a href="${esc(`${bundle.basePath}/glossary/`)}">${esc(ui.navGlossary)}</a>
+				</div>
+				<div class="va-foot__col">
+					<h4>${esc(ui.footerProduct)}</h4>
+					<a href="${esc(bundle.homeHref)}">${esc(ui.footerHome)}</a>
+					<a href="${esc(bundle.bookHref)}">${esc(ui.navBook)}</a>
+					<a href="${esc(bundle.docsHref)}" target="_blank" rel="noopener">${esc(ui.footerDocs)}</a>
+					<a href="${esc(bundle.aboutHref)}" target="_blank" rel="noopener">${esc(ui.footerAbout)}</a>
+					<a href="${esc(bundle.loginHref)}">${esc(ui.footerLogin)}</a>
+				</div>
+			</div>
+		</div>
+		<div class="va-foot__bar">
+			<div class="va-container va-foot__bar-inner">
+				<span>© ${year} HumanAuthn. ${esc(ui.footerRights)}</span>
+				<span>${esc(ui.footerLegal)}</span>
+			</div>
+		</div>
+	</footer>`;
+}
+
+function cta(bundle, live = false) {
+	const { ui } = bundle;
+	return `
+	<section class="ln-cta" aria-labelledby="ln-cta-title">
+		<div class="va-container">
+			<div class="ln-cta__panel">
+				<div>
+					<p class="ln-kicker">${esc(ui.ctaKicker)}</p>
+					<h2 id="ln-cta-title">${esc(ui.ctaTitle)}</h2>
+					<p>${esc(live ? ui.ctaBodyLive : ui.ctaBody)}</p>
+				</div>
+				<a class="va-btn va-btn--violet va-btn--lg" href="${esc(bundle.bookHref)}">${esc(ui.ctaButton)} ${IA.circleChevron}</a>
+			</div>
+		</div>
+	</section>`;
+}
+
+function breadcrumb(bundle, items) {
+	return `
+	<nav class="ln-crumbs" aria-label="${esc(bundle.ui.breadcrumbLabel)}">
+		<ol>
+			${items
+				.map((item, index) => {
+					const last = index === items.length - 1;
+					const inner = last || !item.href ? esc(item.name) : `<a href="${esc(item.href)}">${esc(item.name)}</a>`;
+					return `<li${last ? ' aria-current="page"' : ""}>${inner}</li>`;
+				})
+				.join("")}
+		</ol>
+	</nav>`;
+}
+
+function card(bundle, article) {
+	const blob = searchBlob([article.title, article.summary, article.categoryLabel, article.category]);
+	return `
+	<a class="ln-card" href="${esc(article.href)}" data-article-card data-category="${esc(article.category)}" data-search="${esc(blob)}">
+		<span class="ln-card__index" aria-hidden="true">${esc(article.index)}</span>
+		<span class="ln-kicker">${esc(article.categoryLabel)}</span>
+		<h3>${esc(article.title)}</h3>
+		<p>${esc(article.summary)}</p>
+		<span class="ln-card__meta"><span>${esc(`${article.minutes} ${bundle.ui.readSuffix}`)}</span>${arrow()}</span>
+	</a>`;
+}
+
+function featuredCard(bundle) {
+	const article = bundle.featured;
+	const blob = searchBlob([article.title, article.summary, article.categoryLabel, article.category]);
+	return `
+	<div class="ln-hero__feature" data-featured data-category="${esc(article.category)}" data-search="${esc(blob)}">
+	<a class="ln-feature" href="${esc(article.href)}">
+		<span class="ln-feature__copy">
+			<span class="ln-kicker">${esc(bundle.ui.featured)} · ${esc(article.categoryLabel)}</span>
+			<h2>${esc(article.title)}</h2>
+			<p>${esc(article.summary)}</p>
+			<span class="ln-card__meta"><span>${esc(`${article.minutes} ${bundle.ui.readSuffix}`)}</span><span>${esc(article.dateLabel)}</span>${arrow()}</span>
+		</span>
+		<span class="ln-signal" aria-hidden="true">
+			<span class="ln-signal__ring"></span>
+			<span class="ln-signal__ring ln-signal__ring--2"></span>
+			<span class="ln-signal__ring ln-signal__ring--3"></span>
+			<span class="ln-signal__core"></span>
+			<span class="ln-signal__index">${esc(article.index)}</span>
+			<span class="ln-signal__cat">${esc(article.categoryLabel)}</span>
+		</span>
+	</a>
+	</div>`;
+}
+
+function hub(bundle) {
+	const { ui } = bundle;
+	const total = bundle.articles.length;
+	const counts = new Map(bundle.categories.map((category) => [category.id, bundle.articles.filter((article) => article.category === category.id).length]));
+	const chips = [
+		`<button type="button" class="ln-chip" data-category-filter="all" aria-pressed="true">${esc(ui.filterAll)} <span class="ln-chip__n">${total}</span></button>`,
+		...bundle.categories.map(
+			(category) =>
+				`<button type="button" class="ln-chip" data-category-filter="${esc(category.id)}" aria-pressed="false">${esc(category.label)} <span class="ln-chip__n">${counts.get(category.id)}</span></button>`,
+		),
+	].join("");
+	const rest = bundle.articles.filter((article) => article !== bundle.featured);
+	const teaser = bundle.glossaryTeaser;
+	return `
+	<section class="ln-hero">
+		<div class="va-container ln-hero__grid">
+			<div class="ln-hero__copy">
+				<p class="ln-kicker">${esc(ui.kicker)}</p>
+				<h1 class="ln-display">${esc(ui.heroTitle)}</h1>
+				<p class="ln-lead">${esc(ui.heroLead)}</p>
+				<form class="ln-search" role="search" data-learning-form>
+					<label class="ln-sr" for="ln-q">${esc(ui.searchLabel)}</label>
+					<svg class="ln-search__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M16 16.5L20 20.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+					<input id="ln-q" type="search" name="q" placeholder="${esc(ui.searchPlaceholder)}" autocomplete="off" enterkeyhint="search" data-learning-search />
+				</form>
+				<div class="ln-filters" role="group" aria-label="${esc(ui.filterLabel)}">${chips}</div>
+				<noscript><p class="ln-note-inline">${esc(ui.filtersNeedJs)}</p></noscript>
+			</div>
+			${featuredCard(bundle)}
+		</div>
+	</section>
+	<section class="ln-block" aria-labelledby="guides-title">
+		<div class="va-container">
+			<div class="ln-section__head">
+				<div>
+					<p class="ln-kicker">${esc(ui.libraryKicker)}</p>
+					<h2 id="guides-title">${esc(ui.libraryTitle)}</h2>
+				</div>
+				<p class="ln-live" data-result-count data-one="${esc(ui.showingOne)}" data-many="${esc(ui.showingMany)}">${esc(ui.showingMany.replace("{n}", String(total)))}</p>
+			</div>
+			<div class="ln-grid" id="ln-library">${rest.map((article) => card(bundle, article)).join("")}</div>
+			<p class="ln-empty" data-empty hidden>${esc(ui.empty)}</p>
+		</div>
+	</section>
+	<section class="ln-block ln-block--tight" aria-labelledby="glossary-teaser-title">
+		<div class="va-container">
+			<div class="ln-glossary-teaser">
+				<div>
+					<p class="ln-kicker">${esc(ui.glossaryKicker)}</p>
+					<h2 id="glossary-teaser-title">${esc(ui.glossaryTitle)}</h2>
+					<p>${esc(ui.glossaryTeaser)}</p>
+					<a class="ln-textlink" href="${esc(`${bundle.basePath}/glossary/`)}">${esc(ui.glossaryBrowse)} ${arrow()}</a>
+				</div>
+				<ul class="ln-termlist">
+					${teaser
+						.map(
+							(term) =>
+								`<li><a href="${esc(term.href)}"><span>${esc(term.term)}</span>${arrow()}</a></li>`,
+						)
+						.join("")}
+				</ul>
+			</div>
+		</div>
+	</section>
+	${cta(bundle)}`;
+}
+
+function glossaryPage(bundle) {
+	const { ui } = bundle;
+	const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+	const az = letters
+		.map((letter) => {
+			const group = bundle.letters.find((entry) => entry.letter === letter);
+			if (!group.terms.length) return `<span class="ln-az__empty"><span aria-hidden="true">${letter}</span><span class="ln-sr">${letter}, no entries</span></span>`;
+			return `<a href="#letter-${letter.toLowerCase()}" data-az="${letter}">${letter}</a>`;
+		})
+		.join("");
+	const groups = bundle.letters
+		.filter((entry) => entry.terms.length)
+		.map((entry) => {
+			const terms = entry.terms
+				.map((term) => {
+					const blob = searchBlob([term.term, term.definition, term.topic, ...(term.aliases || [])]);
+					return `
+					<article class="ln-term" id="${esc(term.id)}" data-term data-search="${esc(blob)}">
+						<h3><a href="${esc(term.href)}">${esc(term.term)}</a></h3>
+						<p>${esc(term.definition)}</p>
+					</article>`;
+				})
+				.join("");
+			return `
+			<section class="ln-letter" id="letter-${entry.letter.toLowerCase()}" data-letter="${esc(entry.letter)}" aria-labelledby="letter-label-${entry.letter.toLowerCase()}">
+				<h2 class="ln-letter__mark" id="letter-label-${entry.letter.toLowerCase()}">${esc(entry.letter)}</h2>
+				<div class="ln-letter__terms">${terms}</div>
+			</section>`;
+		})
+		.join("");
+	return `
+	<section class="ln-pagehead">
+		<div class="va-container ln-pagehead__inner">
+			<p class="ln-watermark" aria-hidden="true">A–Z</p>
+			${breadcrumb(bundle, [
+				{ name: ui.crumbHome, href: bundle.homeHref },
+				{ name: ui.crumbLearning, href: `${bundle.basePath}/` },
+				{ name: ui.glossaryTitle },
+			])}
+			<p class="ln-kicker">${esc(ui.glossarySubtitle)}</p>
+			<h1 class="ln-display ln-display--page">${esc(ui.glossaryTitle)}</h1>
+			<p class="ln-lead ln-lead--left">${esc(ui.glossaryLead)}</p>
+			<form class="ln-search ln-search--left" role="search" data-glossary-form>
+				<label class="ln-sr" for="ln-glossary-q">${esc(ui.glossarySearchLabel)}</label>
+				<svg class="ln-search__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M16 16.5L20 20.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+				<input id="ln-glossary-q" type="search" name="q" placeholder="${esc(ui.glossarySearchPlaceholder)}" autocomplete="off" enterkeyhint="search" data-glossary-search />
+			</form>
+			<noscript><p class="ln-note-inline">${esc(ui.glossaryNeedJs)}</p></noscript>
+		</div>
+	</section>
+	<div class="va-container">
+		<nav class="ln-az" aria-label="${esc(ui.lettersLabel)}">${az}</nav>
+		<p class="ln-empty" data-glossary-empty hidden>${esc(ui.glossaryEmpty)}</p>
+		<div class="ln-letters">${groups}</div>
+	</div>
+	${cta(bundle, true)}`;
+}
+
+function articlePage(bundle, article) {
+	const { ui } = bundle;
+	const toc = article.sections
+		.map((section) => `<li><a href="#${esc(section.id)}">${esc(section.heading)}</a></li>`)
+		.join("");
+	const body = article.sections
+		.map((section) => {
+			const paragraphs = (section.paragraphs || []).map((paragraph) => `<p>${esc(paragraph)}</p>`).join("");
+			const bullets = section.bullets?.length ? `<ul>${section.bullets.map((item) => `<li>${esc(item)}</li>`).join("")}</ul>` : "";
+			const note = section.note ? `<aside class="ln-callout"><p>${esc(section.note)}</p></aside>` : "";
+			return `<section><h2 id="${esc(section.id)}">${esc(section.heading)}</h2>${paragraphs}${bullets}${note}</section>`;
+		})
+		.join("");
+	const terms = article.terms.length
+		? `<section class="ln-rel" aria-labelledby="terms-title"><h2 id="terms-title">${esc(ui.termsTitle)}</h2><ul class="ln-pills">${article.terms
+				.map((term) => `<li><a href="${esc(term.href)}">${esc(term.term)}</a></li>`)
+				.join("")}</ul></section>`
+		: "";
+	const relatedArticles = (article.related || []).map((slug) => bundle.articles.find((item) => item.slug === slug)).filter(Boolean);
+	const related = `
+	<section class="ln-rel" aria-labelledby="related-title">
+		<h2 id="related-title">${esc(ui.relatedTitle)}</h2>
+		<div class="ln-grid ln-grid--related">${relatedArticles.map((item) => card(bundle, item)).join("")}</div>
+	</section>`;
+	return `
+	<article class="ln-entry">
+		<header class="ln-entry__head">
+			<div class="va-container ln-entry__intro">
+				${breadcrumb(bundle, [
+					{ name: ui.crumbHome, href: bundle.homeHref },
+					{ name: ui.crumbLearning, href: `${bundle.basePath}/` },
+					{ name: article.categoryLabel, href: `${bundle.basePath}/?category=${article.category}` },
+					{ name: article.title },
+				])}
+				<p class="ln-kicker"><a href="${esc(`${bundle.basePath}/?category=${article.category}`)}">${esc(article.categoryLabel)}</a></p>
+				<h1>${esc(article.title)}</h1>
+				<p class="ln-byline">
+					<span class="ln-badge">${esc(ui.draftNote.split(".")[0])}</span>
+					<time datetime="${esc(bundle.draftDate)}">${esc(article.dateLabel)}</time>
+					<span>${esc(`${article.minutes} ${ui.readSuffix}`)}</span>
+					<a rel="author" href="${esc(bundle.homeHref)}">${esc(ui.author)}</a>
+				</p>
+				<p class="ln-dek">${esc(article.summary)}</p>
+			</div>
+		</header>
+		<div class="va-container ln-entry__grid">
+			<nav class="ln-toc" aria-label="${esc(ui.onThisPage)}">
+				<p class="ln-toc__label">${esc(ui.onThisPage)}</p>
+				<button type="button" class="ln-toc__toggle" aria-expanded="true" aria-controls="ln-toc-list">${esc(ui.onThisPage)}</button>
+				<ol id="ln-toc-list">${toc}</ol>
+			</nav>
+			<div class="ln-prose">${body}</div>
+		</div>
+		<div class="va-container ln-entry__after">
+			${terms}
+			${related}
+		</div>
+	</article>
+	${cta(bundle)}`;
+}
+
+function sectionBody(section) {
+	const paras = (list) => (list || []).map((paragraph) => `<p>${esc(paragraph)}</p>`).join("");
+	const steps = section.steps?.length ? `<ol>${section.steps.map((step) => `<li>${esc(step)}</li>`).join("")}</ol>` : "";
+	const bullets = section.bullets?.length ? `<ul>${section.bullets.map((item) => `<li>${esc(item)}</li>`).join("")}</ul>` : "";
+	return `${paras(section.paragraphs)}${steps}${bullets}${paras(section.after)}`;
+}
+
+function relatedItems(items) {
+	return items
+		.map((item, index) => {
+			const body = item.href ? `<a href="${esc(item.href)}">${esc(item.label)}</a>` : `<span>${esc(item.label)}</span>`;
+			const dot = index ? '<span class="ln-dot" aria-hidden="true">·</span>' : "";
+			return `${dot}${body}`;
+		})
+		.join("");
+}
+
+function termPage(bundle, term) {
+	const { ui } = bundle;
+	const toc = term.sections.map((section) => `<li><a href="#${esc(section.id)}">${esc(section.heading)}</a></li>`).join("");
+	const body = term.sections
+		.map((section) => `<section><h2 id="${esc(section.id)}">${esc(section.heading)}</h2>${sectionBody(section)}</section>`)
+		.join("");
+	const related = `
+	<section class="ln-rel" aria-labelledby="related-terms-title">
+		<h2 id="related-terms-title">${esc(ui.relatedTerms)}</h2>
+		<p class="ln-term__related">${relatedItems(term.relatedItems)}</p>
+	</section>`;
+	const references = `
+	<section class="ln-rel" aria-labelledby="references-title">
+		<h2 id="references-title">${esc(ui.referencesTitle)}</h2>
+		<ul>${term.references.map((name) => `<li>${esc(name)}</li>`).join("")}</ul>
+	</section>`;
+	return `
+	<article class="ln-entry">
+		<header class="ln-entry__head">
+			<div class="va-container ln-entry__intro">
+				${breadcrumb(bundle, [
+					{ name: ui.crumbHome, href: bundle.homeHref },
+					{ name: ui.crumbLearning, href: `${bundle.basePath}/` },
+					{ name: ui.glossaryTitle, href: `${bundle.basePath}/glossary/` },
+					{ name: term.term },
+				])}
+				<p class="ln-kicker">${esc(term.topic)}</p>
+				<h1>${esc(term.term)}</h1>
+				<p class="ln-definition">${esc(term.definition)}</p>
+			</div>
+		</header>
+		<div class="va-container ln-entry__grid">
+			<nav class="ln-toc" aria-label="${esc(ui.onThisPage)}">
+				<p class="ln-toc__label">${esc(ui.onThisPage)}</p>
+				<button type="button" class="ln-toc__toggle" aria-expanded="true" aria-controls="ln-toc-list">${esc(ui.onThisPage)}</button>
+				<ol id="ln-toc-list">${toc}</ol>
+			</nav>
+			<div class="ln-prose">${body}</div>
+		</div>
+		<div class="va-container ln-entry__after">
+			${related}
+			${references}
+		</div>
+	</article>
+	${cta(bundle, true)}`;
+}
+
+function documentPage(bundle, { title, description, canonical, path, page, jsonLd, main, progress, indexable = false, showDraft = false }) {
+	const robots = indexable ? "index, follow" : "noindex, nofollow";
+	const spanishNote =
+		page === "hub"
+			? "\n\t<!-- Spanish: add hreflang es at /es/aprendizaje when that locale ships. Keep English slugs. -->"
+			: "";
+	return `<!doctype html>
+<html lang="${esc(bundle.htmlLang)}">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>${esc(title)}</title>
+	<meta name="description" content="${esc(description)}" />
+	<meta name="robots" content="${robots}" />
+	<link rel="canonical" href="${esc(canonical)}" />
+	<link rel="alternate" hreflang="${esc(bundle.htmlLang)}" href="${esc(canonical)}" />
+	<link rel="alternate" hreflang="x-default" href="${esc(canonical)}" />
+	<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+	<meta name="theme-color" content="#ffffff" />
+	<meta property="og:site_name" content="HumanAuthn" />
+	<meta property="og:type" content="${page === "article" ? "article" : "website"}" />
+	<meta property="og:url" content="${esc(canonical)}" />
+	<meta property="og:title" content="${esc(title)}" />
+	<meta property="og:description" content="${esc(description)}" />
+	<meta name="twitter:card" content="summary" />
+	<meta name="twitter:title" content="${esc(title)}" />
+	<meta name="twitter:description" content="${esc(description)}" />
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap" rel="stylesheet" />
+	${jsonScript(jsonLd)}${spanishNote}
+</head>
+<body class="va page-learning" data-page="${esc(page)}" data-draft="${showDraft ? "true" : "false"}">
+	${showDraft ? "<!-- SAMPLE DRAFT. Generated from src/learning/content.js. Edit the data, then rebuild. -->" : "<!-- Glossary copy is the owner's published text. -->"}
+	<a class="ln-skip" href="#main">${esc(bundle.ui.skip)}</a>
+	${header(bundle, path)}
+	${progress ? '<div class="ln-progress" aria-hidden="true"><span data-progress></span></div>' : ""}
+	<main id="main">
+		${showDraft ? `<p class="ln-draft" role="note">${esc(bundle.ui.draftNote)}</p>` : ""}
+		${main}
+	</main>
+	${footer(bundle)}
+	<script type="module" src="/src/learning/ui.js"></script>
+</body>
+</html>
+`;
+}
+
+function hubDocument(bundle) {
+	const path = `${bundle.basePath}/`;
+	const canonical = abs(bundle, path);
+	const { ui } = bundle;
+	return documentPage(bundle, {
+		title: ui.metaHubTitle,
+		description: ui.metaHubDescription,
+		canonical,
+		path,
+		page: "hub",
+		showDraft: true,
+		main: hub(bundle),
+		jsonLd: graph([
+			crumbs([
+				{ name: ui.crumbHome, url: abs(bundle, bundle.homeHref) },
+				{ name: ui.crumbLearning, url: canonical },
+			]),
+		]),
+	});
+}
+
+function glossaryDocument(bundle) {
+	const path = `${bundle.basePath}/glossary/`;
+	const canonical = abs(bundle, path);
+	const { ui } = bundle;
+	return documentPage(bundle, {
+		title: ui.metaGlossaryTitle,
+		description: ui.metaGlossaryDescription,
+		canonical,
+		path,
+		page: "glossary",
+		indexable: true,
+		main: glossaryPage(bundle),
+		jsonLd: graph([
+			crumbs([
+				{ name: ui.crumbHome, url: abs(bundle, bundle.homeHref) },
+				{ name: ui.crumbLearning, url: abs(bundle, `${bundle.basePath}/`) },
+				{ name: ui.glossaryTitle, url: canonical },
+			]),
+			{
+				"@type": "DefinedTermSet",
+				name: "HumanAuthn Glossary",
+				description: ui.metaGlossaryDescription,
+				inLanguage: bundle.htmlLang,
+				url: canonical,
+				hasDefinedTerm: bundle.glossary.map((term) => ({
+					"@type": "DefinedTerm",
+					name: term.term,
+					description: term.definition,
+					url: abs(bundle, term.href),
+					inDefinedTermSet: canonical,
+					...(term.aliases?.length ? { alternateName: term.aliases } : {}),
+				})),
+			},
+		]),
+	});
+}
+
+function articleDocument(bundle, article) {
+	const canonical = abs(bundle, article.href);
+	const { ui } = bundle;
+	const description = `Sample draft. ${article.description}`;
+	const title = `${article.title} | ${ui.metaTitleSuffix}`;
+	return documentPage(bundle, {
+		title,
+		description,
+		canonical,
+		path: article.href,
+		page: "article",
+		progress: true,
+		showDraft: true,
+		main: articlePage(bundle, article),
+		jsonLd: graph([
+			crumbs([
+				{ name: ui.crumbHome, url: abs(bundle, bundle.homeHref) },
+				{ name: ui.crumbLearning, url: abs(bundle, `${bundle.basePath}/`) },
+				{ name: article.categoryLabel, url: abs(bundle, `${bundle.basePath}/?category=${article.category}`) },
+				{ name: article.title, url: canonical },
+			]),
+			{
+				"@type": "Article",
+				headline: article.title,
+				description,
+				datePublished: bundle.draftDate,
+				dateModified: bundle.draftDate,
+				inLanguage: bundle.htmlLang,
+				creativeWorkStatus: bundle.draft ? "Draft" : "Published",
+				author: { "@type": "Organization", name: "HumanAuthn", url: `${bundle.origin}/` },
+				publisher: { "@type": "Organization", name: "HumanAuthn", url: `${bundle.origin}/` },
+				mainEntityOfPage: canonical,
+			},
+		]),
+	});
+}
+
+/** @returns {Record<string, string>} project-relative HTML path to document */
+export function buildLearningPages(bundle = prepare()) {
+	const pages = {
+		[pageFile(`${bundle.basePath}/`)]: hubDocument(bundle),
+		[pageFile(`${bundle.basePath}/glossary/`)]: glossaryDocument(bundle),
+	};
+	for (const article of bundle.articles) pages[pageFile(article.href)] = articleDocument(bundle, article);
+	for (const term of bundle.glossary) pages[pageFile(term.href)] = termDocument(bundle, term);
+	return pages;
+}
+
+function termDocument(bundle, term) {
+	const canonical = abs(bundle, term.href);
+	const { ui } = bundle;
+	return documentPage(bundle, {
+		title: term.title,
+		description: term.description,
+		canonical,
+		path: term.href,
+		page: "glossary-term",
+		indexable: true,
+		progress: true,
+		main: termPage(bundle, term),
+		jsonLd: graph([
+			crumbs([
+				{ name: ui.crumbHome, url: abs(bundle, bundle.homeHref) },
+				{ name: ui.crumbLearning, url: abs(bundle, `${bundle.basePath}/`) },
+				{ name: ui.glossaryTitle, url: abs(bundle, `${bundle.basePath}/glossary/`) },
+				{ name: term.term, url: canonical },
+			]),
+			{
+				"@type": "DefinedTerm",
+				name: term.term,
+				description: term.definition,
+				url: canonical,
+				inDefinedTermSet: abs(bundle, `${bundle.basePath}/glossary/`),
+				...(term.aliases?.length ? { alternateName: term.aliases } : {}),
+			},
+		]),
+	});
+}

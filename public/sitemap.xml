@@ -1,6 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 	<url><loc>https://humanauthn.com/</loc></url>
+	<url><loc>https://humanauthn.com/learning/glossary/</loc></url>
+	<url><loc>https://humanauthn.com/learning/glossary/bot/</loc></url>
+	<url><loc>https://humanauthn.com/learning/glossary/ciba/</loc></url>
+	<url><loc>https://humanauthn.com/learning/glossary/encryption/</loc></url>
+	<url><loc>https://humanauthn.com/learning/glossary/fapi/</loc></url>
+	<url><loc>https://humanauthn.com/learning/glossary/identity-provider/</loc></url>
+	<url><loc>https://humanauthn.com/learning/glossary/ml-kem/</loc></url>
+	<url><loc>https://humanauthn.com/learning/glossary/oauth-2/</loc></url>
+	<url><loc>https://humanauthn.com/learning/glossary/openid-certification/</loc></url>
+	<url><loc>https://humanauthn.com/learning/glossary/openid-connect/</loc></url>
+	<url><loc>https://humanauthn.com/learning/glossary/phishing/</loc></url>
+	<url><loc>https://humanauthn.com/learning/glossary/post-quantum-cryptography/</loc></url>
+	<url><loc>https://humanauthn.com/learning/glossary/saml/</loc></url>
+	<url><loc>https://humanauthn.com/learning/glossary/single-sign-on/</loc></url>
+	<url><loc>https://humanauthn.com/learning/glossary/scim/</loc></url>
+	<url><loc>https://humanauthn.com/learning/glossary/two-factor-authentication/</loc></url>
+	<url><loc>https://humanauthn.com/learning/glossary/x25519mlkem768/</loc></url>
+	<url><loc>https://humanauthn.com/learning/glossary/zero-trust/</loc></url>
 	<url>
 		<loc>https://humanauthn.com/en/book-meeting/</loc>
 		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/en/book-meeting/"/>

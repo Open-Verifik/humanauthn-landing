@@ -5,6 +5,7 @@
 	"type": "module",
 	"scripts": {
 		"dev": "vite",
+		"generate:learning": "node scripts/generate-learning.mjs",
 		"build": "vite build",
 		"preview": "vite preview"
 	},

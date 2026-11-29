@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>What Is ML-KEM? Post-Quantum Key Establishment | HumanAuthn</title>
+	<meta name="description" content="Learn how ML-KEM establishes shared secrets, what ML-KEM-512, 768, and 1024 mean, and how it relates to hybrid TLS and post-quantum security." />
+	<meta name="robots" content="index, follow" />
+	<link rel="canonical" href="https://humanauthn.com/learning/glossary/ml-kem/" />
+	<link rel="alternate" hreflang="en" href="https://humanauthn.com/learning/glossary/ml-kem/" />
+	<link rel="alternate" hreflang="x-default" href="https://humanauthn.com/learning/glossary/ml-kem/" />
+	<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+	<meta name="theme-color" content="#ffffff" />
+	<meta property="og:site_name" content="HumanAuthn" />
+	<meta property="og:type" content="website" />
+	<meta property="og:url" content="https://humanauthn.com/learning/glossary/ml-kem/" />
+	<meta property="og:title" content="What Is ML-KEM? Post-Quantum Key Establishment | HumanAuthn" />
+	<meta property="og:description" content="Learn how ML-KEM establishes shared secrets, what ML-KEM-512, 768, and 1024 mean, and how it relates to hybrid TLS and post-quantum security." />
+	<meta name="twitter:card" content="summary" />
+	<meta name="twitter:title" content="What Is ML-KEM? Post-Quantum Key Establishment | HumanAuthn" />
+	<meta name="twitter:description" content="Learn how ML-KEM establishes shared secrets, what ML-KEM-512, 768, and 1024 mean, and how it relates to hybrid TLS and post-quantum security." />
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap" rel="stylesheet" />
+	<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://humanauthn.com/"},{"@type":"ListItem","position":2,"name":"Learning","item":"https://humanauthn.com/learning/"},{"@type":"ListItem","position":3,"name":"Glossary","item":"https://humanauthn.com/learning/glossary/"},{"@type":"ListItem","position":4,"name":"ML-KEM","item":"https://humanauthn.com/learning/glossary/ml-kem/"}]},{"@type":"DefinedTerm","name":"ML-KEM","description":"Module-Lattice-Based Key-Encapsulation Mechanism (ML-KEM) is a post-quantum algorithm standardized in NIST FIPS 203 for establishing a shared secret over a public channel.","url":"https://humanauthn.com/learning/glossary/ml-kem/","inDefinedTermSet":"https://humanauthn.com/learning/glossary/"}]}</script>
+</head>
+<body class="va page-learning" data-page="glossary-term" data-draft="false">
+	<!-- Glossary copy is the owner's published text. -->
+	<a class="ln-skip" href="#main">Skip to content</a>
+	
+	<header class="ln-header">
+		<div class="va-container ln-header__inner">
+			<a class="va-logo" href="/" aria-label="HumanAuthn home"><span class="va-logo__text">Human<span class="va-logo__lambda">Λ</span>uthn</span></a>
+			<nav class="ln-nav" aria-label="Learning">
+				<a href="/learning/">Learning</a>
+				<a href="/learning/glossary/" aria-current="true">Glossary</a>
+			</nav>
+			<div class="ln-header__actions">
+				<a class="va-btn va-btn--violet va-btn--sm ln-book" href="/en/book-meeting/">Book a meeting</a>
+				<button type="button" class="ln-burger" aria-expanded="false" aria-controls="ln-mobile" data-menu data-label-open="Open menu" data-label-close="Close menu">
+					<span class="ln-sr">Open menu</span>
+					<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+				</button>
+			</div>
+		</div>
+		<div class="ln-mobile" id="ln-mobile" data-mobile-menu hidden>
+			<a href="/learning/">Learning</a>
+			<a href="/learning/glossary/" aria-current="true">Glossary</a>
+			<a class="va-btn va-btn--violet" href="/en/book-meeting/">Book a meeting</a>
+		</div>
+	</header>
+	<div class="ln-progress" aria-hidden="true"><span data-progress></span></div>
+	<main id="main">
+		
+		
+	<article class="ln-entry">
+		<header class="ln-entry__head">
+			<div class="va-container ln-entry__intro">
+				
+	<nav class="ln-crumbs" aria-label="Breadcrumb">
+		<ol>
+			<li><a href="/">Home</a></li><li><a href="/learning/">Learning</a></li><li><a href="/learning/glossary/">Glossary</a></li><li aria-current="page">ML-KEM</li>
+		</ol>
+	</nav>
+				<p class="ln-kicker">Cryptography and Security</p>
+				<h1>ML-KEM</h1>
+				<p class="ln-definition">Module-Lattice-Based Key-Encapsulation Mechanism (ML-KEM) is a post-quantum algorithm standardized in NIST FIPS 203 for establishing a shared secret over a public channel.</p>
+			</div>
+		</header>
+		<div class="va-container ln-entry__grid">
+			<nav class="ln-toc" aria-label="On this page">
+				<p class="ln-toc__label">On this page</p>
+				<button type="button" class="ln-toc__toggle" aria-expanded="true" aria-controls="ln-toc-list">On this page</button>
+				<ol id="ln-toc-list"><li><a href="#what-is-ml-kem">What is ML KEM</a></li><li><a href="#how-ml-kem-works">How ML KEM works</a></li><li><a href="#the-ml-kem-parameter-sets">The ML KEM parameter sets</a></li><li><a href="#why-ml-kem-matters">Why ML KEM matters</a></li><li><a href="#a-practical-example">A practical example</a></li><li><a href="#ml-kem-and-encryption">ML KEM and encryption</a></li><li><a href="#how-this-relates-to-humanauthn">How this relates to HumanAuthn</a></li></ol>
+			</nav>
+			<div class="ln-prose"><section><h2 id="what-is-ml-kem">What is ML KEM</h2><p>ML-KEM is a key-encapsulation mechanism, or KEM. Its security is based on a lattice-related mathematical problem believed to be difficult even for quantum attackers.</p><p>It helps two parties obtain matching secret material without sending that secret directly. Other cryptographic operations can then use keys derived from it.</p></section><section><h2 id="how-ml-kem-works">How ML KEM works</h2><p>A KEM uses three main operations:</p><ol><li>Key generation produces a public encapsulation key and a private decapsulation key.</li><li>Encapsulation uses the public key to create a shared secret and an encapsulation ciphertext.</li><li>Decapsulation uses the private key and ciphertext to recover the corresponding shared secret.</li></ol><p>The ciphertext can cross a public channel. The protocol using the KEM must still provide the authentication, key derivation, and other controls needed for its intended security.</p></section><section><h2 id="the-ml-kem-parameter-sets">The ML KEM parameter sets</h2><p>FIPS 203 defines ML-KEM-512, ML-KEM-768, and ML-KEM-1024. These parameter sets provide different security and performance tradeoffs.</p><p>The numbers identify parameter sets. They should not be interpreted as the bit length of a symmetric encryption key.</p></section><section><h2 id="why-ml-kem-matters">Why ML KEM matters</h2><p>ML-KEM provides a standardized building block for post-quantum key establishment. Protocol designers can use it within a complete security construction, including hybrid arrangements with traditional cryptography.</p></section><section><h2 id="a-practical-example">A practical example</h2><p>A client and server support a protocol using ML-KEM. One party encapsulates a shared secret using the other&#39;s public key. After decapsulation, the protocol derives the traffic keys it needs. Application data is protected using the resulting encryption system.</p></section><section><h2 id="ml-kem-and-encryption">ML KEM and encryption</h2><p>ML-KEM is not a digital signature algorithm and does not directly encrypt an entire database or document.</p><p>It also does not authenticate a human. Secure use requires a protocol that connects the established keys to the correct participants and context.</p></section><section><h2 id="how-this-relates-to-humanauthn">How this relates to HumanAuthn</h2><p>ML-KEM helps explain the cryptographic component within a construction such as X25519MLKEM768. Any HumanAuthn product description should identify where that construction is used and distinguish it from enrollment and person verification.</p></section></div>
+		</div>
+		<div class="va-container ln-entry__after">
+			
+	<section class="ln-rel" aria-labelledby="related-terms-title">
+		<h2 id="related-terms-title">Related terms</h2>
+		<p class="ln-term__related"><a href="/learning/glossary/post-quantum-cryptography/">PQC</a><span class="ln-dot" aria-hidden="true">·</span><a href="/learning/glossary/x25519mlkem768/">X25519MLKEM768</a><span class="ln-dot" aria-hidden="true">·</span><span>Public Key Infrastructure</span></p>
+	</section>
+			
+	<section class="ln-rel" aria-labelledby="references-title">
+		<h2 id="references-title">Primary references</h2>
+		<ul><li>FIPS 203</li><li>NIST SP 800-227</li></ul>
+	</section>
+		</div>
+	</article>
+	
+	<section class="ln-cta" aria-labelledby="ln-cta-title">
+		<div class="va-container">
+			<div class="ln-cta__panel">
+				<div>
+					<p class="ln-kicker">Next step</p>
+					<h2 id="ln-cta-title">Walk a real verification flow.</h2>
+					<p>Book a meeting and we will go through the product with you.</p>
+				</div>
+				<a class="va-btn va-btn--violet va-btn--lg" href="/en/book-meeting/">Book a meeting <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10.5 8.5L14 12l-3.5 3.5"/></svg></a>
+			</div>
+		</div>
+	</section>
+	</main>
+	
+	<footer class="va-foot">
+		<div class="va-container va-foot__inner">
+			<div class="va-foot__brand">
+				<a class="va-logo va-logo--lg" href="/" aria-label="HumanAuthn home"><span class="va-logo__text">Human<span class="va-logo__lambda">Λ</span>uthn</span></a>
+				<p>Authentication that checks the person, not the device. Built by Verifik.</p>
+				<div class="va-foot__social"><a href="https://www.facebook.com/verifik.co" target="_blank" rel="noopener" aria-label="Facebook"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-1.6 19.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.3v7A10 10 0 0 0 12 2z"/></svg></a><a href="https://www.instagram.com/verifik.co/" target="_blank" rel="noopener" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.2 6.8h.01"/></svg></a><a href="https://www.linkedin.com/company/verifik/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM3.3 9h3.4v11.5H3.3zM9 9h3.3v1.6c.5-.9 1.7-1.9 3.5-1.9 3.6 0 4.3 2.4 4.3 5.4v6.4h-3.4v-5.7c0-1.4 0-3.1-1.9-3.1s-2.2 1.5-2.2 3v5.8H9z"/></svg></a><a href="https://www.youtube.com/@Verifik" target="_blank" rel="noopener" aria-label="YouTube"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.6 2.6 0 0 0 2.4 7.2 27 27 0 0 0 2 12a27 27 0 0 0 .4 4.8 2.6 2.6 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.6 2.6 0 0 0 1.8-1.8A27 27 0 0 0 22 12a27 27 0 0 0-.4-4.8zM10 15V9l5.2 3z"/></svg></a></div>
+			</div>
+			<div class="va-foot__cols">
+				<div class="va-foot__col">
+					<h4>Learning</h4>
+					<a href="/learning/?category=identity">Identity</a><a href="/learning/?category=cybersecurity">Cybersecurity</a><a href="/learning/?category=technology">Technology</a>
+					<a href="/learning/glossary/">Glossary</a>
+				</div>
+				<div class="va-foot__col">
+					<h4>Product</h4>
+					<a href="/">Home</a>
+					<a href="/en/book-meeting/">Book a meeting</a>
+					<a href="https://docs.verifik.co/" target="_blank" rel="noopener">Developer docs</a>
+					<a href="https://verifik.co/en/" target="_blank" rel="noopener">About Verifik</a>
+					<a href="https://ai.verifik.co/human-authn">Log in</a>
+				</div>
+			</div>
+		</div>
+		<div class="va-foot__bar">
+			<div class="va-container va-foot__bar-inner">
+				<span>© 2026 HumanAuthn. All rights reserved.</span>
+				<span>Face ID is a trademark of Apple Inc. Okta and Auth0 are trademarks of Okta, Inc. HumanAuthn is not affiliated with either company.</span>
+			</div>
+		</div>
+	</footer>
+	<script type="module" src="/src/learning/ui.js"></script>
+</body>
+</html>
