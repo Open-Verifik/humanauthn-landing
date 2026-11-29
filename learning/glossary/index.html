@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Glossary | HumanAuthn Learning</title>
+	<meta name="description" content="Sample draft: short A to Z definitions for identity, cybersecurity, and authentication terms used in the HumanAuthn guides." />
+	<meta name="robots" content="noindex, nofollow" />
+	<link rel="canonical" href="https://humanauthn.com/learning/glossary/" />
+	<link rel="alternate" hreflang="en" href="https://humanauthn.com/learning/glossary/" />
+	<link rel="alternate" hreflang="x-default" href="https://humanauthn.com/learning/glossary/" />
+	<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+	<meta name="theme-color" content="#ffffff" />
+	<meta property="og:site_name" content="HumanAuthn" />
+	<meta property="og:type" content="website" />
+	<meta property="og:url" content="https://humanauthn.com/learning/glossary/" />
+	<meta property="og:title" content="Glossary | HumanAuthn Learning" />
+	<meta property="og:description" content="Sample draft: short A to Z definitions for identity, cybersecurity, and authentication terms used in the HumanAuthn guides." />
+	<meta name="twitter:card" content="summary" />
+	<meta name="twitter:title" content="Glossary | HumanAuthn Learning" />
+	<meta name="twitter:description" content="Sample draft: short A to Z definitions for identity, cybersecurity, and authentication terms used in the HumanAuthn guides." />
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap" rel="stylesheet" />
+	<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://humanauthn.com/"},{"@type":"ListItem","position":2,"name":"Learning","item":"https://humanauthn.com/learning/"},{"@type":"ListItem","position":3,"name":"Glossary","item":"https://humanauthn.com/learning/glossary/"}]},{"@type":"DefinedTermSet","name":"HumanAuthn Learning glossary","description":"Sample draft: short A to Z definitions for identity, cybersecurity, and authentication terms used in the HumanAuthn guides.","inLanguage":"en","url":"https://humanauthn.com/learning/glossary/","creativeWorkStatus":"Draft","hasDefinedTerm":[{"@type":"DefinedTerm","name":"Authentication","description":"Authentication is how a service checks that a person or system is the one it claims to be, before access is granted. The check uses evidence such as a passkey, a password, or a biometric confirmation.","url":"https://humanauthn.com/learning/glossary/#authentication","inDefinedTermSet":"https://humanauthn.com/learning/glossary/"},{"@type":"DefinedTerm","name":"Authorization","description":"Authorization is the decision about what an authenticated person is allowed to do. The application makes that decision with its own rules. A successful sign-in does not choose those permissions by itself.","url":"https://humanauthn.com/learning/glossary/#authorization","inDefinedTermSet":"https://humanauthn.com/learning/glossary/"},{"@type":"DefinedTerm","name":"Biometric","description":"A biometric is a physical or behavioral characteristic used as evidence in a check, such as a face or a fingerprint. The characteristic is sampled for the check. What a product stores afterward is a separate design choice.","url":"https://humanauthn.com/learning/glossary/#biometric","inDefinedTermSet":"https://humanauthn.com/learning/glossary/"},{"@type":"DefinedTerm","name":"Digital ID","description":"A digital ID is a set of attributes and credentials a person can present electronically so an application can recognize them. Which attributes are included depends on what the application asks for.","url":"https://humanauthn.com/learning/glossary/#digital-id","inDefinedTermSet":"https://humanauthn.com/learning/glossary/"},{"@type":"DefinedTerm","name":"Encryption","description":"Encryption transforms information so that only a party with the right key can read it. It protects confidentiality in transit and at rest. It does not, by itself, prove which person is at the device.","url":"https://humanauthn.com/learning/glossary/#encryption","inDefinedTermSet":"https://humanauthn.com/learning/glossary/"},{"@type":"DefinedTerm","name":"Identity provider","description":"An identity provider authenticates a person and gives other applications a statement they can trust. The application that relies on the statement is the relying party. OpenID Connect and SAML are two ways to carry the statement.","url":"https://humanauthn.com/learning/glossary/#identity-provider","inDefinedTermSet":"https://humanauthn.com/learning/glossary/"},{"@type":"DefinedTerm","name":"Liveness","description":"A liveness check looks for signs that a biometric sample comes from a person who is present, rather than from a photograph, a screen, or a mask. HumanAuthn describes its own verification as a 1:1 match with liveness, without storing face images or templates.","url":"https://humanauthn.com/learning/glossary/#liveness","inDefinedTermSet":"https://humanauthn.com/learning/glossary/"},{"@type":"DefinedTerm","name":"Multi-factor authentication","description":"Multi-factor authentication asks for more than one kind of evidence before granting access. The kinds are usually something a person knows, something they have, and something they are. Two prompts of the same kind are still one factor.","url":"https://humanauthn.com/learning/glossary/#multi-factor-authentication","inDefinedTermSet":"https://humanauthn.com/learning/glossary/"},{"@type":"DefinedTerm","name":"OpenID Connect (OIDC)","description":"OpenID Connect is an identity layer on OAuth 2.0. An application sends a person to an identity provider and receives an ID token about the authentication. The token covers the sign-in. Permissions stay with the application.","url":"https://humanauthn.com/learning/glossary/#oidc","inDefinedTermSet":"https://humanauthn.com/learning/glossary/"},{"@type":"DefinedTerm","name":"Passkey","description":"A passkey is a cryptographic credential used to sign in without a shared password. The private key stays on the person's device or in their password manager. The site receives a signature. A PIN or biometric often unlocks the key locally.","url":"https://humanauthn.com/learning/glossary/#passkey","inDefinedTermSet":"https://humanauthn.com/learning/glossary/"},{"@type":"DefinedTerm","name":"Proof of humanity","description":"Proof of humanity is a name for evidence that a living person is present in a digital interaction. It aims at a narrower question than a username or a device identifier. The phrase is not a single technical standard.","url":"https://humanauthn.com/learning/glossary/#proof-of-humanity","inDefinedTermSet":"https://humanauthn.com/learning/glossary/"},{"@type":"DefinedTerm","name":"SAML","description":"SAML (Security Assertion Markup Language) is a single sign-on standard. An identity provider sends an XML assertion that a person has authenticated, and the application accepts that assertion. It is common in workplace sign-in.","url":"https://humanauthn.com/learning/glossary/#saml","inDefinedTermSet":"https://humanauthn.com/learning/glossary/"}]}]}</script>
+</head>
+<body class="va page-learning" data-page="glossary" data-draft="true">
+	<!-- SAMPLE DRAFT. Generated from src/learning/content.js. Edit the data, then rebuild. -->
+	<a class="ln-skip" href="#main">Skip to content</a>
+	
+	<header class="ln-header">
+		<div class="va-container ln-header__inner">
+			<a class="va-logo" href="/" aria-label="HumanAuthn home"><span class="va-logo__text">Human<span class="va-logo__lambda">Λ</span>uthn</span></a>
+			<nav class="ln-nav" aria-label="Learning">
+				<a href="/learning/">Learning</a>
+				<a href="/learning/glossary/" aria-current="page">Glossary</a>
+			</nav>
+			<div class="ln-header__actions">
+				<a class="va-btn va-btn--violet va-btn--sm ln-book" href="/en/book-meeting/">Book a meeting</a>
+				<button type="button" class="ln-burger" aria-expanded="false" aria-controls="ln-mobile" data-menu data-label-open="Open menu" data-label-close="Close menu">
+					<span class="ln-sr">Open menu</span>
+					<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+				</button>
+			</div>
+		</div>
+		<div class="ln-mobile" id="ln-mobile" data-mobile-menu hidden>
+			<a href="/learning/">Learning</a>
+			<a href="/learning/glossary/" aria-current="page">Glossary</a>
+			<a class="va-btn va-btn--violet" href="/en/book-meeting/">Book a meeting</a>
+		</div>
+	</header>
+	
+	<main id="main">
+		<p class="ln-draft" role="note">Sample draft. Placeholder copy for design review. These pages are not published for search.</p>
+		
+	<section class="ln-pagehead">
+		<div class="va-container ln-pagehead__inner">
+			<p class="ln-watermark" aria-hidden="true">A–Z</p>
+			
+	<nav class="ln-crumbs" aria-label="Breadcrumb">
+		<ol>
+			<li><a href="/">Home</a></li><li><a href="/learning/">Learning</a></li><li aria-current="page">Glossary</li>
+		</ol>
+	</nav>
+			<p class="ln-kicker">HumanAuthn Learning</p>
+			<h1 class="ln-display ln-display--page">Glossary</h1>
+			<p class="ln-lead ln-lead--left">Short definitions for the words used in these guides, from A to Z. Each term links to a related article.</p>
+			<form class="ln-search ln-search--left" role="search" data-glossary-form>
+				<label class="ln-sr" for="ln-glossary-q">Search the glossary</label>
+				<svg class="ln-search__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M16 16.5L20 20.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+				<input id="ln-glossary-q" type="search" name="q" placeholder="Search terms" autocomplete="off" enterkeyhint="search" data-glossary-search />
+			</form>
+			<noscript><p class="ln-note-inline">Search needs JavaScript. The full A to Z list is below.</p></noscript>
+		</div>
+	</section>
+	<div class="va-container">
+		<nav class="ln-az" aria-label="Glossary letters"><a href="#letter-a" data-az="A">A</a><a href="#letter-b" data-az="B">B</a><span class="ln-az__empty"><span aria-hidden="true">C</span><span class="ln-sr">C, no entries</span></span><a href="#letter-d" data-az="D">D</a><a href="#letter-e" data-az="E">E</a><span class="ln-az__empty"><span aria-hidden="true">F</span><span class="ln-sr">F, no entries</span></span><span class="ln-az__empty"><span aria-hidden="true">G</span><span class="ln-sr">G, no entries</span></span><span class="ln-az__empty"><span aria-hidden="true">H</span><span class="ln-sr">H, no entries</span></span><a href="#letter-i" data-az="I">I</a><span class="ln-az__empty"><span aria-hidden="true">J</span><span class="ln-sr">J, no entries</span></span><span class="ln-az__empty"><span aria-hidden="true">K</span><span class="ln-sr">K, no entries</span></span><a href="#letter-l" data-az="L">L</a><a href="#letter-m" data-az="M">M</a><span class="ln-az__empty"><span aria-hidden="true">N</span><span class="ln-sr">N, no entries</span></span><a href="#letter-o" data-az="O">O</a><a href="#letter-p" data-az="P">P</a><span class="ln-az__empty"><span aria-hidden="true">Q</span><span class="ln-sr">Q, no entries</span></span><span class="ln-az__empty"><span aria-hidden="true">R</span><span class="ln-sr">R, no entries</span></span><a href="#letter-s" data-az="S">S</a><span class="ln-az__empty"><span aria-hidden="true">T</span><span class="ln-sr">T, no entries</span></span><span class="ln-az__empty"><span aria-hidden="true">U</span><span class="ln-sr">U, no entries</span></span><span class="ln-az__empty"><span aria-hidden="true">V</span><span class="ln-sr">V, no entries</span></span><span class="ln-az__empty"><span aria-hidden="true">W</span><span class="ln-sr">W, no entries</span></span><span class="ln-az__empty"><span aria-hidden="true">X</span><span class="ln-sr">X, no entries</span></span><span class="ln-az__empty"><span aria-hidden="true">Y</span><span class="ln-sr">Y, no entries</span></span><span class="ln-az__empty"><span aria-hidden="true">Z</span><span class="ln-sr">Z, no entries</span></span></nav>
+		<p class="ln-empty" data-glossary-empty hidden>No terms match that search.</p>
+		<div class="ln-letters">
+			<section class="ln-letter" id="letter-a" data-letter="A" aria-labelledby="letter-label-a">
+				<h2 class="ln-letter__mark" id="letter-label-a">A</h2>
+				<div class="ln-letter__terms">
+					<article class="ln-term" id="authentication" data-term data-search="authentication authentication is how a service checks that a person or system is the one it claims to be, before access is granted. the check uses evidence such as a passkey, a password, or a biometric confirmation. authentication">
+						<h3><a href="#authentication">Authentication</a></h3>
+						<p>Authentication is how a service checks that a person or system is the one it claims to be, before access is granted. The check uses evidence such as a passkey, a password, or a biometric confirmation.</p>
+						<p class="ln-term__related"><span>Related guides</span> <a href="/learning/cybersecurity/what-multi-factor-authentication-is/">What multi-factor authentication is</a><span class="ln-dot" aria-hidden="true">·</span><a href="/learning/cybersecurity/what-a-passkey-is/">What a passkey is</a></p>
+					</article>
+					<article class="ln-term" id="authorization" data-term data-search="authorization authorization is the decision about what an authenticated person is allowed to do. the application makes that decision with its own rules. a successful sign-in does not choose those permissions by itself. authorization">
+						<h3><a href="#authorization">Authorization</a></h3>
+						<p>Authorization is the decision about what an authenticated person is allowed to do. The application makes that decision with its own rules. A successful sign-in does not choose those permissions by itself.</p>
+						<p class="ln-term__related"><span>Related guides</span> <a href="/learning/technology/what-an-identity-provider-does/">What an identity provider does</a><span class="ln-dot" aria-hidden="true">·</span><a href="/learning/technology/what-openid-connect-is/">What OpenID Connect is</a></p>
+					</article></div>
+			</section>
+			<section class="ln-letter" id="letter-b" data-letter="B" aria-labelledby="letter-label-b">
+				<h2 class="ln-letter__mark" id="letter-label-b">B</h2>
+				<div class="ln-letter__terms">
+					<article class="ln-term" id="biometric" data-term data-search="biometric a biometric is a physical or behavioral characteristic used as evidence in a check, such as a face or a fingerprint. the characteristic is sampled for the check. what a product stores afterward is a separate design choice. biometric">
+						<h3><a href="#biometric">Biometric</a></h3>
+						<p>A biometric is a physical or behavioral characteristic used as evidence in a check, such as a face or a fingerprint. The characteristic is sampled for the check. What a product stores afterward is a separate design choice.</p>
+						<p class="ln-term__related"><span>Related guides</span> <a href="/learning/identity/what-a-liveness-check-is/">What a liveness check is</a><span class="ln-dot" aria-hidden="true">·</span><a href="/learning/identity/what-proof-of-humanity-is/">What proof of humanity is</a></p>
+					</article></div>
+			</section>
+			<section class="ln-letter" id="letter-d" data-letter="D" aria-labelledby="letter-label-d">
+				<h2 class="ln-letter__mark" id="letter-label-d">D</h2>
+				<div class="ln-letter__terms">
+					<article class="ln-term" id="digital-id" data-term data-search="digital id a digital id is a set of attributes and credentials a person can present electronically so an application can recognize them. which attributes are included depends on what the application asks for. digital-id">
+						<h3><a href="#digital-id">Digital ID</a></h3>
+						<p>A digital ID is a set of attributes and credentials a person can present electronically so an application can recognize them. Which attributes are included depends on what the application asks for.</p>
+						<p class="ln-term__related"><span>Related guides</span> <a href="/learning/identity/what-a-digital-id-is/">What a digital ID is</a><span class="ln-dot" aria-hidden="true">·</span><a href="/learning/technology/what-an-identity-provider-does/">What an identity provider does</a></p>
+					</article></div>
+			</section>
+			<section class="ln-letter" id="letter-e" data-letter="E" aria-labelledby="letter-label-e">
+				<h2 class="ln-letter__mark" id="letter-label-e">E</h2>
+				<div class="ln-letter__terms">
+					<article class="ln-term" id="encryption" data-term data-search="encryption encryption transforms information so that only a party with the right key can read it. it protects confidentiality in transit and at rest. it does not, by itself, prove which person is at the device. encryption">
+						<h3><a href="#encryption">Encryption</a></h3>
+						<p>Encryption transforms information so that only a party with the right key can read it. It protects confidentiality in transit and at rest. It does not, by itself, prove which person is at the device.</p>
+						<p class="ln-term__related"><span>Related guides</span> <a href="/learning/cybersecurity/what-encryption-protects/">What encryption protects</a><span class="ln-dot" aria-hidden="true">·</span><a href="/learning/cybersecurity/what-a-passkey-is/">What a passkey is</a></p>
+					</article></div>
+			</section>
+			<section class="ln-letter" id="letter-i" data-letter="I" aria-labelledby="letter-label-i">
+				<h2 class="ln-letter__mark" id="letter-label-i">I</h2>
+				<div class="ln-letter__terms">
+					<article class="ln-term" id="identity-provider" data-term data-search="identity provider an identity provider authenticates a person and gives other applications a statement they can trust. the application that relies on the statement is the relying party. openid connect and saml are two ways to carry the statement. identity-provider">
+						<h3><a href="#identity-provider">Identity provider</a></h3>
+						<p>An identity provider authenticates a person and gives other applications a statement they can trust. The application that relies on the statement is the relying party. OpenID Connect and SAML are two ways to carry the statement.</p>
+						<p class="ln-term__related"><span>Related guides</span> <a href="/learning/technology/what-an-identity-provider-does/">What an identity provider does</a><span class="ln-dot" aria-hidden="true">·</span><a href="/learning/technology/what-openid-connect-is/">What OpenID Connect is</a></p>
+					</article></div>
+			</section>
+			<section class="ln-letter" id="letter-l" data-letter="L" aria-labelledby="letter-label-l">
+				<h2 class="ln-letter__mark" id="letter-label-l">L</h2>
+				<div class="ln-letter__terms">
+					<article class="ln-term" id="liveness" data-term data-search="liveness a liveness check looks for signs that a biometric sample comes from a person who is present, rather than from a photograph, a screen, or a mask. humanauthn describes its own verification as a 1:1 match with liveness, without storing face images or templates. liveness">
+						<h3><a href="#liveness">Liveness</a></h3>
+						<p>A liveness check looks for signs that a biometric sample comes from a person who is present, rather than from a photograph, a screen, or a mask. HumanAuthn describes its own verification as a 1:1 match with liveness, without storing face images or templates.</p>
+						<p class="ln-term__related"><span>Related guides</span> <a href="/learning/identity/what-a-liveness-check-is/">What a liveness check is</a><span class="ln-dot" aria-hidden="true">·</span><a href="/learning/identity/what-proof-of-humanity-is/">What proof of humanity is</a></p>
+					</article></div>
+			</section>
+			<section class="ln-letter" id="letter-m" data-letter="M" aria-labelledby="letter-label-m">
+				<h2 class="ln-letter__mark" id="letter-label-m">M</h2>
+				<div class="ln-letter__terms">
+					<article class="ln-term" id="multi-factor-authentication" data-term data-search="multi-factor authentication multi-factor authentication asks for more than one kind of evidence before granting access. the kinds are usually something a person knows, something they have, and something they are. two prompts of the same kind are still one factor. multi-factor-authentication">
+						<h3><a href="#multi-factor-authentication">Multi-factor authentication</a></h3>
+						<p>Multi-factor authentication asks for more than one kind of evidence before granting access. The kinds are usually something a person knows, something they have, and something they are. Two prompts of the same kind are still one factor.</p>
+						<p class="ln-term__related"><span>Related guides</span> <a href="/learning/cybersecurity/what-multi-factor-authentication-is/">What multi-factor authentication is</a><span class="ln-dot" aria-hidden="true">·</span><a href="/learning/cybersecurity/what-a-passkey-is/">What a passkey is</a></p>
+					</article></div>
+			</section>
+			<section class="ln-letter" id="letter-o" data-letter="O" aria-labelledby="letter-label-o">
+				<h2 class="ln-letter__mark" id="letter-label-o">O</h2>
+				<div class="ln-letter__terms">
+					<article class="ln-term" id="oidc" data-term data-search="openid connect (oidc) openid connect is an identity layer on oauth 2.0. an application sends a person to an identity provider and receives an id token about the authentication. the token covers the sign-in. permissions stay with the application. oidc">
+						<h3><a href="#oidc">OpenID Connect (OIDC)</a></h3>
+						<p>OpenID Connect is an identity layer on OAuth 2.0. An application sends a person to an identity provider and receives an ID token about the authentication. The token covers the sign-in. Permissions stay with the application.</p>
+						<p class="ln-term__related"><span>Related guides</span> <a href="/learning/technology/what-openid-connect-is/">What OpenID Connect is</a><span class="ln-dot" aria-hidden="true">·</span><a href="/learning/technology/what-saml-is/">What SAML is</a></p>
+					</article></div>
+			</section>
+			<section class="ln-letter" id="letter-p" data-letter="P" aria-labelledby="letter-label-p">
+				<h2 class="ln-letter__mark" id="letter-label-p">P</h2>
+				<div class="ln-letter__terms">
+					<article class="ln-term" id="passkey" data-term data-search="passkey a passkey is a cryptographic credential used to sign in without a shared password. the private key stays on the person&#39;s device or in their password manager. the site receives a signature. a pin or biometric often unlocks the key locally. passkey">
+						<h3><a href="#passkey">Passkey</a></h3>
+						<p>A passkey is a cryptographic credential used to sign in without a shared password. The private key stays on the person&#39;s device or in their password manager. The site receives a signature. A PIN or biometric often unlocks the key locally.</p>
+						<p class="ln-term__related"><span>Related guides</span> <a href="/learning/cybersecurity/what-a-passkey-is/">What a passkey is</a><span class="ln-dot" aria-hidden="true">·</span><a href="/learning/cybersecurity/what-multi-factor-authentication-is/">What multi-factor authentication is</a></p>
+					</article>
+					<article class="ln-term" id="proof-of-humanity" data-term data-search="proof of humanity proof of humanity is a name for evidence that a living person is present in a digital interaction. it aims at a narrower question than a username or a device identifier. the phrase is not a single technical standard. proof-of-humanity">
+						<h3><a href="#proof-of-humanity">Proof of humanity</a></h3>
+						<p>Proof of humanity is a name for evidence that a living person is present in a digital interaction. It aims at a narrower question than a username or a device identifier. The phrase is not a single technical standard.</p>
+						<p class="ln-term__related"><span>Related guides</span> <a href="/learning/identity/what-proof-of-humanity-is/">What proof of humanity is</a><span class="ln-dot" aria-hidden="true">·</span><a href="/learning/identity/what-a-liveness-check-is/">What a liveness check is</a></p>
+					</article></div>
+			</section>
+			<section class="ln-letter" id="letter-s" data-letter="S" aria-labelledby="letter-label-s">
+				<h2 class="ln-letter__mark" id="letter-label-s">S</h2>
+				<div class="ln-letter__terms">
+					<article class="ln-term" id="saml" data-term data-search="saml saml (security assertion markup language) is a single sign-on standard. an identity provider sends an xml assertion that a person has authenticated, and the application accepts that assertion. it is common in workplace sign-in. saml">
+						<h3><a href="#saml">SAML</a></h3>
+						<p>SAML (Security Assertion Markup Language) is a single sign-on standard. An identity provider sends an XML assertion that a person has authenticated, and the application accepts that assertion. It is common in workplace sign-in.</p>
+						<p class="ln-term__related"><span>Related guides</span> <a href="/learning/technology/what-saml-is/">What SAML is</a><span class="ln-dot" aria-hidden="true">·</span><a href="/learning/technology/what-an-identity-provider-does/">What an identity provider does</a></p>
+					</article></div>
+			</section></div>
+	</div>
+	
+	<section class="ln-cta" aria-labelledby="ln-cta-title">
+		<div class="va-container">
+			<div class="ln-cta__panel">
+				<div>
+					<p class="ln-kicker">Next step</p>
+					<h2 id="ln-cta-title">Walk a real verification flow.</h2>
+					<p>Book a meeting and we will go through the product with you. This library is a draft, and it is not a substitute for that conversation.</p>
+				</div>
+				<a class="va-btn va-btn--violet va-btn--lg" href="/en/book-meeting/">Book a meeting <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10.5 8.5L14 12l-3.5 3.5"/></svg></a>
+			</div>
+		</div>
+	</section>
+	</main>
+	
+	<footer class="va-foot">
+		<div class="va-container va-foot__inner">
+			<div class="va-foot__brand">
+				<a class="va-logo va-logo--lg" href="/" aria-label="HumanAuthn home"><span class="va-logo__text">Human<span class="va-logo__lambda">Λ</span>uthn</span></a>
+				<p>Authentication that checks the person, not the device. Built by Verifik.</p>
+				<div class="va-foot__social"><a href="https://www.facebook.com/verifik.co" target="_blank" rel="noopener" aria-label="Facebook"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-1.6 19.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.3v7A10 10 0 0 0 12 2z"/></svg></a><a href="https://www.instagram.com/verifik.co/" target="_blank" rel="noopener" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.2 6.8h.01"/></svg></a><a href="https://www.linkedin.com/company/verifik/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM3.3 9h3.4v11.5H3.3zM9 9h3.3v1.6c.5-.9 1.7-1.9 3.5-1.9 3.6 0 4.3 2.4 4.3 5.4v6.4h-3.4v-5.7c0-1.4 0-3.1-1.9-3.1s-2.2 1.5-2.2 3v5.8H9z"/></svg></a><a href="https://www.youtube.com/@Verifik" target="_blank" rel="noopener" aria-label="YouTube"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.6 2.6 0 0 0 2.4 7.2 27 27 0 0 0 2 12a27 27 0 0 0 .4 4.8 2.6 2.6 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.6 2.6 0 0 0 1.8-1.8A27 27 0 0 0 22 12a27 27 0 0 0-.4-4.8zM10 15V9l5.2 3z"/></svg></a></div>
+			</div>
+			<div class="va-foot__cols">
+				<div class="va-foot__col">
+					<h4>Learning</h4>
+					<a href="/learning/?category=identity">Identity</a><a href="/learning/?category=cybersecurity">Cybersecurity</a><a href="/learning/?category=technology">Technology</a>
+					<a href="/learning/glossary/">Glossary</a>
+				</div>
+				<div class="va-foot__col">
+					<h4>Product</h4>
+					<a href="/">Home</a>
+					<a href="/en/book-meeting/">Book a meeting</a>
+					<a href="https://docs.verifik.co/" target="_blank" rel="noopener">Developer docs</a>
+					<a href="https://verifik.co/en/" target="_blank" rel="noopener">About Verifik</a>
+					<a href="https://ai.verifik.co/human-authn">Log in</a>
+				</div>
+			</div>
+		</div>
+		<div class="va-foot__bar">
+			<div class="va-container va-foot__bar-inner">
+				<span>© 2026 HumanAuthn. All rights reserved.</span>
+				<span>Face ID is a trademark of Apple Inc. Okta and Auth0 are trademarks of Okta, Inc. HumanAuthn is not affiliated with either company.</span>
+			</div>
+		</div>
+	</footer>
+	<script type="module" src="/src/learning/ui.js"></script>
+</body>
+</html>
