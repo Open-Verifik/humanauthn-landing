@@ -29,31 +29,71 @@ const IB = {
 	cube: `<svg width="46" height="46" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="vbc1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c4b5fd"/><stop offset="1" stop-color="#7c3aed"/></linearGradient></defs><path d="M24 4l17 9.5v21L24 44 7 34.5v-21z" fill="url(#vbc1)"/><path d="M24 4l17 9.5L24 23 7 13.5z" fill="#ede9fe" opacity=".9"/><path d="M24 23v21L7 34.5v-21z" fill="#a78bfa" opacity=".85"/></svg>`,
 };
 
-const LOGOS = {
-	flit: `<span class="vb-logo vb-logo--flit"><svg width="26" height="14" viewBox="0 0 26 14" aria-hidden="true"><path d="M2 4h22M6 10h14M10 7h6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>flit</span>`,
-	Didit: `<span class="vb-logo vb-logo--didit"><svg width="16" height="22" viewBox="0 0 16 22" aria-hidden="true"><rect x="1.5" y="1.5" width="13" height="19" rx="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>Didit</span>`,
-	IDMERIT: `<span class="vb-logo vb-logo--idmerit">ID<b>MERIT</b></span>`,
-	MONET: `<span class="vb-logo vb-logo--monet"><svg width="24" height="14" viewBox="0 0 24 14" aria-hidden="true"><circle cx="4" cy="9" r="3.5" fill="currentColor"/><path d="M8 13l5-11 5 11zM15 13l4-8 4 8z" fill="currentColor"/></svg><span>MONET<small>CRÉDITO PARA TODOS</small></span></span>`,
-	cabify: `<span class="vb-logo vb-logo--cabify">cabify</span>`,
-};
+/* Official marks, drawn in one light color. Zelf has no wordmark file on zelf.world — the header
+   is this icon (brand-assets/icons/zelf-icon-white.svg; organization logo is the same mark) plus
+   the word. Private Office's mark is the header graphic on privateoffice.so. Chollo is
+   logo-chollo-blanco.webp with its green asterisk flattened to white. */
+const CUSTOMERS = [
+	{ slug: "zelf", name: "Zelf", href: "https://zelf.world/", src: "/logos/zelf.svg", w: 23, h: 22, word: "Zelf" },
+	{
+		slug: "po",
+		name: "Private Office",
+		href: "https://privateoffice.so/",
+		src: "/logos/private-office.svg",
+		w: 22,
+		h: 27,
+		word: "PrivateOffice",
+		suffix: ".So",
+	},
+	{ slug: "chollo", name: "Chollo", href: "https://chollo.app/", src: "/logos/chollo.webp", w: 118, h: 28 },
+];
+
+/* Each half of the track is repeated until it is wider than the hero, so three logos still fill the strip. */
+const LOGO_REPEATS = 4;
+
+function customerLogo(customer, decorative) {
+	const alt = decorative ? "" : esc(customer.name);
+	const hidden = decorative ? ` tabindex="-1" aria-hidden="true"` : "";
+	const word = customer.word
+		? `<span class="vb-logo__word" aria-hidden="true">${esc(customer.word)}${
+				customer.suffix ? `<span class="vb-logo__suffix">${esc(customer.suffix)}</span>` : ""
+			}</span>`
+		: "";
+	return `<a class="vb-logo vb-logo--${customer.slug}" href="${customer.href}" target="_blank" rel="noopener"${hidden}><img src="${customer.src}" alt="${alt}" width="${customer.w}" height="${customer.h}" />${word}</a>`;
+}
+
+function logoTrack() {
+	const sets = [false, true].map((setHidden) => {
+		let items = "";
+		for (let i = 0; i < LOGO_REPEATS; i++) {
+			for (const customer of CUSTOMERS) items += customerLogo(customer, setHidden || i > 0);
+		}
+		return `<div class="vb-logos__set"${setHidden ? ` aria-hidden="true"` : ""}>${items}</div>`;
+	});
+	return `<div class="vb-logos__track">${sets.join("")}</div>`;
+}
 
 function hero(t) {
 	const h = t.hero;
-	const logos = [...t.logos, t.logos[0]];
+	/* Three generated full-bleed portraits on the same purple field. The older framed tiles
+	   (hero-avatar-l/r) stay on the meeting-confirmation page. */
 	return `
 	<section class="vb-hero">
 		<div class="va-container vb-hero__inner">
-			<img class="vb-hero__avatar vb-hero__avatar--r" src="/img/hero-avatar-r.webp" alt="" width="56" height="56" />
-			<img class="vb-hero__avatar vb-hero__avatar--l" src="/img/hero-avatar-l.webp" alt="" width="48" height="48" />
+			<img class="vb-hero__avatar vb-hero__avatar--r" src="/img/hero-face-r.webp" alt="" width="88" height="88" />
 			<p class="va-pill"><span class="va-pill__new">${esc(h.badgeNew)}</span>${IA.arrow}<span>${esc(h.badge)}</span></p>
 			<h1 class="vb-hero__title"><span>${esc(h.title1)}</span><span>${esc(h.title2)}</span></h1>
 			<p class="va-hero__sub">${esc(h.subtitle)}</p>
-			<div class="va-ctas">
-				<button type="button" class="va-btn va-btn--violet va-btn--lg" data-open-video data-track="see_how_it_works">${esc(h.ctaVideo)} ${IA.circleChevron}</button>
-				<a class="va-btn va-btn--glass va-btn--lg" href="#plan" data-track="book_demo_hero">${esc(h.ctaDemo)} ${IA.circleChevron}</a>
+			<div class="vb-hero__cta-row">
+				<img class="vb-hero__avatar vb-hero__avatar--l" src="/img/hero-face-l.webp" alt="" width="88" height="88" />
+				<div class="va-ctas">
+					<button type="button" class="va-btn va-btn--violet va-btn--lg" data-open-video data-track="see_how_it_works">${esc(h.ctaVideo)} ${IA.circleChevron}</button>
+					<a class="va-btn va-btn--glass va-btn--lg" href="#plan" data-track="book_demo_hero">${esc(h.ctaDemo)} ${IA.circleChevron}</a>
+				</div>
 			</div>
 		</div>
-		<div class="va-container vb-logos" aria-label="Customers">${logos.map((l) => LOGOS[l]).join("")}</div>
+		<img class="vb-hero__avatar vb-hero__avatar--br" src="/img/hero-avatar-br.webp" alt="" width="88" height="88" />
+		<div class="va-container vb-logos" aria-label="Customers">${logoTrack()}</div>
 	</section>`;
 }
 
