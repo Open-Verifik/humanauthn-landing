@@ -1,8 +1,10 @@
+import { glossaryEntries } from "./glossary.js";
+
 /**
- * SAMPLE DRAFT content for the HumanAuthn learning library.
- * Every article and glossary entry is placeholder copy for design review.
- * Do not add statistics, customer quotes, or citations that were not supplied.
- * Pages are generated with noindex until `draft` is set to false on purpose.
+ * Learning library content.
+ * Articles are still sample drafts and stay noindex.
+ * Glossary entries are the owner's terms (src/learning/glossary.js) and are indexable.
+ * The hub stays noindex because it features the sample articles.
  *
  * Spanish (not shipped):
  * Add a second bundle with the same shape, `htmlLang: "es"`, and
@@ -62,9 +64,12 @@ export const learningEn = {
 		glossaryKicker: "Glossary",
 		glossaryTitle: "Glossary",
 		glossaryLead:
-			"Short definitions for the words used in these guides, from A to Z. Each term links to a related article.",
+			"Ten glossary entries for HumanAuthn Insights, covering identity protocols, certification, and post-quantum cryptography.",
 		glossaryTeaser:
-			"Plain definitions for the words in these guides. Open a term for the short meaning and a link to the article.",
+			"Ten glossary entries for HumanAuthn Insights, covering identity protocols, certification, and post-quantum cryptography.",
+		glossarySubtitle: "Identity Standards and Cryptography",
+		relatedTerms: "Related terms",
+		referencesTitle: "Primary references",
 		glossaryBrowse: "Browse the glossary",
 		glossarySearchLabel: "Search the glossary",
 		glossarySearchPlaceholder: "Search terms",
@@ -80,6 +85,7 @@ export const learningEn = {
 		ctaKicker: "Next step",
 		ctaTitle: "Walk a real verification flow.",
 		ctaBody: "Book a meeting and we will go through the product with you. This library is a draft, and it is not a substitute for that conversation.",
+		ctaBodyLive: "Book a meeting and we will go through the product with you.",
 		ctaButton: "Book a meeting",
 		footerBrand: "Authentication that checks the person, not the device. Built by Verifik.",
 		footerRights: "All rights reserved.",
@@ -94,9 +100,9 @@ export const learningEn = {
 		metaHubTitle: "Learning | HumanAuthn",
 		metaHubDescription:
 			"Sample draft: guides to identity, cybersecurity, and the technology used to recognize a person.",
-		metaGlossaryTitle: "Glossary | HumanAuthn Learning",
+		metaGlossaryTitle: "HumanAuthn Glossary",
 		metaGlossaryDescription:
-			"Sample draft: short A to Z definitions for identity, cybersecurity, and authentication terms used in the HumanAuthn guides.",
+			"Ten glossary entries for HumanAuthn Insights, covering identity protocols, certification, and post-quantum cryptography.",
 		metaTitleSuffix: "HumanAuthn Learning",
 	},
 	categories: [
@@ -287,6 +293,7 @@ export const learningEn = {
 			description: "Multi-factor authentication asks for more than one kind of evidence before access is granted.",
 			summary: "More than one kind of evidence at sign-in: something a person knows, has, or is.",
 			related: ["what-a-passkey-is", "what-saml-is"],
+			glossaryTerms: ["openid-connect", "saml"],
 			sections: [
 				{
 					heading: "Kinds of evidence",
@@ -325,6 +332,7 @@ export const learningEn = {
 			description: "OpenID Connect is an identity layer on OAuth 2.0 that returns an ID token about a sign-in.",
 			summary: "An identity layer on OAuth 2.0. An application receives an ID token about who authenticated.",
 			related: ["what-saml-is", "what-an-identity-provider-does"],
+			glossaryTerms: ["openid-connect", "oauth-2", "saml"],
 			sections: [
 				{
 					heading: "A sign-in result for the application",
@@ -358,6 +366,7 @@ export const learningEn = {
 			description: "SAML is a standard an identity provider uses to send a sign-in assertion to an application.",
 			summary: "A single sign-on standard. The identity provider sends an assertion that the application accepts.",
 			related: ["what-openid-connect-is", "what-an-identity-provider-does"],
+			glossaryTerms: ["saml", "openid-connect"],
 			sections: [
 				{
 					heading: "An assertion about a sign-in",
@@ -390,6 +399,7 @@ export const learningEn = {
 			description: "An identity provider authenticates a person and gives applications a statement they can trust.",
 			summary: "The service that authenticates a person and tells relying applications that the sign-in succeeded.",
 			related: ["what-openid-connect-is", "what-a-digital-id-is"],
+			glossaryTerms: ["openid-connect", "saml", "oauth-2"],
 			sections: [
 				{
 					heading: "Authenticate, then speak for that event",
@@ -415,102 +425,5 @@ export const learningEn = {
 			],
 		},
 	],
-	glossary: [
-		{
-			sample: true,
-			id: "authentication",
-			term: "Authentication",
-			definition:
-				"Authentication is how a service checks that a person or system is the one it claims to be, before access is granted. The check uses evidence such as a passkey, a password, or a biometric confirmation.",
-			related: ["what-multi-factor-authentication-is", "what-a-passkey-is"],
-		},
-		{
-			sample: true,
-			id: "authorization",
-			term: "Authorization",
-			definition:
-				"Authorization is the decision about what an authenticated person is allowed to do. The application makes that decision with its own rules. A successful sign-in does not choose those permissions by itself.",
-			related: ["what-an-identity-provider-does", "what-openid-connect-is"],
-		},
-		{
-			sample: true,
-			id: "biometric",
-			term: "Biometric",
-			definition:
-				"A biometric is a physical or behavioral characteristic used as evidence in a check, such as a face or a fingerprint. The characteristic is sampled for the check. What a product stores afterward is a separate design choice.",
-			related: ["what-a-liveness-check-is", "what-proof-of-humanity-is"],
-		},
-		{
-			sample: true,
-			id: "digital-id",
-			term: "Digital ID",
-			definition:
-				"A digital ID is a set of attributes and credentials a person can present electronically so an application can recognize them. Which attributes are included depends on what the application asks for.",
-			related: ["what-a-digital-id-is", "what-an-identity-provider-does"],
-		},
-		{
-			sample: true,
-			id: "encryption",
-			term: "Encryption",
-			definition:
-				"Encryption transforms information so that only a party with the right key can read it. It protects confidentiality in transit and at rest. It does not, by itself, prove which person is at the device.",
-			related: ["what-encryption-protects", "what-a-passkey-is"],
-		},
-		{
-			sample: true,
-			id: "identity-provider",
-			term: "Identity provider",
-			definition:
-				"An identity provider authenticates a person and gives other applications a statement they can trust. The application that relies on the statement is the relying party. OpenID Connect and SAML are two ways to carry the statement.",
-			related: ["what-an-identity-provider-does", "what-openid-connect-is"],
-		},
-		{
-			sample: true,
-			id: "liveness",
-			term: "Liveness",
-			definition:
-				"A liveness check looks for signs that a biometric sample comes from a person who is present, rather than from a photograph, a screen, or a mask. HumanAuthn describes its own verification as a 1:1 match with liveness, without storing face images or templates.",
-			related: ["what-a-liveness-check-is", "what-proof-of-humanity-is"],
-		},
-		{
-			sample: true,
-			id: "multi-factor-authentication",
-			term: "Multi-factor authentication",
-			definition:
-				"Multi-factor authentication asks for more than one kind of evidence before granting access. The kinds are usually something a person knows, something they have, and something they are. Two prompts of the same kind are still one factor.",
-			related: ["what-multi-factor-authentication-is", "what-a-passkey-is"],
-		},
-		{
-			sample: true,
-			id: "oidc",
-			term: "OpenID Connect (OIDC)",
-			definition:
-				"OpenID Connect is an identity layer on OAuth 2.0. An application sends a person to an identity provider and receives an ID token about the authentication. The token covers the sign-in. Permissions stay with the application.",
-			related: ["what-openid-connect-is", "what-saml-is"],
-		},
-		{
-			sample: true,
-			id: "passkey",
-			term: "Passkey",
-			definition:
-				"A passkey is a cryptographic credential used to sign in without a shared password. The private key stays on the person's device or in their password manager. The site receives a signature. A PIN or biometric often unlocks the key locally.",
-			related: ["what-a-passkey-is", "what-multi-factor-authentication-is"],
-		},
-		{
-			sample: true,
-			id: "proof-of-humanity",
-			term: "Proof of humanity",
-			definition:
-				"Proof of humanity is a name for evidence that a living person is present in a digital interaction. It aims at a narrower question than a username or a device identifier. The phrase is not a single technical standard.",
-			related: ["what-proof-of-humanity-is", "what-a-liveness-check-is"],
-		},
-		{
-			sample: true,
-			id: "saml",
-			term: "SAML",
-			definition:
-				"SAML (Security Assertion Markup Language) is a single sign-on standard. An identity provider sends an XML assertion that a person has authenticated, and the application accepts that assertion. It is common in workplace sign-in.",
-			related: ["what-saml-is", "what-an-identity-provider-does"],
-		},
-	],
+	glossary: glossaryEntries,
 };
