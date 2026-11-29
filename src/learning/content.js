@@ -64,9 +64,9 @@ export const learningEn = {
 		glossaryKicker: "Glossary",
 		glossaryTitle: "Glossary",
 		glossaryLead:
-			"Ten glossary entries for HumanAuthn Insights, covering identity protocols, certification, and post-quantum cryptography.",
+			"Glossary entries for HumanAuthn Insights covering identity protocols, certification, post-quantum cryptography, authentication, identity systems, automated activity, and cryptography.",
 		glossaryTeaser:
-			"Ten glossary entries for HumanAuthn Insights, covering identity protocols, certification, and post-quantum cryptography.",
+			"Glossary entries for HumanAuthn Insights covering identity protocols, certification, post-quantum cryptography, authentication, identity systems, automated activity, and cryptography.",
 		glossarySubtitle: "Identity Standards and Cryptography",
 		relatedTerms: "Related terms",
 		referencesTitle: "Primary references",
@@ -102,7 +102,7 @@ export const learningEn = {
 			"Sample draft: guides to identity, cybersecurity, and the technology used to recognize a person.",
 		metaGlossaryTitle: "HumanAuthn Glossary",
 		metaGlossaryDescription:
-			"Ten glossary entries for HumanAuthn Insights, covering identity protocols, certification, and post-quantum cryptography.",
+			"Glossary entries for HumanAuthn Insights covering identity protocols, certification, post-quantum cryptography, authentication, identity systems, automated activity, and cryptography.",
 		metaTitleSuffix: "HumanAuthn Learning",
 	},
 	categories: [
@@ -261,6 +261,7 @@ export const learningEn = {
 			description: "Encryption transforms information so only a party with the right key can read it.",
 			summary: "A way to keep information confidential in transit and at rest. It answers a different question than identity.",
 			related: ["what-a-passkey-is", "what-an-identity-provider-does"],
+			glossaryTerms: ["encryption"],
 			sections: [
 				{
 					heading: "Confidentiality for the contents",
@@ -293,7 +294,7 @@ export const learningEn = {
 			description: "Multi-factor authentication asks for more than one kind of evidence before access is granted.",
 			summary: "More than one kind of evidence at sign-in: something a person knows, has, or is.",
 			related: ["what-a-passkey-is", "what-saml-is"],
-			glossaryTerms: ["openid-connect", "saml"],
+			glossaryTerms: ["openid-connect", "saml", "two-factor-authentication"],
 			sections: [
 				{
 					heading: "Kinds of evidence",
@@ -399,7 +400,7 @@ export const learningEn = {
 			description: "An identity provider authenticates a person and gives applications a statement they can trust.",
 			summary: "The service that authenticates a person and tells relying applications that the sign-in succeeded.",
 			related: ["what-openid-connect-is", "what-a-digital-id-is"],
-			glossaryTerms: ["openid-connect", "saml", "oauth-2"],
+			glossaryTerms: ["openid-connect", "saml", "oauth-2", "identity-provider"],
 			sections: [
 				{
 					heading: "Authenticate, then speak for that event",
