@@ -150,6 +150,20 @@ function render() {
 	document.body.classList.add("va");
 	const page = state.variant === "a" ? renderA(state.lang, links).html : renderB(state.lang, links);
 	document.getElementById("app").innerHTML = page + modal(t);
+	bindFaq();
+}
+
+function bindFaq(root = document) {
+	root.querySelectorAll(".va-faq__item").forEach((item) => {
+		const summary = item.querySelector("summary");
+		if (!summary) return;
+		const write = () => summary.setAttribute("aria-expanded", String(item.open));
+		write();
+		// `open` flips with the click's default action. The toggle event is dispatched
+		// later, so correct the attribute on the next frame — before paint — as well.
+		item.addEventListener("toggle", write);
+		summary.addEventListener("click", () => requestAnimationFrame(write));
+	});
 }
 
 /* ---------- interactions ---------- */

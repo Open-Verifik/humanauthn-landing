@@ -42,7 +42,6 @@ export const IA = {
 	instagram: s('<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.2 6.8h.01"/>', 20, 1.9),
 	linkedin: `<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM3.3 9h3.4v11.5H3.3zM9 9h3.3v1.6c.5-.9 1.7-1.9 3.5-1.9 3.6 0 4.3 2.4 4.3 5.4v6.4h-3.4v-5.7c0-1.4 0-3.1-1.9-3.1s-2.2 1.5-2.2 3v5.8H9z"/></svg>`,
 	youtube: `<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.6 2.6 0 0 0 2.4 7.2 27 27 0 0 0 2 12a27 27 0 0 0 .4 4.8 2.6 2.6 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.6 2.6 0 0 0 1.8-1.8A27 27 0 0 0 22 12a27 27 0 0 0-.4-4.8zM10 15V9l5.2 3z"/></svg>`,
-	zelf: `<svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><path fill="#f26b3a" d="M16 3l4 7.5L28 12l-6 5.8 1.4 8.2L16 22l-7.4 4 1.4-8.2L4 12l8-1.5z"/><path fill="#ffb199" d="M16 9l2.2 4.2 4.6.8-3.3 3.2.8 4.6L16 19.6l-4.1 2.2.8-4.6-3.3-3.2 4.6-.8z"/></svg>`,
 };
 
 export const esc = (value) =>
@@ -121,7 +120,7 @@ function hero(t, links) {
 				<div class="va-trust__col">
 					<h2 class="va-trust__title">${esc(tr.title)}</h2>
 					<div class="va-trust__case">
-						<span class="va-trust__logo">${IA.zelf}</span>
+						<img class="va-trust__logo" src="/logos/zelf.webp" srcset="/logos/zelf.webp 1x, /logos/zelf@2x.webp 2x" alt="Zelf logo" width="44" height="44" />
 						<div><strong>${esc(tr.caseName)}</strong><p>${esc(tr.caseBody)}</p></div>
 					</div>
 					<p class="va-trust__built"><span class="va-trust__tick">${IA.check}</span>${esc(tr.builtBy)}</p>
@@ -372,13 +371,14 @@ export function faq(t) {
 			</div>
 			<div class="va-faq">
 				${f.items
-					.map(
-						(item, i) => `
-					<details class="va-faq__item" open>
-						<summary><span class="va-faq__n">${String(i + 1).padStart(2, "0")}.</span><span class="va-faq__q">${esc(item.q)}</span><span class="va-faq__i va-faq__i--open">${IA.minus}</span><span class="va-faq__i va-faq__i--closed">${IA.plus}</span></summary>
+					.map((item, i) => {
+						const open = i === 0;
+						return `
+					<details class="va-faq__item"${open ? " open" : ""}>
+						<summary aria-expanded="${open ? "true" : "false"}"><span class="va-faq__n">${String(i + 1).padStart(2, "0")}.</span><span class="va-faq__q">${esc(item.q)}</span><span class="va-faq__i va-faq__i--open">${IA.minus}</span><span class="va-faq__i va-faq__i--closed">${IA.plus}</span></summary>
 						<p>${esc(item.a)}</p>
-					</details>`,
-					)
+					</details>`;
+					})
 					.join("")}
 			</div>
 		</div>

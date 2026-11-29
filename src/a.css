@@ -517,6 +517,7 @@
 
 .va-trust__case {
 	display: flex;
+	align-items: flex-start;
 	gap: 16px;
 	padding: 18px 20px;
 	border-radius: 10px;
@@ -525,6 +526,7 @@
 }
 
 .va-trust__case strong {
+	display: block;
 	font: 600 15px/1.3 var(--font-display);
 }
 
@@ -537,12 +539,14 @@
 
 .va-trust__logo {
 	flex: none;
-	display: grid;
-	place-items: center;
+	display: block;
 	width: 44px;
 	height: 44px;
-	border-radius: 10px;
-	background: #fff;
+	border: 0;
+	border-radius: 14%;
+	background: transparent;
+	box-shadow: none;
+	object-fit: cover;
 }
 
 .va-trust__built {
