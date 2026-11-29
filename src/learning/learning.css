@@ -150,8 +150,12 @@
 .ln-mobile {
 	display: grid;
 	gap: 6px;
-	padding: 6px 20px 18px;
+	margin: 0 16px 14px;
+	padding: 8px 8px 14px;
+	border: 1px solid rgba(106, 44, 245, 0.14);
+	border-radius: 16px;
 	background: #fff;
+	box-shadow: 0 16px 40px rgba(36, 16, 90, 0.08);
 }
 
 .ln-mobile[hidden] {
@@ -186,9 +190,13 @@
 	max-width: 8.2em;
 	font-size: clamp(48px, 6.4vw, 84px);
 	font-weight: 600;
-	line-height: 0.94;
+	line-height: 1.02;
 	letter-spacing: -0.045em;
 	color: var(--ln-ink);
+}
+
+.ln-hero .ln-kicker {
+	margin-bottom: 18px;
 }
 
 .ln-display--page {
@@ -263,6 +271,17 @@
 
 .ln-hero__grid.is-solo {
 	grid-template-columns: minmax(0, 760px);
+}
+
+.ln-hero__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	margin-top: 28px;
+}
+
+.ln-hero__actions .va-btn {
+	text-decoration: none;
 }
 
 /* ---------- search + filters ---------- */
@@ -606,6 +625,55 @@
 .ln-feature:focus-visible {
 	border-color: var(--ln-accent);
 	box-shadow: 0 0 0 4px rgba(106, 44, 245, 0.18);
+}
+
+.ln-card--soon {
+	cursor: default;
+	scroll-margin-top: calc(var(--ln-header) + 18px);
+	background:
+		linear-gradient(180deg, rgba(106, 44, 245, 0.04), transparent 42%),
+		#fff;
+}
+
+.ln-card--soon .ln-kicker {
+	margin-top: 0;
+}
+
+.ln-card--soon h3 {
+	margin-top: 0;
+}
+
+.ln-card .ln-soon {
+	display: inline-flex;
+	align-items: center;
+	width: fit-content;
+	margin-top: auto;
+	padding: 7px 10px;
+	border-radius: 999px;
+	background: #f3efff;
+	color: var(--ln-accent);
+	font: 600 12px/1 var(--font-display);
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	-webkit-line-clamp: unset;
+	overflow: visible;
+}
+
+.ln-coming__lead {
+	max-width: 46rem;
+	margin: 12px 0 32px;
+}
+
+#guides {
+	scroll-margin-top: calc(var(--ln-header) + 8px);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+	.ln-card--soon:hover {
+		transform: none;
+		border-color: var(--ln-line);
+		box-shadow: 0 1px 0 rgba(13, 11, 74, 0.02);
+	}
 }
 
 .ln-empty {
@@ -1206,9 +1274,12 @@
 		display: none;
 	}
 
+	.ln-header__actions {
+		margin-left: auto;
+	}
+
 	.ln-burger {
 		display: inline-flex;
-		margin-left: auto;
 	}
 
 	.ln-hero {

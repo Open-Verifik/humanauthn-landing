@@ -1,7 +1,10 @@
 /**
  * Renders the learning library from a content bundle.
  * The generator writes real index.html files so cleanUrls can serve them
- * without rewrites. Sample copy stays noindex while bundle.draft is true.
+ * without rewrites. Published pages are indexable. While bundle.draft is
+ * true, article pages and the hub stay noindex; the glossary does not.
+ * An empty articles list renders the hub with the glossary and a
+ * coming-soon state for each category.
  */
 import { esc, logo, IA } from "../pageA.js";
 import { learningEn } from "./content.js";
@@ -50,7 +53,6 @@ function abs(bundle, path) {
 }
 
 export function prepare(bundle = learningEn) {
-	if (!bundle.sample) throw new Error("Refusing to render a learning bundle that is not marked sample.");
 	const categories = bundle.categories.map((category) => ({ ...category }));
 	const byCategory = new Map(categories.map((category) => [category.id, category]));
 	for (const category of categories) {
@@ -62,7 +64,7 @@ export function prepare(bundle = learningEn) {
 		if (!SLUG.test(article.slug)) throw new Error(`Bad article slug: ${article.slug}`);
 		if (seenSlugs.has(article.slug)) throw new Error(`Duplicate article slug: ${article.slug}`);
 		seenSlugs.add(article.slug);
-		if (!article.sample) throw new Error(`Article ${article.slug} is missing sample: true`);
+		if (article.sample) throw new Error(`Refusing sample article ${article.slug}. Add real copy without sample: true.`);
 		const category = byCategory.get(article.category);
 		if (!category) throw new Error(`Article ${article.slug} uses unknown category ${article.category}`);
 		const ids = new Set();
@@ -86,8 +88,8 @@ export function prepare(bundle = learningEn) {
 	});
 
 	const featuredList = articles.filter((article) => article.featured);
-	if (featuredList.length !== 1) throw new Error("Mark exactly one article as featured.");
-	const featured = featuredList[0];
+	if (articles.length && featuredList.length !== 1) throw new Error("Mark exactly one article as featured.");
+	const featured = featuredList[0] || null;
 
 	for (const article of articles) {
 		for (const slug of article.related || []) {
@@ -212,11 +214,10 @@ function header(bundle, path) {
 function footer(bundle) {
 	const { ui } = bundle;
 	const year = new Date().getFullYear();
+	const categoryHref = (category) =>
+		bundle.articles.length ? `${bundle.basePath}/?category=${category.id}` : `${bundle.basePath}/#guides`;
 	const learningLinks = bundle.categories
-		.map(
-			(category) =>
-				`<a href="${esc(`${bundle.basePath}/?category=${category.id}`)}">${esc(category.label)}</a>`,
-		)
+		.map((category) => `<a href="${esc(categoryHref(category))}">${esc(category.label)}</a>`)
 		.join("");
 	return `
 	<footer class="va-foot">
@@ -319,7 +320,83 @@ function featuredCard(bundle) {
 	</div>`;
 }
 
+function emptyHub(bundle) {
+	const { ui } = bundle;
+	const countLabel = ui.glossaryCount.replace("{n}", String(bundle.glossary.length));
+	const terms = bundle.glossary
+		.map((term) => `<li><a href="${esc(term.href)}"><span>${esc(term.term)}</span>${arrow()}</a></li>`)
+		.join("");
+	const soon = bundle.categories
+		.map(
+			(category) => `
+		<article class="ln-card ln-card--soon" id="guides-${esc(category.id)}">
+			<h3>${esc(category.label)}</h3>
+			<p>${esc(category.blurb)}</p>
+			<p class="ln-soon">${esc(ui.comingSoonStatus)}</p>
+		</article>`,
+		)
+		.join("");
+	return `
+	<section class="ln-hero">
+		<div class="va-container ln-hero__grid">
+			<div class="ln-hero__copy">
+				<p class="ln-kicker">${esc(ui.kicker)}</p>
+				<h1 class="ln-display">${esc(ui.heroTitle)}</h1>
+				<p class="ln-lead">${esc(ui.heroLead)}</p>
+				<div class="ln-hero__actions">
+					<a class="va-btn va-btn--violet va-btn--lg" href="${esc(`${bundle.basePath}/glossary/`)}">${esc(ui.glossaryBrowse)} ${IA.circleChevron}</a>
+				</div>
+			</div>
+			<div class="ln-hero__feature">
+				<a class="ln-feature" href="${esc(`${bundle.basePath}/glossary/`)}">
+					<span class="ln-feature__copy">
+						<span class="ln-kicker">${esc(ui.glossaryFeatureKicker)} · ${esc(countLabel)}</span>
+						<h2>${esc(ui.glossaryFeatureTitle)}</h2>
+						<p>${esc(ui.glossaryFeatureBody)}</p>
+						<span class="ln-card__meta"><span>${esc(ui.glossaryBrowse)}</span>${arrow()}</span>
+					</span>
+					<span class="ln-signal" aria-hidden="true">
+						<span class="ln-signal__ring"></span>
+						<span class="ln-signal__ring ln-signal__ring--2"></span>
+						<span class="ln-signal__ring ln-signal__ring--3"></span>
+						<span class="ln-signal__core"></span>
+						<span class="ln-signal__index">${esc(String(bundle.glossary.length).padStart(2, "0"))}</span>
+						<span class="ln-signal__cat">${esc(ui.navGlossary)}</span>
+					</span>
+				</a>
+			</div>
+		</div>
+	</section>
+	<section class="ln-block" aria-labelledby="glossary-teaser-title">
+		<div class="va-container">
+			<div class="ln-glossary-teaser">
+				<div>
+					<p class="ln-kicker">${esc(ui.glossaryKicker)}</p>
+					<h2 id="glossary-teaser-title">${esc(ui.glossaryTitle)}</h2>
+					<p>${esc(ui.glossaryTeaser)}</p>
+					<a class="ln-textlink" href="${esc(`${bundle.basePath}/glossary/`)}">${esc(ui.glossaryBrowse)} ${arrow()}</a>
+				</div>
+				<ul class="ln-termlist">${terms}</ul>
+			</div>
+		</div>
+	</section>
+	<section class="ln-block ln-block--tight" id="guides" aria-labelledby="guides-title">
+		<div class="va-container">
+			<div class="ln-section__head">
+				<div>
+					<p class="ln-kicker">${esc(ui.libraryKicker)}</p>
+					<h2 id="guides-title">${esc(ui.comingSoon)}</h2>
+				</div>
+			</div>
+			<p class="ln-lead ln-lead--left ln-coming__lead">${esc(ui.comingSoonLead)}</p>
+			<div class="ln-grid">${soon}</div>
+		</div>
+	</section>
+	${cta(bundle, !bundle.draft)}`;
+}
+
 function hub(bundle) {
+	if (!bundle.articles.length) return emptyHub(bundle);
 	const { ui } = bundle;
 	const total = bundle.articles.length;
 	const counts = new Map(bundle.categories.map((category) => [category.id, bundle.articles.filter((article) => article.category === category.id).length]));
@@ -383,7 +460,7 @@ function hub(bundle) {
 			</div>
 		</div>
 	</section>
-	${cta(bundle)}`;
+	${cta(bundle, !bundle.draft)}`;
 }
 
 function glossaryPage(bundle) {
@@ -463,11 +540,13 @@ function articlePage(bundle, article) {
 				.join("")}</ul></section>`
 		: "";
 	const relatedArticles = (article.related || []).map((slug) => bundle.articles.find((item) => item.slug === slug)).filter(Boolean);
-	const related = `
+	const related = relatedArticles.length
+		? `
 	<section class="ln-rel" aria-labelledby="related-title">
 		<h2 id="related-title">${esc(ui.relatedTitle)}</h2>
 		<div class="ln-grid ln-grid--related">${relatedArticles.map((item) => card(bundle, item)).join("")}</div>
-	</section>`;
+	</section>`
+		: "";
 	return `
 	<article class="ln-entry">
 		<header class="ln-entry__head">
@@ -602,7 +681,7 @@ function documentPage(bundle, { title, description, canonical, path, page, jsonL
 	${jsonScript(jsonLd)}${spanishNote}
 </head>
 <body class="va page-learning" data-page="${esc(page)}" data-draft="${showDraft ? "true" : "false"}">
-	${showDraft ? "<!-- SAMPLE DRAFT. Generated from src/learning/content.js. Edit the data, then rebuild. -->" : "<!-- Glossary copy is the owner's published text. -->"}
+	${showDraft ? "<!-- DRAFT. Generated from src/learning/content.js. Edit the data, then rebuild. -->" : "<!-- Generated from src/learning/content.js. -->"}
 	<a class="ln-skip" href="#main">${esc(bundle.ui.skip)}</a>
 	${header(bundle, path)}
 	${progress ? '<div class="ln-progress" aria-hidden="true"><span data-progress></span></div>' : ""}
@@ -627,7 +706,8 @@ function hubDocument(bundle) {
 		canonical,
 		path,
 		page: "hub",
-		showDraft: true,
+		indexable: !bundle.draft,
+		showDraft: Boolean(bundle.draft),
 		main: hub(bundle),
 		jsonLd: graph([
 			crumbs([
@@ -678,7 +758,8 @@ function glossaryDocument(bundle) {
 function articleDocument(bundle, article) {
 	const canonical = abs(bundle, article.href);
 	const { ui } = bundle;
-	const description = `Sample draft. ${article.description}`;
+	const draft = Boolean(bundle.draft);
+	const description = draft ? `Draft. ${article.description}` : article.description;
 	const title = `${article.title} | ${ui.metaTitleSuffix}`;
 	return documentPage(bundle, {
 		title,
@@ -686,8 +767,9 @@ function articleDocument(bundle, article) {
 		canonical,
 		path: article.href,
 		page: "article",
+		indexable: !draft,
 		progress: true,
-		showDraft: true,
+		showDraft: draft,
 		main: articlePage(bundle, article),
 		jsonLd: graph([
 			crumbs([
