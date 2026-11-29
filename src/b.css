@@ -84,20 +84,20 @@
 	animation: vb-float 6s ease-in-out infinite;
 }
 
-/* ~1.65× the previous 56px card. Sits in the top-right margin, clear of the pill. */
+/* One size for the set. Sits in the top-right margin, clear of the pill. */
 .vb-hero__avatar--r {
 	right: 6%;
 	top: 0;
-	width: 92px;
-	height: 92px;
+	width: 88px;
+	height: 88px;
 }
 
-/* ~1.67× the previous 48px card, beside the subheading. */
+/* Beside the subheading. */
 .vb-hero__avatar--l {
 	left: 7%;
 	top: 248px;
-	width: 80px;
-	height: 80px;
+	width: 88px;
+	height: 88px;
 	animation-delay: -3.2s;
 }
 
@@ -105,8 +105,8 @@
 .vb-hero__avatar--br {
 	right: max(28px, calc((100% - 1312px) / 2 + 64px));
 	bottom: 108px;
-	width: 86px;
-	height: 86px;
+	width: 88px;
+	height: 88px;
 	animation-delay: -1.6s;
 }
 
@@ -181,6 +181,7 @@
 
 .vb-logo--zelf {
 	gap: 10px;
+	color: #fff;
 	letter-spacing: -0.02em;
 }
 
@@ -1272,15 +1273,15 @@ body.no-scroll .vb-trio__stage {
 	}
 
 	.vb-hero__avatar--l {
-		width: 64px;
-		height: 64px;
+		width: 72px;
+		height: 72px;
 		left: 1%;
-		top: 220px;
+		top: 214px;
 	}
 
 	.vb-hero__avatar--br {
-		width: 68px;
-		height: 68px;
+		width: 72px;
+		height: 72px;
 		right: 16px;
 		bottom: 96px;
 	}
@@ -1325,10 +1326,10 @@ body.no-scroll .vb-trio__stage {
 	}
 
 	.vb-hero__avatar--br {
-		width: 68px;
-		height: 68px;
+		width: 72px;
+		height: 72px;
 		right: 12px;
-		bottom: 92px;
+		bottom: 96px;
 	}
 
 	.vb-logos__set {

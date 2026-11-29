@@ -75,24 +75,24 @@ function logoTrack() {
 
 function hero(t) {
 	const h = t.hero;
-	/* hero-avatar-br.webp is a generated portrait in the same purple-card style as the other two.
-	   The remaining face files are circular product shots, so they stay in the product mocks. */
+	/* Three generated full-bleed portraits on the same purple field. The older framed tiles
+	   (hero-avatar-l/r) stay on the meeting-confirmation page. */
 	return `
 	<section class="vb-hero">
 		<div class="va-container vb-hero__inner">
-			<img class="vb-hero__avatar vb-hero__avatar--r" src="/img/hero-avatar-r.webp" alt="" width="92" height="92" />
+			<img class="vb-hero__avatar vb-hero__avatar--r" src="/img/hero-face-r.webp" alt="" width="88" height="88" />
 			<p class="va-pill"><span class="va-pill__new">${esc(h.badgeNew)}</span>${IA.arrow}<span>${esc(h.badge)}</span></p>
 			<h1 class="vb-hero__title"><span>${esc(h.title1)}</span><span>${esc(h.title2)}</span></h1>
 			<p class="va-hero__sub">${esc(h.subtitle)}</p>
 			<div class="vb-hero__cta-row">
-				<img class="vb-hero__avatar vb-hero__avatar--l" src="/img/hero-avatar-l.webp" alt="" width="80" height="80" />
+				<img class="vb-hero__avatar vb-hero__avatar--l" src="/img/hero-face-l.webp" alt="" width="88" height="88" />
 				<div class="va-ctas">
 					<button type="button" class="va-btn va-btn--violet va-btn--lg" data-open-video data-track="see_how_it_works">${esc(h.ctaVideo)} ${IA.circleChevron}</button>
 					<a class="va-btn va-btn--glass va-btn--lg" href="#plan" data-track="book_demo_hero">${esc(h.ctaDemo)} ${IA.circleChevron}</a>
 				</div>
 			</div>
 		</div>
-		<img class="vb-hero__avatar vb-hero__avatar--br" src="/img/hero-avatar-br.webp" alt="" width="86" height="86" />
+		<img class="vb-hero__avatar vb-hero__avatar--br" src="/img/hero-avatar-br.webp" alt="" width="88" height="88" />
 		<div class="va-container vb-logos" aria-label="Customers">${logoTrack()}</div>
 	</section>`;
 }
