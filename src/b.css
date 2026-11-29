@@ -76,24 +76,38 @@
 
 .vb-hero__avatar {
 	position: absolute;
-	border-radius: 12px;
+	z-index: 1;
+	border-radius: 22%;
+	object-fit: cover;
 	box-shadow: 0 10px 30px rgba(10, 5, 50, 0.4);
+	pointer-events: none;
 	animation: vb-float 6s ease-in-out infinite;
 }
 
+/* ~1.65× the previous 56px card. Sits in the top-right margin, clear of the pill. */
 .vb-hero__avatar--r {
-	right: 12%;
-	top: 10px;
-	width: 56px;
-	height: 56px;
+	right: 6%;
+	top: 0;
+	width: 92px;
+	height: 92px;
 }
 
+/* ~1.67× the previous 48px card, beside the subheading. */
 .vb-hero__avatar--l {
-	left: 15%;
-	top: 230px;
-	width: 48px;
-	height: 48px;
-	animation-delay: -3s;
+	left: 7%;
+	top: 248px;
+	width: 80px;
+	height: 80px;
+	animation-delay: -3.2s;
+}
+
+/* Above the logo strip, in the right side of the gap under the CTAs. */
+.vb-hero__avatar--br {
+	right: max(28px, calc((100% - 1312px) / 2 + 64px));
+	bottom: 108px;
+	width: 86px;
+	height: 86px;
+	animation-delay: -1.6s;
 }
 
 @keyframes vb-float {
@@ -104,54 +118,101 @@
 
 .vb-logos {
 	position: relative;
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	gap: 24px;
+	z-index: 2;
 	margin-top: 150px;
 	padding-bottom: 40px;
-	color: rgba(255, 255, 255, 0.62);
 	overflow: hidden;
+	color: rgba(255, 255, 255, 0.9);
+	-webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+	mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+
+.vb-logos__track {
+	display: flex;
+	width: max-content;
+	animation: vb-marquee 46s linear infinite;
+}
+
+.vb-logos__set {
+	display: flex;
+	align-items: center;
+	gap: 72px;
+	padding-right: 72px;
+	flex: none;
+}
+
+@keyframes vb-marquee {
+	from {
+		transform: translateX(0);
+	}
+	to {
+		transform: translateX(-50%);
+	}
+}
+
+.vb-logos:hover .vb-logos__track,
+.vb-logos:focus-within .vb-logos__track {
+	animation-play-state: paused;
 }
 
 .vb-logo {
 	display: inline-flex;
 	align-items: center;
-	gap: 6px;
+	gap: 8px;
 	flex: none;
-	font: 600 26px/1 var(--font-body);
+	color: inherit;
+	text-decoration: none;
+	font: 500 22px/1 var(--font-body);
+	letter-spacing: -0.03em;
+	white-space: nowrap;
+}
+
+.vb-logo:focus-visible {
+	outline: 2px solid #fff;
+	outline-offset: 4px;
+	border-radius: 4px;
+}
+
+.vb-logo img {
+	display: block;
+	width: auto;
+	height: 26px;
+}
+
+.vb-logo--zelf {
+	gap: 10px;
 	letter-spacing: -0.02em;
 }
 
-.vb-logo--idmerit {
-	font: 800 20px/1 var(--font-body);
-	color: #fff;
+.vb-logo--zelf img {
+	height: 22px;
 }
 
-.vb-logo--idmerit b {
-	margin-left: 2px;
-	padding: 1px 3px;
-	background: #fff;
-	color: #0a0830;
+.vb-logo--po {
+	gap: 0.41em;
+	letter-spacing: -0.045em;
 }
 
-.vb-logo--monet {
-	font: 500 14px/1 var(--font-body);
-	letter-spacing: 0.3em;
+.vb-logo--po img {
+	height: 1.48em;
 }
 
-.vb-logo--monet span {
-	display: grid;
-	gap: 3px;
+.vb-logo__suffix {
+	font-size: 0.875em;
+	font-weight: 400;
+	letter-spacing: -0.015em;
+	opacity: 0.72;
 }
 
-.vb-logo--monet small {
-	font-size: 6px;
-	letter-spacing: 0.25em;
+.vb-logo--chollo img {
+	height: 28px;
 }
 
-.vb-logo--cabify {
-	font: 600 19px/1 var(--font-body);
+@media (prefers-reduced-motion: reduce) {
+	.vb-hero__avatar,
+	.vb-logos__track {
+		animation: none;
+	}
 }
 
 /* ---------- trio ---------- */
@@ -1200,26 +1261,79 @@ body.no-scroll .vb-trio__stage {
 	}
 
 	.vb-logos {
-		margin-top: 80px;
-		justify-content: flex-start;
-		gap: 40px;
-		mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+		margin-top: 128px;
+	}
+
+	.vb-hero__avatar--r {
+		width: 72px;
+		height: 72px;
+		right: 2%;
+		top: -4px;
+	}
+
+	.vb-hero__avatar--l {
+		width: 64px;
+		height: 64px;
+		left: 1%;
+		top: 220px;
+	}
+
+	.vb-hero__avatar--br {
+		width: 68px;
+		height: 68px;
+		right: 16px;
+		bottom: 96px;
+	}
+
+	.vb-logos__set {
+		gap: 56px;
+		padding-right: 56px;
 	}
 }
 
 @media (max-width: 640px) {
 	.vb-hero {
-		padding-top: 120px;
+		padding-top: 196px;
+	}
+
+	/* The left card hangs in the gap above the buttons, so the float can't cover the copy. */
+	.vb-hero__cta-row {
+		position: relative;
+		margin-top: 102px;
+	}
+
+	.vb-hero .va-ctas {
+		margin-top: 0;
+	}
+
+	.vb-logos {
+		margin-top: 108px;
 	}
 
 	.vb-hero__avatar--r {
-		right: 4%;
-		top: -20px;
+		width: 72px;
+		height: 72px;
+		right: 10px;
+		top: -104px;
 	}
 
 	.vb-hero__avatar--l {
-		left: 2%;
-		top: 260px;
+		width: 72px;
+		height: 72px;
+		left: 4px;
+		top: -86px;
+	}
+
+	.vb-hero__avatar--br {
+		width: 68px;
+		height: 68px;
+		right: 12px;
+		bottom: 92px;
+	}
+
+	.vb-logos__set {
+		gap: 32px;
+		padding-right: 32px;
 	}
 
 	.vb-sec__track {
