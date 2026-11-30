@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>What Is RSA Encryption? Keys and Signatures | HumanAuthn</title>
+	<meta name="description" content="Learn how RSA encryption works, how it differs from RSA signatures, and why padding, key size, and key management determine its practical security." />
+	<meta name="robots" content="index, follow" />
+	<link rel="canonical" href="https://humanauthn.com/learning/glossary/rsa-encryption/" />
+	<link rel="alternate" hreflang="en" href="https://humanauthn.com/learning/glossary/rsa-encryption/" />
+	<link rel="alternate" hreflang="x-default" href="https://humanauthn.com/learning/glossary/rsa-encryption/" />
+	<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+	<meta name="theme-color" content="#ffffff" />
+	<meta property="og:site_name" content="HumanAuthn" />
+	<meta property="og:type" content="website" />
+	<meta property="og:url" content="https://humanauthn.com/learning/glossary/rsa-encryption/" />
+	<meta property="og:title" content="What Is RSA Encryption? Keys and Signatures | HumanAuthn" />
+	<meta property="og:description" content="Learn how RSA encryption works, how it differs from RSA signatures, and why padding, key size, and key management determine its practical security." />
+	<meta name="twitter:card" content="summary" />
+	<meta name="twitter:title" content="What Is RSA Encryption? Keys and Signatures | HumanAuthn" />
+	<meta name="twitter:description" content="Learn how RSA encryption works, how it differs from RSA signatures, and why padding, key size, and key management determine its practical security." />
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap" rel="stylesheet" />
+	<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://humanauthn.com/"},{"@type":"ListItem","position":2,"name":"Learning","item":"https://humanauthn.com/learning/"},{"@type":"ListItem","position":3,"name":"Glossary","item":"https://humanauthn.com/learning/glossary/"},{"@type":"ListItem","position":4,"name":"RSA Encryption","item":"https://humanauthn.com/learning/glossary/rsa-encryption/"}]},{"@type":"DefinedTerm","name":"RSA Encryption","description":"RSA is a family of public-key cryptographic techniques that uses related public and private keys for separate encryption and digital-signature schemes.","url":"https://humanauthn.com/learning/glossary/rsa-encryption/","inDefinedTermSet":"https://humanauthn.com/learning/glossary/"}]}</script>
+</head>
+<body class="va page-learning" data-page="glossary-term" data-draft="false">
+	<!-- Generated from src/learning/content.js. -->
+	<a class="ln-skip" href="#main">Skip to content</a>
+	
+	<header class="ln-header">
+		<div class="va-container ln-header__inner">
+			<a class="va-logo" href="/" aria-label="HumanAuthn home"><span class="va-logo__text">Human<span class="va-logo__lambda">Λ</span>uthn</span></a>
+			<nav class="ln-nav" aria-label="Learning">
+				<a href="/learning/">Learning</a>
+				<a href="/learning/glossary/" aria-current="true">Glossary</a>
+			</nav>
+			<div class="ln-header__actions">
+				<a class="va-btn va-btn--violet va-btn--sm ln-book" href="/en/book-meeting/">Book a meeting</a>
+				<button type="button" class="ln-burger" aria-expanded="false" aria-controls="ln-mobile" data-menu data-label-open="Open menu" data-label-close="Close menu">
+					<span class="ln-sr">Open menu</span>
+					<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+				</button>
+			</div>
+		</div>
+		<div class="ln-mobile" id="ln-mobile" data-mobile-menu hidden>
+			<a href="/learning/">Learning</a>
+			<a href="/learning/glossary/" aria-current="true">Glossary</a>
+			<a class="va-btn va-btn--violet" href="/en/book-meeting/">Book a meeting</a>
+		</div>
+	</header>
+	<div class="ln-progress" aria-hidden="true"><span data-progress></span></div>
+	<main id="main">
+		
+		
+	<article class="ln-entry">
+		<header class="ln-entry__head">
+			<div class="va-container ln-entry__intro">
+				
+	<nav class="ln-crumbs" aria-label="Breadcrumb">
+		<ol>
+			<li><a href="/">Home</a></li><li><a href="/learning/">Learning</a></li><li><a href="/learning/glossary/">Glossary</a></li><li aria-current="page">RSA Encryption</li>
+		</ol>
+	</nav>
+				<p class="ln-kicker">Cryptography and Security</p>
+				<h1>RSA Encryption</h1>
+				<p class="ln-definition">RSA is a family of public-key cryptographic techniques that uses related public and private keys for separate encryption and digital-signature schemes.</p>
+			</div>
+		</header>
+		<div class="va-container ln-entry__grid">
+			<nav class="ln-toc" aria-label="On this page">
+				<p class="ln-toc__label">On this page</p>
+				<button type="button" class="ln-toc__toggle" aria-expanded="true" aria-controls="ln-toc-list">On this page</button>
+				<ol id="ln-toc-list"><li><a href="#what-is-rsa-encryption">What is RSA encryption</a></li><li><a href="#how-does-rsa-work">How does RSA work</a></li><li><a href="#why-does-rsa-matter">Why does RSA matter</a></li><li><a href="#common-usage-and-examples">Common usage and examples</a></li></ol>
+			</nav>
+			<div class="ln-prose"><section><h2 id="what-is-rsa-encryption">What is RSA encryption</h2><p>RSA is named after its inventors, Rivest, Shamir, and Adleman. It belongs to public-key cryptography, in which a public key can be distributed while the corresponding private key must remain protected. Its mathematics is built around a large integer called the modulus, normally formed from two secret prime numbers.</p><p>In an RSA encryption scheme, a sender uses the recipient&#39;s public key to protect a message or a small secret. The recipient uses the private key to recover it. This is useful when the sender and recipient do not already share an encryption key.</p><p>RSA also supports digital signatures through separate schemes. A signer uses a private key, and a verifier checks the signature with the public key. A signature establishes integrity and origin under the relevant trust assumptions; it does not conceal the signed information.</p><p>The phrase RSA encryption is sometimes used loosely for the entire family. Clear explanations should distinguish encryption, signatures, and the protocols that use them. Encrypting a secret and signing an authentication message solve different problems, even when both use RSA keys.</p></section><section><h2 id="how-does-rsa-work">How does RSA work</h2><ol><li>Generate a key pair. A secure implementation chooses secret prime numbers and creates the public modulus, public exponent, and private key information. Key generation needs reliable randomness and appropriate mathematical checks.</li><li>Select a scheme for the intended operation. RSA-OAEP is an encryption scheme. RSA-PSS is a signature scheme. Both add processing around the underlying mathematical operation to meet specific security goals.</li><li>Perform the operation with the correct key. Encryption uses the recipient&#39;s public key, while signing uses the signer&#39;s private key.</li><li>Recover or verify the result. The recipient decrypts using its private key. A verifier checks a signature using a public key it has a reason to trust.</li><li>Protect the surrounding system. Correct encoding, error handling, protocol validation, and private-key protection remain necessary throughout the exchange.</li></ol><p>Practical systems generally avoid encrypting a large file directly with RSA. Instead, they encrypt the file using a symmetric key and protect that much smaller key through a suitable key-establishment or key-transport mechanism. RSA can therefore be one component in a larger encryption design.</p><p>Padding is a security requirement, not cosmetic formatting. Applying the raw RSA operation directly to ordinary data is not an appropriate replacement for a specified encryption or signature scheme. Encryption and signing keys should also be separated when the design and policy require different uses.</p><p>Key length refers to the modulus rather than the total size of an exported key file. RSA-2048, RSA-3072, and RSA-4096 are parameter choices within the family. Their security and performance characteristics differ, but the roles of encryption and signatures remain separate.</p></section><section><h2 id="why-does-rsa-matter">Why does RSA matter</h2><p>RSA helps systems establish trust and protect secrets across organizational boundaries. It appears in certificate ecosystems, signed documents, application authentication, and some methods of distributing encryption keys. A single service may depend on several RSA keys used for different purposes.</p><p>The consequence of key compromise depends on that purpose. Recovering an RSA decryption key can expose secrets protected under it. Recovering a signing key can allow forged signatures that a verifier may accept as coming from the legitimate signer.</p><p>A failure involving RSA does not automatically mean that every encryption algorithm in the same product has failed. For example, AES can remain cryptographically sound while data becomes readable because an attacker recovered an AES key protected through vulnerable RSA encryption.</p><p>Similarly, RSA signatures in a TLS connection serve a different role from the mechanism that establishes its session keys. Modern TLS can use an RSA signing key for authentication together with ephemeral key agreement. Understanding that distinction is essential when evaluating which past or future communications could be affected.</p><p>RSA is also part of post-quantum migration planning. Increasing its modulus size changes the classical security margin, but does not remove the underlying vulnerability to a sufficiently capable quantum computer running an appropriate algorithm.</p></section><section><h2 id="common-usage-and-examples">Common usage and examples</h2><p>Website authentication: a server may prove possession of an RSA private key during a supported TLS handshake. The browser also checks the certificate and trust chain. In TLS 1.3, RSA can participate in authentication, but static RSA key transport is not supported.</p><p>Digital signatures: an organization signs a document or an application message, and the receiving system verifies the signature. That system must also establish which signer the public key represents and whether it is authorized for the intended operation.</p><p>Encryption-key distribution: an application encrypts a file with a symmetric key and protects that key for an RSA recipient. The recipient must recover the symmetric key before reading the file. This arrangement explains why a compromised RSA layer can expose otherwise strong bulk encryption.</p><p>Software and remote access: some update systems, certificates, and authentication configurations use RSA signatures. The exact exposure depends on the accepted algorithm, key size, verification policy, and the attacker&#39;s ability to present a forged result.</p><p>For example, a supplier sends an encrypted design file to a manufacturer. Encrypting the content protects confidentiality; signing an agreed representation supports origin and integrity. The parties still need a trusted way to identify the recipient&#39;s encryption key and the supplier&#39;s signing key.</p></section></div>
+		</div>
+		<div class="va-container ln-entry__after">
+			
+	<section class="ln-rel" aria-labelledby="related-terms-title">
+		<h2 id="related-terms-title">Related terms</h2>
+		<p class="ln-term__related"><a href="/learning/glossary/rsa-2048/">RSA-2048</a><span class="ln-dot" aria-hidden="true">·</span><a href="/learning/glossary/integer-factorization/">Integer Factorization</a><span class="ln-dot" aria-hidden="true">·</span><span>Public-Key Cryptography</span><span class="ln-dot" aria-hidden="true">·</span><span>Public Key</span><span class="ln-dot" aria-hidden="true">·</span><span>Digital Signature</span><span class="ln-dot" aria-hidden="true">·</span><a href="/learning/glossary/symmetric-encryption/">Symmetric Encryption</a><span class="ln-dot" aria-hidden="true">·</span><a href="/learning/glossary/public-key-infrastructure/">Public Key Infrastructure (PKI)</a></p>
+	</section>
+			
+	<section class="ln-rel" aria-labelledby="references-title">
+		<h2 id="references-title">Primary references</h2>
+		<ul><li>RFC 8017 RSA cryptography</li><li>NIST SP 800-57 key management</li><li>RFC 8446 TLS 1.3</li></ul>
+	</section>
+		</div>
+	</article>
+	
+	<section class="ln-cta" aria-labelledby="ln-cta-title">
+		<div class="va-container">
+			<div class="ln-cta__panel">
+				<div>
+					<p class="ln-kicker">Next step</p>
+					<h2 id="ln-cta-title">Walk a real verification flow.</h2>
+					<p>Book a meeting and we will go through the product with you.</p>
+				</div>
+				<a class="va-btn va-btn--violet va-btn--lg" href="/en/book-meeting/">Book a meeting <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10.5 8.5L14 12l-3.5 3.5"/></svg></a>
+			</div>
+		</div>
+	</section>
+	</main>
+	
+	<footer class="va-foot">
+		<div class="va-container va-foot__inner">
+			<div class="va-foot__brand">
+				<a class="va-logo va-logo--lg" href="/" aria-label="HumanAuthn home"><span class="va-logo__text">Human<span class="va-logo__lambda">Λ</span>uthn</span></a>
+				<p>Authentication that checks the person, not the device. Built by Verifik.</p>
+				<div class="va-foot__social"><a href="https://www.linkedin.com/company/humanauthn/" target="_blank" rel="noopener noreferrer" aria-label="HumanAuthn on LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM3.3 9h3.4v11.5H3.3zM9 9h3.3v1.6c.5-.9 1.7-1.9 3.5-1.9 3.6 0 4.3 2.4 4.3 5.4v6.4h-3.4v-5.7c0-1.4 0-3.1-1.9-3.1s-2.2 1.5-2.2 3v5.8H9z"/></svg></a><a href="https://www.youtube.com/channel/UCVe8WbruOzlGur3UJNiwxPg" target="_blank" rel="noopener noreferrer" aria-label="HumanAuthn on YouTube"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.6 2.6 0 0 0 2.4 7.2 27 27 0 0 0 2 12a27 27 0 0 0 .4 4.8 2.6 2.6 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.6 2.6 0 0 0 1.8-1.8A27 27 0 0 0 22 12a27 27 0 0 0-.4-4.8zM10 15V9l5.2 3z"/></svg></a><a href="https://x.com/humanauthn" target="_blank" rel="noopener noreferrer" aria-label="HumanAuthn on X"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.727-8.835L1.254 2.25H8.08l4.253 5.622L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a></div>
+			</div>
+			<div class="va-foot__cols">
+				<div class="va-foot__col">
+					<h4>Learning</h4>
+					<a href="/learning/#guides">Identity</a><a href="/learning/#guides">Cybersecurity</a><a href="/learning/#guides">Technology</a>
+					<a href="/learning/glossary/">Glossary</a>
+				</div>
+				<div class="va-foot__col">
+					<h4>Product</h4>
+					<a href="/">Home</a>
+					<a href="/en/book-meeting/">Book a meeting</a>
+					<a href="https://docs.verifik.co/" target="_blank" rel="noopener">Developer docs</a>
+					<a href="https://verifik.co/en/" target="_blank" rel="noopener">About Verifik</a>
+					<a href="https://ai.verifik.co/human-authn">Log in</a>
+				</div>
+			</div>
+		</div>
+		<div class="va-foot__bar">
+			<div class="va-container va-foot__bar-inner">
+				<span>© 2026 HumanAuthn. All rights reserved.</span>
+				<span>Face ID is a trademark of Apple Inc. Okta and Auth0 are trademarks of Okta, Inc. HumanAuthn is not affiliated with either company.</span>
+			</div>
+		</div>
+	</footer>
+	<script type="module" src="/src/learning/ui.js"></script>
+</body>
+</html>

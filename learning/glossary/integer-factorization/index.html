@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>What Is Integer Factorization? RSA Explained | HumanAuthn</title>
+	<meta name="description" content="Learn what integer factorization means, how it relates to RSA private-key recovery, and why factoring a modulus differs from breaking every cipher." />
+	<meta name="robots" content="index, follow" />
+	<link rel="canonical" href="https://humanauthn.com/learning/glossary/integer-factorization/" />
+	<link rel="alternate" hreflang="en" href="https://humanauthn.com/learning/glossary/integer-factorization/" />
+	<link rel="alternate" hreflang="x-default" href="https://humanauthn.com/learning/glossary/integer-factorization/" />
+	<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+	<meta name="theme-color" content="#ffffff" />
+	<meta property="og:site_name" content="HumanAuthn" />
+	<meta property="og:type" content="website" />
+	<meta property="og:url" content="https://humanauthn.com/learning/glossary/integer-factorization/" />
+	<meta property="og:title" content="What Is Integer Factorization? RSA Explained | HumanAuthn" />
+	<meta property="og:description" content="Learn what integer factorization means, how it relates to RSA private-key recovery, and why factoring a modulus differs from breaking every cipher." />
+	<meta name="twitter:card" content="summary" />
+	<meta name="twitter:title" content="What Is Integer Factorization? RSA Explained | HumanAuthn" />
+	<meta name="twitter:description" content="Learn what integer factorization means, how it relates to RSA private-key recovery, and why factoring a modulus differs from breaking every cipher." />
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap" rel="stylesheet" />
+	<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://humanauthn.com/"},{"@type":"ListItem","position":2,"name":"Learning","item":"https://humanauthn.com/learning/"},{"@type":"ListItem","position":3,"name":"Glossary","item":"https://humanauthn.com/learning/glossary/"},{"@type":"ListItem","position":4,"name":"Integer Factorization","item":"https://humanauthn.com/learning/glossary/integer-factorization/"}]},{"@type":"DefinedTerm","name":"Integer Factorization","description":"Integer factorization is the process of expressing a positive integer as a product of prime numbers. Factoring an RSA modulus can enable recovery of the corresponding private key.","url":"https://humanauthn.com/learning/glossary/integer-factorization/","inDefinedTermSet":"https://humanauthn.com/learning/glossary/"}]}</script>
+</head>
+<body class="va page-learning" data-page="glossary-term" data-draft="false">
+	<!-- Generated from src/learning/content.js. -->
+	<a class="ln-skip" href="#main">Skip to content</a>
+	
+	<header class="ln-header">
+		<div class="va-container ln-header__inner">
+			<a class="va-logo" href="/" aria-label="HumanAuthn home"><span class="va-logo__text">Human<span class="va-logo__lambda">Λ</span>uthn</span></a>
+			<nav class="ln-nav" aria-label="Learning">
+				<a href="/learning/">Learning</a>
+				<a href="/learning/glossary/" aria-current="true">Glossary</a>
+			</nav>
+			<div class="ln-header__actions">
+				<a class="va-btn va-btn--violet va-btn--sm ln-book" href="/en/book-meeting/">Book a meeting</a>
+				<button type="button" class="ln-burger" aria-expanded="false" aria-controls="ln-mobile" data-menu data-label-open="Open menu" data-label-close="Close menu">
+					<span class="ln-sr">Open menu</span>
+					<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+				</button>
+			</div>
+		</div>
+		<div class="ln-mobile" id="ln-mobile" data-mobile-menu hidden>
+			<a href="/learning/">Learning</a>
+			<a href="/learning/glossary/" aria-current="true">Glossary</a>
+			<a class="va-btn va-btn--violet" href="/en/book-meeting/">Book a meeting</a>
+		</div>
+	</header>
+	<div class="ln-progress" aria-hidden="true"><span data-progress></span></div>
+	<main id="main">
+		
+		
+	<article class="ln-entry">
+		<header class="ln-entry__head">
+			<div class="va-container ln-entry__intro">
+				
+	<nav class="ln-crumbs" aria-label="Breadcrumb">
+		<ol>
+			<li><a href="/">Home</a></li><li><a href="/learning/">Learning</a></li><li><a href="/learning/glossary/">Glossary</a></li><li aria-current="page">Integer Factorization</li>
+		</ol>
+	</nav>
+				<p class="ln-kicker">Cryptography and Security</p>
+				<h1>Integer Factorization</h1>
+				<p class="ln-definition">Integer factorization is the process of expressing a positive integer as a product of prime numbers. Factoring an RSA modulus can enable recovery of the corresponding private key.</p>
+			</div>
+		</header>
+		<div class="va-container ln-entry__grid">
+			<nav class="ln-toc" aria-label="On this page">
+				<p class="ln-toc__label">On this page</p>
+				<button type="button" class="ln-toc__toggle" aria-expanded="true" aria-controls="ln-toc-list">On this page</button>
+				<ol id="ln-toc-list"><li><a href="#what-is-integer-factorization">What is integer factorization</a></li><li><a href="#how-does-integer-factorization-work">How does integer factorization work</a></li><li><a href="#why-does-integer-factorization-matter">Why does integer factorization matter</a></li><li><a href="#common-usage-and-examples">Common usage and examples</a></li></ol>
+			</nav>
+			<div class="ln-prose"><section><h2 id="what-is-integer-factorization">What is integer factorization</h2><p>A prime number has exactly two positive divisors: one and itself. A composite number can be expressed as a product of smaller integers, and its prime factorization identifies the prime numbers that multiply to produce it.</p><p>For a small example, 77 factors into 7 and 11. Multiplying those two primes is straightforward. Finding the factors of a suitably constructed number becomes much harder as the numbers grow, although difficulty depends on the number&#39;s structure and the available algorithms.</p><p>Typical RSA key generation chooses two large secret primes and multiplies them to create a public modulus. An observer knows the modulus but is not supposed to know its factors. That asymmetry between creating the modulus and recovering its factors is central to RSA&#39;s security rationale.</p><p>Integer factorization is a mathematical problem, not an encryption algorithm. Other cryptographic families rely on different problems. A method that improves factorization cannot automatically be treated as a method for recovering elliptic-curve keys or guessing arbitrary symmetric secrets.</p></section><section><h2 id="how-does-integer-factorization-work">How does integer factorization work</h2><ol><li>Specify the integer being analyzed. In an RSA setting, the target is the public modulus, rather than the encrypted message or a password.</li><li>Choose an algorithm appropriate to its size and structure. Simple trial division can illustrate the task for small numbers but is unsuitable for large, properly generated RSA moduli.</li><li>Perform the required computations to find a nontrivial factor. Specialized methods can be effective against certain structures, while general-purpose methods address broader cases.</li><li>Confirm that the proposed factors are correct. Multiplication provides a straightforward check of a claimed factorization.</li><li>In a typical RSA case, use the recovered prime information with the public exponent to derive the corresponding private-key capability.</li></ol><p>Classical algorithms include methods with different practical strengths. The general number field sieve is important in discussions of large, general-purpose integer factorization. Its resource requirements depend on the size and properties of the target, so a result on a small example does not establish feasibility for RSA-2048.</p><p>Key-generation failures can create easier targets. For example, separate RSA moduli that accidentally share a secret prime can be vulnerable to a greatest-common-divisor calculation. That outcome is serious, but it demonstrates a failure in the generated keys rather than general factorization of arbitrary well-generated RSA moduli.</p><p>Shor&#39;s algorithm describes how a sufficiently capable quantum computer could factor integers efficiently in the algorithmic sense. Applying it to cryptographic sizes requires an appropriate quantum machine and substantial implementation resources. A mathematical algorithm and a practical cryptographic attack are different stages of the argument.</p></section><section><h2 id="why-does-integer-factorization-matter">Why does integer factorization matter</h2><p>RSA makes its modulus public. If an attacker factors that modulus and recovers the private-key capability, the legitimate owner cannot restore security merely by hiding the public key or changing an account password.</p><p>The resulting damage depends on what the RSA key was trusted to do. A decryption key can expose the secrets encrypted for it. A signing key can allow forged documents or authentication results. The attacker still needs the relevant ciphertext or an opportunity to present an accepted forgery.</p><p>This explains why breaking an RSA-protected key layer may expose data encrypted with another algorithm. If the recovered RSA capability reveals an AES data-encryption key, the attacker can use that key normally. AES need not have suffered an independent cryptanalytic failure.</p><p>However, factoring an RSA modulus does not itself recover ephemeral session secrets established through a different, still-secure key-agreement mechanism. Nor does it automatically reveal all private information held by the organization. The cryptographic dependency determines the reach of the compromise.</p><p>Evaluating a factorization claim therefore requires precise evidence: the size and structure of the target, whether its factors were previously secret, the resources used, and whether independent researchers can verify the result. A general statement about a system being cracked leaves those questions unanswered.</p></section><section><h2 id="common-usage-and-examples">Common usage and examples</h2><p>RSA analysis: researchers use factorization to assess the difficulty of recovering private information from a public modulus. The target is a mathematical component of the key, rather than a particular login screen.</p><p>Key-generation audits: organizations can examine collections of public RSA keys for certain structural failures, including unintended common factors. Such checks can reveal weak generation without showing that all RSA keys of the same size are vulnerable.</p><p>Educational demonstrations: a teacher can show that multiplying 7 by 11 produces 77 and then ask students to reverse that operation. The example demonstrates the relationship between multiplication and factoring, but provides no realistic security margin.</p><p>Cryptographic migration: security teams track changes in algorithms, hardware, and research to decide whether existing parameter choices remain appropriate for their requirements. A credible improvement in factorization can affect the planning assumptions behind RSA.</p><p>For example, two organizations could both advertise RSA-2048 while having very different security outcomes. One might use properly generated independent keys; the other might have a faulty generator that repeats a prime. The modulus length is identical, but the second system exposes a separate weakness.</p><p>When discussing a hypothetical RSA-2048 breakthrough, the useful question is whether the attack generalizes to well-generated moduli at practical cost. That is a stronger and more consequential claim than recovering one poorly generated key.</p></section></div>
+		</div>
+		<div class="va-container ln-entry__after">
+			
+	<section class="ln-rel" aria-labelledby="related-terms-title">
+		<h2 id="related-terms-title">Related terms</h2>
+		<p class="ln-term__related"><a href="/learning/glossary/rsa-encryption/">RSA Encryption</a><span class="ln-dot" aria-hidden="true">·</span><a href="/learning/glossary/rsa-2048/">RSA-2048</a><span class="ln-dot" aria-hidden="true">·</span><a href="/learning/glossary/cryptanalysis/">Cryptanalysis</a><span class="ln-dot" aria-hidden="true">·</span><span>Public Key</span><span class="ln-dot" aria-hidden="true">·</span><span>Private Key</span><span class="ln-dot" aria-hidden="true">·</span><span>Elliptic-Curve Cryptography (ECC)</span><span class="ln-dot" aria-hidden="true">·</span><a href="/learning/glossary/harvest-now-decrypt-later/">Harvest Now, Decrypt Later</a></p>
+	</section>
+			
+	<section class="ln-rel" aria-labelledby="references-title">
+		<h2 id="references-title">Primary references</h2>
+		<ul><li>RFC 8017 RSA key components</li><li>Shor prime factorization and discrete logarithms</li><li>NIST IR 8547 quantum-vulnerable cryptography</li><li>Heninger and colleagues on weak RSA key generation</li></ul>
+	</section>
+		</div>
+	</article>
+	
+	<section class="ln-cta" aria-labelledby="ln-cta-title">
+		<div class="va-container">
+			<div class="ln-cta__panel">
+				<div>
+					<p class="ln-kicker">Next step</p>
+					<h2 id="ln-cta-title">Walk a real verification flow.</h2>
+					<p>Book a meeting and we will go through the product with you.</p>
+				</div>
+				<a class="va-btn va-btn--violet va-btn--lg" href="/en/book-meeting/">Book a meeting <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10.5 8.5L14 12l-3.5 3.5"/></svg></a>
+			</div>
+		</div>
+	</section>
+	</main>
+	
+	<footer class="va-foot">
+		<div class="va-container va-foot__inner">
+			<div class="va-foot__brand">
+				<a class="va-logo va-logo--lg" href="/" aria-label="HumanAuthn home"><span class="va-logo__text">Human<span class="va-logo__lambda">Λ</span>uthn</span></a>
+				<p>Authentication that checks the person, not the device. Built by Verifik.</p>
+				<div class="va-foot__social"><a href="https://www.linkedin.com/company/humanauthn/" target="_blank" rel="noopener noreferrer" aria-label="HumanAuthn on LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM3.3 9h3.4v11.5H3.3zM9 9h3.3v1.6c.5-.9 1.7-1.9 3.5-1.9 3.6 0 4.3 2.4 4.3 5.4v6.4h-3.4v-5.7c0-1.4 0-3.1-1.9-3.1s-2.2 1.5-2.2 3v5.8H9z"/></svg></a><a href="https://www.youtube.com/channel/UCVe8WbruOzlGur3UJNiwxPg" target="_blank" rel="noopener noreferrer" aria-label="HumanAuthn on YouTube"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.6 2.6 0 0 0 2.4 7.2 27 27 0 0 0 2 12a27 27 0 0 0 .4 4.8 2.6 2.6 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.6 2.6 0 0 0 1.8-1.8A27 27 0 0 0 22 12a27 27 0 0 0-.4-4.8zM10 15V9l5.2 3z"/></svg></a><a href="https://x.com/humanauthn" target="_blank" rel="noopener noreferrer" aria-label="HumanAuthn on X"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.727-8.835L1.254 2.25H8.08l4.253 5.622L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a></div>
+			</div>
+			<div class="va-foot__cols">
+				<div class="va-foot__col">
+					<h4>Learning</h4>
+					<a href="/learning/#guides">Identity</a><a href="/learning/#guides">Cybersecurity</a><a href="/learning/#guides">Technology</a>
+					<a href="/learning/glossary/">Glossary</a>
+				</div>
+				<div class="va-foot__col">
+					<h4>Product</h4>
+					<a href="/">Home</a>
+					<a href="/en/book-meeting/">Book a meeting</a>
+					<a href="https://docs.verifik.co/" target="_blank" rel="noopener">Developer docs</a>
+					<a href="https://verifik.co/en/" target="_blank" rel="noopener">About Verifik</a>
+					<a href="https://ai.verifik.co/human-authn">Log in</a>
+				</div>
+			</div>
+		</div>
+		<div class="va-foot__bar">
+			<div class="va-container va-foot__bar-inner">
+				<span>© 2026 HumanAuthn. All rights reserved.</span>
+				<span>Face ID is a trademark of Apple Inc. Okta and Auth0 are trademarks of Okta, Inc. HumanAuthn is not affiliated with either company.</span>
+			</div>
+		</div>
+	</footer>
+	<script type="module" src="/src/learning/ui.js"></script>
+</body>
+</html>
