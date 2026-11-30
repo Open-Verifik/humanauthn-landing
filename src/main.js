@@ -142,6 +142,12 @@ function track(event, data = {}) {
 
 let state;
 
+/** Link-preview copy lives in each homepage's HTML. Book-meeting overwrites og:title, so landing renders put it back. */
+const landingOg = {
+	title: document.querySelector('meta[property="og:title"]')?.getAttribute("content") || "",
+	description: document.querySelector('meta[property="og:description"]')?.getAttribute("content") || "",
+};
+
 function modal(t) {
 	return `
 	<div class="modal" data-modal hidden role="dialog" aria-modal="true" aria-label="${esc(t.how.videoTitle)}">
@@ -168,8 +174,8 @@ function render() {
 	document.documentElement.dataset.variant = state.variant;
 	document.title = meta.title;
 	document.querySelector('meta[name="description"]')?.setAttribute("content", meta.description);
-	document.querySelector('meta[property="og:title"]')?.setAttribute("content", meta.title);
-	document.querySelector('meta[property="og:description"]')?.setAttribute("content", meta.description);
+	if (landingOg.title) document.querySelector('meta[property="og:title"]')?.setAttribute("content", landingOg.title);
+	if (landingOg.description) document.querySelector('meta[property="og:description"]')?.setAttribute("content", landingOg.description);
 	syncLandingSeo();
 
 	// Both variants follow the Figma file: A = "humanauthn.com V1.0 (A)", B = "humanauthn.com V1.0 (B)".

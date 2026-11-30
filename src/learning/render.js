@@ -9,6 +9,8 @@
 import { esc, logo, IA } from "../pageA.js";
 import { learningEn } from "./content.js";
 
+const OG_IMAGE = "https://humanauthn.com/og/og-humanauthn.png";
+
 const SOCIAL = [
 	["linkedin", "https://www.linkedin.com/company/humanauthn/", "HumanAuthn on LinkedIn"],
 	["youtube", "https://www.youtube.com/channel/UCVe8WbruOzlGur3UJNiwxPg", "HumanAuthn on YouTube"],
@@ -671,9 +673,17 @@ function documentPage(bundle, { title, description, canonical, path, page, jsonL
 	<meta property="og:url" content="${esc(canonical)}" />
 	<meta property="og:title" content="${esc(title)}" />
 	<meta property="og:description" content="${esc(description)}" />
-	<meta name="twitter:card" content="summary" />
+	<meta property="og:image" content="${OG_IMAGE}" />
+	<meta property="og:image:width" content="1200" />
+	<meta property="og:image:height" content="630" />
+	<meta property="og:image:type" content="image/png" />
+	<meta property="og:image:alt" content="${esc(title)}" />
+	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:site" content="@humanauthn" />
 	<meta name="twitter:title" content="${esc(title)}" />
 	<meta name="twitter:description" content="${esc(description)}" />
+	<meta name="twitter:image" content="${OG_IMAGE}" />
+	<meta name="twitter:image:alt" content="${esc(title)}" />
 	<link rel="preconnect" href="https://fonts.googleapis.com" />
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap" rel="stylesheet" />
