@@ -4,10 +4,9 @@ import { COPY_A, SOLUTION_KEYS } from "./copyA.js";
 
 const BLOG = { en: "https://verifik.co/blog/", es: "https://verifik.co/blog/" };
 const SOCIAL = [
-	["facebook", "https://www.facebook.com/verifik.co", "Facebook"],
-	["instagram", "https://www.instagram.com/verifik.co/", "Instagram"],
-	["linkedin", "https://www.linkedin.com/company/verifik/", "LinkedIn"],
-	["youtube", "https://www.youtube.com/@Verifik", "YouTube"],
+	["linkedin", "https://www.linkedin.com/company/humanauthn/", "HumanAuthn on LinkedIn"],
+	["youtube", "https://www.youtube.com/channel/UCVe8WbruOzlGur3UJNiwxPg", "HumanAuthn on YouTube"],
+	["x", "https://x.com/humanauthn", "HumanAuthn on X"],
 ];
 
 const s = (body, size = 20, sw = 1.7) =>
@@ -38,10 +37,9 @@ export const IA = {
 	doc: s('<rect x="5" y="3" width="14" height="18" rx="3"/><path d="M9 8h6M9 12h6M9 16h3.5"/>', 30, 1.6),
 	checkSquare: s('<rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M8.3 12.2l2.6 2.6 4.9-5.4"/>', 30, 1.6),
 	play: `<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>`,
-	facebook: `<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-1.6 19.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.3v7A10 10 0 0 0 12 2z"/></svg>`,
-	instagram: s('<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.2 6.8h.01"/>', 20, 1.9),
 	linkedin: `<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM3.3 9h3.4v11.5H3.3zM9 9h3.3v1.6c.5-.9 1.7-1.9 3.5-1.9 3.6 0 4.3 2.4 4.3 5.4v6.4h-3.4v-5.7c0-1.4 0-3.1-1.9-3.1s-2.2 1.5-2.2 3v5.8H9z"/></svg>`,
 	youtube: `<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.6 2.6 0 0 0 2.4 7.2 27 27 0 0 0 2 12a27 27 0 0 0 .4 4.8 2.6 2.6 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.6 2.6 0 0 0 1.8-1.8A27 27 0 0 0 22 12a27 27 0 0 0-.4-4.8zM10 15V9l5.2 3z"/></svg>`,
+	x: `<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.727-8.835L1.254 2.25H8.08l4.253 5.622L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>`,
 };
 
 export const esc = (value) =>
@@ -429,7 +427,7 @@ export function footer(t, links) {
 			<div class="va-foot__brand">
 				<a class="va-logo va-logo--lg" href="#top">${logo}</a>
 				<p>${esc(t.footer.brand)}</p>
-				<div class="va-foot__social">${SOCIAL.map(([k, url, name]) => `<a href="${url}" target="_blank" rel="noopener" aria-label="${name}">${IA[k]}</a>`).join("")}</div>
+				<div class="va-foot__social">${SOCIAL.map(([k, url, name]) => `<a href="${url}" target="_blank" rel="noopener noreferrer" aria-label="${name}">${IA[k]}</a>`).join("")}</div>
 			</div>
 			<div class="va-foot__cols">${t.footer.cols.map(col).join("")}</div>
 		</div>
