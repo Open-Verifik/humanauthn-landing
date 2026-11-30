@@ -32,6 +32,7 @@ export const COPY_A = {
 					label: "Resources",
 					links: [
 						["Developer docs", "@docs"],
+						["Articles", "#resources"],
 						["Learning", "/learning/"],
 						["FAQ", "#faq"],
 					],
@@ -351,7 +352,7 @@ export const COPY_A = {
 						["By industry", ["Banking", "Fintech", "Ticketing", "Crypto", "Gaming & Casinos", "Cybersecurity", "E-commerce"]],
 					],
 				},
-				{ title: "Resources", links: [["Developer docs", "@docs"], ["Learning", "/learning/"], ["FAQ", "#faq"], ["Pricing", "@pricing"]] },
+				{ title: "Resources", links: [["Developer docs", "@docs"], ["Articles", "#resources"], ["Learning", "/learning/"], ["FAQ", "#faq"], ["Pricing", "@pricing"]] },
 				{ title: "Company", links: [["About Verifik", "@about"], ["Contact", "@contact"], ["Log in", "@login"]] },
 			],
 			rights: "All rights reserved.",
@@ -386,6 +387,7 @@ export const COPY_A = {
 					label: "Recursos",
 					links: [
 						["Documentación", "@docs"],
+						["Artículos", "#resources"],
 						["Aprendizaje", "/learning/"],
 						["Preguntas frecuentes", "#faq"],
 					],
@@ -708,7 +710,7 @@ export const COPY_A = {
 						["Por industria", ["Banca", "Fintech", "Ticketing", "Cripto", "Gaming y casinos", "Ciberseguridad", "E-commerce"]],
 					],
 				},
-				{ title: "Recursos", links: [["Documentación", "@docs"], ["Aprendizaje", "/learning/"], ["Preguntas frecuentes", "#faq"], ["Precios", "@pricing"]] },
+				{ title: "Recursos", links: [["Documentación", "@docs"], ["Artículos", "#resources"], ["Aprendizaje", "/learning/"], ["Preguntas frecuentes", "#faq"], ["Precios", "@pricing"]] },
 				{ title: "Compañía", links: [["Sobre Verifik", "@about"], ["Contacto", "@contact"], ["Ingresar", "@login"]] },
 			],
 			rights: "Todos los derechos reservados.",
