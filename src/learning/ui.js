@@ -196,20 +196,97 @@ if (toc && tocToggle) {
 }
 
 if (tocLinks.length) {
-	const heads = tocLinks.map((link) => document.querySelector(link.getAttribute("href"))).filter(Boolean);
-	const observer = new IntersectionObserver(
-		(entries) => {
-			const visible = entries.filter((entry) => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-			if (!visible) return;
-			const id = `#${visible.target.id}`;
-			for (const link of tocLinks) {
-				if (link.getAttribute("href") === id) link.setAttribute("aria-current", "location");
-				else link.removeAttribute("aria-current");
-			}
-		},
-		{ rootMargin: "-20% 0px -65% 0px", threshold: [0, 1] },
-	);
-	for (const head of heads) observer.observe(head);
+	const items = tocLinks
+		.map((link) => {
+			const href = link.getAttribute("href") || "";
+			if (!href.startsWith("#")) return null;
+			const target = document.getElementById(decodeURIComponent(href.slice(1)));
+			if (!target) return null;
+			return { link, target, section: target.closest("section") || target };
+		})
+		.filter(Boolean);
+	const list = toc.querySelector("ol");
+	let currentHref = "";
+
+	const spyLine = () => {
+		const header = parseFloat(getComputedStyle(document.body).getPropertyValue("--ln-header")) || 76;
+		// Just below the sticky header, inside a heading parked by scroll-margin.
+		return header + 40;
+	};
+
+	const reveal = (link) => {
+		if (!list || toc.classList.contains("is-collapsed") || list.clientHeight < 1) return;
+		if (list.scrollHeight <= list.clientHeight + 1) return;
+		const listRect = list.getBoundingClientRect();
+		const linkRect = link.getBoundingClientRect();
+		if (linkRect.top < listRect.top) list.scrollTop -= listRect.top - linkRect.top;
+		else if (linkRect.bottom > listRect.bottom) list.scrollTop += linkRect.bottom - listRect.bottom;
+	};
+
+	const setActive = (href) => {
+		if (!href || href === currentHref) return;
+		currentHref = href;
+		let active = null;
+		for (const item of items) {
+			const on = `#${item.target.id}` === href;
+			if (on) {
+				item.link.setAttribute("aria-current", "location");
+				active = item.link;
+			} else item.link.removeAttribute("aria-current");
+		}
+		if (active) reveal(active);
+	};
+
+	const currentFromLine = () => {
+		const line = spyLine();
+		let current = items[0];
+		for (const item of items) {
+			if (item.section.getBoundingClientRect().top <= line) current = item;
+		}
+		return current;
+	};
+
+	let observer;
+	const observe = () => {
+		observer?.disconnect();
+		const line = spyLine();
+		const bottom = Math.max(0, window.innerHeight - line - 1);
+		const intersecting = new Set();
+		observer = new IntersectionObserver(
+			(entries) => {
+				for (const entry of entries) {
+					if (entry.isIntersecting) intersecting.add(entry.target);
+					else intersecting.delete(entry.target);
+				}
+				const visible = items.filter((item) => intersecting.has(item.section));
+				if (!visible.length) {
+					setActive(`#${currentFromLine().target.id}`);
+					return;
+				}
+				const marker = spyLine();
+				const passed = visible.filter((item) => item.section.getBoundingClientRect().top <= marker + 1);
+				const pool = passed.length ? passed : visible;
+				pool.sort((a, b) => b.section.getBoundingClientRect().top - a.section.getBoundingClientRect().top);
+				setActive(`#${pool[0].target.id}`);
+			},
+			{ rootMargin: `-${line}px 0px -${bottom}px 0px`, threshold: 0 },
+		);
+		for (const item of items) observer.observe(item.section);
+	};
+
+	observe();
+	window.addEventListener("resize", observe);
+	toc.addEventListener("click", (event) => {
+		const link = event.target.closest("a[href^='#']");
+		if (!link || !toc.contains(link)) return;
+		setActive(link.getAttribute("href"));
+	});
+	tocToggle?.addEventListener("click", () => {
+		if (!toc.classList.contains("is-collapsed")) {
+			const active = toc.querySelector("a[aria-current='location']");
+			if (active) requestAnimationFrame(() => reveal(active));
+		}
+	});
 }
 
 const progress = document.querySelector("[data-progress]");
