@@ -10,10 +10,9 @@ import { esc, logo, IA } from "../pageA.js";
 import { learningEn } from "./content.js";
 
 const SOCIAL = [
-	["facebook", "https://www.facebook.com/verifik.co", "Facebook"],
-	["instagram", "https://www.instagram.com/verifik.co/", "Instagram"],
-	["linkedin", "https://www.linkedin.com/company/verifik/", "LinkedIn"],
-	["youtube", "https://www.youtube.com/@Verifik", "YouTube"],
+	["linkedin", "https://www.linkedin.com/company/humanauthn/", "HumanAuthn on LinkedIn"],
+	["youtube", "https://www.youtube.com/channel/UCVe8WbruOzlGur3UJNiwxPg", "HumanAuthn on YouTube"],
+	["x", "https://x.com/humanauthn", "HumanAuthn on X"],
 ];
 
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
@@ -225,7 +224,7 @@ function footer(bundle) {
 			<div class="va-foot__brand">
 				<a class="va-logo va-logo--lg" href="${esc(bundle.homeHref)}" aria-label="${esc(ui.homeLabel)}">${logo}</a>
 				<p>${esc(ui.footerBrand)}</p>
-				<div class="va-foot__social">${SOCIAL.map(([key, url, name]) => `<a href="${esc(url)}" target="_blank" rel="noopener" aria-label="${esc(name)}">${IA[key]}</a>`).join("")}</div>
+				<div class="va-foot__social">${SOCIAL.map(([key, url, name]) => `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(name)}">${IA[key]}</a>`).join("")}</div>
 			</div>
 			<div class="va-foot__cols">
 				<div class="va-foot__col">
