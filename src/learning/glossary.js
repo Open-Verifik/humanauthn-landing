@@ -2,9 +2,10 @@
  * Owner glossary for /learning/glossary. Text is from the HumanAuthn glossary
  * documents. Paths are /learning/glossary/<slug>/ rather than /insights/glossary/.
  * Related labels that are not entries stay as plain text in the renderer.
- * Aliases: OIDC = OpenID Connect, SAML 2.0 = SAML, PQC = Post Quantum Cryptography.
- * Post-Quantum Cryptography (PQC) resolves to PQC. Key Encapsulation Mechanism (KEM)
- * resolves to ML-KEM. Hybrid Key Establishment resolves to X25519MLKEM768.
+ * Aliases: OIDC = OpenID Connect, SAML 2.0 = SAML, PQC = Post-Quantum Cryptography.
+ * Post-Quantum Cryptography (PQC) resolves to the PQC entry. Key Encapsulation Mechanism (KEM)
+ * resolves to its own entry. Hybrid Key Establishment resolves to its own entry;
+ * X25519MLKEM768 is one hybrid construction, not a synonym for the whole idea.
  * TLS and Public Key Infrastructure resolve to those glossary entries.
  */
 
@@ -390,7 +391,7 @@ export const glossaryEntries = [
 	{
 		id: "x25519mlkem768",
 		term: "X25519MLKEM768",
-		aliases: ["Hybrid Key Establishment"],
+		aliases: [],
 		title: "What Is X25519MLKEM768? Hybrid TLS Explained | HumanAuthn",
 		description:
 			"Understand X25519MLKEM768, a hybrid TLS 1.3 key-agreement mechanism combining X25519 and ML-KEM-768, and what its protection covers.",
@@ -401,7 +402,7 @@ export const glossaryEntries = [
 			{
 				heading: "What is X25519MLKEM768",
 				paragraphs: [
-					"The name identifies two components. X25519 is used for elliptic-curve Diffie-Hellman key agreement. ML-KEM-768 is a parameter set of a post-quantum key-encapsulation mechanism.",
+					"The name identifies two components. X25519 is used for elliptic-curve Diffie–Hellman key agreement. ML-KEM-768 is a parameter set of a post-quantum key-encapsulation mechanism.",
 					"Combining them lets a connection use traditional and post-quantum contributions when establishing its cryptographic secrets. Both endpoints need compatible support.",
 				],
 			},
@@ -510,125 +511,129 @@ export const glossaryEntries = [
 	},
 	{
 		id: "post-quantum-cryptography",
-		term: "Post Quantum Cryptography",
-		aliases: ["PQC", "Post-Quantum Cryptography", "Post-Quantum Cryptography (PQC)"],
+		term: "Post-Quantum Cryptography",
+		aliases: ["PQC", "Post-Quantum Cryptography (PQC)", "Post Quantum Cryptography"],
 		title: "What Is Post-Quantum Cryptography (PQC)? | HumanAuthn",
 		description:
-			"Learn what post-quantum cryptography is, why quantum computing affects public-key security, and how PQC relates to identity and encrypted connections.",
+			"Learn how post-quantum cryptography addresses future quantum threats, how key establishment differs from signatures, and what a complete migration requires.",
 		topic: "Cryptography and Security",
 		definition:
-			"Post-quantum cryptography (PQC) refers to cryptographic algorithms designed to resist attacks by both conventional computers and sufficiently capable quantum computers.",
+			"Post-quantum cryptography (PQC) refers to cryptographic algorithms designed to resist known attacks by both classical computers and sufficiently capable quantum computers.",
 		sections: [
 			{
-				heading: "What is post quantum cryptography",
+				heading: "What is post-quantum cryptography?",
 				paragraphs: [
-					"PQC addresses mathematical risks to widely used public-key cryptography. A sufficiently capable quantum computer could compromise mechanisms underlying systems such as RSA and elliptic-curve cryptography.",
-					"Post-quantum algorithms run on conventional computers. They include mechanisms for establishing shared keys and separate algorithms for digital signatures.",
+					"PQC addresses a change in the attacker's computational capabilities. A sufficiently capable quantum computer could threaten mathematical problems underlying widely used public-key mechanisms, including RSA and elliptic-curve cryptography. Post-quantum algorithms use alternative constructions intended to remain secure against known classical and quantum attacks.",
+					"These algorithms run on ordinary computers. They do not require users to own quantum hardware. PQC is also different from quantum key distribution, which uses physical quantum communication techniques and different infrastructure assumptions.",
+					"The term covers distinct functions. A key-encapsulation mechanism such as ML-KEM helps establish shared secret material. Signature algorithms such as ML-DSA and SLH-DSA support signing and verification. A mechanism for establishing a secret does not automatically replace a signature scheme.",
+					"Quantum-resistant describes a security goal under stated assumptions. It does not mean that an algorithm, implementation, endpoint, or product is immune to every attack. Future cryptanalysis, faulty code, exposed keys, and incorrect trust decisions remain relevant.",
 				],
 			},
 			{
-				heading: "How PQC works",
-				paragraphs: [
-					"Different algorithms rely on different mathematical problems believed to remain difficult for classical and quantum attackers.",
-					"For key establishment, a mechanism such as ML-KEM helps parties obtain a shared secret. Symmetric cryptography can then use derived keys to protect data. Post-quantum signature algorithms serve a different purpose: supporting verification of signed messages.",
-					"Some protocols combine a traditional mechanism with a post-quantum mechanism in a hybrid construction.",
+				heading: "How does post-quantum cryptography work?",
+				steps: [
+					"Identify the cryptographic function. Determine whether the system needs key establishment, digital signatures, or another operation before choosing a replacement.",
+					"Select an appropriate standardized construction. Match its security category, implementation requirements, and supported protocol profile to the system's needs.",
+					"Integrate the algorithm into a complete protocol. Include authentication, key derivation, message formats, negotiation, and handling of invalid inputs as required.",
+					"Update both sides of each dependency. Signers and verifiers, clients and servers, certificate systems, and management tools must support the intended construction.",
+					"Test security and interoperability. Evaluate implementation behavior, resource use, compatibility, and the consequences of fallback to older mechanisms.",
+					"Retire vulnerable dependencies deliberately. Replace keys and affected trust relationships, and address previously stored information where the threat model requires it.",
+				],
+				after: [
+					"Different post-quantum families rely on different assumptions. ML-KEM and ML-DSA use module-lattice constructions; SLH-DSA uses a stateless hash-based construction. Their roles, representations, performance, and operating constraints differ.",
+					"Some deployments use hybrid key establishment, combining a traditional contribution with a post-quantum contribution under a specified combiner. The intended guarantee depends on the construction preserving security when one contribution becomes vulnerable, together with correct authentication and negotiation.",
+					"Symmetric encryption still protects bulk data after suitable keys are established. A connection can therefore combine post-quantum key establishment with AES-based or ChaCha20-Poly1305 record protection. The presence of a symmetric cipher does not describe the whole handshake.",
+					"Similarly, moving a connection to a post-quantum key-establishment mechanism does not automatically replace a classical signature in its certificate or application messages. Each layer needs an explicit security claim.",
 				],
 			},
 			{
-				heading: "Why PQC matters",
+				heading: "Why does post-quantum cryptography matter?",
 				paragraphs: [
-					"Some information must remain confidential for many years. An attacker could record encrypted traffic now and attempt to decrypt it in the future if the underlying key-establishment mechanism becomes vulnerable.",
-					"This concern is often called harvest now, decrypt later. It makes the required lifetime of confidentiality relevant to migration planning.",
+					"Some information needs confidentiality for many years. An adversary can collect encrypted material today and retain it for a future capability. This harvest-now-decrypt-later threat makes the information's confidentiality lifetime relevant before a practical quantum attack exists.",
+					"Migration itself takes time. Organizations must discover dependencies, assess vendors, replace unsupported components, test partners, and update operational processes. Waiting until a vulnerable algorithm can be attacked may leave too little time to protect long-lived information.",
+					"Signature risk has a different timeline from historical decryption. A future forgery capability can undermine accepted software, identity assertions, certificates, or signed transactions. Whether an older signature remains meaningful depends on its validation context and any trusted evidence protecting it.",
+					"An RSA-specific breakthrough and a sufficiently capable quantum attack are different scenarios. The first need not defeat ECC, while the second threatens both families' relevant public-key assumptions. Planning should state which scenario each control addresses.",
+					"Human verification and cryptographic migration also address separate questions. Biometric privacy, liveness, proof of humanity, and private-key handling do not by themselves make a classical signature algorithm quantum-resistant. Product claims should name the protected operation and deployed mechanism.",
 				],
 			},
 			{
-				heading: "A practical example",
+				heading: "Common usage and examples",
 				paragraphs: [
-					"A healthcare organization needs long-term protection for sensitive communications. Its review identifies the public-key mechanisms used in network connections and signatures, checks supplier support, and plans upgrades without treating a change to one connection as completion of the entire migration.",
-				],
-			},
-			{
-				heading: "PQC and quantum cryptography",
-				paragraphs: [
-					"PQC uses algorithms intended to operate on ordinary computing systems. Quantum key distribution uses different physical techniques and infrastructure.",
-					"The terms quantum-safe and quantum-resistant describe a security goal under stated assumptions. They do not mean that an implementation is immune to software flaws, stolen sessions, or incorrect configuration.",
-				],
-			},
-			{
-				heading: "How this relates to HumanAuthn",
-				paragraphs: [
-					"For HumanAuthn, PQC terminology should identify the particular layer being protected: for example, connection key establishment or digital signatures. Person verification, biometric privacy, and post-quantum protection address different security questions.",
+					"Network confidentiality: organizations deploy supported post-quantum or appropriate hybrid key establishment for sensitive communications, while separately assessing authentication and endpoint protection.",
+					"Software trust: a signing ecosystem can migrate publishers and verifiers to supported post-quantum signatures. Key enrollment, release policy, and rollback protection must change with the signing path.",
+					"Certificates and enterprise identity: a migration may affect certificate formats, trust stores, authentication tokens, hardware modules, and partner integrations. Updating one visible certificate does not complete that work.",
+					"Long-lived archives: a system reviews how data keys are protected for recipients and recovery operators. Changing protection for new archives does not retroactively change copies already obtained by an adversary.",
+					"For example, a healthcare provider sends records through a connection with hybrid key establishment but retains RSA-protected export packages. The network upgrade improves one confidentiality path, while the exports remain a separate migration task.",
+					"A practical roadmap identifies assets, cryptographic purposes, data lifetimes, owners, suppliers, and replacement dependencies. It then tests and tracks each transition against a defined security goal rather than assigning a single quantum-safe label to the organization.",
+					"Standards and guidance evolve. Publication plans should record the actual algorithm and protocol version deployed, apply relevant updates and errata, and distinguish standards compliance from claims about an entire service's security.",
 				],
 			},
 		],
-		related: ["ML-KEM", "X25519MLKEM768", "Public Key Infrastructure"],
-		references: ["NIST PQC guide", "NIST SP 800-227", "RFC 10024"],
+		related: ["Key Encapsulation Mechanism (KEM)", "ML-KEM", "ML-DSA", "SLH-DSA", "Hybrid Key Establishment", "Crypto Agility", "Harvest Now, Decrypt Later"],
+		references: ["NIST FIPS 203 ML-KEM", "NIST FIPS 204 ML-DSA", "NIST FIPS 205 SLH-DSA", "NIST IR 8547 migration"],
 	},
 	{
 		id: "ml-kem",
 		term: "ML-KEM",
-		aliases: ["Key Encapsulation Mechanism (KEM)"],
+		aliases: [],
 		title: "What Is ML-KEM? Post-Quantum Key Establishment | HumanAuthn",
 		description:
-			"Learn how ML-KEM establishes shared secrets, what ML-KEM-512, 768, and 1024 mean, and how it relates to hybrid TLS and post-quantum security.",
+			"Learn how ML-KEM establishes shared secrets, what its parameter sets mean, and how authentication, key derivation, and hybrid protocols complete the design.",
 		topic: "Cryptography and Security",
 		definition:
-			"Module-Lattice-Based Key-Encapsulation Mechanism (ML-KEM) is a post-quantum algorithm standardized in NIST FIPS 203 for establishing a shared secret over a public channel.",
+			"ML-KEM is the Module-Lattice-Based Key-Encapsulation Mechanism standardized in NIST FIPS 203 for establishing shared secret material using a construction designed to resist known classical and quantum attacks.",
 		sections: [
 			{
-				heading: "What is ML KEM",
+				heading: "What is ML-KEM?",
 				paragraphs: [
-					"ML-KEM is a key-encapsulation mechanism, or KEM. Its security is based on a lattice-related mathematical problem believed to be difficult even for quantum attackers.",
-					"It helps two parties obtain matching secret material without sending that secret directly. Other cryptographic operations can then use keys derived from it.",
+					"ML-KEM is a specific key-encapsulation mechanism, or KEM. It supplies algorithms for generating a key pair, encapsulating a shared secret using the public key, and decapsulating the corresponding ciphertext using the private key.",
+					"Its security is related to the computational difficulty of the Module Learning with Errors problem. The construction is derived from the CRYSTALS-Kyber submission, but implementations should follow the final ML-KEM standard and its applicable updates rather than assume every earlier Kyber version is interchangeable.",
+					"FIPS 203 defines ML-KEM-512, ML-KEM-768, and ML-KEM-1024. The numbers identify parameter sets with different security and performance characteristics. They are not the length of an AES key and do not mean that a product has 512, 768, or 1024 bits of overall security.",
+					"ML-KEM establishes secret material; it does not directly encrypt an entire document or database. It is also not a digital signature algorithm. Applications need a complete protocol that connects the mechanism to authentication, key derivation, and data protection.",
 				],
 			},
 			{
-				heading: "How ML KEM works",
-				paragraphs: ["A KEM uses three main operations:"],
+				heading: "How does ML-KEM work?",
 				steps: [
-					"Key generation produces a public encapsulation key and a private decapsulation key.",
-					"Encapsulation uses the public key to create a shared secret and an encapsulation ciphertext.",
-					"Decapsulation uses the private key and ciphertext to recover the corresponding shared secret.",
+					"Select a supported parameter set. Both participants use a compatible mechanism and a protocol profile that specifies how the public key and ciphertext are represented.",
+					"Generate the encapsulation and decapsulation keys. The recipient creates the public information used for encapsulation and protects the private material needed for decapsulation.",
+					"Authenticate the intended public key as required. The encapsulating party must know that it is establishing a secret for the right recipient or handshake context.",
+					"Encapsulate. The sender runs ML-KEM with the public key and the required randomness to produce a shared secret and encapsulation ciphertext.",
+					"Decapsulate. The recipient processes that ciphertext with its private key according to ML-KEM's validation and decapsulation rules.",
+					"Derive application keys. The surrounding protocol uses the shared material, relevant context, and any additional contributions to produce the keys required for protected communication.",
 				],
 				after: [
-					"The ciphertext can cross a public channel. The protocol using the KEM must still provide the authentication, key derivation, and other controls needed for its intended security.",
+					"The ciphertext can cross a public channel. Its format and failure handling are security-relevant. Implementations must follow the specified checks and rejection behavior rather than expose extra details about internal validation through custom responses.",
+					"A protocol may use ML-KEM alone as its public-key establishment component or combine its contribution with a traditional mechanism in a specified hybrid construction. X25519MLKEM768 is a concrete TLS example that combines X25519 with ML-KEM-768.",
+					"The complete key schedule determines how component secrets become usable traffic keys. Authentication also remains a separate function: a connection can improve resistance to future decryption while still using a classical signature to authenticate a peer.",
+					"The parameter set's security category does not summarize the entire system. Endpoint compromise, exposed secrets, unsuitable randomness, incorrect protocol negotiation, or a vulnerable recovery path can undermine data protection without defeating ML-KEM mathematically.",
 				],
 			},
 			{
-				heading: "The ML KEM parameter sets",
+				heading: "Why does ML-KEM matter?",
 				paragraphs: [
-					"FIPS 203 defines ML-KEM-512, ML-KEM-768, and ML-KEM-1024. These parameter sets provide different security and performance tradeoffs.",
-					"The numbers identify parameter sets. They should not be interpreted as the bit length of a symmetric encryption key.",
+					"ML-KEM provides a standardized post-quantum building block for establishing secrets. It helps organizations replace public-key dependencies whose mathematical assumptions are threatened by a sufficiently capable quantum computer.",
+					"Its confidentiality role is particularly relevant to harvest-now-decrypt-later attacks. An adversary may retain encrypted information and the public exchange material needed for a later attack. Protecting newly established secrets can reduce that exposure under the deployed construction's assumptions.",
+					"The benefit depends on where it is used. Upgrading a web connection does not replace an RSA-protected archive key, an application signature, or a recovery system elsewhere. Those paths require their own inventory and migration.",
+					"ML-KEM does not prove human presence, verify biometrics, or grant account permissions. It can support the confidentiality layer around an identity service while enrollment, authentication policy, authorization, and recovery remain separate functions.",
+					"It also does not guarantee forward secrecy by name. Key lifetimes, session binding, additional mechanisms, and deletion rules determine which later compromises can expose earlier sessions. Security descriptions should state both the mechanism and the property the complete protocol provides.",
 				],
 			},
 			{
-				heading: "Why ML KEM matters",
+				heading: "Common usage and examples",
 				paragraphs: [
-					"ML-KEM provides a standardized building block for post-quantum key establishment. Protocol designers can use it within a complete security construction, including hybrid arrangements with traditional cryptography.",
-				],
-			},
-			{
-				heading: "A practical example",
-				paragraphs: [
-					"A client and server support a protocol using ML-KEM. One party encapsulates a shared secret using the other's public key. After decapsulation, the protocol derives the traffic keys it needs. Application data is protected using the resulting encryption system.",
-				],
-			},
-			{
-				heading: "ML KEM and encryption",
-				paragraphs: [
-					"ML-KEM is not a digital signature algorithm and does not directly encrypt an entire database or document.",
-					"It also does not authenticate a human. Secure use requires a protocol that connects the established keys to the correct participants and context.",
-				],
-			},
-			{
-				heading: "How this relates to HumanAuthn",
-				paragraphs: [
-					"ML-KEM helps explain the cryptographic component within a construction such as X25519MLKEM768. Any HumanAuthn product description should identify where that construction is used and distinguish it from enrollment and person verification.",
+					"Hybrid TLS: supported endpoints negotiate a construction such as X25519MLKEM768, combining a traditional elliptic-curve contribution with an ML-KEM contribution under the protocol's specified rules.",
+					"Sensitive service connections: organizations can incorporate supported ML-KEM-based establishment into connection profiles while testing authentication, interoperability, packet sizes, and operational behavior.",
+					"Encrypted application formats: a reviewed design can use ML-KEM as part of establishing the secret material needed to protect a content key or message. Recipient authentication and derivation remain explicit requirements.",
+					"Cryptographic migration programs: inventories track ML-KEM parameter sets, implementation versions, hardware support, and dependencies so a replacement is deployed consistently across communicating systems.",
+					"For example, a research service upgrades a client-to-server connection to hybrid establishment. The change protects the new exchange under that construction's assumptions, but an old encrypted export already copied by an adversary retains its original protection.",
+					"Another example is a bank deploying ML-KEM-based establishment while continuing to accept classical signatures on application assertions. The two layers serve different purposes, and completing one does not settle the other.",
+					"A useful implementation record therefore identifies the parameter set, protocol profile, key lifetime, authentication method, derivation rules, and handling of older stored material. That record makes a post-quantum claim specific and reviewable.",
 				],
 			},
 		],
-		related: ["PQC", "X25519MLKEM768", "Public Key Infrastructure"],
-		references: ["FIPS 203", "NIST SP 800-227"],
+		related: ["Key Encapsulation Mechanism (KEM)", "Post-Quantum Cryptography (PQC)", "Hybrid Key Establishment", "X25519MLKEM768", "Elliptic-Curve Diffie–Hellman (ECDH)", "ML-DSA", "Harvest Now, Decrypt Later", "Crypto Agility"],
+		references: ["NIST FIPS 203 ML-KEM", "NIST SP 800-227 KEM use", "RFC 10024 hybrid TLS groups", "NIST IR 8547 transition"],
 	},
 	{
 		id: "phishing",
@@ -933,7 +938,7 @@ export const glossaryEntries = [
 				]
 			}
 		],
-		related: ["Cryptographic Key", "Public Key Cryptography", "Digital Signature", "TLS"],
+		related: ["Cryptographic Key", "Public-Key Cryptography", "Digital Signature", "TLS"],
 		references: ["NIST encryption glossary", "NIST FIPS 197 AES", "RFC 8446 TLS 1.3", "OWASP cryptographic storage", "HumanAuthn overview"]
 	},
 	{
@@ -1551,7 +1556,7 @@ export const glossaryEntries = [
 				heading: "How does TLS work",
 				steps: [
 					"The endpoints negotiate supported protocol parameters. These include the version and cryptographic choices needed for the connection.",
-					"They establish secret material under the selected handshake mode. A typical TLS 1.3 public-key handshake uses ephemeral Diffie-Hellman key agreement.",
+					"They establish secret material under the selected handshake mode. A typical TLS 1.3 public-key handshake uses ephemeral Diffie–Hellman key agreement.",
 					"The server supplies its certificate information and proves possession of the corresponding authentication key where the handshake requires certificate authentication.",
 					"The client validates the server's identity and the required trust information. It must check the intended service identity rather than accept any certificate with a valid signature.",
 					"Both sides confirm the handshake and derive the traffic secrets used to protect application records.",
@@ -1679,7 +1684,7 @@ export const glossaryEntries = [
 					"If a specified long-term key is later compromised, that key alone should be insufficient to reconstruct the erased session secrets.",
 				],
 				after: [
-					"Ephemeral Diffie-Hellman mechanisms are a common way to support this property. They establish shared secrets without transporting those secrets directly under a static authentication key.",
+					"Ephemeral Diffie–Hellman mechanisms are a common way to support this property. They establish shared secrets without transporting those secrets directly under a static authentication key.",
 					"Contrast this with legacy RSA key transport. If the recorded handshake contains a session secret encrypted under a long-term RSA key, later recovery of that private key can expose the session's key material. The historical-confidentiality outcome is therefore different.",
 					"Protocol options still matter. TLS 1.3 supports ephemeral key agreement, but a pre-shared-key-only mode does not provide the same forward-secrecy property. Early data also has different protections. A version number alone is not a complete description of every negotiated session.",
 				],
@@ -1770,5 +1775,757 @@ export const glossaryEntries = [
 		],
 		related: ["Forward Secrecy", "RSA-2048", "Integer Factorization", "Symmetric Encryption", "Post-Quantum Cryptography (PQC)", "Key Encapsulation Mechanism (KEM)", "Hybrid Key Establishment", "Crypto Agility"],
 		references: ["NIST post-quantum cryptography introduction", "NIST IR 8547 migration and long-term confidentiality", "NIST SP 800-57 protection lifetimes", "RFC 8446 forward secrecy and early data"],
+	},
+	{
+		id: "diffie-hellman-key-exchange",
+		term: "Diffie–Hellman Key Exchange",
+		aliases: ["Diffie-Hellman", "Diffie-Hellman Key Exchange", "Diffie–Hellman"],
+		title: "What Is Diffie–Hellman Key Exchange? | HumanAuthn",
+		description:
+			"Learn how Diffie–Hellman establishes a shared secret, why authentication is essential, and how ephemeral keys support forward secrecy in secure connections.",
+		topic: "Cryptography and Security",
+		definition:
+			"Diffie–Hellman key exchange is a method that lets two parties establish shared secret material over a public channel without transmitting that secret directly.",
+		sections: [
+			{
+				heading: "What is Diffie–Hellman key exchange?",
+				paragraphs: [
+					"Two communicating systems need encryption keys before they can protect their conversation. Diffie–Hellman provides a way to establish secret material even when an observer can see the messages exchanged during setup. Each participant combines its own private information with public information received from the other.",
+					"The original construction operates in a mathematical group associated with a finite field. Elliptic-curve Diffie–Hellman, or ECDH, applies a related approach using elliptic-curve groups. These are forms of key agreement, with different parameter choices and implementation requirements.",
+					"Key agreement is different from encrypting a message for a recipient. Diffie–Hellman does not, by itself, encrypt the application's files or prove the identity of either participant. A complete protocol connects the agreed secret to authentication, key derivation, and a symmetric encryption scheme.",
+					"The security problem differs from the integer factorization problem relevant to RSA. An RSA-specific factoring breakthrough therefore does not automatically defeat Diffie–Hellman. A sufficiently capable quantum computer would pose a broader threat because known quantum algorithms also address the relevant discrete-logarithm problems.",
+				],
+			},
+			{
+				heading: "How does Diffie–Hellman key exchange work?",
+				steps: [
+					"Agree on approved parameters. Both parties use the same supported mathematical group and the protocol rules associated with it.",
+					"Generate private values. Each party creates suitable secret material and computes a corresponding public value. Fresh session-specific values are called ephemeral values.",
+					"Exchange public values. The values can cross an observable network. The protocol must validate them according to the selected construction.",
+					"Calculate shared secret material. Each party combines its private value with the other party's public value. Correct execution produces matching secret material.",
+					"Derive usable keys. A key-derivation function incorporates the shared material and relevant protocol context to generate keys for the intended operations.",
+					"Authenticate and confirm the exchange. The surrounding protocol checks identities, binds the exchange to the session, and establishes that the participants obtained the expected keys.",
+				],
+				after: [
+					"An unauthenticated exchange is vulnerable to an active intermediary. The intermediary can establish one secret with each participant and relay traffic between them. Certificates, signatures, pre-shared secrets, or another appropriate authentication method are needed to prevent that substitution under the protocol's threat model.",
+					"Ephemeral Diffie–Hellman can support forward secrecy when session secrets are independent of long-term authentication keys and are erased appropriately. Reusing a static private value changes the compromise analysis. The label Diffie–Hellman alone does not establish which property a deployment provides.",
+					"The calculated secret should not simply be treated as a ready-made application key. Key derivation separates uses, binds context, and produces the required key lengths. Implementations must also protect private calculations against side-channel leakage and follow validation requirements for the chosen group.",
+				],
+			},
+			{
+				heading: "Why does Diffie–Hellman key exchange matter?",
+				paragraphs: [
+					"Diffie–Hellman helps explain how modern secure connections can use an RSA certificate without using RSA to transport their session secrets. A server can authenticate an ephemeral exchange with a signature while the exchange supplies the independent material used to derive traffic keys.",
+					"If the server's RSA authentication key is recovered later, that compromise can enable impersonation where the key remains trusted. It does not, by itself, reconstruct the erased secrets from earlier authenticated ephemeral exchanges. This distinction is central to evaluating historical traffic exposure.",
+					"Forward secrecy remains conditional on the key-agreement mechanism staying secure against the attacker in question. An adversary with a future capability to solve the recorded exchange's mathematical problem may recover its secret without ever stealing the authentication key.",
+					"Deployment also matters. Weak parameters, repeated private values, missing peer authentication, or faulty validation can defeat the intended protection. Selecting an algorithm family is only one part of implementing a secure connection.",
+					"Migration planning must identify both the authentication algorithm and the key-establishment mechanism. Replacing an RSA certificate does not automatically make classical Diffie–Hellman resistant to future quantum attacks. Those dependencies require separate assessment.",
+				],
+			},
+			{
+				heading: "Common usage and examples",
+				paragraphs: [
+					"Secure web connections: TLS can use ephemeral Diffie–Hellman mechanisms to establish secret material before protecting application traffic with authenticated symmetric encryption. The exact behavior depends on the protocol version and negotiated handshake.",
+					"Remote access: supported SSH and VPN configurations use key agreement as part of establishing protected channels. Administrators must inspect the negotiated group and authentication method rather than infer security from the product category.",
+					"Messaging: a messaging protocol may use Diffie–Hellman operations during session setup or later key updates. Its handling of stored keys, offline participants, and compromise recovery determines the resulting guarantees.",
+					"Hybrid migration: a protocol can combine a classical Diffie–Hellman contribution with a post-quantum contribution using a specified combiner. The combination must preserve the intended security even if one underlying contribution becomes vulnerable.",
+					"For example, a bank's website authenticates an ephemeral key exchange using an RSA signing key. A later RSA-specific compromise creates a trust problem for future connections, while previously recorded sessions require a separate analysis of the exchange and retained secrets.",
+					"A useful inventory therefore records the group, whether keys are ephemeral or static, how peers authenticate, which derivation function is used, and where secrets persist. These details explain considerably more than a statement that a service uses encryption.",
+				],
+			},
+		],
+		related: ["Elliptic-Curve Diffie–Hellman (ECDH)", "Transport Layer Security (TLS)", "Forward Secrecy", "RSA Encryption", "Hybrid Key Establishment", "Post-Quantum Cryptography (PQC)"],
+		references: ["NIST SP 800-56A key agreement", "RFC 7748 elliptic-curve agreement", "RFC 8446 TLS 1.3", "RFC 5869 key derivation"],
+	},
+	{
+		id: "elliptic-curve-cryptography",
+		term: "Elliptic-Curve Cryptography",
+		aliases: ["ECC", "Elliptic-Curve Cryptography (ECC)"],
+		title: "What Is Elliptic-Curve Cryptography? | HumanAuthn",
+		description:
+			"Understand elliptic-curve cryptography, its key-agreement and signature applications, and why an RSA-specific break differs from a broader quantum threat.",
+		topic: "Cryptography and Security",
+		definition:
+			"Elliptic-curve cryptography (ECC) is a family of public-key techniques that use mathematical operations on elliptic-curve groups for applications such as key agreement and digital signatures.",
+		sections: [
+			{
+				heading: "What is elliptic-curve cryptography?",
+				paragraphs: [
+					"ECC describes a mathematical family, rather than a single encryption algorithm. Different constructions use elliptic-curve operations to solve different problems. ECDH establishes shared secret material; ECDSA and EdDSA create and verify digital signatures. Their roles should remain distinct in product descriptions.",
+					"An elliptic-curve construction specifies a curve, a finite field, group parameters, and rules for representing and processing values. These choices define the environment in which the cryptographic operations take place. A curve name alone does not identify the complete protocol or application.",
+					"The familiar geometric drawings of curves are explanatory illustrations. Deployed cryptography works with discrete mathematical values, not measurements of a continuous drawing. Its security depends on computational problems and carefully specified operations.",
+					"Examples include P-256, also called secp256r1, and secp256k1. They are different curves despite both names containing 256. X25519 is a specific key-agreement function associated with Curve25519, while Ed25519 is a signature scheme using an Edwards-curve construction. Similar names do not make these mechanisms interchangeable.",
+				],
+			},
+			{
+				heading: "How does elliptic-curve cryptography work?",
+				steps: [
+					"Select a complete construction. The application chooses a supported scheme, suitable parameters, encoding rules, and a protocol profile for its purpose.",
+					"Generate private material. A secure implementation creates the secret information required by that scheme and derives the corresponding public information.",
+					"Perform group operations. A central operation, scalar multiplication, combines a scalar with a curve point. Computing the forward operation is efficient for legitimate participants.",
+					"Use the result in the selected scheme. Key agreement combines private and peer public information; a signature scheme processes a message under its signing and verification rules.",
+					"Validate and protect the implementation. Systems enforce the scheme's input checks, encoding requirements, randomness or nonce rules, and resistance to observable leakage.",
+				],
+				after: [
+					"For suitable parameters, recovering a private scalar from the corresponding public point is believed to be computationally difficult for classical attackers. This is an elliptic-curve discrete-logarithm problem. Its relationship to security depends on the actual scheme and assumptions, not merely on using a curve.",
+					"ECC often provides a given classical security level with shorter public-key representations than RSA. That comparison concerns security strength under specific attack models. A 256-bit elliptic-curve parameter is not equivalent to 256 bits of classical security, and exported key files contain additional structure.",
+					"Implementation details remain decisive. Reusing a nonce in a vulnerable signing construction, accepting unsuitable inputs, or leaking information through timing can expose a key without solving the general mathematical problem. Reviewed libraries and protocol-specific validation are therefore essential.",
+					"Keys should be used only for the operations and contexts intended by the protocol. Reusing one private value across unrelated signature, authentication, and key-agreement systems can introduce relationships that a design's original security analysis did not cover.",
+				],
+			},
+			{
+				heading: "Why does elliptic-curve cryptography matter?",
+				paragraphs: [
+					"ECC underpins many forms of authentication and secure communication. Its efficiency makes it useful in browsers, mobile devices, authentication hardware, and constrained equipment. The public-key scheme still needs trusted key distribution and appropriate application permissions.",
+					"ECC also sets an important boundary around an RSA-specific incident. Factoring an RSA modulus does not automatically recover an elliptic-curve private key. An application using ECC for its credential signature can therefore have a different direct exposure from one using an affected RSA key.",
+					"That boundary does not make every surrounding component independent of RSA. Certificate chains, software updates, server authentication, recovery systems, or partner integrations may introduce additional cryptographic dependencies around an ECC-based feature.",
+					"ECC is not generally considered post-quantum cryptography. A sufficiently capable quantum computer running an appropriate algorithm could threaten its discrete-logarithm assumptions. Moving from RSA to an elliptic-curve scheme changes the classical design without completing a post-quantum migration.",
+					"A claim about an identity system should therefore identify the operation and algorithm involved. Verifying possession of an elliptic-curve private key does not, on its own, prove a person's identity, physical presence, or informed approval of a transaction.",
+				],
+			},
+			{
+				heading: "Common usage and examples",
+				paragraphs: [
+					"Connection setup: ECDH and ephemeral ECDH can establish shared material within secure-channel protocols. A separate authentication mechanism connects that exchange to the intended participants.",
+					"Authentication credentials: supported WebAuthn credentials can use elliptic-curve signatures. The relying party must verify the actual credential algorithm and the protocol's challenge, origin, and relying-party checks.",
+					"Digital signatures: organizations use supported ECC signature schemes for certificates, application messages, or signed software. Verification still requires the right public key, algorithm, and trust policy.",
+					"Digital assets: some networks use curves such as secp256k1 for transaction signatures. The curve, signature scheme, address format, and network's verification rules are separate components of the overall system.",
+					"For example, an application uses an ECDSA P-256 credential while its web server presents an RSA certificate. An RSA-specific break could affect the server's accepted authentication key without directly deriving the user's ECDSA private key. Reviewing only the credential would miss the server-side dependency.",
+					"Another service might combine X25519 with ML-KEM for connection key establishment while retaining a classical signature for server authentication. That combination can improve one security property while leaving another migration task outstanding.",
+					"The useful description is therefore specific: which curve, which scheme, which protocol, and which role? That vocabulary makes security comparisons and replacement plans much more accurate than treating ECC as one universal feature.",
+				],
+			},
+		],
+		related: ["Elliptic-Curve Diffie–Hellman (ECDH)", "Elliptic Curve Digital Signature Algorithm (ECDSA)", "Edwards-Curve Digital Signature Algorithm (EdDSA)", "Public-Key Cryptography", "RSA-2048", "Post-Quantum Cryptography (PQC)", "Passkey"],
+		references: ["NIST SP 800-56A elliptic-curve schemes", "RFC 7748 elliptic curves", "RFC 8032 EdDSA", "SEC 2 domain parameters"],
+	},
+	{
+		id: "ecdh",
+		term: "Elliptic-Curve Diffie–Hellman",
+		aliases: ["ECDH", "Elliptic-Curve Diffie–Hellman (ECDH)", "Elliptic-Curve Diffie-Hellman (ECDH)"],
+		title: "What Is ECDH? Elliptic-Curve Key Agreement | HumanAuthn",
+		description:
+			"Learn how ECDH establishes shared secrets, how X25519 fits into the family, and why authentication, ephemeral keys, and key derivation remain essential.",
+		topic: "Cryptography and Security",
+		definition:
+			"Elliptic-curve Diffie–Hellman (ECDH) is a public-key agreement method that uses elliptic-curve operations to let two parties derive matching shared secret material.",
+		sections: [
+			{
+				heading: "What is ECDH?",
+				paragraphs: [
+					"ECDH applies the Diffie–Hellman approach within an elliptic-curve group. Each participant has private information and corresponding public information. Combining the private value with the other participant's public value produces material from which the protocol can derive shared keys.",
+					"ECDH is a key-agreement mechanism. It does not directly encrypt a database, sign a document, or establish a human identity. Applications combine it with authentication and symmetric encryption to create the security behavior users experience.",
+					"ECDHE usually denotes ephemeral elliptic-curve Diffie–Hellman. The additional letter highlights the use of temporary key material for the exchange. Static ECDH uses longer-lived key material and therefore has a different compromise analysis.",
+					"X25519 is a concrete key-agreement function specified in RFC 7748. It is widely relevant when explaining modern elliptic-curve exchanges, but it should not be described as an ECDSA signature algorithm. Ed25519 is also different: it is a signature scheme rather than a name for X25519 key agreement.",
+				],
+			},
+			{
+				heading: "How does ECDH work?",
+				steps: [
+					"Choose compatible parameters. Both endpoints support the selected curve-based mechanism, representations, and the protocol rules surrounding the exchange.",
+					"Generate private and public information. Each endpoint creates suitable private material and computes the corresponding public share. An ephemeral exchange generates new material for the intended session.",
+					"Exchange the public shares. A public share is designed to be transmitted. The receiver processes it using the validation requirements of the selected construction.",
+					"Compute shared material. Each endpoint combines its own private information with the peer's public share. Properly formed exchanges yield a common secret value.",
+					"Apply key derivation. The protocol binds that value to the exchange context and derives separate keys for their intended directions and uses.",
+					"Authenticate the session and retire secrets. The protocol verifies the intended peer, confirms relevant handshake information, and erases material that should not survive the session.",
+				],
+				after: [
+					"The public shares alone should not allow a classical observer to calculate the shared secret under the construction's assumptions. Private values must still remain protected, and implementations must follow the selected mechanism's handling of unsuitable inputs and exceptional results.",
+					"Authentication is essential against active substitution. Without it, an intermediary may negotiate separate secrets with the two endpoints. A signature over the exchange, a trusted pre-shared secret, or another appropriate protocol mechanism supplies the missing binding.",
+					"An ephemeral exchange can support forward secrecy when earlier session keys cannot be reconstructed solely from a later-compromised long-term authentication key. That claim depends on appropriate independence, deletion, and continued security of the exchange. Merely generating a temporary value does not prove the complete property.",
+					"A protocol may also combine ECDH with a post-quantum contribution. The combined secret must be produced by a specified construction that handles both contributions, transcript context, negotiation, and failure behavior. Adding two algorithm names to configuration is insufficient.",
+				],
+			},
+			{
+				heading: "Why does ECDH matter?",
+				paragraphs: [
+					"ECDH explains why a certificate's public-key algorithm and a connection's key-establishment algorithm can differ. An RSA signing key can authenticate a session that derives its secrets through an ephemeral elliptic-curve exchange.",
+					"A later RSA-specific compromise can permit impersonation where that signing key is still accepted. It does not directly solve the separate elliptic-curve exchange recorded in an earlier session. This distinction prevents overstating which historical communications become readable.",
+					"ECDH also defines a limit to that reassurance. A sufficiently capable quantum attacker could threaten the elliptic-curve mathematical problem itself. Recorded public shares may then become relevant to future decryption even when the protocol provided forward secrecy against authentication-key compromise.",
+					"For migration, the key question is what establishes confidentiality. Replacing an RSA certificate with an elliptic-curve certificate does not turn classical ECDH into post-quantum key establishment. Likewise, protecting key establishment does not automatically replace every vulnerable authentication signature.",
+					"For identity and recovery products, ECDH should be described as one cryptographic operation within a larger design. It cannot establish liveness, account ownership, authorization, or the security of a recovery process on its own.",
+				],
+			},
+			{
+				heading: "Common usage and examples",
+				paragraphs: [
+					"TLS handshakes: supported TLS configurations use ephemeral elliptic-curve exchanges to establish traffic secrets. The handshake's authentication and validation rules remain part of the security boundary.",
+					"Protected messaging: a protocol may use elliptic-curve exchanges to create or update conversation keys. Its complete specification determines what happens when a device, stored key, or participant is compromised.",
+					"Remote access: SSH and VPN deployments can negotiate elliptic-curve key agreement. The administrator should inspect the actual negotiated mechanisms and peer trust configuration.",
+					"Hybrid TLS: X25519MLKEM768 combines an X25519 exchange with ML-KEM-768 within a specified TLS construction. It is a combined key-establishment mechanism, not the name of a post-quantum signature.",
+					"For example, a cloud application retains encrypted network captures for troubleshooting. Its assessment should determine whether the sessions used ephemeral ECDH, whether session-key logs were retained, and what future attacker capability is assumed. Those questions distinguish authentication-key exposure from direct recovery of session secrets.",
+					"A practical inventory records the mechanism, curve or group, ephemeral or static use, authentication method, derivation function, and retention of secrets. That information supports both incident response and a planned transition to suitable post-quantum protection.",
+				],
+			},
+		],
+		related: ["Diffie–Hellman Key Exchange", "Elliptic-Curve Cryptography (ECC)", "Forward Secrecy", "Transport Layer Security (TLS)", "Hybrid Key Establishment", "ML-KEM", "Harvest Now, Decrypt Later"],
+		references: ["RFC 7748 X25519 and X448", "NIST SP 800-56A agreement schemes", "RFC 8446 TLS handshake", "RFC 10024 hybrid groups"],
+	},
+	{
+		id: "ecdsa",
+		term: "Elliptic Curve Digital Signature Algorithm",
+		aliases: ["ECDSA", "Elliptic Curve Digital Signature Algorithm (ECDSA)"],
+		title: "What Is ECDSA? Digital Signatures Explained | HumanAuthn",
+		description:
+			"Learn how ECDSA creates digital signatures, why nonce handling matters, and how P-256 and secp256k1 differ from RSA and post-quantum signature algorithms.",
+		topic: "Cryptography and Security",
+		definition:
+			"The Elliptic Curve Digital Signature Algorithm (ECDSA) is a public-key signature scheme that uses elliptic-curve mathematics to support verification of a message's integrity and its association with a signing key.",
+		sections: [
+			{
+				heading: "What is ECDSA?",
+				paragraphs: [
+					"ECDSA lets the holder of a private key create a signature that other systems can check using the corresponding public key. Verification determines whether the signature is valid for the specified message and key under the scheme's rules.",
+					"A digital signature does not conceal the message. It can support authentication of a signer when the verifier has a trusted association between the public key and the intended identity. The signature alone does not establish whether a human understood or approved the signed action.",
+					"ECDSA is used with particular elliptic-curve parameters. P-256 and secp256k1 are relevant examples, but they are different curves with different parameter definitions. An implementation must agree on the curve, hash processing, signature encoding, and application context.",
+					"ECDSA should also be distinguished from ECDH. Both belong to elliptic-curve cryptography, but ECDH establishes shared secret material and ECDSA signs messages. A product can use both mechanisms for separate operations without making their keys or outputs interchangeable.",
+				],
+			},
+			{
+				heading: "How does ECDSA work?",
+				steps: [
+					"Generate a signing key pair. The private key remains protected; the corresponding public key is made available through a trusted distribution method.",
+					"Prepare the message. The application defines exactly which bytes are signed, and the scheme processes a cryptographic hash under the selected parameters.",
+					"Generate the per-message secret. Signing uses a value often called a nonce. It must satisfy the scheme's requirements and remain protected from disclosure.",
+					"Calculate the signature. The signing operation combines the message representation, private key, and per-message secret to produce the signature values commonly represented as r and s.",
+					"Verify the result. The recipient checks the signature's representation and required ranges, then applies the ECDSA verification calculation using the message and public key.",
+					"Apply application policy. A valid mathematical signature is accepted only when the signer, algorithm, message context, freshness, and permissions satisfy the application's rules.",
+				],
+				after: [
+					"Nonce handling is particularly sensitive. Reusing the same vulnerable per-message secret across different messages, exposing it, or producing biased values can reveal the private signing key. A key can fail through this path without anyone solving the general elliptic-curve discrete-logarithm problem.",
+					"Deterministic ECDSA methods can derive the per-message value from protected signing inputs under a specified construction, reducing reliance on fresh randomness during signing. They still require correct implementation and protection against faults and side channels. Deterministic does not mean public or predictable to an attacker.",
+					"Signature representation and message encoding also matter. Two applications may serialize the same apparent business object differently. Protocols therefore define the exact signed representation and validation rules rather than relying on how a message looks on screen.",
+					"A verifier must use the intended algorithm and public key. Accepting a key supplied by an untrusted party or confusing one signature format with another can defeat application authentication while the ECDSA calculation itself remains sound.",
+				],
+			},
+			{
+				heading: "Why does ECDSA matter?",
+				paragraphs: [
+					"ECDSA supports compact public-key signatures in many authentication and transaction systems. Its role is to make unauthorized message changes or signatures detectable under the stated cryptographic and trust assumptions.",
+					"For an RSA-specific incident, an ECDSA credential has a different mathematical dependency. Recovering RSA private keys through factorization does not directly recover an ECDSA signing key. That separation is useful, but the surrounding service may still rely on RSA elsewhere.",
+					"For example, account recovery, certificate trust, identity-provider tokens, or signed software may introduce other algorithms. An application should map those dependencies before claiming that one ECDSA-based feature makes the complete system unaffected.",
+					"ECDSA is also vulnerable in principle to a sufficiently capable quantum attack on its elliptic-curve assumptions. It is a classical public-key signature scheme, not a post-quantum alternative to RSA. A transition may require a different signature family rather than simply a larger curve.",
+					"Cryptographic signing and person verification answer different questions. Protecting or regenerating a private key through a biometric process can change key handling, but does not change the mathematical security assumption of the ECDSA signature that the verifier accepts.",
+				],
+			},
+			{
+				heading: "Common usage and examples",
+				paragraphs: [
+					"Web authentication: many WebAuthn credentials use ES256 (ECDSA P-256); others use EdDSA or RSA (RS256). The relying party should check the credential's algorithm, and must also enforce challenge, origin, relying-party identifier, and other applicable protocol checks.",
+					"Application messages: a service signs a defined request, response, or token representation. The recipient validates the signature and then checks issuer, audience, expiration, and authorization as required by the application.",
+					"Digital assets: some transaction systems use ECDSA with secp256k1. A signature authorizes an operation only through that network's transaction format and verification rules; the curve name does not define the entire asset system.",
+					"Certificates and software: supported ecosystems can use ECDSA signatures for authentication or integrity. Every verifier and dependent device must support the selected profile before a migration is complete.",
+					"For example, an employee authenticates with an ECDSA credential while a separate identity provider signs access assertions using RSA. A weakness in the provider's RSA layer can create a different route to impersonation even though the employee's credential remains mathematically intact.",
+					"A useful review records the curve, hash, signature format, signer identity, nonce-generation method, key protection, and accepted application context. These details make the security claim testable and identify what must change during an algorithm migration.",
+				],
+			},
+		],
+		related: ["Elliptic-Curve Cryptography (ECC)", "Digital Signature", "Public Key", "Hash Function", "Edwards-Curve Digital Signature Algorithm (EdDSA)", "WebAuthn", "Post-Quantum Cryptography (PQC)"],
+		references: ["NIST FIPS 186-5 signatures", "RFC 6979 deterministic signing", "SEC 2 curve parameters", "W3C WebAuthn"],
+	},
+	{
+		id: "eddsa",
+		term: "Edwards-Curve Digital Signature Algorithm",
+		aliases: ["EdDSA", "Edwards-Curve Digital Signature Algorithm (EdDSA)"],
+		title: "What Is EdDSA? Ed25519 Signatures Explained | HumanAuthn",
+		description:
+			"Understand EdDSA signatures, the role of Ed25519, deterministic signing, and why signature verification still depends on trusted keys and application rules.",
+		topic: "Cryptography and Security",
+		definition:
+			"The Edwards-Curve Digital Signature Algorithm (EdDSA) is a family of elliptic-curve signature schemes, including Ed25519 and Ed448, for creating and verifying digital signatures.",
+		sections: [
+			{
+				heading: "What is EdDSA?",
+				paragraphs: [
+					"EdDSA allows a private-key holder to sign a message and a recipient to verify the signature with the corresponding public key. The signature supports checking integrity and the message's association with that signing key under the scheme's assumptions.",
+					"RFC 8032 describes EdDSA instances using Edwards-curve constructions. Ed25519 and Ed448 are specific schemes within the family. They should not be treated as interchangeable labels, because their parameters, encodings, and processing rules differ.",
+					"Ed25519 is a signature scheme. X25519, despite its related name and mathematical background, is a key-agreement function. An application using one does not automatically use the other, and keys should not be converted or reused across roles without a design that explicitly supports that operation.",
+					"EdDSA also differs from ECDSA. Both use elliptic-curve mathematics for signatures, but their constructions and signature formats are different. The verifier must know the actual scheme and variant rather than accept a generic claim that a message uses ECC.",
+				],
+			},
+			{
+				heading: "How does EdDSA work?",
+				steps: [
+					"Generate private key material. The implementation creates suitable secret input and derives the public key according to the chosen EdDSA instance.",
+					"Select the signing variant. The protocol specifies the instance and any supported context or prehash variant, together with the exact bytes to be signed.",
+					"Derive signing values. EdDSA uses protected secret material and message-dependent processing to produce the internal values required for signing.",
+					"Produce the signature. The signing algorithm combines its inputs under the selected scheme and outputs an encoded signature for that message.",
+					"Verify the signature. The recipient processes the public key, signature, and message under the instance's decoding and mathematical verification rules.",
+					"Enforce protocol policy. The application determines whether the trusted signer is authorized for this message, audience, purpose, and time.",
+				],
+				after: [
+					"EdDSA's usual deterministic signing approach reduces dependence on generating a new random nonce for every signature. The private inputs still require protection, and key generation still needs suitable randomness. A deterministic signature construction does not make all implementation failures harmless.",
+					"Variants matter when processing messages. Pure Ed25519, context-bearing variants, and prehash variants have specified differences. Hashing a message externally and passing the digest into a different variant is not automatically equivalent to using the defined prehash scheme.",
+					"Implementations must follow the chosen profile's treatment of encoded values and validation. Different permissive parsing behavior can create inconsistent acceptance across systems. Protocols should identify compatible implementations and test relevant edge cases.",
+					"Signing the right content is as important as checking the signature. An application needs an unambiguous message representation and domain separation where its protocol requires it. Otherwise a valid signature intended for one context may be accepted in a context the signer did not intend.",
+				],
+			},
+			{
+				heading: "Why does EdDSA matter?",
+				paragraphs: [
+					"EdDSA provides an efficient signature option for authentication, software, and transaction systems that support the relevant instance. Public verification can support distributed trust decisions without sharing the private signing key with every verifier.",
+					"It does not provide encryption. An EdDSA signature can accompany a confidential message, but another construction must protect that message's contents. Nor does signature validity establish a person's physical presence or account permissions on its own.",
+					"An RSA-specific factoring breakthrough does not directly recover EdDSA private keys. This is a useful distinction when evaluating direct algorithm exposure. It is still necessary to examine certificate chains, account recovery, software distribution, and other dependencies surrounding the signing feature.",
+					"EdDSA remains classical elliptic-curve cryptography. A sufficiently capable quantum computer could threaten its underlying mathematical assumptions. Replacing RSA signatures with Ed25519 therefore does not, by itself, complete a post-quantum signature migration.",
+					"Operational compatibility matters during replacement. Every signer, verifier, storage format, hardware component, and integration must agree on the accepted algorithm and representation. A new key type is useful only when the complete verification path handles it correctly.",
+				],
+			},
+			{
+				heading: "Common usage and examples",
+				paragraphs: [
+					"Remote access: supported SSH deployments use Ed25519 signatures for host or user authentication. Their trust decisions also depend on the accepted host key, authorized user keys, and server access policies.",
+					"Signed application data: a service can use an EdDSA instance to sign a defined message or token format. The recipient must check both the signature and the application-specific claims.",
+					"Software integrity: an update or release system can use supported EdDSA signatures to associate artifacts with a trusted publisher. Version policy and protection against rollback remain separate requirements.",
+					"Transaction networks: some digital-asset systems use Ed25519-based signatures. Their key formats, address representations, and transaction semantics must be evaluated through the network's actual specification.",
+					"For example, a developer signs a release manifest using Ed25519. A customer verifies the manifest against an already trusted public key and checks the downloaded file against the signed information. The signature supplies an integrity and origin check; the customer still needs policy for which releases to install.",
+					"A migration review should record the exact instance and variant, key distribution method, message format, supported verifier versions, and recovery path. These details prevent a family name from concealing incompatible or incomplete deployments.",
+					"Where an identity product uses EdDSA, its documentation should identify that signing role separately from enrollment, biometric checks, liveness, authorization, and key recovery. Those functions can complement a signature without being properties of EdDSA itself.",
+				],
+			},
+		],
+		related: ["Elliptic-Curve Cryptography (ECC)", "Digital Signature", "Elliptic Curve Digital Signature Algorithm (ECDSA)", "Public Key", "Hash Function", "ML-DSA", "Post-Quantum Cryptography (PQC)"],
+		references: ["RFC 8032 EdDSA instances", "NIST FIPS 186-5 signature standard", "RFC 8709 Ed25519 in SSH"],
+	},
+	{
+		id: "chacha20-poly1305",
+		term: "ChaCha20-Poly1305",
+		aliases: [],
+		title: "What Is ChaCha20-Poly1305? AEAD Explained | HumanAuthn",
+		description:
+			"Learn how ChaCha20-Poly1305 combines encryption and authentication, where it is used, and why nonce handling and key establishment remain essential.",
+		topic: "Cryptography and Security",
+		definition:
+			"ChaCha20-Poly1305 is an authenticated-encryption construction that combines the ChaCha20 stream cipher with the Poly1305 authenticator to protect confidentiality and detect unauthorized modification.",
+		sections: [
+			{
+				heading: "What is ChaCha20-Poly1305?",
+				paragraphs: [
+					"The combined construction provides authenticated encryption with associated data, often shortened to AEAD. It encrypts a plaintext and produces an authentication tag. It can also authenticate selected information that remains unencrypted, such as protocol headers.",
+					"ChaCha20 supplies the encryption component. Poly1305 supplies a message-authentication component. Their specified combination is the security construction; using either algorithm's name alone does not describe every rule needed to protect a message.",
+					"The IETF construction in RFC 8439 uses a 256-bit secret key, a 96-bit nonce, and a 128-bit authentication tag. These quantities have different purposes. The nonce is not a second secret key, and the tag is not a public-key digital signature.",
+					"ChaCha20-Poly1305 is symmetric cryptography. The authorized endpoints need the relevant shared secret-key capability. Another mechanism must establish or distribute that key and, where needed, authenticate the participants before application data is exchanged.",
+				],
+			},
+			{
+				heading: "How does ChaCha20-Poly1305 work?",
+				steps: [
+					"Establish a secret key. The surrounding protocol generates, derives, or securely distributes the key needed for the selected connection or data object.",
+					"Assign a nonce. The implementation follows the construction's rules to prevent reuse under the same key. The nonce can accompany the ciphertext.",
+					"Encrypt the plaintext. ChaCha20 generates a keystream from the key, nonce, and counters; the construction combines that keystream with the message to create ciphertext.",
+					"Authenticate the protected information. The specified construction derives the one-time authentication material and computes a Poly1305 tag over its defined representation of associated data and ciphertext.",
+					"Send or store the result. The recipient receives the ciphertext, nonce or information needed to reconstruct it, associated data, and authentication tag.",
+					"Validate before accepting the message. The recipient checks the tag and releases the recovered information to the application only under the construction's authentication rules.",
+				],
+				after: [
+					"Nonce reuse under a key can expose relationships between plaintexts and undermine authentication. Systems need a nonce strategy that works across restarts, parallel senders, and restored backups. Random-looking values do not excuse violating the required uniqueness conditions.",
+					"Associated data is authenticated but remains readable. Including a record identifier or protocol context can help prevent ciphertext from being accepted in the wrong setting, provided the application defines and verifies that association consistently.",
+					"The authentication tag shows consistency with possession of the shared secret under the construction's assumptions. It does not provide the same public verification or signer separation as a digital signature. Any participant holding the relevant shared key may be able to create accepted messages.",
+					"Implementations must follow data-volume and counter limits, compare authentication results appropriately, and avoid exposing unauthenticated plaintext as trusted application input. A reviewed protocol or library should supply these details rather than leaving each application to invent its own combination.",
+				],
+			},
+			{
+				heading: "Why does ChaCha20-Poly1305 matter?",
+				paragraphs: [
+					"ChaCha20-Poly1305 gives secure-channel protocols an alternative to AES-based authenticated encryption. Its software implementation characteristics make it useful across diverse processors, including environments without specialized AES acceleration.",
+					"The comparison should be made between complete constructions. AES-GCM and ChaCha20-Poly1305 both provide AEAD under their respective assumptions and operating rules. A bare comparison between AES and Poly1305 mixes different kinds of building blocks.",
+					"An RSA-specific break does not directly defeat ChaCha20 or Poly1305. However, recovering a usable traffic or data key through an affected key-establishment or key-protection layer can expose the protected content without a separate attack on the symmetric construction.",
+					"This distinction matters in TLS. A connection can authenticate with one public-key scheme, establish keys with another mechanism, and encrypt records with ChaCha20-Poly1305. Knowing the record cipher alone does not establish the connection's full exposure.",
+					"Likewise, a 256-bit symmetric key does not make an entire service post-quantum secure. Migration must also consider the public-key operations, key derivation, storage, endpoints, and recovery routes that determine who can obtain the secret.",
+				],
+			},
+			{
+				heading: "Common usage and examples",
+				paragraphs: [
+					"TLS records: a supported TLS cipher suite can use ChaCha20-Poly1305 after the handshake establishes the required traffic secrets. Certificate validation and handshake security remain necessary.",
+					"Protected network protocols: protocols can specify ChaCha20-Poly1305 for confidentiality and integrity while defining their own authentication, key establishment, and sequence-number handling.",
+					"Encrypted application data: a reviewed application format can use the construction to protect a message and bind relevant metadata as associated data. It must define how recipients obtain keys and reconstruct nonces.",
+					"Mobile and portable software: developers may select an implementation based on supported platforms, interoperability, performance measurements, and the protocol's approved algorithm options.",
+					"For example, a client sends a protected request with a record number bound as associated data. An attacker who changes the authenticated record number or ciphertext should cause validation to fail under the construction's assumptions. The server still needs application checks to prevent replay of an otherwise valid request.",
+					"A security review therefore asks who controls the key, how nonces remain unique, which metadata is authenticated, what happens on failure, and where plaintext becomes available. These operational details determine whether the chosen construction delivers its intended protection.",
+				],
+			},
+		],
+		related: ["Symmetric Encryption", "Advanced Encryption Standard (AES)", "Transport Layer Security (TLS)", "Forward Secrecy", "Digital Signature", "Hybrid Key Establishment"],
+		references: ["RFC 8439 ChaCha20 and Poly1305", "RFC 8446 TLS cipher suites", "RFC 5116 authenticated encryption interface"],
+	},
+	{
+		id: "sha-256",
+		term: "SHA-256",
+		aliases: [],
+		title: "What Is SHA-256? Hashing and Integrity | HumanAuthn",
+		description:
+			"Learn what SHA-256 produces, how hashing supports integrity and signatures, and why a hash is different from encryption, a password hash, or proof of origin.",
+		topic: "Cryptography and Security",
+		definition:
+			"SHA-256 is a cryptographic hash function in the SHA-2 family that maps an input to a fixed 256-bit digest for uses such as integrity checking and cryptographic constructions.",
+		sections: [
+			{
+				heading: "What is SHA-256?",
+				paragraphs: [
+					"A hash function takes input bytes and produces a digest. SHA-256 always produces 256 bits of output regardless of the input's ordinary length. A hexadecimal representation of that digest contains 64 characters, because each hexadecimal character represents four bits.",
+					"SHA-256 is specified in the Secure Hash Standard, FIPS 180-4. It belongs to SHA-2, alongside related functions with different output sizes and processing characteristics. It should not be confused with SHA-3, which uses a different construction.",
+					"Hashing is not encryption. There is no SHA-256 decryption key that recovers the original input. The same input bytes produce the same digest, making hashing useful for comparisons but also allowing guesses when the input comes from a small or predictable set.",
+					"The relevant security goals include resistance to finding an input for a specified digest, a different input matching a given input's digest, or any two distinct inputs with the same digest. These are different problems with different generic attack costs.",
+				],
+			},
+			{
+				heading: "How does SHA-256 work?",
+				steps: [
+					"Define the input bytes. An application decides exactly what representation will be hashed. Differences in encoding, whitespace, or serialization change the input.",
+					"Apply specified padding. SHA-256 appends padding and information about the message length so the input can be processed in its defined block structure.",
+					"Process message blocks. The algorithm updates an internal state through a fixed sequence of operations using the current block and values derived from it.",
+					"Produce the digest. After all blocks are processed, the resulting state supplies the fixed-length 256-bit output.",
+					"Use the digest within the application. A system may compare it with a trusted expected value or incorporate it into a specified signature, authentication, or key-derivation construction.",
+				],
+				after: [
+					"A small change in input normally produces a very different-looking digest. That behavior helps make accidental modifications apparent, but appearance alone is not a security test. Implementations should be tested against authoritative vectors and used within the correct construction.",
+					"An unkeyed digest does not prove who created a message. An attacker who can replace both a downloaded file and its advertised digest can make the two match. The expected digest therefore needs a trusted distribution path when authenticity matters.",
+					"Applications should not invent a message-authentication scheme by casually attaching a secret to a hash input. A specified construction such as HMAC defines how a hash function is used with a secret key. Likewise, signature and derivation standards define their own processing requirements.",
+					"For an ideal 256-bit hash, generic classical collision search has a different scale from preimage search: roughly 128-bit versus 256-bit work factors respectively. These are model-based comparisons, not guarantees that every system containing SHA-256 has that overall security strength.",
+				],
+			},
+			{
+				heading: "Why does SHA-256 matter?",
+				paragraphs: [
+					"Hashing lets systems work with compact representations of data when checking integrity, defining identifiers, or constructing signatures. Its usefulness depends on preserving the connection between the digest and the exact data or context the application intends to protect.",
+					"A signature scheme may process a message through a hash function before signing its defined representation. If the signing algorithm is compromised, the continued security of the hash does not prevent an attacker from producing signatures accepted under the recovered signing capability.",
+					"An RSA-specific break therefore does not directly break SHA-256. It can still defeat an RSA-based signature system that happens to use SHA-256. The hash and signature algorithm protect different parts of that construction.",
+					"SHA-256 also should not be described as a suitable password-storage system by itself. Passwords are often guessable, and a fast hash makes repeated guesses efficient. Password storage needs a purpose-built, salted password-hashing or derivation construction with appropriate cost parameters.",
+					"Quantum analysis differs between hashing and public-key factorization or discrete logarithms. A claim about RSA becoming vulnerable should not be extended automatically to every hash-based mechanism. Each construction and security goal requires its own assessment.",
+				],
+			},
+			{
+				heading: "Common usage and examples",
+				paragraphs: [
+					"File integrity: a recipient computes a file's digest and compares it with an expected value obtained through a trusted channel. A match supports the intended integrity check under the hash's assumptions.",
+					"Digital signatures: a specified signature scheme can use SHA-256 as part of message processing. The verifier must validate the complete scheme and trust relationship, rather than check only that a digest matches.",
+					"Message authentication: HMAC-SHA-256 combines SHA-256 with a shared secret under a defined construction. It is different from publishing an ordinary SHA-256 digest beside the message.",
+					"Key derivation: constructions such as HKDF can use HMAC with SHA-256 to derive purpose-specific key material. They require the correct input assumptions and context binding.",
+					"For example, a vendor signs a manifest containing the SHA-256 digest of a software package. The customer verifies the manifest's signature using a trusted publisher key, then hashes the downloaded package and compares the digest. Hashing checks the artifact against the signed information; the signature establishes the intended key-based origin check.",
+					"If the publisher's signing key becomes recoverable, the attacker may sign a different manifest containing a perfectly valid digest of malicious software. SHA-256 has not failed in that scenario; the trust attached to the signature has.",
+					"A useful review identifies the role of the digest, its trusted reference value, the message encoding, and the surrounding construction. That makes the claim of integrity specific enough to evaluate.",
+				],
+			},
+		],
+		related: ["Hash Function", "Digital Signature", "Public-Key Cryptography", "RSA Encryption", "Symmetric Encryption", "SLH-DSA", "Cryptanalysis"],
+		references: ["NIST FIPS 180-4 secure hashes", "RFC 2104 HMAC", "RFC 5869 HKDF", "NIST SP 800-63B-4 password verifiers"],
+	},
+	{
+		id: "key-encapsulation-mechanism",
+		term: "Key Encapsulation Mechanism",
+		aliases: ["KEM", "Key Encapsulation Mechanism (KEM)"],
+		title: "What Is a Key Encapsulation Mechanism? | HumanAuthn",
+		description:
+			"Understand how a KEM establishes a shared secret using key generation, encapsulation, and decapsulation, and how it differs from encryption and signatures.",
+		topic: "Cryptography and Security",
+		definition:
+			"A key-encapsulation mechanism (KEM) is a set of algorithms that lets parties establish shared secret material using a public encapsulation key, an encapsulation ciphertext, and a private decapsulation key.",
+		sections: [
+			{
+				heading: "What is a key-encapsulation mechanism?",
+				paragraphs: [
+					"A KEM provides a building block for establishing secret material over a public channel. One party creates a key pair and distributes the public encapsulation key. Another party uses that public key to produce a shared secret and a ciphertext that lets the key owner obtain the corresponding secret.",
+					"The ciphertext is not an application document encrypted for later reading. It is an output of the encapsulation process. A complete encryption system can use keys derived from the shared secret to protect the actual file, message, or network records.",
+					"The generic KEM interface has three operations: key generation, encapsulation, and decapsulation. Particular mechanisms differ in their mathematical assumptions, formats, sizes, security properties, and requirements for handling invalid inputs.",
+					"KEM does not mean post-quantum automatically. A KEM can be built from traditional public-key techniques or from post-quantum constructions. ML-KEM is a specific standardized post-quantum KEM; the broader interface does not determine quantum resistance by itself.",
+				],
+			},
+			{
+				heading: "How does a key-encapsulation mechanism work?",
+				steps: [
+					"Generate a key pair. The receiving party creates a public encapsulation key and a private decapsulation key according to the selected mechanism.",
+					"Distribute the public key through the protocol. The encapsulating party must obtain the intended key and any relevant authentication information.",
+					"Encapsulate. Using the public key and the mechanism's required inputs, the sender obtains shared secret material and an encapsulation ciphertext.",
+					"Transmit the ciphertext. It can travel over a public channel, subject to the surrounding protocol's requirements for integrity, context, and authentication.",
+					"Decapsulate. The recipient processes the ciphertext with its private decapsulation key to obtain the corresponding secret material under the mechanism's rules.",
+					"Derive and use application keys. The protocol applies an appropriate derivation process and uses the resulting keys for encryption or other intended functions.",
+				],
+				after: [
+					"Encapsulation generally creates fresh secret material rather than accepting an arbitrary application-selected message for encryption. This is an important difference from a generic public-key encryption interface, even though the mechanisms are closely related in many designs.",
+					"Correct handling of malformed ciphertexts is part of the construction. Implementations must follow the specified checks and failure behavior, avoiding extra information leaks through timing or distinguishable responses. Applications should not replace these rules with informal error handling.",
+					"A KEM alone does not authenticate the sender or establish that the recipient's public key belongs to the intended service. An attacker who substitutes a public key can redirect establishment toward itself unless the protocol supplies the required authentication binding.",
+					"Key lifetimes also affect security. A long-lived decapsulation key and an ephemeral one have different compromise consequences. Forward secrecy must be established by the complete protocol and its deletion behavior rather than inferred solely from the presence of a KEM.",
+				],
+			},
+			{
+				heading: "Why does a key-encapsulation mechanism matter?",
+				paragraphs: [
+					"The KEM interface separates establishing a small secret from efficiently protecting large amounts of data. It gives protocol designers a structured way to combine public-key establishment with symmetric encryption and key derivation.",
+					"That separation helps explain both migration and compromise. If an attacker can recover the relevant established secret through a vulnerable mechanism, the attacker may derive the data key without breaking the symmetric cipher used for the file or session.",
+					"For post-quantum planning, identifying the actual KEM and parameter set matters more than identifying the interface alone. A conventional KEM can retain a quantum-vulnerable assumption, while an appropriately integrated post-quantum KEM addresses a different attacker capability.",
+					"KEMs also help make hybrid key establishment precise. A protocol can combine secret contributions from different mechanisms using a construction designed for that purpose. Its security depends on the combiner and protocol context, not just the number of algorithms listed.",
+					"Authentication, authorization, and recovery remain separate responsibilities. Establishing matching secret material does not prove a human identity, grant application permissions, or determine who can retrieve a backup key later. Those operations must be included in the system review.",
+					"RFC 9180 specifies HPKE. In that specification, hybrid means a KEM combined with symmetric encryption. That is different from hybrid key establishment, which combines traditional and post-quantum key-establishment contributions.",
+				],
+			},
+			{
+				heading: "Common usage and examples",
+				paragraphs: [
+					"Secure channels: a protocol uses a KEM contribution to establish secrets from which it derives traffic keys. The protocol separately defines how peers authenticate and how the handshake is confirmed.",
+					"Encrypted objects: a system establishes secret material for a recipient, derives a content-protection key, and encrypts the application data under a specified symmetric construction.",
+					"Hybrid migration: a deployment combines a traditional key-establishment contribution with a post-quantum KEM contribution. It must test both interoperability and the security of negotiation and fallback.",
+					"Cryptographic APIs: a library exposes key generation, encapsulation, and decapsulation as distinct operations. Callers must still follow the mechanism's parameter and key-handling requirements.",
+					"For example, a client obtains an authenticated server encapsulation key, encapsulates a secret, and sends the resulting ciphertext. The server decapsulates, and the protocol derives the appropriate application keys. The ciphertext crosses the network; the shared secret is not transmitted as a plaintext key.",
+					"If the client accepts an attacker's substituted public key, a correct encapsulation calculation will establish a secret with the wrong recipient. This example shows why mathematical correctness and peer authentication must be evaluated together.",
+					"An inventory should therefore record the mechanism, parameter set, public-key trust path, private-key lifetime, derivation rules, ciphertext handling, and supported protocol profile. These details determine what a future algorithm replacement actually requires.",
+				],
+			},
+		],
+		related: ["ML-KEM", "Hybrid Key Establishment", "Post-Quantum Cryptography (PQC)", "Symmetric Encryption", "Public-Key Cryptography", "Forward Secrecy", "Crypto Agility"],
+		references: ["NIST SP 800-227 KEM recommendations", "NIST FIPS 203 KEM interface", "RFC 9180 HPKE"],
+	},
+	{
+		id: "ml-dsa",
+		term: "ML-DSA",
+		aliases: ["Module-Lattice-Based Digital Signature Algorithm"],
+		title: "What Is ML-DSA? Post-Quantum Signatures | HumanAuthn",
+		description:
+			"Learn how ML-DSA creates post-quantum digital signatures, how its parameter sets differ, and what signers and verifiers need for a complete migration.",
+		topic: "Cryptography and Security",
+		definition:
+			"ML-DSA is the Module-Lattice-Based Digital Signature Algorithm standardized in NIST FIPS 204 for signatures designed to resist known classical and quantum attacks.",
+		sections: [
+			{
+				heading: "What is ML-DSA?",
+				paragraphs: [
+					"ML-DSA is a public-key signature scheme. A signer uses a private key to sign a message, and a verifier uses the corresponding public key to check that signature. The result supports integrity and key-based origin checks under the scheme's assumptions.",
+					"The construction is derived from the CRYSTALS-Dilithium submission to NIST's post-quantum standardization process. Implementations should follow the final ML-DSA specification and applicable updates rather than treat every earlier Dilithium implementation as identical.",
+					"FIPS 204 specifies ML-DSA-44, ML-DSA-65, and ML-DSA-87. The names identify parameter sets with different security and performance tradeoffs. They do not describe the number of bits in a symmetric key or a universal security score for a product.",
+					"ML-DSA signs information; it does not encrypt the information or establish a shared traffic secret. ML-KEM serves a different function. A system may need both a post-quantum signature mechanism and a separate post-quantum key-establishment mechanism.",
+				],
+			},
+			{
+				heading: "How does ML-DSA work?",
+				steps: [
+					"Choose a parameter set and protocol profile. The system specifies the supported algorithm, signature format, message representation, and any required context.",
+					"Generate the signing key pair. The private key is protected, while the public key is distributed through a trusted enrollment, certificate, or application configuration process.",
+					"Prepare the message under the selected variant. The implementation follows the standard's message-processing and context rules rather than substituting an informal preprocessing step.",
+					"Generate a signature. The signer runs the lattice-based signing algorithm with the private material and the required signing inputs.",
+					"Verify the signature. The recipient processes the public key, message, signature, and context under the defined validation rules.",
+					"Apply trust and authorization policy. The application checks whether this signer is accepted for this operation, audience, time, and message type.",
+				],
+				after: [
+					"The standard supports specified signing behavior, including hedged signing that incorporates additional randomness and a deterministic option. Either approach requires correct implementation and protection of secret material. A claim about randomness handling must identify the actual mode deployed.",
+					"ML-DSA's security is connected to module-lattice problems rather than RSA factorization or elliptic-curve discrete logarithms. That different mathematical basis is the reason it belongs in a post-quantum signature migration, not merely its use of a new key format.",
+					"The construction includes detailed validation and internal sampling requirements. Timing behavior, fault handling, and secret-key storage remain security concerns. Standardization does not make every library version or device implementation equally trustworthy.",
+					"Signature and key representations can be larger than familiar classical alternatives. Systems need to test certificate processing, token limits, network messages, hardware interfaces, storage, and verifier performance. Interoperability is part of the deployment, not an afterthought.",
+				],
+			},
+			{
+				heading: "Why does ML-DSA matter?",
+				paragraphs: [
+					"A practical attack on accepted signing keys can undermine software updates, authentication assertions, certificates, or transactions. ML-DSA supplies a standardized alternative designed for a threat model that includes sufficiently capable quantum attackers.",
+					"Replacing signatures requires more than upgrading the signer. Every relevant verifier must recognize the algorithm, understand the representation, obtain the correct public key, and apply an appropriate trust policy. An unsupported verifier can prevent a deployment from working at all.",
+					"A transitional system may continue accepting older signatures alongside newer ones. That policy needs careful analysis: accepting either signature can preserve an attacker's route through the weaker option. Requiring multiple signatures is a different construction with its own requirements.",
+					"Post-quantum signatures do not prevent all forms of impersonation. Stolen sessions, compromised endpoints, maliciously enrolled keys, or incorrect authorization can bypass the property that the signature algorithm supplies.",
+					"For identity products, the distinction between a person and a signing key remains essential. A valid ML-DSA signature can support a key-based statement, while enrollment, liveness, recovery, and transaction intent require additional controls.",
+				],
+			},
+			{
+				heading: "Common usage and examples",
+				paragraphs: [
+					"Software distribution: a publisher can migrate release signing to an ecosystem that supports ML-DSA. Customers must receive trusted verification keys and compatible update software before relying on the new signatures.",
+					"Application assertions: a supported message or token format can use ML-DSA signatures. The recipient still validates issuer, audience, expiration, and authorization according to the application's rules.",
+					"Certificate systems: a PKI can introduce supported post-quantum signature profiles. Certificate issuance, path validation, trust stores, and dependent devices must be coordinated.",
+					"Long-lived signed records: organizations can assess how signatures will be validated over time, including trusted timestamps, evidence preservation, and future verification policy. A new signature algorithm alone does not define legal effect.",
+					"For example, a service signs account assertions using ML-DSA, but a partner still accepts an older RSA-signed assertion from the same trust path. The migration review must examine both accepted routes rather than label the integration complete because one route changed.",
+					"Another organization may update all application signers but discover that an embedded device cannot parse the larger signature format. That compatibility gap becomes a deployment dependency requiring an explicit resolution.",
+					"An implementation record should identify the parameter set, signing variant, message context, trusted public-key path, accepted fallback rules, and verifier versions. These details make the migration's coverage and remaining risks clear.",
+				],
+			},
+		],
+		related: ["Digital Signature", "Post-Quantum Cryptography (PQC)", "SLH-DSA", "ML-KEM", "Public Key Infrastructure (PKI)", "Crypto Agility", "Authentication and Authorization"],
+		references: ["NIST FIPS 204 ML-DSA", "NIST IR 8547 signature transition", "NIST crypto agility guidance"],
+	},
+	{
+		id: "slh-dsa",
+		term: "SLH-DSA",
+		aliases: ["Stateless Hash-Based Digital Signature Algorithm"],
+		title: "What Is SLH-DSA? Hash-Based Signatures | HumanAuthn",
+		description:
+			"Understand SLH-DSA, NIST's stateless hash-based signature standard, its different assumptions from lattice schemes, and the tradeoffs involved in deployment.",
+		topic: "Cryptography and Security",
+		definition:
+			"SLH-DSA is the Stateless Hash-Based Digital Signature Algorithm standardized in NIST FIPS 205, using a hash-based construction designed to resist known classical and quantum attacks.",
+		sections: [
+			{
+				heading: "What is SLH-DSA?",
+				paragraphs: [
+					"SLH-DSA is a public-key signature scheme derived from SPHINCS+. It lets a private-key holder sign information and a recipient check the signature using the corresponding public key. It supplies an integrity and key-based origin check rather than encryption.",
+					"Its construction uses cryptographic hash functions as major building blocks. This gives it a different assumption base from module-lattice schemes such as ML-DSA. The distinction can matter when an organization evaluates algorithm diversity and long-term cryptographic dependencies.",
+					"Stateless means the signer does not need to maintain the persistent signature-use counter required by certain stateful hash-based signature schemes. It does not mean the system has no private key, no operational state, or no responsibility to manage keys securely.",
+					"FIPS 205 defines multiple parameter sets using SHA-2 or SHAKE-based constructions and different security and performance choices. The s and f variants reflect different tradeoffs in signature size and signing speed. A deployment must select a complete parameter set.",
+				],
+			},
+			{
+				heading: "How does SLH-DSA work?",
+				steps: [
+					"Select the supported parameter set. The application identifies the hash-based construction and the security, signature-size, and performance characteristics it needs.",
+					"Generate private material and a public verification key. The implementation creates the secret values required by the construction and protects the resulting private key.",
+					"Prepare the message and context. The signer follows the selected variant's rules for message processing, context binding, and required signing inputs.",
+					"Build the signature through the specified hash-based structure. The construction combines component signatures and authentication information so a verifier can connect the signed message to the public verification key.",
+					"Verify the structure and message binding. The recipient processes the signature under the exact parameter set and confirms consistency with the trusted public key.",
+					"Apply application policy. The system checks whether the signer is authorized for the intended operation and whether the signed information is current and acceptable.",
+				],
+				after: [
+					"SLH-DSA combines carefully designed hash-based components rather than simply signing with an ordinary file digest. Hashing a message with SHA-256 does not turn it into an SLH-DSA signature or provide public-key authentication by itself.",
+					"The stateless design handles component use through its specified construction instead of requiring an application-maintained one-time-signature counter. Applications must still use the algorithm correctly and protect private material against copying, disclosure, implementation faults, and unauthorized signing.",
+					"Randomness and message handling remain part of the standard. Implementers should use reviewed implementations and follow the applicable signing mode and variant. The word stateless should never be used as a shortcut for ignoring these requirements.",
+					"Its signature sizes and performance characteristics differ from classical signatures and from ML-DSA. The relevant question is whether the complete verification ecosystem can handle the chosen profile at its expected message volume and latency.",
+				],
+			},
+			{
+				heading: "Why does SLH-DSA matter?",
+				paragraphs: [
+					"SLH-DSA gives post-quantum migration programs a standardized hash-based signature option. Its different mathematical basis can be useful when evaluating dependence on a single family of public-key assumptions.",
+					"The tradeoffs need to be assessed honestly. Larger signatures or different signing costs may affect certificates, update packages, communication links, constrained devices, and storage. These are practical engineering considerations rather than proof that one family is universally superior.",
+					"The signature mechanism does not establish encrypted-channel confidentiality. A service using SLH-DSA for authentication may still need an appropriate post-quantum key-establishment mechanism to address future decryption of captured traffic.",
+					"It also does not establish every meaning of authenticity. A valid signature binds information to an accepted key under the scheme's assumptions. Linking that key to a publisher, institution, device, or person requires enrollment and trust policy.",
+					"Algorithm diversity is useful only when implementations and operations are sound. A compromised signing service or incorrect verifier policy can defeat the intended trust boundary without a mathematical attack on SLH-DSA.",
+				],
+			},
+			{
+				heading: "Common usage and examples",
+				paragraphs: [
+					"Software and firmware: a supported ecosystem may use SLH-DSA to verify a publisher's release signatures. Device capacity, update formats, key enrollment, and rollback policy need explicit testing.",
+					"Long-lived signed information: an organization can evaluate hash-based signatures for records whose verification requirements extend over many years, alongside evidence preservation and validation policy.",
+					"Cryptographic diversity: a migration program can compare SLH-DSA and ML-DSA as distinct standardized signature options. Their algorithms, key formats, performance, and supported profiles must be assessed separately.",
+					"Offline verification: a verifier with the trusted public key can check a supported signature without contacting the signer for every operation. How it obtains current trust or revocation information is a separate question.",
+					"For example, a manufacturer evaluates a hash-based signature for firmware updates installed on equipment with a long service life. It measures package size, verification time, memory requirements, and the process for replacing trusted publisher keys.",
+					"If an older RSA verification path remains accepted without suitable restrictions, the new signature option does not necessarily close that older route. Migration must address the verifier's complete acceptance policy.",
+					"A useful deployment record therefore states the exact SLH-DSA parameter set, signing mode, trusted key distribution, message format, verifier compatibility, and legacy acceptance rules. That record defines the actual scope of the post-quantum signature claim.",
+					"For human-centered authentication, SLH-DSA can protect a signed statement within a larger system. The system still needs separate evidence for human presence, identity assurance, authorization, and recovery security.",
+				],
+			},
+		],
+		related: ["Post-Quantum Cryptography (PQC)", "Digital Signature", "Hash Function", "SHA-256", "ML-DSA", "Public Key Infrastructure (PKI)", "Crypto Agility"],
+		references: ["NIST FIPS 205 SLH-DSA", "NIST IR 8547 migration", "NIST FIPS 204 alternative signature family"],
+	},
+	{
+		id: "crypto-agility",
+		term: "Crypto Agility",
+		aliases: [],
+		title: "What Is Crypto Agility? Migration Explained | HumanAuthn",
+		description:
+			"Learn how crypto agility helps organizations replace cryptographic algorithms, keys, and protocols while managing dependencies, compatibility, and fallback.",
+		topic: "Cryptography and Security",
+		definition:
+			"Crypto agility is the capability to replace and adapt cryptographic algorithms and related components across systems while preserving the required security and operational behavior.",
+		sections: [
+			{
+				heading: "What is crypto agility?",
+				paragraphs: [
+					"Cryptography changes because of new attacks, revised standards, implementation defects, and changing security requirements. Crypto agility describes the capability to respond to those changes through designed and tested replacement processes.",
+					"The capability extends beyond selecting an algorithm from a menu. A replacement can affect keys, certificates, protocols, hardware modules, data formats, libraries, verification software, partners, and stored information. Every relevant dependency has to participate in the transition.",
+					"Agility also includes governance: knowing who owns a cryptographic dependency, what it protects, how a replacement is approved, and how the organization confirms that an older vulnerable route is no longer accepted.",
+					"It is a system and organizational property, not a new cipher. A product can support several algorithms and still be difficult to migrate if its formats, devices, contracts, or recovery processes depend on one specific choice.",
+				],
+			},
+			{
+				heading: "How does crypto agility work?",
+				steps: [
+					"Discover cryptographic dependencies. Inventory algorithms, parameters, keys, certificates, libraries, hardware, data formats, and external services, including less visible recovery and backup paths.",
+					"Connect each dependency to its purpose. Record whether it protects confidentiality, authenticates a service, verifies software, signs assertions, or performs another operation.",
+					"Establish replacement boundaries. Use appropriate interfaces and versioned formats so implementations can change without silently altering the security meaning of a message or credential.",
+					"Test the complete migration. Check clients, servers, signers, verifiers, devices, management tools, and partners against realistic traffic and failure conditions.",
+					"Control the transition. Deploy compatible changes in a deliberate order, monitor failures, and make any temporary legacy acceptance explicit and time-bounded where required.",
+					"Retire the old dependency and verify coverage. Replace affected keys and trust settings, address stored material where feasible, and confirm that vulnerable paths are no longer relied upon.",
+				],
+				after: [
+					"Negotiation requires care. Allowing peers to choose from many algorithms is not sufficient if an attacker can force selection of an obsolete option. Protocols need suitable downgrade protection and a clear policy for which mechanisms remain acceptable.",
+					"Rollback also needs a security policy. Operational teams may need a way to recover from deployment failures, but restoring a cryptographically broken mechanism can reintroduce the original exposure. The fallback plan must reflect the incident's threat model.",
+					"Testing should include realistic size and performance changes. A new signature can affect token limits or firmware formats; a new key exchange can affect handshake sizes or hardware interfaces. These consequences should be discovered before an emergency replacement.",
+					"Inventories need maintenance. A static spreadsheet that misses new services, dependencies, and owners quickly loses value. Agility depends on the ability to turn current evidence into a reliable deployment decision.",
+				],
+			},
+			{
+				heading: "Why does crypto agility matter?",
+				paragraphs: [
+					"A serious cryptographic break becomes an operational problem as soon as systems need to change. Organizations with incomplete inventories may replace a visible certificate while missing signed tokens, encrypted exports, partner APIs, or embedded devices using the affected mechanism.",
+					"For an RSA-2048 incident, replacing a key with another vulnerable RSA-2048 key does not solve a general break of that parameter choice. The organization must understand whether the remedy changes the relevant assumption, parameter, implementation, or trust path.",
+					"Post-quantum migration makes these dependencies especially visible. Moving key establishment and moving signatures are separate tasks, and neither automatically re-protects encrypted material that an adversary already copied.",
+					"Agility can reduce disruption by preparing replacement capabilities before a crisis. It cannot promise a zero-cost transition or make every stored object recoverable. Data lifetime, device lifetime, and supplier constraints still shape what is feasible.",
+					"For authentication systems, cryptographic agility complements rather than replaces enrollment assurance, person verification, authorization, and recovery design. A system needs to preserve those security properties while changing the underlying cryptographic components.",
+				],
+			},
+			{
+				heading: "Common usage and examples",
+				paragraphs: [
+					"Certificate replacement: an organization identifies affected authorities, leaf certificates, trust stores, clients, and renewal processes before changing a certificate algorithm or key policy.",
+					"Signed assertions: an identity integration coordinates new signing keys, algorithm identifiers, trusted-key distribution, verifier support, and retirement of older accepted signatures.",
+					"Encrypted storage: a service tracks content keys and their protection layers so it can update recipient or recovery wrapping without confusing that change with the bulk cipher itself.",
+					"Software updates: a vendor designs a supported process for changing trusted publisher keys and signature algorithms across the installed device population.",
+					"For example, a bank changes its API's TLS certificate while a payment partner still requires an older application-signing format. A complete migration plan treats those as separate dependencies, assigns owners, and tests the partner's new verification path.",
+					"Another organization discovers that its recovery archive uses a retired public-key mechanism even though its active service has migrated. The recovery path remains part of the security boundary and must be tracked explicitly.",
+					"A practical evidence record includes each component's owner, purpose, accepted algorithms, data lifetime, replacement procedure, compatibility results, and retirement status. That makes progress measurable without reducing it to a count of algorithms installed.",
+					"Crypto agility is demonstrated when the organization can carry out and verify the transition under realistic conditions. Documentation, interfaces, and configuration options support that capability, but do not establish it on their own.",
+				],
+			},
+		],
+		related: ["Post-Quantum Cryptography (PQC)", "Public Key Infrastructure (PKI)", "Hybrid Key Establishment", "RSA-2048", "ML-KEM", "ML-DSA", "Account Recovery"],
+		references: ["NIST CSWP 39upd1 crypto agility", "NIST IR 8547 transition", "NIST SP 800-57 key management"],
+	},
+	{
+		id: "hybrid-key-establishment",
+		term: "Hybrid Key Establishment",
+		aliases: [],
+		title: "What Is Hybrid Key Establishment? | HumanAuthn",
+		description:
+			"Learn how hybrid key establishment combines traditional and post-quantum contributions, what the combiner protects, and why authentication stays separate.",
+		topic: "Cryptography and Security",
+		definition:
+			"Hybrid key establishment combines contributions from multiple key-establishment mechanisms under a specified construction to derive shared keys with defined security properties.",
+		sections: [
+			{
+				heading: "What is hybrid key establishment?",
+				paragraphs: [
+					"In post-quantum migration, hybrid key establishment commonly combines a traditional mechanism with a post-quantum mechanism. A protocol derives its usable secret material from both contributions rather than relying on only one mathematical family.",
+					"The intended security goal is usually to preserve confidentiality if an attacker defeats one component while the other remains secure, subject to the combiner and protocol's assumptions. That goal must be established by the actual construction rather than inferred from the word hybrid.",
+					"X25519MLKEM768 is a concrete example for TLS 1.3. It combines X25519 with ML-KEM-768 within the specified protocol construction. The name identifies key establishment, not the server's signature algorithm or the application's method of verifying a person.",
+					"This use of hybrid should be distinguished from hybrid encryption in the broader sense of combining public-key establishment with symmetric bulk encryption. Both terms describe combinations, but they refer to different relationships between cryptographic components.",
+				],
+			},
+			{
+				heading: "How does hybrid key establishment work?",
+				steps: [
+					"Select a specified combination. Both endpoints support the same component mechanisms, parameter sets, encodings, and protocol profile.",
+					"Create the required private and public material. Each component follows its own key-generation, randomness, and key-lifetime rules.",
+					"Exchange the component information. The protocol carries the public shares or encapsulation information required for the selected combination.",
+					"Obtain the component secrets. Each endpoint performs the relevant agreement or encapsulation and decapsulation operations under the component rules.",
+					"Combine and derive. The protocol's specified combiner and key schedule process the contributions and relevant context to obtain the intended shared keys.",
+					"Authenticate, confirm, and retire. The handshake binds the exchange to the intended participants, checks the result, and manages secret deletion as required.",
+				],
+				after: [
+					"The combiner is a security-critical part of the design. Simply concatenating arbitrary outputs, applying an informal exclusive-or operation, or independently encrypting twice is not automatically a sound substitute for the specified construction.",
+					"The protocol must also define failure behavior, transcript binding, negotiation, and downgrade resistance. If an attacker can force an endpoint to accept a vulnerable non-hybrid fallback, the presence of hybrid support elsewhere does not protect that connection.",
+					"Component validation remains necessary. Combining a mechanism with another one does not excuse malformed-input handling, leaked secrets, weak randomness, or implementation faults. The intended proof and threat model must cover the way components interact.",
+					"Key establishment and authentication can migrate at different times. A hybrid exchange may protect against future decryption while the handshake still uses a classical certificate signature. That distinction should appear in security descriptions rather than labeling the entire connection post-quantum without qualification.",
+				],
+			},
+			{
+				heading: "Why does hybrid key establishment matter?",
+				paragraphs: [
+					"Hybrid constructions can support a transition in which systems retain a traditional contribution while introducing a post-quantum one. Under an appropriate design, the contributions can hedge against different mathematical failures.",
+					"The approach is especially relevant to long-lived confidentiality. An adversary who records the exchange should not recover the final secret merely by defeating one component if the other contribution and the combiner remain secure under the stated assumptions.",
+					"That does not eliminate every attack. A compromised endpoint, stolen final traffic key, exposed plaintext log, or active attack on an accepted authentication mechanism can create routes outside the property supplied by the hybrid combination.",
+					"The distinction matters in an RSA scenario. Replacing classical key establishment with a suitable hybrid mechanism can change confidentiality exposure, while an affected RSA signing key may still permit active impersonation until that authentication dependency is addressed.",
+					"Hybrid deployment also creates compatibility and operational work. Endpoints must support larger or different handshake messages, negotiate the right combination, and maintain a clear policy for unsupported peers. Migration planning should test those conditions explicitly.",
+				],
+			},
+			{
+				heading: "Common usage and examples",
+				paragraphs: [
+					"TLS 1.3 connections: supported groups combine an ephemeral elliptic-curve contribution with an ML-KEM contribution. RFC 10024 specifies concrete combinations, including X25519MLKEM768.",
+					"Sensitive application traffic: organizations can deploy a supported hybrid connection profile for communications with long confidentiality requirements, while separately reviewing certificate and application signatures.",
+					"Protocol migration testing: teams measure handshake behavior, interoperability, performance, and fallback acceptance across browsers, proxies, servers, devices, and partners.",
+					"Supplier evaluation: buyers ask which exact combination is deployed, which endpoints use it, and whether operational policy allows connections to fall back to a traditional mechanism.",
+					"For example, a research portal negotiates X25519MLKEM768 for a new session. Defeating only the X25519 component should not reveal the derived secret under the hybrid construction's assumptions if ML-KEM and the remaining design stay secure. A compromised server can still read plaintext at its own endpoint.",
+					"A second service advertises hybrid support but accepts a legacy path when a proxy does not support the new group. The actual negotiated path determines protection for that session, not the service's feature list.",
+					"A useful inventory records the component mechanisms, combiner or protocol profile, authentication algorithm, negotiated outcome, fallback policy, and secret lifetimes. Those details define what the hybrid deployment protects and what remains to migrate.",
+				],
+			},
+		],
+		related: ["ML-KEM", "Key Encapsulation Mechanism (KEM)", "Elliptic-Curve Diffie–Hellman (ECDH)", "Transport Layer Security (TLS)", "Post-Quantum Cryptography (PQC)", "Forward Secrecy", "Crypto Agility"],
+		references: ["RFC 9954 hybrid TLS construction", "RFC 10024 hybrid TLS groups", "NIST SP 800-227 KEM recommendations", "NIST IR 8547 migration"],
 	},
 ];

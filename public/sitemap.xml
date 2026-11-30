@@ -14,18 +14,29 @@
 		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/"/>
 	</url>
 	<url><loc>https://humanauthn.com/learning/</loc></url>
+	<url><loc>https://humanauthn.com/learning/cybersecurity/if-rsa-2048-were-broken/</loc></url>
 	<url><loc>https://humanauthn.com/learning/glossary/</loc></url>
 	<url><loc>https://humanauthn.com/learning/glossary/aes/</loc></url>
 	<url><loc>https://humanauthn.com/learning/glossary/bot/</loc></url>
+	<url><loc>https://humanauthn.com/learning/glossary/chacha20-poly1305/</loc></url>
 	<url><loc>https://humanauthn.com/learning/glossary/ciba/</loc></url>
+	<url><loc>https://humanauthn.com/learning/glossary/crypto-agility/</loc></url>
 	<url><loc>https://humanauthn.com/learning/glossary/cryptanalysis/</loc></url>
+	<url><loc>https://humanauthn.com/learning/glossary/diffie-hellman-key-exchange/</loc></url>
+	<url><loc>https://humanauthn.com/learning/glossary/ecdh/</loc></url>
+	<url><loc>https://humanauthn.com/learning/glossary/ecdsa/</loc></url>
+	<url><loc>https://humanauthn.com/learning/glossary/eddsa/</loc></url>
+	<url><loc>https://humanauthn.com/learning/glossary/elliptic-curve-cryptography/</loc></url>
 	<url><loc>https://humanauthn.com/learning/glossary/encryption/</loc></url>
 	<url><loc>https://humanauthn.com/learning/glossary/fapi/</loc></url>
 	<url><loc>https://humanauthn.com/learning/glossary/forward-secrecy/</loc></url>
 	<url><loc>https://humanauthn.com/learning/glossary/harvest-now-decrypt-later/</loc></url>
+	<url><loc>https://humanauthn.com/learning/glossary/hybrid-key-establishment/</loc></url>
 	<url><loc>https://humanauthn.com/learning/glossary/identity-provider/</loc></url>
 	<url><loc>https://humanauthn.com/learning/glossary/integer-factorization/</loc></url>
+	<url><loc>https://humanauthn.com/learning/glossary/key-encapsulation-mechanism/</loc></url>
 	<url><loc>https://humanauthn.com/learning/glossary/ml-kem/</loc></url>
+	<url><loc>https://humanauthn.com/learning/glossary/ml-dsa/</loc></url>
 	<url><loc>https://humanauthn.com/learning/glossary/oauth-2/</loc></url>
 	<url><loc>https://humanauthn.com/learning/glossary/openid-certification/</loc></url>
 	<url><loc>https://humanauthn.com/learning/glossary/openid-connect/</loc></url>
@@ -37,6 +48,8 @@
 	<url><loc>https://humanauthn.com/learning/glossary/saml/</loc></url>
 	<url><loc>https://humanauthn.com/learning/glossary/single-sign-on/</loc></url>
 	<url><loc>https://humanauthn.com/learning/glossary/scim/</loc></url>
+	<url><loc>https://humanauthn.com/learning/glossary/sha-256/</loc></url>
+	<url><loc>https://humanauthn.com/learning/glossary/slh-dsa/</loc></url>
 	<url><loc>https://humanauthn.com/learning/glossary/symmetric-encryption/</loc></url>
 	<url><loc>https://humanauthn.com/learning/glossary/tls/</loc></url>
 	<url><loc>https://humanauthn.com/learning/glossary/two-factor-authentication/</loc></url>

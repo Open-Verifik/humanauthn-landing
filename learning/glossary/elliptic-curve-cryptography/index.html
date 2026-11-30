@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>What Is Elliptic-Curve Cryptography? | HumanAuthn</title>
+	<meta name="description" content="Understand elliptic-curve cryptography, its key-agreement and signature applications, and why an RSA-specific break differs from a broader quantum threat." />
+	<meta name="robots" content="index, follow" />
+	<link rel="canonical" href="https://humanauthn.com/learning/glossary/elliptic-curve-cryptography/" />
+	<link rel="alternate" hreflang="en" href="https://humanauthn.com/learning/glossary/elliptic-curve-cryptography/" />
+	<link rel="alternate" hreflang="x-default" href="https://humanauthn.com/learning/glossary/elliptic-curve-cryptography/" />
+	<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+	<meta name="theme-color" content="#ffffff" />
+	<meta property="og:site_name" content="HumanAuthn" />
+	<meta property="og:type" content="website" />
+	<meta property="og:url" content="https://humanauthn.com/learning/glossary/elliptic-curve-cryptography/" />
+	<meta property="og:title" content="What Is Elliptic-Curve Cryptography? | HumanAuthn" />
+	<meta property="og:description" content="Understand elliptic-curve cryptography, its key-agreement and signature applications, and why an RSA-specific break differs from a broader quantum threat." />
+	<meta property="og:image" content="https://humanauthn.com/og/og-humanauthn.png" />
+	<meta property="og:image:width" content="1200" />
+	<meta property="og:image:height" content="630" />
+	<meta property="og:image:type" content="image/png" />
+	<meta property="og:image:alt" content="HumanAuthn: Know it&#39;s your customer, on any device, without storing their face." />
+	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:site" content="@humanauthn" />
+	<meta name="twitter:title" content="What Is Elliptic-Curve Cryptography? | HumanAuthn" />
+	<meta name="twitter:description" content="Understand elliptic-curve cryptography, its key-agreement and signature applications, and why an RSA-specific break differs from a broader quantum threat." />
+	<meta name="twitter:image" content="https://humanauthn.com/og/og-humanauthn.png" />
+	<meta name="twitter:image:alt" content="HumanAuthn: Know it&#39;s your customer, on any device, without storing their face." />
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap" rel="stylesheet" />
+	<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://humanauthn.com/"},{"@type":"ListItem","position":2,"name":"Learning","item":"https://humanauthn.com/learning/"},{"@type":"ListItem","position":3,"name":"Glossary","item":"https://humanauthn.com/learning/glossary/"},{"@type":"ListItem","position":4,"name":"Elliptic-Curve Cryptography","item":"https://humanauthn.com/learning/glossary/elliptic-curve-cryptography/"}]},{"@type":"DefinedTerm","name":"Elliptic-Curve Cryptography","description":"Elliptic-curve cryptography (ECC) is a family of public-key techniques that use mathematical operations on elliptic-curve groups for applications such as key agreement and digital signatures.","url":"https://humanauthn.com/learning/glossary/elliptic-curve-cryptography/","inDefinedTermSet":"https://humanauthn.com/learning/glossary/","alternateName":["ECC","Elliptic-Curve Cryptography (ECC)"]}]}</script>
+</head>
+<body class="va page-learning" data-page="glossary-term" data-draft="false">
+	<!-- Generated from src/learning/content.js. -->
+	<a class="ln-skip" href="#main">Skip to content</a>
+	
+	<header class="ln-header">
+		<div class="va-container ln-header__inner">
+			<a class="va-logo" href="/" aria-label="HumanAuthn home"><span class="va-logo__text">Human<span class="va-logo__lambda">Λ</span>uthn</span></a>
+			<nav class="ln-nav" aria-label="Learning">
+				<a href="/learning/">Learning</a>
+				<a href="/learning/glossary/" aria-current="true">Glossary</a>
+			</nav>
+			<div class="ln-header__actions">
+				<a class="va-btn va-btn--violet va-btn--sm ln-book" href="/en/book-meeting/">Book a meeting</a>
+				<button type="button" class="ln-burger" aria-expanded="false" aria-controls="ln-mobile" data-menu data-label-open="Open menu" data-label-close="Close menu">
+					<span class="ln-sr">Open menu</span>
+					<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+				</button>
+			</div>
+		</div>
+		<div class="ln-mobile" id="ln-mobile" data-mobile-menu hidden>
+			<a href="/learning/">Learning</a>
+			<a href="/learning/glossary/" aria-current="true">Glossary</a>
+			<a class="va-btn va-btn--violet" href="/en/book-meeting/">Book a meeting</a>
+		</div>
+	</header>
+	<div class="ln-progress" aria-hidden="true"><span data-progress></span></div>
+	<main id="main">
+		
+		
+	<article class="ln-entry">
+		<header class="ln-entry__head">
+			<div class="va-container ln-entry__intro">
+				
+	<nav class="ln-crumbs" aria-label="Breadcrumb">
+		<ol>
+			<li><a href="/">Home</a></li><li><a href="/learning/">Learning</a></li><li><a href="/learning/glossary/">Glossary</a></li><li aria-current="page">Elliptic-Curve Cryptography</li>
+		</ol>
+	</nav>
+				<p class="ln-kicker">Cryptography and Security</p>
+				<h1>Elliptic-Curve Cryptography</h1>
+				<p class="ln-definition">Elliptic-curve cryptography (ECC) is a family of public-key techniques that use mathematical operations on elliptic-curve groups for applications such as key agreement and digital signatures.</p>
+			</div>
+		</header>
+		<div class="va-container ln-entry__grid">
+			<nav class="ln-toc" aria-label="On this page">
+				<p class="ln-toc__label">On this page</p>
+				<button type="button" class="ln-toc__toggle" aria-expanded="true" aria-controls="ln-toc-list">On this page</button>
+				<ol id="ln-toc-list"><li><a href="#what-is-elliptic-curve-cryptography">What is elliptic-curve cryptography?</a></li><li><a href="#how-does-elliptic-curve-cryptography-work">How does elliptic-curve cryptography work?</a></li><li><a href="#why-does-elliptic-curve-cryptography-matter">Why does elliptic-curve cryptography matter?</a></li><li><a href="#common-usage-and-examples">Common usage and examples</a></li></ol>
+			</nav>
+			<div class="ln-prose"><section><h2 id="what-is-elliptic-curve-cryptography">What is elliptic-curve cryptography?</h2><p>ECC describes a mathematical family, rather than a single encryption algorithm. Different constructions use elliptic-curve operations to solve different problems. ECDH establishes shared secret material; ECDSA and EdDSA create and verify digital signatures. Their roles should remain distinct in product descriptions.</p><p>An elliptic-curve construction specifies a curve, a finite field, group parameters, and rules for representing and processing values. These choices define the environment in which the cryptographic operations take place. A curve name alone does not identify the complete protocol or application.</p><p>The familiar geometric drawings of curves are explanatory illustrations. Deployed cryptography works with discrete mathematical values, not measurements of a continuous drawing. Its security depends on computational problems and carefully specified operations.</p><p>Examples include P-256, also called secp256r1, and secp256k1. They are different curves despite both names containing 256. X25519 is a specific key-agreement function associated with Curve25519, while Ed25519 is a signature scheme using an Edwards-curve construction. Similar names do not make these mechanisms interchangeable.</p></section><section><h2 id="how-does-elliptic-curve-cryptography-work">How does elliptic-curve cryptography work?</h2><ol><li>Select a complete construction. The application chooses a supported scheme, suitable parameters, encoding rules, and a protocol profile for its purpose.</li><li>Generate private material. A secure implementation creates the secret information required by that scheme and derives the corresponding public information.</li><li>Perform group operations. A central operation, scalar multiplication, combines a scalar with a curve point. Computing the forward operation is efficient for legitimate participants.</li><li>Use the result in the selected scheme. Key agreement combines private and peer public information; a signature scheme processes a message under its signing and verification rules.</li><li>Validate and protect the implementation. Systems enforce the scheme&#39;s input checks, encoding requirements, randomness or nonce rules, and resistance to observable leakage.</li></ol><p>For suitable parameters, recovering a private scalar from the corresponding public point is believed to be computationally difficult for classical attackers. This is an elliptic-curve discrete-logarithm problem. Its relationship to security depends on the actual scheme and assumptions, not merely on using a curve.</p><p>ECC often provides a given classical security level with shorter public-key representations than RSA. That comparison concerns security strength under specific attack models. A 256-bit elliptic-curve parameter is not equivalent to 256 bits of classical security, and exported key files contain additional structure.</p><p>Implementation details remain decisive. Reusing a nonce in a vulnerable signing construction, accepting unsuitable inputs, or leaking information through timing can expose a key without solving the general mathematical problem. Reviewed libraries and protocol-specific validation are therefore essential.</p><p>Keys should be used only for the operations and contexts intended by the protocol. Reusing one private value across unrelated signature, authentication, and key-agreement systems can introduce relationships that a design&#39;s original security analysis did not cover.</p></section><section><h2 id="why-does-elliptic-curve-cryptography-matter">Why does elliptic-curve cryptography matter?</h2><p>ECC underpins many forms of authentication and secure communication. Its efficiency makes it useful in browsers, mobile devices, authentication hardware, and constrained equipment. The public-key scheme still needs trusted key distribution and appropriate application permissions.</p><p>ECC also sets an important boundary around an RSA-specific incident. Factoring an RSA modulus does not automatically recover an elliptic-curve private key. An application using ECC for its credential signature can therefore have a different direct exposure from one using an affected RSA key.</p><p>That boundary does not make every surrounding component independent of RSA. Certificate chains, software updates, server authentication, recovery systems, or partner integrations may introduce additional cryptographic dependencies around an ECC-based feature.</p><p>ECC is not generally considered post-quantum cryptography. A sufficiently capable quantum computer running an appropriate algorithm could threaten its discrete-logarithm assumptions. Moving from RSA to an elliptic-curve scheme changes the classical design without completing a post-quantum migration.</p><p>A claim about an identity system should therefore identify the operation and algorithm involved. Verifying possession of an elliptic-curve private key does not, on its own, prove a person&#39;s identity, physical presence, or informed approval of a transaction.</p></section><section><h2 id="common-usage-and-examples">Common usage and examples</h2><p>Connection setup: ECDH and ephemeral ECDH can establish shared material within secure-channel protocols. A separate authentication mechanism connects that exchange to the intended participants.</p><p>Authentication credentials: supported WebAuthn credentials can use elliptic-curve signatures. The relying party must verify the actual credential algorithm and the protocol&#39;s challenge, origin, and relying-party checks.</p><p>Digital signatures: organizations use supported ECC signature schemes for certificates, application messages, or signed software. Verification still requires the right public key, algorithm, and trust policy.</p><p>Digital assets: some networks use curves such as secp256k1 for transaction signatures. The curve, signature scheme, address format, and network&#39;s verification rules are separate components of the overall system.</p><p>For example, an application uses an ECDSA P-256 credential while its web server presents an RSA certificate. An RSA-specific break could affect the server&#39;s accepted authentication key without directly deriving the user&#39;s ECDSA private key. Reviewing only the credential would miss the server-side dependency.</p><p>Another service might combine X25519 with ML-KEM for connection key establishment while retaining a classical signature for server authentication. That combination can improve one security property while leaving another migration task outstanding.</p><p>The useful description is therefore specific: which curve, which scheme, which protocol, and which role? That vocabulary makes security comparisons and replacement plans much more accurate than treating ECC as one universal feature.</p></section></div>
+		</div>
+		<div class="va-container ln-entry__after">
+			
+	<section class="ln-rel" aria-labelledby="related-terms-title">
+		<h2 id="related-terms-title">Related terms</h2>
+		<p class="ln-term__related"><a href="/learning/glossary/ecdh/">Elliptic-Curve Diffie–Hellman (ECDH)</a><span class="ln-dot" aria-hidden="true">·</span><a href="/learning/glossary/ecdsa/">Elliptic Curve Digital Signature Algorithm (ECDSA)</a><span class="ln-dot" aria-hidden="true">·</span><a href="/learning/glossary/eddsa/">Edwards-Curve Digital Signature Algorithm (EdDSA)</a><span class="ln-dot" aria-hidden="true">·</span><span>Public-Key Cryptography</span><span class="ln-dot" aria-hidden="true">·</span><a href="/learning/glossary/rsa-2048/">RSA-2048</a><span class="ln-dot" aria-hidden="true">·</span><a href="/learning/glossary/post-quantum-cryptography/">Post-Quantum Cryptography (PQC)</a><span class="ln-dot" aria-hidden="true">·</span><span>Passkey</span></p>
+	</section>
+			
+	<section class="ln-rel" aria-labelledby="references-title">
+		<h2 id="references-title">Primary references</h2>
+		<ul><li>NIST SP 800-56A elliptic-curve schemes</li><li>RFC 7748 elliptic curves</li><li>RFC 8032 EdDSA</li><li>SEC 2 domain parameters</li></ul>
+	</section>
+		</div>
+	</article>
+	
+	<section class="ln-cta" aria-labelledby="ln-cta-title">
+		<div class="va-container">
+			<div class="ln-cta__panel">
+				<div>
+					<p class="ln-kicker">Next step</p>
+					<h2 id="ln-cta-title">Walk a real verification flow.</h2>
+					<p>Book a meeting and we will go through the product with you.</p>
+				</div>
+				<a class="va-btn va-btn--violet va-btn--lg" href="/en/book-meeting/">Book a meeting <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10.5 8.5L14 12l-3.5 3.5"/></svg></a>
+			</div>
+		</div>
+	</section>
+	</main>
+	
+	<footer class="va-foot">
+		<div class="va-container va-foot__inner">
+			<div class="va-foot__brand">
+				<a class="va-logo va-logo--lg" href="/" aria-label="HumanAuthn home"><span class="va-logo__text">Human<span class="va-logo__lambda">Λ</span>uthn</span></a>
+				<p>Authentication that checks the person, not the device. Built by Verifik.</p>
+				<div class="va-foot__social"><a href="https://www.linkedin.com/company/humanauthn/" target="_blank" rel="noopener noreferrer" aria-label="HumanAuthn on LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM3.3 9h3.4v11.5H3.3zM9 9h3.3v1.6c.5-.9 1.7-1.9 3.5-1.9 3.6 0 4.3 2.4 4.3 5.4v6.4h-3.4v-5.7c0-1.4 0-3.1-1.9-3.1s-2.2 1.5-2.2 3v5.8H9z"/></svg></a><a href="https://www.youtube.com/channel/UCVe8WbruOzlGur3UJNiwxPg" target="_blank" rel="noopener noreferrer" aria-label="HumanAuthn on YouTube"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.6 2.6 0 0 0 2.4 7.2 27 27 0 0 0 2 12a27 27 0 0 0 .4 4.8 2.6 2.6 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.6 2.6 0 0 0 1.8-1.8A27 27 0 0 0 22 12a27 27 0 0 0-.4-4.8zM10 15V9l5.2 3z"/></svg></a><a href="https://x.com/humanauthn" target="_blank" rel="noopener noreferrer" aria-label="HumanAuthn on X"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.727-8.835L1.254 2.25H8.08l4.253 5.622L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a></div>
+			</div>
+			<div class="va-foot__cols">
+				<div class="va-foot__col">
+					<h4>Learning</h4>
+					<a href="/learning/?category=identity">Identity</a><a href="/learning/?category=cybersecurity">Cybersecurity</a><a href="/learning/?category=technology">Technology</a>
+					<a href="/learning/glossary/">Glossary</a>
+				</div>
+				<div class="va-foot__col">
+					<h4>Product</h4>
+					<a href="/">Home</a>
+					<a href="/en/book-meeting/">Book a meeting</a>
+					<a href="https://docs.verifik.co/" target="_blank" rel="noopener">Developer docs</a>
+					<a href="https://verifik.co/en/" target="_blank" rel="noopener">About Verifik</a>
+					<a href="https://ai.verifik.co/human-authn">Log in</a>
+				</div>
+			</div>
+		</div>
+		<div class="va-foot__bar">
+			<div class="va-container va-foot__bar-inner">
+				<span>© 2026 HumanAuthn. All rights reserved.</span>
+				<span>Face ID is a trademark of Apple Inc. Okta and Auth0 are trademarks of Okta, Inc. HumanAuthn is not affiliated with either company.</span>
+			</div>
+		</div>
+	</footer>
+	<script type="module" src="/src/learning/ui.js"></script>
+</body>
+</html>

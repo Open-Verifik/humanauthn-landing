@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>What Is ChaCha20-Poly1305? AEAD Explained | HumanAuthn</title>
+	<meta name="description" content="Learn how ChaCha20-Poly1305 combines encryption and authentication, where it is used, and why nonce handling and key establishment remain essential." />
+	<meta name="robots" content="index, follow" />
+	<link rel="canonical" href="https://humanauthn.com/learning/glossary/chacha20-poly1305/" />
+	<link rel="alternate" hreflang="en" href="https://humanauthn.com/learning/glossary/chacha20-poly1305/" />
+	<link rel="alternate" hreflang="x-default" href="https://humanauthn.com/learning/glossary/chacha20-poly1305/" />
+	<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+	<meta name="theme-color" content="#ffffff" />
+	<meta property="og:site_name" content="HumanAuthn" />
+	<meta property="og:type" content="website" />
+	<meta property="og:url" content="https://humanauthn.com/learning/glossary/chacha20-poly1305/" />
+	<meta property="og:title" content="What Is ChaCha20-Poly1305? AEAD Explained | HumanAuthn" />
+	<meta property="og:description" content="Learn how ChaCha20-Poly1305 combines encryption and authentication, where it is used, and why nonce handling and key establishment remain essential." />
+	<meta property="og:image" content="https://humanauthn.com/og/og-humanauthn.png" />
+	<meta property="og:image:width" content="1200" />
+	<meta property="og:image:height" content="630" />
+	<meta property="og:image:type" content="image/png" />
+	<meta property="og:image:alt" content="HumanAuthn: Know it&#39;s your customer, on any device, without storing their face." />
+	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:site" content="@humanauthn" />
+	<meta name="twitter:title" content="What Is ChaCha20-Poly1305? AEAD Explained | HumanAuthn" />
+	<meta name="twitter:description" content="Learn how ChaCha20-Poly1305 combines encryption and authentication, where it is used, and why nonce handling and key establishment remain essential." />
+	<meta name="twitter:image" content="https://humanauthn.com/og/og-humanauthn.png" />
+	<meta name="twitter:image:alt" content="HumanAuthn: Know it&#39;s your customer, on any device, without storing their face." />
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap" rel="stylesheet" />
+	<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://humanauthn.com/"},{"@type":"ListItem","position":2,"name":"Learning","item":"https://humanauthn.com/learning/"},{"@type":"ListItem","position":3,"name":"Glossary","item":"https://humanauthn.com/learning/glossary/"},{"@type":"ListItem","position":4,"name":"ChaCha20-Poly1305","item":"https://humanauthn.com/learning/glossary/chacha20-poly1305/"}]},{"@type":"DefinedTerm","name":"ChaCha20-Poly1305","description":"ChaCha20-Poly1305 is an authenticated-encryption construction that combines the ChaCha20 stream cipher with the Poly1305 authenticator to protect confidentiality and detect unauthorized modification.","url":"https://humanauthn.com/learning/glossary/chacha20-poly1305/","inDefinedTermSet":"https://humanauthn.com/learning/glossary/"}]}</script>
+</head>
+<body class="va page-learning" data-page="glossary-term" data-draft="false">
+	<!-- Generated from src/learning/content.js. -->
+	<a class="ln-skip" href="#main">Skip to content</a>
+	
+	<header class="ln-header">
+		<div class="va-container ln-header__inner">
+			<a class="va-logo" href="/" aria-label="HumanAuthn home"><span class="va-logo__text">Human<span class="va-logo__lambda">Λ</span>uthn</span></a>
+			<nav class="ln-nav" aria-label="Learning">
+				<a href="/learning/">Learning</a>
+				<a href="/learning/glossary/" aria-current="true">Glossary</a>
+			</nav>
+			<div class="ln-header__actions">
+				<a class="va-btn va-btn--violet va-btn--sm ln-book" href="/en/book-meeting/">Book a meeting</a>
+				<button type="button" class="ln-burger" aria-expanded="false" aria-controls="ln-mobile" data-menu data-label-open="Open menu" data-label-close="Close menu">
+					<span class="ln-sr">Open menu</span>
+					<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+				</button>
+			</div>
+		</div>
+		<div class="ln-mobile" id="ln-mobile" data-mobile-menu hidden>
+			<a href="/learning/">Learning</a>
+			<a href="/learning/glossary/" aria-current="true">Glossary</a>
+			<a class="va-btn va-btn--violet" href="/en/book-meeting/">Book a meeting</a>
+		</div>
+	</header>
+	<div class="ln-progress" aria-hidden="true"><span data-progress></span></div>
+	<main id="main">
+		
+		
+	<article class="ln-entry">
+		<header class="ln-entry__head">
+			<div class="va-container ln-entry__intro">
+				
+	<nav class="ln-crumbs" aria-label="Breadcrumb">
+		<ol>
+			<li><a href="/">Home</a></li><li><a href="/learning/">Learning</a></li><li><a href="/learning/glossary/">Glossary</a></li><li aria-current="page">ChaCha20-Poly1305</li>
+		</ol>
+	</nav>
+				<p class="ln-kicker">Cryptography and Security</p>
+				<h1>ChaCha20-Poly1305</h1>
+				<p class="ln-definition">ChaCha20-Poly1305 is an authenticated-encryption construction that combines the ChaCha20 stream cipher with the Poly1305 authenticator to protect confidentiality and detect unauthorized modification.</p>
+			</div>
+		</header>
+		<div class="va-container ln-entry__grid">
+			<nav class="ln-toc" aria-label="On this page">
+				<p class="ln-toc__label">On this page</p>
+				<button type="button" class="ln-toc__toggle" aria-expanded="true" aria-controls="ln-toc-list">On this page</button>
+				<ol id="ln-toc-list"><li><a href="#what-is-chacha20-poly1305">What is ChaCha20-Poly1305?</a></li><li><a href="#how-does-chacha20-poly1305-work">How does ChaCha20-Poly1305 work?</a></li><li><a href="#why-does-chacha20-poly1305-matter">Why does ChaCha20-Poly1305 matter?</a></li><li><a href="#common-usage-and-examples">Common usage and examples</a></li></ol>
+			</nav>
+			<div class="ln-prose"><section><h2 id="what-is-chacha20-poly1305">What is ChaCha20-Poly1305?</h2><p>The combined construction provides authenticated encryption with associated data, often shortened to AEAD. It encrypts a plaintext and produces an authentication tag. It can also authenticate selected information that remains unencrypted, such as protocol headers.</p><p>ChaCha20 supplies the encryption component. Poly1305 supplies a message-authentication component. Their specified combination is the security construction; using either algorithm&#39;s name alone does not describe every rule needed to protect a message.</p><p>The IETF construction in RFC 8439 uses a 256-bit secret key, a 96-bit nonce, and a 128-bit authentication tag. These quantities have different purposes. The nonce is not a second secret key, and the tag is not a public-key digital signature.</p><p>ChaCha20-Poly1305 is symmetric cryptography. The authorized endpoints need the relevant shared secret-key capability. Another mechanism must establish or distribute that key and, where needed, authenticate the participants before application data is exchanged.</p></section><section><h2 id="how-does-chacha20-poly1305-work">How does ChaCha20-Poly1305 work?</h2><ol><li>Establish a secret key. The surrounding protocol generates, derives, or securely distributes the key needed for the selected connection or data object.</li><li>Assign a nonce. The implementation follows the construction&#39;s rules to prevent reuse under the same key. The nonce can accompany the ciphertext.</li><li>Encrypt the plaintext. ChaCha20 generates a keystream from the key, nonce, and counters; the construction combines that keystream with the message to create ciphertext.</li><li>Authenticate the protected information. The specified construction derives the one-time authentication material and computes a Poly1305 tag over its defined representation of associated data and ciphertext.</li><li>Send or store the result. The recipient receives the ciphertext, nonce or information needed to reconstruct it, associated data, and authentication tag.</li><li>Validate before accepting the message. The recipient checks the tag and releases the recovered information to the application only under the construction&#39;s authentication rules.</li></ol><p>Nonce reuse under a key can expose relationships between plaintexts and undermine authentication. Systems need a nonce strategy that works across restarts, parallel senders, and restored backups. Random-looking values do not excuse violating the required uniqueness conditions.</p><p>Associated data is authenticated but remains readable. Including a record identifier or protocol context can help prevent ciphertext from being accepted in the wrong setting, provided the application defines and verifies that association consistently.</p><p>The authentication tag shows consistency with possession of the shared secret under the construction&#39;s assumptions. It does not provide the same public verification or signer separation as a digital signature. Any participant holding the relevant shared key may be able to create accepted messages.</p><p>Implementations must follow data-volume and counter limits, compare authentication results appropriately, and avoid exposing unauthenticated plaintext as trusted application input. A reviewed protocol or library should supply these details rather than leaving each application to invent its own combination.</p></section><section><h2 id="why-does-chacha20-poly1305-matter">Why does ChaCha20-Poly1305 matter?</h2><p>ChaCha20-Poly1305 gives secure-channel protocols an alternative to AES-based authenticated encryption. Its software implementation characteristics make it useful across diverse processors, including environments without specialized AES acceleration.</p><p>The comparison should be made between complete constructions. AES-GCM and ChaCha20-Poly1305 both provide AEAD under their respective assumptions and operating rules. A bare comparison between AES and Poly1305 mixes different kinds of building blocks.</p><p>An RSA-specific break does not directly defeat ChaCha20 or Poly1305. However, recovering a usable traffic or data key through an affected key-establishment or key-protection layer can expose the protected content without a separate attack on the symmetric construction.</p><p>This distinction matters in TLS. A connection can authenticate with one public-key scheme, establish keys with another mechanism, and encrypt records with ChaCha20-Poly1305. Knowing the record cipher alone does not establish the connection&#39;s full exposure.</p><p>Likewise, a 256-bit symmetric key does not make an entire service post-quantum secure. Migration must also consider the public-key operations, key derivation, storage, endpoints, and recovery routes that determine who can obtain the secret.</p></section><section><h2 id="common-usage-and-examples">Common usage and examples</h2><p>TLS records: a supported TLS cipher suite can use ChaCha20-Poly1305 after the handshake establishes the required traffic secrets. Certificate validation and handshake security remain necessary.</p><p>Protected network protocols: protocols can specify ChaCha20-Poly1305 for confidentiality and integrity while defining their own authentication, key establishment, and sequence-number handling.</p><p>Encrypted application data: a reviewed application format can use the construction to protect a message and bind relevant metadata as associated data. It must define how recipients obtain keys and reconstruct nonces.</p><p>Mobile and portable software: developers may select an implementation based on supported platforms, interoperability, performance measurements, and the protocol&#39;s approved algorithm options.</p><p>For example, a client sends a protected request with a record number bound as associated data. An attacker who changes the authenticated record number or ciphertext should cause validation to fail under the construction&#39;s assumptions. The server still needs application checks to prevent replay of an otherwise valid request.</p><p>A security review therefore asks who controls the key, how nonces remain unique, which metadata is authenticated, what happens on failure, and where plaintext becomes available. These operational details determine whether the chosen construction delivers its intended protection.</p></section></div>
+		</div>
+		<div class="va-container ln-entry__after">
+			
+	<section class="ln-rel" aria-labelledby="related-terms-title">
+		<h2 id="related-terms-title">Related terms</h2>
+		<p class="ln-term__related"><a href="/learning/glossary/symmetric-encryption/">Symmetric Encryption</a><span class="ln-dot" aria-hidden="true">·</span><a href="/learning/glossary/aes/">Advanced Encryption Standard (AES)</a><span class="ln-dot" aria-hidden="true">·</span><a href="/learning/glossary/tls/">Transport Layer Security (TLS)</a><span class="ln-dot" aria-hidden="true">·</span><a href="/learning/glossary/forward-secrecy/">Forward Secrecy</a><span class="ln-dot" aria-hidden="true">·</span><span>Digital Signature</span><span class="ln-dot" aria-hidden="true">·</span><a href="/learning/glossary/hybrid-key-establishment/">Hybrid Key Establishment</a></p>
+	</section>
+			
+	<section class="ln-rel" aria-labelledby="references-title">
+		<h2 id="references-title">Primary references</h2>
+		<ul><li>RFC 8439 ChaCha20 and Poly1305</li><li>RFC 8446 TLS cipher suites</li><li>RFC 5116 authenticated encryption interface</li></ul>
+	</section>
+		</div>
+	</article>
+	
+	<section class="ln-cta" aria-labelledby="ln-cta-title">
+		<div class="va-container">
+			<div class="ln-cta__panel">
+				<div>
+					<p class="ln-kicker">Next step</p>
+					<h2 id="ln-cta-title">Walk a real verification flow.</h2>
+					<p>Book a meeting and we will go through the product with you.</p>
+				</div>
+				<a class="va-btn va-btn--violet va-btn--lg" href="/en/book-meeting/">Book a meeting <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10.5 8.5L14 12l-3.5 3.5"/></svg></a>
+			</div>
+		</div>
+	</section>
+	</main>
+	
+	<footer class="va-foot">
+		<div class="va-container va-foot__inner">
+			<div class="va-foot__brand">
+				<a class="va-logo va-logo--lg" href="/" aria-label="HumanAuthn home"><span class="va-logo__text">Human<span class="va-logo__lambda">Λ</span>uthn</span></a>
+				<p>Authentication that checks the person, not the device. Built by Verifik.</p>
+				<div class="va-foot__social"><a href="https://www.linkedin.com/company/humanauthn/" target="_blank" rel="noopener noreferrer" aria-label="HumanAuthn on LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM3.3 9h3.4v11.5H3.3zM9 9h3.3v1.6c.5-.9 1.7-1.9 3.5-1.9 3.6 0 4.3 2.4 4.3 5.4v6.4h-3.4v-5.7c0-1.4 0-3.1-1.9-3.1s-2.2 1.5-2.2 3v5.8H9z"/></svg></a><a href="https://www.youtube.com/channel/UCVe8WbruOzlGur3UJNiwxPg" target="_blank" rel="noopener noreferrer" aria-label="HumanAuthn on YouTube"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.6 2.6 0 0 0 2.4 7.2 27 27 0 0 0 2 12a27 27 0 0 0 .4 4.8 2.6 2.6 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.6 2.6 0 0 0 1.8-1.8A27 27 0 0 0 22 12a27 27 0 0 0-.4-4.8zM10 15V9l5.2 3z"/></svg></a><a href="https://x.com/humanauthn" target="_blank" rel="noopener noreferrer" aria-label="HumanAuthn on X"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.727-8.835L1.254 2.25H8.08l4.253 5.622L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a></div>
+			</div>
+			<div class="va-foot__cols">
+				<div class="va-foot__col">
+					<h4>Learning</h4>
+					<a href="/learning/?category=identity">Identity</a><a href="/learning/?category=cybersecurity">Cybersecurity</a><a href="/learning/?category=technology">Technology</a>
+					<a href="/learning/glossary/">Glossary</a>
+				</div>
+				<div class="va-foot__col">
+					<h4>Product</h4>
+					<a href="/">Home</a>
+					<a href="/en/book-meeting/">Book a meeting</a>
+					<a href="https://docs.verifik.co/" target="_blank" rel="noopener">Developer docs</a>
+					<a href="https://verifik.co/en/" target="_blank" rel="noopener">About Verifik</a>
+					<a href="https://ai.verifik.co/human-authn">Log in</a>
+				</div>
+			</div>
+		</div>
+		<div class="va-foot__bar">
+			<div class="va-container va-foot__bar-inner">
+				<span>© 2026 HumanAuthn. All rights reserved.</span>
+				<span>Face ID is a trademark of Apple Inc. Okta and Auth0 are trademarks of Okta, Inc. HumanAuthn is not affiliated with either company.</span>
+			</div>
+		</div>
+	</footer>
+	<script type="module" src="/src/learning/ui.js"></script>
+</body>
+</html>
