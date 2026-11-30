@@ -3,6 +3,9 @@
  * documents. Paths are /learning/glossary/<slug>/ rather than /insights/glossary/.
  * Related labels that are not entries stay as plain text in the renderer.
  * Aliases: OIDC = OpenID Connect, SAML 2.0 = SAML, PQC = Post Quantum Cryptography.
+ * Post-Quantum Cryptography (PQC) resolves to PQC. Key Encapsulation Mechanism (KEM)
+ * resolves to ML-KEM. Hybrid Key Establishment resolves to X25519MLKEM768.
+ * TLS and Public Key Infrastructure resolve to those glossary entries.
  */
 
 export const glossaryEntries = [
@@ -387,7 +390,7 @@ export const glossaryEntries = [
 	{
 		id: "x25519mlkem768",
 		term: "X25519MLKEM768",
-		aliases: [],
+		aliases: ["Hybrid Key Establishment"],
 		title: "What Is X25519MLKEM768? Hybrid TLS Explained | HumanAuthn",
 		description:
 			"Understand X25519MLKEM768, a hybrid TLS 1.3 key-agreement mechanism combining X25519 and ML-KEM-768, and what its protection covers.",
@@ -508,7 +511,7 @@ export const glossaryEntries = [
 	{
 		id: "post-quantum-cryptography",
 		term: "Post Quantum Cryptography",
-		aliases: ["PQC"],
+		aliases: ["PQC", "Post-Quantum Cryptography", "Post-Quantum Cryptography (PQC)"],
 		title: "What Is Post-Quantum Cryptography (PQC)? | HumanAuthn",
 		description:
 			"Learn what post-quantum cryptography is, why quantum computing affects public-key security, and how PQC relates to identity and encrypted connections.",
@@ -564,7 +567,7 @@ export const glossaryEntries = [
 	{
 		id: "ml-kem",
 		term: "ML-KEM",
-		aliases: [],
+		aliases: ["Key Encapsulation Mechanism (KEM)"],
 		title: "What Is ML-KEM? Post-Quantum Key Establishment | HumanAuthn",
 		description:
 			"Learn how ML-KEM establishes shared secrets, what ML-KEM-512, 768, and 1024 mean, and how it relates to hybrid TLS and post-quantum security.",
@@ -1170,5 +1173,602 @@ export const glossaryEntries = [
 		],
 		related: ["Multi Factor Authentication", "Biometrics", "WebAuthn", "Phishing Resistance"],
 		references: ["NIST SP 800 63B authentication", "CISA phishing resistant MFA", "OWASP MFA guidance", "OWASP authentication guidance"]
+	},
+	{
+		id: "rsa-encryption",
+		term: "RSA Encryption",
+		aliases: [],
+		title: "What Is RSA Encryption? Keys and Signatures | HumanAuthn",
+		description: "Learn how RSA encryption works, how it differs from RSA signatures, and why padding, key size, and key management determine its practical security.",
+		topic: "Cryptography and Security",
+		definition: "RSA is a family of public-key cryptographic techniques that uses related public and private keys for separate encryption and digital-signature schemes.",
+		sections: [
+			{
+				heading: "What is RSA encryption",
+				paragraphs: [
+					"RSA is named after its inventors, Rivest, Shamir, and Adleman. It belongs to public-key cryptography, in which a public key can be distributed while the corresponding private key must remain protected. Its mathematics is built around a large integer called the modulus, normally formed from two secret prime numbers.",
+					"In an RSA encryption scheme, a sender uses the recipient's public key to protect a message or a small secret. The recipient uses the private key to recover it. This is useful when the sender and recipient do not already share an encryption key.",
+					"RSA also supports digital signatures through separate schemes. A signer uses a private key, and a verifier checks the signature with the public key. A signature establishes integrity and origin under the relevant trust assumptions; it does not conceal the signed information.",
+					"The phrase RSA encryption is sometimes used loosely for the entire family. Clear explanations should distinguish encryption, signatures, and the protocols that use them. Encrypting a secret and signing an authentication message solve different problems, even when both use RSA keys.",
+				],
+			},
+			{
+				heading: "How does RSA work",
+				steps: [
+					"Generate a key pair. A secure implementation chooses secret prime numbers and creates the public modulus, public exponent, and private key information. Key generation needs reliable randomness and appropriate mathematical checks.",
+					"Select a scheme for the intended operation. RSA-OAEP is an encryption scheme. RSA-PSS is a signature scheme. Both add processing around the underlying mathematical operation to meet specific security goals.",
+					"Perform the operation with the correct key. Encryption uses the recipient's public key, while signing uses the signer's private key.",
+					"Recover or verify the result. The recipient decrypts using its private key. A verifier checks a signature using a public key it has a reason to trust.",
+					"Protect the surrounding system. Correct encoding, error handling, protocol validation, and private-key protection remain necessary throughout the exchange.",
+				],
+				after: [
+					"Practical systems generally avoid encrypting a large file directly with RSA. Instead, they encrypt the file using a symmetric key and protect that much smaller key through a suitable key-establishment or key-transport mechanism. RSA can therefore be one component in a larger encryption design.",
+					"Padding is a security requirement, not cosmetic formatting. Applying the raw RSA operation directly to ordinary data is not an appropriate replacement for a specified encryption or signature scheme. Encryption and signing keys should also be separated when the design and policy require different uses.",
+					"Key length refers to the modulus rather than the total size of an exported key file. RSA-2048, RSA-3072, and RSA-4096 are parameter choices within the family. Their security and performance characteristics differ, but the roles of encryption and signatures remain separate.",
+				],
+			},
+			{
+				heading: "Why does RSA matter",
+				paragraphs: [
+					"RSA helps systems establish trust and protect secrets across organizational boundaries. It appears in certificate ecosystems, signed documents, application authentication, and some methods of distributing encryption keys. A single service may depend on several RSA keys used for different purposes.",
+					"The consequence of key compromise depends on that purpose. Recovering an RSA decryption key can expose secrets protected under it. Recovering a signing key can allow forged signatures that a verifier may accept as coming from the legitimate signer.",
+					"A failure involving RSA does not automatically mean that every encryption algorithm in the same product has failed. For example, AES can remain cryptographically sound while data becomes readable because an attacker recovered an AES key protected through vulnerable RSA encryption.",
+					"Similarly, RSA signatures in a TLS connection serve a different role from the mechanism that establishes its session keys. Modern TLS can use an RSA signing key for authentication together with ephemeral key agreement. Understanding that distinction is essential when evaluating which past or future communications could be affected.",
+					"RSA is also part of post-quantum migration planning. Increasing its modulus size changes the classical security margin, but does not remove the underlying vulnerability to a sufficiently capable quantum computer running an appropriate algorithm.",
+				],
+			},
+			{
+				heading: "Common usage and examples",
+				paragraphs: [
+					"Website authentication: a server may prove possession of an RSA private key during a supported TLS handshake. The browser also checks the certificate and trust chain. In TLS 1.3, RSA can participate in authentication, but static RSA key transport is not supported.",
+					"Digital signatures: an organization signs a document or an application message, and the receiving system verifies the signature. That system must also establish which signer the public key represents and whether it is authorized for the intended operation.",
+					"Encryption-key distribution: an application encrypts a file with a symmetric key and protects that key for an RSA recipient. The recipient must recover the symmetric key before reading the file. This arrangement explains why a compromised RSA layer can expose otherwise strong bulk encryption.",
+					"Software and remote access: some update systems, certificates, and authentication configurations use RSA signatures. The exact exposure depends on the accepted algorithm, key size, verification policy, and the attacker's ability to present a forged result.",
+					"For example, a supplier sends an encrypted design file to a manufacturer. Encrypting the content protects confidentiality; signing an agreed representation supports origin and integrity. The parties still need a trusted way to identify the recipient's encryption key and the supplier's signing key.",
+				],
+			},
+		],
+		related: ["RSA-2048", "Integer Factorization", "Public-Key Cryptography", "Public Key", "Digital Signature", "Symmetric Encryption", "Public Key Infrastructure (PKI)"],
+		references: ["RFC 8017 RSA cryptography", "NIST SP 800-57 key management", "RFC 8446 TLS 1.3"],
+	},
+	{
+		id: "rsa-2048",
+		term: "RSA-2048",
+		aliases: [],
+		title: "What Is RSA-2048? Key Size and Security | HumanAuthn",
+		description: "Understand what RSA-2048 means, its estimated security strength, how it compares with larger RSA keys, and where it appears in internet security.",
+		topic: "Cryptography and Security",
+		definition: "RSA-2048 is RSA cryptography configured with a 2,048-bit modulus. It is a key-size choice used in RSA encryption and signature schemes, not a separate algorithm.",
+		sections: [
+			{
+				heading: "What is RSA-2048",
+				paragraphs: [
+					"The number 2048 describes the bit length of the RSA modulus: the large integer that is part of the public key. It does not mean that every component of the key pair is exactly 2,048 bits long, and it does not describe the size of the message being protected.",
+					"In a typical RSA key, the modulus is formed by multiplying two large secret primes. The public key includes that modulus and a public exponent. The private key contains information that enables the corresponding private operations.",
+					"Key size and security strength are different measures. NIST's classical security-strength comparison associates a 2,048-bit RSA modulus with approximately 112 bits of security. It associates RSA-3072 with approximately 128 bits. These are estimates of attack effort under the relevant assumptions, not guarantees about an entire product.",
+					"RSA-2048 can be used with different schemes, including RSA-OAEP encryption and RSA-PSS signatures. The modulus length alone does not identify the padding scheme, the protocol, or whether the key protects a website, document, or encryption key.",
+				],
+			},
+			{
+				heading: "How does RSA-2048 work",
+				steps: [
+					"A cryptographic implementation generates suitable secret primes and constructs an RSA modulus whose length is 2,048 bits.",
+					"The owner distributes the public key through a trusted mechanism, such as a certificate, managed directory, or application configuration.",
+					"A sender or verifier uses that public key for the agreed RSA encryption or signature scheme.",
+					"The key owner performs the corresponding private-key operation while restricting access to the private material.",
+					"The system validates results and manages the key's lifecycle, including replacement, revocation where applicable, and the handling of previously protected information.",
+				],
+				after: [
+					"RSA-3072 and RSA-4096 follow the same broad model with larger moduli. Larger keys generally increase the cost of relevant classical attacks, while also increasing key and signature sizes and the cost of some operations. The appropriate choice depends on the application and applicable cryptographic policy.",
+					"RSA-4096 should not be described as offering 256-bit security simply because its modulus is twice the length of RSA-2048. Attack difficulty does not increase in direct proportion to the number in the name, and comparisons across different algorithm families require a security-strength model.",
+					"The complete certificate chain may contain different algorithms and key sizes. A server's own key can differ from the certificate authority's signing key. Reviewing only the leaf certificate's public-key size can therefore miss another relevant dependency.",
+				],
+			},
+			{
+				heading: "Why does RSA-2048 matter",
+				paragraphs: [
+					"RSA-2048 is a useful example of why security inventory needs more detail than the name of a product or protocol. An organization needs to know where an RSA key is used, its size, its purpose, and the systems that trust or depend on it.",
+					"If an affected decryption key becomes recoverable, captured material encrypted under that key may be exposed. If an affected signing key becomes recoverable, an attacker may be able to forge authentication messages or other signed objects that accepting systems treat as legitimate.",
+					"Those outcomes do not mean every website session or stored record becomes readable. A connection that used ephemeral key agreement has a different historical-confidentiality story from one that transported a session secret using RSA. The surrounding protocol determines the consequence.",
+					"A failure caused by weak key generation, stolen private material, or an implementation defect should also be distinguished from a general method of attacking properly generated RSA-2048 moduli. The scope of evidence matters when evaluating a claim that RSA has been broken.",
+					"Larger RSA keys can provide a different classical margin, but are not a complete answer to the quantum-computing threat. RSA migration planning must consider the underlying mathematical family, data confidentiality lifetime, and the effort required to replace deployed dependencies.",
+					"Transition requirements vary with the operation, policy, and system. A universal expiry date for every RSA-2048 use would conceal those distinctions. Organizations should consult the current guidance that applies to their own signing, encryption, and key-establishment requirements.",
+				],
+			},
+			{
+				heading: "Common usage and examples",
+				paragraphs: [
+					"TLS certificates: RSA-2048 may identify the server's authentication key or appear elsewhere in a certificate chain. Its presence does not tell a reader that RSA encrypted the connection's bulk traffic.",
+					"Document and software signatures: a signing system can use a 2,048-bit RSA key to protect an accepted signature format. The verifier's rules, trusted keys, and validation context determine whether a signature is accepted.",
+					"Key protection: an application may use RSA to protect a symmetric encryption key. If that RSA key is exposed, the relevant data may become readable without any separate attack on the symmetric cipher.",
+					"Enterprise integrations: certificates and signed application tokens can create RSA dependencies between an organization and external providers. Replacing those keys can require coordinated changes to trust settings, libraries, hardware, or integration agreements.",
+					"For example, a bank reviewing a partner API should identify the TLS authentication keys, client-authentication keys, and message-signing keys separately. A statement that the API uses RSA-2048 may refer to one of those layers rather than all of them.",
+					"A practical inventory therefore records the key's owner, purpose, size, lifetime, trusted recipients, and replacement path. That information makes both routine upgrades and emergency responses more precise.",
+				],
+			},
+		],
+		related: ["RSA Encryption", "Integer Factorization", "Cryptanalysis", "Transport Layer Security (TLS)", "Forward Secrecy", "Crypto Agility", "Post-Quantum Cryptography (PQC)"],
+		references: ["NIST SP 800-57 security-strength comparisons", "RFC 8017 RSA schemes", "NIST IR 8547 cryptographic transition"],
+	},
+	{
+		id: "integer-factorization",
+		term: "Integer Factorization",
+		aliases: [],
+		title: "What Is Integer Factorization? RSA Explained | HumanAuthn",
+		description: "Learn what integer factorization means, how it relates to RSA private-key recovery, and why factoring a modulus differs from breaking every cipher.",
+		topic: "Cryptography and Security",
+		definition: "Integer factorization is the process of expressing a positive integer as a product of prime numbers. Factoring an RSA modulus can enable recovery of the corresponding private key.",
+		sections: [
+			{
+				heading: "What is integer factorization",
+				paragraphs: [
+					"A prime number has exactly two positive divisors: one and itself. A composite number can be expressed as a product of smaller integers, and its prime factorization identifies the prime numbers that multiply to produce it.",
+					"For a small example, 77 factors into 7 and 11. Multiplying those two primes is straightforward. Finding the factors of a suitably constructed number becomes much harder as the numbers grow, although difficulty depends on the number's structure and the available algorithms.",
+					"Typical RSA key generation chooses two large secret primes and multiplies them to create a public modulus. An observer knows the modulus but is not supposed to know its factors. That asymmetry between creating the modulus and recovering its factors is central to RSA's security rationale.",
+					"Integer factorization is a mathematical problem, not an encryption algorithm. Other cryptographic families rely on different problems. A method that improves factorization cannot automatically be treated as a method for recovering elliptic-curve keys or guessing arbitrary symmetric secrets.",
+				],
+			},
+			{
+				heading: "How does integer factorization work",
+				steps: [
+					"Specify the integer being analyzed. In an RSA setting, the target is the public modulus, rather than the encrypted message or a password.",
+					"Choose an algorithm appropriate to its size and structure. Simple trial division can illustrate the task for small numbers but is unsuitable for large, properly generated RSA moduli.",
+					"Perform the required computations to find a nontrivial factor. Specialized methods can be effective against certain structures, while general-purpose methods address broader cases.",
+					"Confirm that the proposed factors are correct. Multiplication provides a straightforward check of a claimed factorization.",
+					"In a typical RSA case, use the recovered prime information with the public exponent to derive the corresponding private-key capability.",
+				],
+				after: [
+					"Classical algorithms include methods with different practical strengths. The general number field sieve is important in discussions of large, general-purpose integer factorization. Its resource requirements depend on the size and properties of the target, so a result on a small example does not establish feasibility for RSA-2048.",
+					"Key-generation failures can create easier targets. For example, separate RSA moduli that accidentally share a secret prime can be vulnerable to a greatest-common-divisor calculation. That outcome is serious, but it demonstrates a failure in the generated keys rather than general factorization of arbitrary well-generated RSA moduli.",
+					"Shor's algorithm describes how a sufficiently capable quantum computer could factor integers efficiently in the algorithmic sense. Applying it to cryptographic sizes requires an appropriate quantum machine and substantial implementation resources. A mathematical algorithm and a practical cryptographic attack are different stages of the argument.",
+				],
+			},
+			{
+				heading: "Why does integer factorization matter",
+				paragraphs: [
+					"RSA makes its modulus public. If an attacker factors that modulus and recovers the private-key capability, the legitimate owner cannot restore security merely by hiding the public key or changing an account password.",
+					"The resulting damage depends on what the RSA key was trusted to do. A decryption key can expose the secrets encrypted for it. A signing key can allow forged documents or authentication results. The attacker still needs the relevant ciphertext or an opportunity to present an accepted forgery.",
+					"This explains why breaking an RSA-protected key layer may expose data encrypted with another algorithm. If the recovered RSA capability reveals an AES data-encryption key, the attacker can use that key normally. AES need not have suffered an independent cryptanalytic failure.",
+					"However, factoring an RSA modulus does not itself recover ephemeral session secrets established through a different, still-secure key-agreement mechanism. Nor does it automatically reveal all private information held by the organization. The cryptographic dependency determines the reach of the compromise.",
+					"Evaluating a factorization claim therefore requires precise evidence: the size and structure of the target, whether its factors were previously secret, the resources used, and whether independent researchers can verify the result. A general statement about a system being cracked leaves those questions unanswered.",
+				],
+			},
+			{
+				heading: "Common usage and examples",
+				paragraphs: [
+					"RSA analysis: researchers use factorization to assess the difficulty of recovering private information from a public modulus. The target is a mathematical component of the key, rather than a particular login screen.",
+					"Key-generation audits: organizations can examine collections of public RSA keys for certain structural failures, including unintended common factors. Such checks can reveal weak generation without showing that all RSA keys of the same size are vulnerable.",
+					"Educational demonstrations: a teacher can show that multiplying 7 by 11 produces 77 and then ask students to reverse that operation. The example demonstrates the relationship between multiplication and factoring, but provides no realistic security margin.",
+					"Cryptographic migration: security teams track changes in algorithms, hardware, and research to decide whether existing parameter choices remain appropriate for their requirements. A credible improvement in factorization can affect the planning assumptions behind RSA.",
+					"For example, two organizations could both advertise RSA-2048 while having very different security outcomes. One might use properly generated independent keys; the other might have a faulty generator that repeats a prime. The modulus length is identical, but the second system exposes a separate weakness.",
+					"When discussing a hypothetical RSA-2048 breakthrough, the useful question is whether the attack generalizes to well-generated moduli at practical cost. That is a stronger and more consequential claim than recovering one poorly generated key.",
+				],
+			},
+		],
+		related: ["RSA Encryption", "RSA-2048", "Cryptanalysis", "Public Key", "Private Key", "Elliptic-Curve Cryptography (ECC)", "Harvest Now, Decrypt Later"],
+		references: ["RFC 8017 RSA key components", "Shor prime factorization and discrete logarithms", "NIST IR 8547 quantum-vulnerable cryptography", "Heninger and colleagues on weak RSA key generation"],
+	},
+	{
+		id: "cryptanalysis",
+		term: "Cryptanalysis",
+		aliases: [],
+		title: "What Is Cryptanalysis? Methods and Evidence | HumanAuthn",
+		description: "Learn how cryptanalysis evaluates cryptographic protection, what different attack results mean, and how to assess claims that an algorithm has been broken.",
+		topic: "Cryptography and Security",
+		definition: "Cryptanalysis is the study of methods for defeating cryptographic protection or testing its security, including attempts to recover protected information, derive keys, or produce accepted forgeries.",
+		sections: [
+			{
+				heading: "What is cryptanalysis",
+				paragraphs: [
+					"Cryptanalysis examines whether cryptographic protection meets a stated goal under stated assumptions. The goal might be keeping a message confidential, preventing forged signatures, or establishing a shared secret securely.",
+					"A cryptanalyst asks what the attacker knows, what they can choose, what systems they can query, and what resources they can use. These assumptions define the attack model. A result under one model does not automatically establish the same result under a more restrictive or more realistic model.",
+					"The object of analysis also matters. A researcher may study an algorithm's mathematical structure, a particular scheme, a protocol that combines schemes, or a concrete software or hardware implementation. An implementation flaw can compromise users without showing that the underlying mathematical problem has become easy.",
+					"Cryptanalysis supports both research and defensive engineering. Public scrutiny helps identify weaknesses, improve designs, compare security margins, and decide when a deployed mechanism should be replaced. A successful evaluation may establish limits rather than recover a complete key.",
+				],
+			},
+			{
+				heading: "How does cryptanalysis work",
+				steps: [
+					"Define the security goal. State whether the analysis concerns confidentiality, signature forgery, key recovery, or another property.",
+					"Define the target. Identify the algorithm, parameters, protocol version, implementation, and any relevant configuration.",
+					"Define the attacker's capabilities. Specify whether the attacker observes traffic, knows some plaintext, chooses messages, or obtains responses from a system.",
+					"Develop and evaluate a method. The analysis should account for computation, memory, collected data, queries, and other required resources.",
+					"Validate the outcome. Check that recovered information or a forgery actually meets the claimed result.",
+					"Describe the scope. Explain which deployments satisfy the assumptions, which remain outside the result, and whether the work can be reproduced.",
+				],
+				after: [
+					"Methods can exploit mathematical structure or observable implementation behavior. Timing, power consumption, and error responses can reveal information that a purely mathematical model does not include. These are reasons to assess the implemented system as well as its chosen algorithm.",
+					"Brute force is another form of attack analysis: systematically considering possible secrets rather than exploiting a structural shortcut. Security-strength estimates help compare the effort required by relevant attacks, but are meaningful only with their assumptions.",
+					"Some results concern reduced-round or simplified versions of a cipher. Such work can illuminate design margins without showing a practical attack on the complete standardized algorithm. The number of rounds, parameters, and resource requirements should remain attached to the result.",
+				],
+			},
+			{
+				heading: "Why does cryptanalysis matter",
+				paragraphs: [
+					"Security claims need a clear boundary between what has been demonstrated and what is being inferred. A proof-of-concept attack on weak keys, a theoretical improvement, and a repeatable practical attack against normal production keys can have very different implications.",
+					"For an RSA-related claim, useful questions include whether the target modulus was properly generated, whether private information was supplied, what modulus sizes were tested, and how much work the method required. Factoring a small classroom example says little about the cost of factoring RSA-2048.",
+					"A decryption result should also specify what was recovered. Learning one message, recovering one session key, deriving a long-term private key, and compromising an entire certificate authority are distinct outcomes. Their impact depends on the systems that trust the affected component.",
+					"Reports about AI-assisted discovery need the same scrutiny. AI can help researchers write code, search for patterns, or identify implementation defects. Its involvement does not change the need to demonstrate the claimed cryptographic capability.",
+					"Cryptanalysis also guides migration. Security teams need enough evidence to decide whether to patch a particular implementation, regenerate affected keys, change a parameter, or replace an algorithm family. Those actions address different causes and should not be treated as interchangeable.",
+				],
+			},
+			{
+				heading: "Common usage and examples",
+				paragraphs: [
+					"Algorithm evaluation: researchers test whether a proposed cipher or signature scheme meets its security goals. Public analysis can influence whether the design is standardized, revised, or rejected.",
+					"Implementation assessment: a laboratory examines whether an observable behavior leaks secret information. A device can implement a strong algorithm yet expose a weakness through its surrounding code or hardware behavior.",
+					"Protocol review: an analyst checks how authentication, key establishment, encryption, and message validation fit together. Individual mechanisms can be sound while the composition leaves an exploitable gap.",
+					"Incident investigation: a team determines whether an attacker stole private material, exploited a validation error, or defeated a mathematical assumption. Identifying the cause prevents an overly broad or overly narrow response.",
+					"For example, suppose a researcher recovers a private RSA key from a device with a faulty random-number generator. The appropriate conclusion is that the generation process produced a vulnerable key. A claim that every independently generated RSA key of the same length can now be recovered would need additional evidence.",
+					"In another case, an attack may forge an application token because the verifier accepts an untrusted key. The signature algorithm may still be secure. Correcting the trust and validation logic addresses a different problem from increasing the key length.",
+					"Readers evaluating a headline should therefore look for the exact target, attack model, demonstrated result, practical cost, and independent verification. These details turn an alarming claim into a security question that can be assessed.",
+				],
+			},
+		],
+		related: ["Integer Factorization", "RSA-2048", "Symmetric Encryption", "Digital Signature", "Hash Function", "Security Strength", "Post-Quantum Cryptography (PQC)"],
+		references: ["NIST cryptanalysis glossary", "NIST SP 800-57 security strength", "RFC 8017 RSA security considerations"],
+	},
+	{
+		id: "symmetric-encryption",
+		term: "Symmetric Encryption",
+		aliases: [],
+		title: "What Is Symmetric Encryption? Shared Keys | HumanAuthn",
+		description: "Understand how symmetric encryption protects data with a shared secret, how it differs from public-key cryptography, and why key management matters.",
+		topic: "Cryptography and Security",
+		definition: "Symmetric encryption protects data using a secret key that the authorized parties share or otherwise hold in common for encryption and decryption.",
+		sections: [
+			{
+				heading: "What is symmetric encryption",
+				paragraphs: [
+					"Symmetric encryption turns readable plaintext into ciphertext using a secret key. A party with the appropriate key and required parameters can recover the plaintext. Anyone who obtains that same decryption capability may also be able to read the protected information.",
+					"The word symmetric distinguishes this arrangement from public-key encryption, where encryption and decryption use different but related keys. A symmetric key must remain secret from parties that should not have access. It cannot be published as a public encryption key.",
+					"Symmetric techniques are efficient for protecting substantial amounts of information. They are used for network traffic, files, database contents, backups, and many other data formats. AES is a prominent block-cipher example; other constructions use stream ciphers.",
+					"The encryption scheme includes more than an algorithm name. A block cipher needs an appropriate mode of operation, and many constructions require a nonce or initialization value. The correct treatment of those parameters forms part of the security design.",
+				],
+			},
+			{
+				heading: "How does symmetric encryption work",
+				steps: [
+					"Establish a secret key. Generate it using a suitable cryptographic random source, derive it under an appropriate construction, or obtain it through a secure key-establishment process.",
+					"Select a scheme for the data and threat model. Decide how confidentiality, integrity, and any associated metadata will be protected.",
+					"Encrypt the plaintext. Supply the secret key and the parameters required by the scheme, following its nonce or initialization-value rules.",
+					"Store or send the ciphertext. Nonsecret parameters can accompany it, while the key remains protected under a separate access policy.",
+					"Validate and decrypt. The receiving system checks the applicable integrity protection and recovers plaintext only when the required conditions hold.",
+					"Manage access and lifecycle. Control who can use the key, how it is backed up if necessary, and how it is replaced or retired.",
+				],
+				after: [
+					"Authenticated encryption protects confidentiality and helps detect unauthorized modification. It can also authenticate associated data that remains readable, such as an agreed record identifier. Applications need to define how that context is connected to the ciphertext.",
+					"Hybrid encryption combines symmetric data protection with a separate mechanism for establishing or protecting the symmetric key. For example, a file can be encrypted under a random data key, with an RSA-based scheme protecting that key for a recipient.",
+					"The secret may also be derived from a password, but a human password is not equivalent to a uniformly random high-strength encryption key. Password-based protection needs an appropriate key-derivation process and still depends on the password's resistance to guessing.",
+				],
+			},
+			{
+				heading: "Why does symmetric encryption matter",
+				paragraphs: [
+					"Symmetric encryption handles much of the actual data protection inside internet services. Public-key cryptography often helps authenticate endpoints or establish secrets, while symmetric algorithms protect the larger stream of application data.",
+					"This separation explains an important consequence of an RSA compromise. If RSA protected the key needed to decrypt a file, recovering that key can expose the file even though the symmetric algorithm remains sound. A strong cipher does not compensate for an exposed usable key.",
+					"Access to ciphertext alone is different from access to a key or a running endpoint. An attacker who copies encrypted storage may face a cryptographic barrier. An attacker controlling an authorized application after decryption may obtain plaintext through the application's normal capabilities.",
+					"Integrity also needs deliberate treatment. Encryption without suitable authentication can leave some schemes vulnerable to undetected changes or problematic error behavior. Using an authenticated construction correctly helps address those risks.",
+					"Key management determines operational outcomes as well as attack resistance. Losing the only usable key can make legitimate data unrecoverable. Keeping too many uncontrolled key copies increases the number of places an attacker can target.",
+					"Quantum-risk discussions should distinguish symmetric protection from RSA and elliptic-curve cryptography. The known algorithmic threats are different. A larger symmetric security margin does not, by itself, make the public-key establishment and recovery paths around it quantum-resistant.",
+				],
+			},
+			{
+				heading: "Common usage and examples",
+				paragraphs: [
+					"Secure connections: after a suitable handshake establishes traffic secrets, a protocol such as TLS uses symmetric authenticated encryption to protect application records. Each endpoint has the relevant traffic-key capability for the direction of communication.",
+					"Files and backups: an application encrypts stored information under a data key. That key may be controlled by a user, a managed service, or a separate key-management system. The security boundary depends on who can obtain or use it.",
+					"Password-manager vaults: a vault can use symmetric encryption for its contents while using other mechanisms for authentication, sharing, or recovery. Evaluating the product requires examining those layers separately.",
+					"Databases and object storage: a service may encrypt many records using a hierarchy of data and key-encryption keys. This can help separate storage access from authority to decrypt, depending on the implementation and permissions.",
+					"For example, a company encrypts a medical archive with a random symmetric key and stores the ciphertext in cloud storage. If a separate system protects that key, copying the storage does not automatically reveal the archive. If the key-protection system is compromised, the outcome changes without an attack on the cipher.",
+					"The useful questions are therefore who controls the key, how it is established, where plaintext appears, and what happens during sharing or recovery. The label encrypted is only the beginning of that assessment.",
+				],
+			},
+		],
+		related: ["Advanced Encryption Standard (AES)", "RSA Encryption", "Public-Key Cryptography", "Transport Layer Security (TLS)", "Key Encapsulation Mechanism (KEM)", "ChaCha20-Poly1305", "Encryption"],
+		references: ["NIST symmetric-key algorithm glossary", "NIST FIPS 197 AES", "NIST SP 800-57 key management", "RFC 8446 traffic protection"],
+	},
+	{
+		id: "aes",
+		term: "Advanced Encryption Standard (AES)",
+		aliases: ["AES"],
+		title: "What Is AES? AES-128 and AES-256 Explained | HumanAuthn",
+		description: "Learn how the Advanced Encryption Standard protects data, what AES-128 and AES-256 mean, and why encryption modes and key protection are essential.",
+		topic: "Cryptography and Security",
+		definition: "The Advanced Encryption Standard (AES) is a standardized symmetric block cipher with a 128-bit block size and supported key lengths of 128, 192, or 256 bits.",
+		sections: [
+			{
+				heading: "What is AES",
+				paragraphs: [
+					"AES is specified in FIPS 197 and is based on selected members of the Rijndael cipher family. It transforms fixed-size blocks of data under a secret key. The same secret-key capability allows an authorized system to recover the plaintext through the corresponding decryption operation.",
+					"The numbers in AES-128, AES-192, and AES-256 describe the key length. They do not describe different block sizes: all three AES variants use 128-bit blocks. A 256-bit AES key therefore does not mean that AES processes data in 256-bit blocks.",
+					"AES is a building block rather than a complete application protocol. To protect a file, database, or stream, an implementation uses it within a mode or construction that defines how multiple blocks and other parameters are handled.",
+					"AES-GCM is an example of an authenticated-encryption construction using AES. It protects confidentiality and produces an authentication tag to help detect unauthorized modification. Other AES modes have different properties and may require separate integrity protection.",
+				],
+			},
+			{
+				heading: "How does AES work",
+				steps: [
+					"Obtain a suitable secret key. A system generates or derives key material under the requirements of its overall design.",
+					"Select a mode appropriate to the use case. Network messages, stored files, and storage sectors do not all have identical requirements.",
+					"Apply the AES transformations. Internally, AES uses repeated substitution, rearrangement, mixing, and round-key operations to transform a block under the selected key.",
+					"Apply the mode's rules across the data. The mode determines how blocks, counters, nonces, and any authentication tag are used.",
+					"Validate and decrypt. The recipient follows the construction's integrity and decryption rules before accepting the recovered information.",
+					"Protect the key and relevant limits. Permissions, nonce handling, data-volume limits, and lifecycle controls remain part of correct operation.",
+				],
+				after: [
+					"AES-128 and AES-256 provide different idealized classical key-search margins. Their names should not be compared directly with RSA-2048: RSA modulus length and AES secret-key length describe different mathematical constructions with different attack models.",
+					"Choosing AES-256 does not repair an insecure password-derivation process, a leaked encryption key, or a badly implemented mode. The effective protection comes from the complete construction and the way it is operated.",
+					"Nonce requirements deserve particular attention. For a mode such as GCM, repeating a nonce under the same key can undermine security. An implementation must follow the specified rules rather than treating the nonce as arbitrary decorative information.",
+				],
+			},
+			{
+				heading: "Why does AES matter",
+				paragraphs: [
+					"AES is a common mechanism for bulk data encryption because symmetric operations are efficient and have broad software and hardware support. It can protect large volumes of data without requiring a public-key operation for every block.",
+					"Its role helps explain why an RSA-specific breakthrough would not directly break every encrypted database or vault. AES and RSA rely on different structures. However, a system can still expose AES-protected data if an affected RSA mechanism reveals the necessary AES key.",
+					"The distinction is equally important for transport security. A TLS connection can use one mechanism for authenticating the server, another for establishing secrets, and AES-based authenticated encryption for the application traffic. The presence of RSA at one layer does not mean it performs all three tasks.",
+					"AES-256 is often considered when a larger symmetric security margin is required. That choice must be assessed alongside interoperability, performance, key establishment, and the information's confidentiality lifetime.",
+					"Quantum computing changes the analysis of symmetric and public-key mechanisms in different ways. Post-quantum planning should preserve an adequate symmetric margin while also replacing vulnerable public-key dependencies. An AES label alone is insufficient evidence that a complete service is post-quantum secure.",
+					"The location of decryption also matters. Encryption at rest can protect copied media while leaving a running application able to read the data. End-to-end encryption requires a broader architecture that determines which endpoints hold the decryption capability.",
+				],
+			},
+			{
+				heading: "Common usage and examples",
+				paragraphs: [
+					"HTTPS traffic: supported TLS cipher suites use AES-GCM to protect application records after the handshake establishes the relevant keys. The browser and server still need the appropriate authentication and protocol checks.",
+					"Encrypted files and cloud objects: an application uses AES within a defined construction to protect content under a data key. A different mechanism may control who can obtain that key.",
+					"Databases and backups: a service can encrypt stored records or entire storage volumes. Whether an administrator, compromised application, or storage provider can access plaintext depends on the placement and control of the keys.",
+					"Password managers: vault data can be protected using AES while sharing, account access, or recovery use other cryptographic mechanisms. A security assessment should identify each mechanism's purpose rather than reduce the product to one algorithm name.",
+					"For example, a legal firm stores an archive using AES-256 and protects the archive key for several recipients. If one recipient's key-recovery mechanism is compromised, the attacker may obtain the AES key. The archive can then be decrypted normally; the result does not establish a cryptanalytic failure of AES-256.",
+					"Conversely, a copied encrypted archive remains protected under its assumptions when the attacker has neither the required key nor a practical attack on the complete construction. Correct key protection and mode usage make that distinction meaningful.",
+				],
+			},
+		],
+		related: ["Symmetric Encryption", "RSA Encryption", "Transport Layer Security (TLS)", "Cryptanalysis", "Forward Secrecy", "Post-Quantum Cryptography (PQC)", "ChaCha20-Poly1305"],
+		references: ["NIST FIPS 197 AES specification", "NIST SP 800-38D GCM", "NIST SP 800-57 security strength", "RFC 8446 TLS 1.3"],
+	},
+	{
+		id: "tls",
+		term: "Transport Layer Security (TLS)",
+		aliases: ["TLS"],
+		title: "What Is TLS? Secure Connections Explained | HumanAuthn",
+		description: "Learn how TLS combines authentication, key establishment, and encryption, and why its version and handshake choices affect connection security.",
+		topic: "Cryptography and Security",
+		definition: "Transport Layer Security (TLS) is a protocol that protects communication between applications by combining authentication, key establishment, encryption, and integrity protection.",
+		sections: [
+			{
+				heading: "What is TLS",
+				paragraphs: [
+					"TLS provides a protected channel between communicating endpoints. On the web, HTTPS combines HTTP with TLS so a browser and a server can exchange application data over an authenticated, encrypted connection.",
+					"TLS coordinates several cryptographic functions rather than relying on one algorithm for everything. A certificate and signature can authenticate a server, a key-establishment mechanism creates shared secret material, and symmetric authenticated encryption protects the transmitted records.",
+					"The endpoint boundary matters. TLS protects the connection between the components that terminate it. A service that terminates TLS at a proxy can read or process the decrypted traffic there. Transport protection alone does not mean that information remains hidden from every intermediary or application operator.",
+					"TLS also differs from an application's user authentication. Establishing a protected connection to a bank does not, by itself, log a customer into their account. The application must still verify the customer and apply permissions.",
+					"Protocol versions support different mechanisms and rules. TLS 1.2 includes configurations with security properties different from TLS 1.3, so an assessment should identify the negotiated version and cipher suite rather than treat every encrypted connection as equivalent.",
+				],
+			},
+			{
+				heading: "How does TLS work",
+				steps: [
+					"The endpoints negotiate supported protocol parameters. These include the version and cryptographic choices needed for the connection.",
+					"They establish secret material under the selected handshake mode. A typical TLS 1.3 public-key handshake uses ephemeral Diffie-Hellman key agreement.",
+					"The server supplies its certificate information and proves possession of the corresponding authentication key where the handshake requires certificate authentication.",
+					"The client validates the server's identity and the required trust information. It must check the intended service identity rather than accept any certificate with a valid signature.",
+					"Both sides confirm the handshake and derive the traffic secrets used to protect application records.",
+					"They exchange encrypted, integrity-protected data and maintain the connection under the protocol's rules.",
+				],
+				after: [
+					"In ordinary certificate-authenticated TLS, the client authenticates the server. Mutual TLS adds certificate-based client authentication. This can support machine or organizational identities, but does not automatically identify the human operating an application.",
+					"TLS 1.3 removed static RSA key exchange. RSA can still appear in certificates and handshake authentication signatures, while a separate key-agreement mechanism establishes the session secrets. Calling all such traffic RSA-encrypted obscures this separation.",
+					"Handshake modes also differ. Resumption and pre-shared-key arrangements have specific security properties. TLS 1.3 early data, often called 0-RTT, has weaker protections than ordinary application data, including replay concerns and a lack of the same forward-secrecy property.",
+				],
+			},
+			{
+				heading: "Why does TLS matter",
+				paragraphs: [
+					"Without appropriate channel protection, an attacker on a network path may be able to read or alter information. TLS is designed to address those threats between correctly authenticated endpoints using suitable protocol configurations.",
+					"Certificate validation is essential because encryption to the wrong endpoint does not establish the intended trust. A phishing site can offer its own valid HTTPS connection. The protected channel does not make the site's business claims or account requests legitimate.",
+					"TLS is especially relevant to an RSA-2048 scenario because different uses of RSA lead to different consequences. A compromised RSA authentication key may support active impersonation. Historical traffic protected through ephemeral key agreement is not automatically decrypted merely because that authentication key is later recovered.",
+					"Legacy sessions that transported a secret through RSA have a different exposure. The protocol version and negotiated mechanism therefore matter more than the presence of an HTTPS padlock or an RSA certificate alone.",
+					"TLS does not protect data after an authorized endpoint decrypts it. Applications still need secure account access, session handling, storage protection, and restrictions on logging sensitive information.",
+					"Post-quantum migration likewise needs to examine both authentication and key establishment. Replacing one mechanism without assessing the other leaves an incomplete picture of the connection's security.",
+				],
+			},
+			{
+				heading: "Common usage and examples",
+				paragraphs: [
+					"Web browsing: a browser authenticates the intended website under its certificate-validation rules and establishes protected communication. The website separately manages customer sign-in and application authorization.",
+					"Service APIs: organizations protect requests between applications using TLS. Some deployments add mutual TLS to authenticate the participating client as well as the server.",
+					"Email transport and other application protocols: TLS can protect particular communication links even when the complete message journey involves several separately operated systems. That is different from encrypting a message for only its final recipient.",
+					"Database connections: a client can use TLS to protect communication with a database server. This does not determine whether stored records are encrypted or which database users can read them.",
+					"For example, an open banking integration may use TLS for transport, a client credential to authenticate the calling application, and signed messages or tokens at another layer. A review should identify the algorithms and trust rules at each layer.",
+					"A meaningful inventory records supported versions, negotiated key-establishment modes, authentication algorithms, certificates, and termination points. That makes it possible to assess an RSA-specific incident without assuming that every component or every recorded session has the same exposure.",
+					"During an investigation, a recorded handshake and the deployment's configuration can help distinguish authentication exposure from historical data exposure. The specific negotiated mechanisms determine which conclusions are justified.",
+				],
+			},
+		],
+		related: ["RSA Encryption", "Advanced Encryption Standard (AES)", "Public Key Infrastructure (PKI)", "Forward Secrecy", "Diffie–Hellman Key Exchange", "Authentication and Authorization", "Hybrid Key Establishment"],
+		references: ["RFC 8446 TLS 1.3", "RFC 9325 TLS deployment recommendations", "RFC 5280 certificate validation"],
+	},
+	{
+		id: "public-key-infrastructure",
+		term: "Public Key Infrastructure (PKI)",
+		aliases: ["PKI", "Public Key Infrastructure"],
+		title: "What Is PKI? Certificates and Trust Explained | HumanAuthn",
+		description: "Learn how public key infrastructure connects keys to identities through certificates, certificate authorities, validation rules, and lifecycle management.",
+		topic: "Cryptography and Security",
+		definition: "Public key infrastructure (PKI) is the system of roles, policies, processes, and technology used to issue, validate, manage, and revoke public-key certificates.",
+		sections: [
+			{
+				heading: "What is PKI",
+				paragraphs: [
+					"Public-key cryptography lets a verifier check a signature or a sender encrypt information for a public key. It leaves a separate question: why should that key be associated with the intended server, person, device, or organization?",
+					"PKI provides a structured answer through certificates and trust rules. A certificate binds a public key to identifying information and relevant constraints. An issuer signs the certificate, and relying systems decide whether they trust that issuer for the intended purpose.",
+					"A certificate authority, or CA, issues certificates under its policy. A registration process checks the information needed for issuance. Repositories and status services distribute certificates and information relevant to their continued validity.",
+					"A trust anchor is the starting point that a relying system accepts through an external trust decision, such as a configured root certificate. A root's self-signature does not create trust by itself. The relying system must first decide to accept that anchor.",
+				],
+			},
+			{
+				heading: "How does PKI work",
+				steps: [
+					"A subject or its administrator obtains a key pair and requests a certificate for an intended identity and use.",
+					"The issuing system performs the checks required by its certificate policy. The checks depend on the type of certificate and the identity being asserted.",
+					"The CA signs a certificate containing the public key, identifying information, validity period, and relevant extensions or constraints.",
+					"The certificate holder presents the certificate when a protocol or application needs it, normally together with proof that it controls the corresponding private key.",
+					"The relying system builds and validates an acceptable path to a trusted anchor. It also applies the identity and usage checks required by the application.",
+					"The organization manages renewal, replacement, revocation where applicable, and retirement throughout the certificate lifecycle.",
+				],
+				after: [
+					"A common chain includes a root, an intermediate authority, and a certificate for the end entity. Each level has a distinct role. Certificate signatures can use algorithms different from the end entity's public-key algorithm.",
+					"Validation is more than checking a signature. It can include validity times, permitted key usage, constraints on subordinate issuers, and application-specific identity matching. Revocation information, such as certificate revocation lists or status responses, has its own operational requirements.",
+					"The private key remains separate from the public certificate. Copying a certificate should not reveal that private key. An attacker who obtains the private key, however, may be able to produce the proofs that a legitimate certificate holder normally provides.",
+				],
+			},
+			{
+				heading: "Why does PKI matter",
+				paragraphs: [
+					"PKI allows trust to scale beyond manually exchanging a public key with every possible counterpart. Browsers, enterprise services, devices, and signing systems can rely on certificate policies and configured authorities to support interoperable validation.",
+					"That scale also creates concentrated dependencies. An issuing authority's key can affect many certificates, while a compromised end-entity key generally has a narrower scope. Assessments should identify which key and which trust relationship are involved.",
+					"An RSA-2048 incident could therefore affect several layers. It may involve a server authentication key, an intermediate authority's signing key, or another RSA dependency. Replacing a website's certificate does not necessarily address a vulnerable authority elsewhere in its accepted chain.",
+					"Certificates do not establish every form of trust. A certificate for a domain can support authentication of that domain under the relevant policy without showing that its content is honest. A device certificate does not automatically prove fresh human presence or informed transaction approval.",
+					"Operational management matters as well as cryptography. Expired certificates, lost ownership information, and failed renewals can interrupt service even without a cryptographic attack. Inventory and replacement capability support both reliability and emergency response.",
+					"Post-quantum migration must consider issuance, verification software, trust stores, signing algorithms, and the devices that process certificates. A stronger algorithm is useful only when the participating systems can deploy and validate it correctly.",
+				],
+			},
+			{
+				heading: "Common usage and examples",
+				paragraphs: [
+					"HTTPS: a browser validates a website's certificate and service identity before relying on its authenticated connection. The trust anchor is normally selected from the browser or operating system's accepted store.",
+					"Enterprise machine identity: services use certificates to authenticate one another, including in mutual TLS. Organizations can operate private authorities with policies appropriate to their internal systems.",
+					"Document and code signing: certificates can associate a signing key with a publisher or signer under a stated policy. The receiving application still needs rules for the accepted purpose, validation context, and trust chain.",
+					"Device and network access: certificates can help identify managed equipment or participating clients. Enrollment and deprovisioning processes determine how those credentials remain associated with authorized devices.",
+					"For example, a company replaces an internal CA while upgrading its service infrastructure. It must distribute the new trust configuration, issue replacement certificates, coordinate acceptance, and retire the previous authority appropriately. Changing only the visible certificate on one server would leave the migration incomplete.",
+					"A useful PKI review therefore records authorities, certificate owners, key algorithms and sizes, intended uses, expiry dates, validation requirements, and renewal paths. The goal is to understand the chain of trust that the organization actually operates.",
+				],
+			},
+		],
+		related: ["Public Key", "Digital Signature", "RSA Encryption", "RSA-2048", "Transport Layer Security (TLS)", "Authentication and Authorization", "Crypto Agility"],
+		references: ["RFC 5280 X.509 PKI", "NIST SP 1800-16 certificate management", "NIST SP 800-57 key lifecycle"],
+	},
+	{
+		id: "forward-secrecy",
+		term: "Forward Secrecy",
+		aliases: [],
+		title: "What Is Forward Secrecy? Past Sessions | HumanAuthn",
+		description: "Understand how forward secrecy protects earlier session keys against later long-term key compromise, and where its protection begins and ends.",
+		topic: "Cryptography and Security",
+		definition: "Forward secrecy is a property of a cryptographic protocol that protects previously established session keys against later compromise of specified long-term keys, under the protocol's assumptions.",
+		sections: [
+			{
+				heading: "What is forward secrecy",
+				paragraphs: [
+					"Many communication systems use long-term keys to authenticate participants and short-lived keys to protect individual sessions. Forward secrecy limits the connection between those roles: later exposure of a long-term authentication key should not, by itself, reveal earlier session keys.",
+					"The property is often discussed in relation to an attacker who records encrypted traffic and later obtains a server's private authentication key. A suitable protocol can keep the recorded sessions confidential because their secrets were established using separate ephemeral material.",
+					"The relevant key and compromise model must be stated. Protecting past sessions against later disclosure of an authentication key is different from protecting them against disclosure of their own session keys or plaintext.",
+					"The term perfect forward secrecy is also used in technical literature. Perfect does not mean unconditional security against every possible attack. The practical guarantee depends on the protocol, implementation, key deletion, and continued security of the underlying mechanisms.",
+				],
+			},
+			{
+				heading: "How does forward secrecy work",
+				steps: [
+					"Participants create fresh ephemeral private material for a session using an appropriate key-agreement mechanism.",
+					"They exchange the corresponding public information and authenticate the exchange under the protocol's rules.",
+					"Each side derives the shared secret material needed to generate session keys.",
+					"They use those keys to protect the session and limit the lifetime of the sensitive material.",
+					"After the relevant operations end, the implementation erases ephemeral secrets and retired keys that it no longer needs.",
+					"If a specified long-term key is later compromised, that key alone should be insufficient to reconstruct the erased session secrets.",
+				],
+				after: [
+					"Ephemeral Diffie-Hellman mechanisms are a common way to support this property. They establish shared secrets without transporting those secrets directly under a static authentication key.",
+					"Contrast this with legacy RSA key transport. If the recorded handshake contains a session secret encrypted under a long-term RSA key, later recovery of that private key can expose the session's key material. The historical-confidentiality outcome is therefore different.",
+					"Protocol options still matter. TLS 1.3 supports ephemeral key agreement, but a pre-shared-key-only mode does not provide the same forward-secrecy property. Early data also has different protections. A version number alone is not a complete description of every negotiated session.",
+				],
+			},
+			{
+				heading: "Why does forward secrecy matter",
+				paragraphs: [
+					"Without forward secrecy, one long-term key compromise can become an archive-decryption event. An attacker who collected suitable encrypted sessions may gain access to communications that took place long before the compromise.",
+					"With an appropriate forward-secret exchange, the damage from that particular key exposure is more limited. Historical sessions do not become readable merely because an old authentication key was recovered.",
+					"This distinction is central to an RSA-2048 scenario. Recovering an RSA signing key can enable active impersonation where that key remains accepted. It does not automatically reveal earlier session secrets established through a different, still-secure ephemeral mechanism.",
+					"Forward secrecy does not protect plaintext that was separately stored in logs, screenshots, backups, or an application database. It also cannot preserve confidentiality when an attacker obtains the actual session keys or controls an endpoint while the relevant data is being processed.",
+					"It should not be equated with post-quantum security. If a future capability breaks the ephemeral key-agreement mechanism itself using the recorded public exchange, historical traffic may become exposed despite protection against long-term-key compromise.",
+					"Key deletion is equally important. Keeping debug exports or indefinite copies of old session material can defeat the operational assumptions behind a forward-secrecy claim. The application and its diagnostic processes must fit the protocol's intended lifecycle.",
+				],
+			},
+			{
+				heading: "Common usage and examples",
+				paragraphs: [
+					"HTTPS sessions: suitable TLS handshakes use ephemeral key agreement so that a later compromise of the server's authentication key does not by itself decrypt the recorded application traffic.",
+					"VPN and other protected channels: forward secrecy depends on the negotiated key establishment and rekeying behavior. It should be assessed from the actual configuration rather than assumed from the product category.",
+					"Messaging protocols: some designs evolve keys over time and delete old material to limit the historical effect of compromise. Their precise guarantees can differ from a single transport handshake and need to be evaluated under their own specifications.",
+					"Security investigations: responders distinguish a leaked signing key, a copied traffic-key log, and an actively compromised endpoint. Each can expose a different set of past or future communications.",
+					"For example, an organization discovers that an old RSA authentication key is recoverable. It replaces the key and investigates potential impersonation. To assess historical exposure, it checks whether affected connections used static RSA transport or an ephemeral exchange, and whether session secrets were retained.",
+					"A different organization might have forward-secret network sessions but retain full plaintext records in an accessible archive. The transport property does not protect that archive. Storage access and retention require separate controls.",
+					"The practical question is therefore specific: which past keys remain protected after which later compromise? Answering it avoids treating forward secrecy as a blanket label for the confidentiality of an entire service.",
+				],
+			},
+		],
+		related: ["Transport Layer Security (TLS)", "RSA Encryption", "Diffie–Hellman Key Exchange", "Elliptic-Curve Diffie–Hellman (ECDH)", "Harvest Now, Decrypt Later", "Post-Quantum Cryptography (PQC)", "Symmetric Encryption"],
+		references: ["RFC 8446 handshake security properties", "RFC 9325 forward-secret configurations", "NIST IR 8547 confidentiality and migration", "RFC 9420 messaging security properties"],
+	},
+	{
+		id: "harvest-now-decrypt-later",
+		term: "Harvest Now, Decrypt Later",
+		aliases: [],
+		title: "What Is Harvest Now, Decrypt Later? | HumanAuthn",
+		description: "Learn why attackers may collect encrypted information for future decryption, how long-lived data is exposed, and why migration must start before a break.",
+		topic: "Cryptography and Security",
+		definition: "Harvest now, decrypt later is a threat in which an adversary collects encrypted information today in the expectation that future capabilities may make it possible to decrypt that information.",
+		sections: [
+			{
+				heading: "What is harvest now decrypt later",
+				paragraphs: [
+					"The strategy relies on a difference between the time information is collected and the time its protection can be defeated. An attacker may be unable to read the data immediately but consider it valuable enough to retain for years.",
+					"Quantum computing is a major reason this threat appears in migration planning. A sufficiently capable quantum computer could undermine widely used public-key mechanisms, including RSA and elliptic-curve techniques. Other future discoveries or later acquisition of a relevant key can also change the value of a captured archive.",
+					"Not every encrypted object has the same exposure. The attacker needs material that can actually be decrypted if the anticipated capability arrives. The encryption scheme, key establishment, recorded protocol information, and availability of the relevant ciphertext all influence that outcome.",
+					"The threat is about future confidentiality. It is different from forging a new signature or impersonating a service after a signing key becomes recoverable. Those outcomes can be serious without revealing historical encrypted content.",
+				],
+			},
+			{
+				heading: "How does harvest now decrypt later work",
+				steps: [
+					"Identify information whose sensitivity lasts beyond the present. Examples can include medical histories, government records, research, or commercially valuable communications.",
+					"Collect accessible encrypted material and the public protocol information needed to interpret it. The adversary does not need immediate decryption capability for collection to be worthwhile.",
+					"Retain the material while techniques, hardware, or opportunities to obtain keys change.",
+					"Apply a future capability to a vulnerable part of the protection, such as an affected public-key establishment mechanism.",
+					"Recover the necessary secrets and decrypt the corresponding information where the captured material and cryptographic conditions permit it.",
+				],
+				after: [
+					"Consider a file encrypted under a random symmetric key that is protected for a recipient using RSA. An attacker can preserve both the encrypted file and the protected key. If the relevant RSA private-key capability becomes recoverable later, the attacker may obtain the symmetric key without breaking the bulk cipher.",
+					"A recorded network session may have a different outcome. Forward secrecy can protect against later exposure of a long-term authentication key. It does not guarantee protection against a future attack on the ephemeral key-agreement mechanism used in that recorded session.",
+					"The same distinction applies to an RSA-specific breakthrough versus a broader quantum threat. An attack confined to RSA does not automatically solve elliptic-curve key agreement. A sufficiently capable quantum attack against that separate mechanism creates a different historical-exposure scenario.",
+				],
+			},
+			{
+				heading: "Why does harvest now decrypt later matter",
+				paragraphs: [
+					"Some information must remain confidential longer than a deployment's normal upgrade cycle. Replacing a vulnerable mechanism next year cannot retroactively protect a copy of sensitive information that an adversary collected this year.",
+					"This creates a planning problem involving confidentiality lifetime and migration time. A company may need several years to inventory dependencies, update vendors, test interoperability, and deploy replacements. Waiting for a practical break before starting that work can leave long-lived information exposed.",
+					"The important date is not only when a future attacker becomes capable. It is also when newly created or transmitted information begins receiving protection suitable for its required lifetime.",
+					"Migration should therefore distinguish authentication from confidentiality. Replacing a certificate signature may address one future impersonation risk while leaving the key-establishment mechanism for captured traffic unchanged.",
+					"Retention and data minimization can reduce the amount of sensitive information available for collection, although they cannot erase copies already obtained by an adversary. Limiting unnecessary collection is complementary to stronger cryptographic protection.",
+					"Post-quantum and appropriately designed hybrid key-establishment mechanisms can form part of the response. Their deployment still needs protocol integration, implementation quality, operational testing, and a complete review of the relevant paths. Adding a new algorithm name does not establish that every archive or recovery route is protected.",
+				],
+			},
+			{
+				heading: "Common usage and examples",
+				paragraphs: [
+					"Healthcare: patient histories and genetic information can remain sensitive for decades. Protecting only against immediate unauthorized access can leave a mismatch between data lifetime and cryptographic planning.",
+					"Government and defense: encrypted communications or records may retain intelligence value long after transmission. Future confidentiality needs can justify prioritizing migration before an anticipated capability exists.",
+					"Research and commercial archives: designs, formulas, negotiations, and proprietary datasets may remain valuable for years. A stored encrypted copy can become a target even when the attacker cannot currently read it.",
+					"Financial and identity information: some records have long retention periods or lasting privacy implications. Organizations need to assess the actual information and protection mechanism rather than assume that every financial message has the same lifetime.",
+					"For example, a laboratory sends a long-lived research archive through a mechanism that uses vulnerable public-key protection for its data key. An adversary retains the encrypted package. A later upgrade protects future packages, but it does not change the cryptography of the previously captured copy.",
+					"The laboratory should identify which information needs long-term confidentiality, which public-key mechanisms protect it, and which vendors or endpoints must change together. It should also review shared copies, backups, and recovery arrangements.",
+					"The central lesson is practical: future decryption risk can affect today's choice of protection. The response is a documented migration and data-lifecycle plan based on the information that actually needs to remain secret.",
+				],
+			},
+		],
+		related: ["Forward Secrecy", "RSA-2048", "Integer Factorization", "Symmetric Encryption", "Post-Quantum Cryptography (PQC)", "Key Encapsulation Mechanism (KEM)", "Hybrid Key Establishment", "Crypto Agility"],
+		references: ["NIST post-quantum cryptography introduction", "NIST IR 8547 migration and long-term confidentiality", "NIST SP 800-57 protection lifetimes", "RFC 8446 forward secrecy and early data"],
 	},
 ];

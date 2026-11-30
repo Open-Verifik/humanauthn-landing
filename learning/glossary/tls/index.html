@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>What Is TLS? Secure Connections Explained | HumanAuthn</title>
+	<meta name="description" content="Learn how TLS combines authentication, key establishment, and encryption, and why its version and handshake choices affect connection security." />
+	<meta name="robots" content="index, follow" />
+	<link rel="canonical" href="https://humanauthn.com/learning/glossary/tls/" />
+	<link rel="alternate" hreflang="en" href="https://humanauthn.com/learning/glossary/tls/" />
+	<link rel="alternate" hreflang="x-default" href="https://humanauthn.com/learning/glossary/tls/" />
+	<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+	<meta name="theme-color" content="#ffffff" />
+	<meta property="og:site_name" content="HumanAuthn" />
+	<meta property="og:type" content="website" />
+	<meta property="og:url" content="https://humanauthn.com/learning/glossary/tls/" />
+	<meta property="og:title" content="What Is TLS? Secure Connections Explained | HumanAuthn" />
+	<meta property="og:description" content="Learn how TLS combines authentication, key establishment, and encryption, and why its version and handshake choices affect connection security." />
+	<meta name="twitter:card" content="summary" />
+	<meta name="twitter:title" content="What Is TLS? Secure Connections Explained | HumanAuthn" />
+	<meta name="twitter:description" content="Learn how TLS combines authentication, key establishment, and encryption, and why its version and handshake choices affect connection security." />
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap" rel="stylesheet" />
+	<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://humanauthn.com/"},{"@type":"ListItem","position":2,"name":"Learning","item":"https://humanauthn.com/learning/"},{"@type":"ListItem","position":3,"name":"Glossary","item":"https://humanauthn.com/learning/glossary/"},{"@type":"ListItem","position":4,"name":"Transport Layer Security (TLS)","item":"https://humanauthn.com/learning/glossary/tls/"}]},{"@type":"DefinedTerm","name":"Transport Layer Security (TLS)","description":"Transport Layer Security (TLS) is a protocol that protects communication between applications by combining authentication, key establishment, encryption, and integrity protection.","url":"https://humanauthn.com/learning/glossary/tls/","inDefinedTermSet":"https://humanauthn.com/learning/glossary/","alternateName":["TLS"]}]}</script>
+</head>
+<body class="va page-learning" data-page="glossary-term" data-draft="false">
+	<!-- Generated from src/learning/content.js. -->
+	<a class="ln-skip" href="#main">Skip to content</a>
+	
+	<header class="ln-header">
+		<div class="va-container ln-header__inner">
+			<a class="va-logo" href="/" aria-label="HumanAuthn home"><span class="va-logo__text">Human<span class="va-logo__lambda">Λ</span>uthn</span></a>
+			<nav class="ln-nav" aria-label="Learning">
+				<a href="/learning/">Learning</a>
+				<a href="/learning/glossary/" aria-current="true">Glossary</a>
+			</nav>
+			<div class="ln-header__actions">
+				<a class="va-btn va-btn--violet va-btn--sm ln-book" href="/en/book-meeting/">Book a meeting</a>
+				<button type="button" class="ln-burger" aria-expanded="false" aria-controls="ln-mobile" data-menu data-label-open="Open menu" data-label-close="Close menu">
+					<span class="ln-sr">Open menu</span>
+					<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+				</button>
+			</div>
+		</div>
+		<div class="ln-mobile" id="ln-mobile" data-mobile-menu hidden>
+			<a href="/learning/">Learning</a>
+			<a href="/learning/glossary/" aria-current="true">Glossary</a>
+			<a class="va-btn va-btn--violet" href="/en/book-meeting/">Book a meeting</a>
+		</div>
+	</header>
+	<div class="ln-progress" aria-hidden="true"><span data-progress></span></div>
+	<main id="main">
+		
+		
+	<article class="ln-entry">
+		<header class="ln-entry__head">
+			<div class="va-container ln-entry__intro">
+				
+	<nav class="ln-crumbs" aria-label="Breadcrumb">
+		<ol>
+			<li><a href="/">Home</a></li><li><a href="/learning/">Learning</a></li><li><a href="/learning/glossary/">Glossary</a></li><li aria-current="page">Transport Layer Security (TLS)</li>
+		</ol>
+	</nav>
+				<p class="ln-kicker">Cryptography and Security</p>
+				<h1>Transport Layer Security (TLS)</h1>
+				<p class="ln-definition">Transport Layer Security (TLS) is a protocol that protects communication between applications by combining authentication, key establishment, encryption, and integrity protection.</p>
+			</div>
+		</header>
+		<div class="va-container ln-entry__grid">
+			<nav class="ln-toc" aria-label="On this page">
+				<p class="ln-toc__label">On this page</p>
+				<button type="button" class="ln-toc__toggle" aria-expanded="true" aria-controls="ln-toc-list">On this page</button>
+				<ol id="ln-toc-list"><li><a href="#what-is-tls">What is TLS</a></li><li><a href="#how-does-tls-work">How does TLS work</a></li><li><a href="#why-does-tls-matter">Why does TLS matter</a></li><li><a href="#common-usage-and-examples">Common usage and examples</a></li></ol>
+			</nav>
+			<div class="ln-prose"><section><h2 id="what-is-tls">What is TLS</h2><p>TLS provides a protected channel between communicating endpoints. On the web, HTTPS combines HTTP with TLS so a browser and a server can exchange application data over an authenticated, encrypted connection.</p><p>TLS coordinates several cryptographic functions rather than relying on one algorithm for everything. A certificate and signature can authenticate a server, a key-establishment mechanism creates shared secret material, and symmetric authenticated encryption protects the transmitted records.</p><p>The endpoint boundary matters. TLS protects the connection between the components that terminate it. A service that terminates TLS at a proxy can read or process the decrypted traffic there. Transport protection alone does not mean that information remains hidden from every intermediary or application operator.</p><p>TLS also differs from an application&#39;s user authentication. Establishing a protected connection to a bank does not, by itself, log a customer into their account. The application must still verify the customer and apply permissions.</p><p>Protocol versions support different mechanisms and rules. TLS 1.2 includes configurations with security properties different from TLS 1.3, so an assessment should identify the negotiated version and cipher suite rather than treat every encrypted connection as equivalent.</p></section><section><h2 id="how-does-tls-work">How does TLS work</h2><ol><li>The endpoints negotiate supported protocol parameters. These include the version and cryptographic choices needed for the connection.</li><li>They establish secret material under the selected handshake mode. A typical TLS 1.3 public-key handshake uses ephemeral Diffie-Hellman key agreement.</li><li>The server supplies its certificate information and proves possession of the corresponding authentication key where the handshake requires certificate authentication.</li><li>The client validates the server&#39;s identity and the required trust information. It must check the intended service identity rather than accept any certificate with a valid signature.</li><li>Both sides confirm the handshake and derive the traffic secrets used to protect application records.</li><li>They exchange encrypted, integrity-protected data and maintain the connection under the protocol&#39;s rules.</li></ol><p>In ordinary certificate-authenticated TLS, the client authenticates the server. Mutual TLS adds certificate-based client authentication. This can support machine or organizational identities, but does not automatically identify the human operating an application.</p><p>TLS 1.3 removed static RSA key exchange. RSA can still appear in certificates and handshake authentication signatures, while a separate key-agreement mechanism establishes the session secrets. Calling all such traffic RSA-encrypted obscures this separation.</p><p>Handshake modes also differ. Resumption and pre-shared-key arrangements have specific security properties. TLS 1.3 early data, often called 0-RTT, has weaker protections than ordinary application data, including replay concerns and a lack of the same forward-secrecy property.</p></section><section><h2 id="why-does-tls-matter">Why does TLS matter</h2><p>Without appropriate channel protection, an attacker on a network path may be able to read or alter information. TLS is designed to address those threats between correctly authenticated endpoints using suitable protocol configurations.</p><p>Certificate validation is essential because encryption to the wrong endpoint does not establish the intended trust. A phishing site can offer its own valid HTTPS connection. The protected channel does not make the site&#39;s business claims or account requests legitimate.</p><p>TLS is especially relevant to an RSA-2048 scenario because different uses of RSA lead to different consequences. A compromised RSA authentication key may support active impersonation. Historical traffic protected through ephemeral key agreement is not automatically decrypted merely because that authentication key is later recovered.</p><p>Legacy sessions that transported a secret through RSA have a different exposure. The protocol version and negotiated mechanism therefore matter more than the presence of an HTTPS padlock or an RSA certificate alone.</p><p>TLS does not protect data after an authorized endpoint decrypts it. Applications still need secure account access, session handling, storage protection, and restrictions on logging sensitive information.</p><p>Post-quantum migration likewise needs to examine both authentication and key establishment. Replacing one mechanism without assessing the other leaves an incomplete picture of the connection&#39;s security.</p></section><section><h2 id="common-usage-and-examples">Common usage and examples</h2><p>Web browsing: a browser authenticates the intended website under its certificate-validation rules and establishes protected communication. The website separately manages customer sign-in and application authorization.</p><p>Service APIs: organizations protect requests between applications using TLS. Some deployments add mutual TLS to authenticate the participating client as well as the server.</p><p>Email transport and other application protocols: TLS can protect particular communication links even when the complete message journey involves several separately operated systems. That is different from encrypting a message for only its final recipient.</p><p>Database connections: a client can use TLS to protect communication with a database server. This does not determine whether stored records are encrypted or which database users can read them.</p><p>For example, an open banking integration may use TLS for transport, a client credential to authenticate the calling application, and signed messages or tokens at another layer. A review should identify the algorithms and trust rules at each layer.</p><p>A meaningful inventory records supported versions, negotiated key-establishment modes, authentication algorithms, certificates, and termination points. That makes it possible to assess an RSA-specific incident without assuming that every component or every recorded session has the same exposure.</p><p>During an investigation, a recorded handshake and the deployment&#39;s configuration can help distinguish authentication exposure from historical data exposure. The specific negotiated mechanisms determine which conclusions are justified.</p></section></div>
+		</div>
+		<div class="va-container ln-entry__after">
+			
+	<section class="ln-rel" aria-labelledby="related-terms-title">
+		<h2 id="related-terms-title">Related terms</h2>
+		<p class="ln-term__related"><a href="/learning/glossary/rsa-encryption/">RSA Encryption</a><span class="ln-dot" aria-hidden="true">·</span><a href="/learning/glossary/aes/">Advanced Encryption Standard (AES)</a><span class="ln-dot" aria-hidden="true">·</span><a href="/learning/glossary/public-key-infrastructure/">Public Key Infrastructure (PKI)</a><span class="ln-dot" aria-hidden="true">·</span><a href="/learning/glossary/forward-secrecy/">Forward Secrecy</a><span class="ln-dot" aria-hidden="true">·</span><span>Diffie–Hellman Key Exchange</span><span class="ln-dot" aria-hidden="true">·</span><span>Authentication and Authorization</span><span class="ln-dot" aria-hidden="true">·</span><a href="/learning/glossary/x25519mlkem768/">Hybrid Key Establishment</a></p>
+	</section>
+			
+	<section class="ln-rel" aria-labelledby="references-title">
+		<h2 id="references-title">Primary references</h2>
+		<ul><li>RFC 8446 TLS 1.3</li><li>RFC 9325 TLS deployment recommendations</li><li>RFC 5280 certificate validation</li></ul>
+	</section>
+		</div>
+	</article>
+	
+	<section class="ln-cta" aria-labelledby="ln-cta-title">
+		<div class="va-container">
+			<div class="ln-cta__panel">
+				<div>
+					<p class="ln-kicker">Next step</p>
+					<h2 id="ln-cta-title">Walk a real verification flow.</h2>
+					<p>Book a meeting and we will go through the product with you.</p>
+				</div>
+				<a class="va-btn va-btn--violet va-btn--lg" href="/en/book-meeting/">Book a meeting <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10.5 8.5L14 12l-3.5 3.5"/></svg></a>
+			</div>
+		</div>
+	</section>
+	</main>
+	
+	<footer class="va-foot">
+		<div class="va-container va-foot__inner">
+			<div class="va-foot__brand">
+				<a class="va-logo va-logo--lg" href="/" aria-label="HumanAuthn home"><span class="va-logo__text">Human<span class="va-logo__lambda">Λ</span>uthn</span></a>
+				<p>Authentication that checks the person, not the device. Built by Verifik.</p>
+				<div class="va-foot__social"><a href="https://www.linkedin.com/company/humanauthn/" target="_blank" rel="noopener noreferrer" aria-label="HumanAuthn on LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM3.3 9h3.4v11.5H3.3zM9 9h3.3v1.6c.5-.9 1.7-1.9 3.5-1.9 3.6 0 4.3 2.4 4.3 5.4v6.4h-3.4v-5.7c0-1.4 0-3.1-1.9-3.1s-2.2 1.5-2.2 3v5.8H9z"/></svg></a><a href="https://www.youtube.com/channel/UCVe8WbruOzlGur3UJNiwxPg" target="_blank" rel="noopener noreferrer" aria-label="HumanAuthn on YouTube"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.6 2.6 0 0 0 2.4 7.2 27 27 0 0 0 2 12a27 27 0 0 0 .4 4.8 2.6 2.6 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.6 2.6 0 0 0 1.8-1.8A27 27 0 0 0 22 12a27 27 0 0 0-.4-4.8zM10 15V9l5.2 3z"/></svg></a><a href="https://x.com/humanauthn" target="_blank" rel="noopener noreferrer" aria-label="HumanAuthn on X"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.727-8.835L1.254 2.25H8.08l4.253 5.622L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a></div>
+			</div>
+			<div class="va-foot__cols">
+				<div class="va-foot__col">
+					<h4>Learning</h4>
+					<a href="/learning/#guides">Identity</a><a href="/learning/#guides">Cybersecurity</a><a href="/learning/#guides">Technology</a>
+					<a href="/learning/glossary/">Glossary</a>
+				</div>
+				<div class="va-foot__col">
+					<h4>Product</h4>
+					<a href="/">Home</a>
+					<a href="/en/book-meeting/">Book a meeting</a>
+					<a href="https://docs.verifik.co/" target="_blank" rel="noopener">Developer docs</a>
+					<a href="https://verifik.co/en/" target="_blank" rel="noopener">About Verifik</a>
+					<a href="https://ai.verifik.co/human-authn">Log in</a>
+				</div>
+			</div>
+		</div>
+		<div class="va-foot__bar">
+			<div class="va-container va-foot__bar-inner">
+				<span>© 2026 HumanAuthn. All rights reserved.</span>
+				<span>Face ID is a trademark of Apple Inc. Okta and Auth0 are trademarks of Okta, Inc. HumanAuthn is not affiliated with either company.</span>
+			</div>
+		</div>
+	</footer>
+	<script type="module" src="/src/learning/ui.js"></script>
+</body>
+</html>

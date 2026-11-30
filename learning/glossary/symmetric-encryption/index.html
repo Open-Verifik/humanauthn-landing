@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>What Is Symmetric Encryption? Shared Keys | HumanAuthn</title>
+	<meta name="description" content="Understand how symmetric encryption protects data with a shared secret, how it differs from public-key cryptography, and why key management matters." />
+	<meta name="robots" content="index, follow" />
+	<link rel="canonical" href="https://humanauthn.com/learning/glossary/symmetric-encryption/" />
+	<link rel="alternate" hreflang="en" href="https://humanauthn.com/learning/glossary/symmetric-encryption/" />
+	<link rel="alternate" hreflang="x-default" href="https://humanauthn.com/learning/glossary/symmetric-encryption/" />
+	<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+	<meta name="theme-color" content="#ffffff" />
+	<meta property="og:site_name" content="HumanAuthn" />
+	<meta property="og:type" content="website" />
+	<meta property="og:url" content="https://humanauthn.com/learning/glossary/symmetric-encryption/" />
+	<meta property="og:title" content="What Is Symmetric Encryption? Shared Keys | HumanAuthn" />
+	<meta property="og:description" content="Understand how symmetric encryption protects data with a shared secret, how it differs from public-key cryptography, and why key management matters." />
+	<meta name="twitter:card" content="summary" />
+	<meta name="twitter:title" content="What Is Symmetric Encryption? Shared Keys | HumanAuthn" />
+	<meta name="twitter:description" content="Understand how symmetric encryption protects data with a shared secret, how it differs from public-key cryptography, and why key management matters." />
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap" rel="stylesheet" />
+	<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://humanauthn.com/"},{"@type":"ListItem","position":2,"name":"Learning","item":"https://humanauthn.com/learning/"},{"@type":"ListItem","position":3,"name":"Glossary","item":"https://humanauthn.com/learning/glossary/"},{"@type":"ListItem","position":4,"name":"Symmetric Encryption","item":"https://humanauthn.com/learning/glossary/symmetric-encryption/"}]},{"@type":"DefinedTerm","name":"Symmetric Encryption","description":"Symmetric encryption protects data using a secret key that the authorized parties share or otherwise hold in common for encryption and decryption.","url":"https://humanauthn.com/learning/glossary/symmetric-encryption/","inDefinedTermSet":"https://humanauthn.com/learning/glossary/"}]}</script>
+</head>
+<body class="va page-learning" data-page="glossary-term" data-draft="false">
+	<!-- Generated from src/learning/content.js. -->
+	<a class="ln-skip" href="#main">Skip to content</a>
+	
+	<header class="ln-header">
+		<div class="va-container ln-header__inner">
+			<a class="va-logo" href="/" aria-label="HumanAuthn home"><span class="va-logo__text">Human<span class="va-logo__lambda">Λ</span>uthn</span></a>
+			<nav class="ln-nav" aria-label="Learning">
+				<a href="/learning/">Learning</a>
+				<a href="/learning/glossary/" aria-current="true">Glossary</a>
+			</nav>
+			<div class="ln-header__actions">
+				<a class="va-btn va-btn--violet va-btn--sm ln-book" href="/en/book-meeting/">Book a meeting</a>
+				<button type="button" class="ln-burger" aria-expanded="false" aria-controls="ln-mobile" data-menu data-label-open="Open menu" data-label-close="Close menu">
+					<span class="ln-sr">Open menu</span>
+					<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+				</button>
+			</div>
+		</div>
+		<div class="ln-mobile" id="ln-mobile" data-mobile-menu hidden>
+			<a href="/learning/">Learning</a>
+			<a href="/learning/glossary/" aria-current="true">Glossary</a>
+			<a class="va-btn va-btn--violet" href="/en/book-meeting/">Book a meeting</a>
+		</div>
+	</header>
+	<div class="ln-progress" aria-hidden="true"><span data-progress></span></div>
+	<main id="main">
+		
+		
+	<article class="ln-entry">
+		<header class="ln-entry__head">
+			<div class="va-container ln-entry__intro">
+				
+	<nav class="ln-crumbs" aria-label="Breadcrumb">
+		<ol>
+			<li><a href="/">Home</a></li><li><a href="/learning/">Learning</a></li><li><a href="/learning/glossary/">Glossary</a></li><li aria-current="page">Symmetric Encryption</li>
+		</ol>
+	</nav>
+				<p class="ln-kicker">Cryptography and Security</p>
+				<h1>Symmetric Encryption</h1>
+				<p class="ln-definition">Symmetric encryption protects data using a secret key that the authorized parties share or otherwise hold in common for encryption and decryption.</p>
+			</div>
+		</header>
+		<div class="va-container ln-entry__grid">
+			<nav class="ln-toc" aria-label="On this page">
+				<p class="ln-toc__label">On this page</p>
+				<button type="button" class="ln-toc__toggle" aria-expanded="true" aria-controls="ln-toc-list">On this page</button>
+				<ol id="ln-toc-list"><li><a href="#what-is-symmetric-encryption">What is symmetric encryption</a></li><li><a href="#how-does-symmetric-encryption-work">How does symmetric encryption work</a></li><li><a href="#why-does-symmetric-encryption-matter">Why does symmetric encryption matter</a></li><li><a href="#common-usage-and-examples">Common usage and examples</a></li></ol>
+			</nav>
+			<div class="ln-prose"><section><h2 id="what-is-symmetric-encryption">What is symmetric encryption</h2><p>Symmetric encryption turns readable plaintext into ciphertext using a secret key. A party with the appropriate key and required parameters can recover the plaintext. Anyone who obtains that same decryption capability may also be able to read the protected information.</p><p>The word symmetric distinguishes this arrangement from public-key encryption, where encryption and decryption use different but related keys. A symmetric key must remain secret from parties that should not have access. It cannot be published as a public encryption key.</p><p>Symmetric techniques are efficient for protecting substantial amounts of information. They are used for network traffic, files, database contents, backups, and many other data formats. AES is a prominent block-cipher example; other constructions use stream ciphers.</p><p>The encryption scheme includes more than an algorithm name. A block cipher needs an appropriate mode of operation, and many constructions require a nonce or initialization value. The correct treatment of those parameters forms part of the security design.</p></section><section><h2 id="how-does-symmetric-encryption-work">How does symmetric encryption work</h2><ol><li>Establish a secret key. Generate it using a suitable cryptographic random source, derive it under an appropriate construction, or obtain it through a secure key-establishment process.</li><li>Select a scheme for the data and threat model. Decide how confidentiality, integrity, and any associated metadata will be protected.</li><li>Encrypt the plaintext. Supply the secret key and the parameters required by the scheme, following its nonce or initialization-value rules.</li><li>Store or send the ciphertext. Nonsecret parameters can accompany it, while the key remains protected under a separate access policy.</li><li>Validate and decrypt. The receiving system checks the applicable integrity protection and recovers plaintext only when the required conditions hold.</li><li>Manage access and lifecycle. Control who can use the key, how it is backed up if necessary, and how it is replaced or retired.</li></ol><p>Authenticated encryption protects confidentiality and helps detect unauthorized modification. It can also authenticate associated data that remains readable, such as an agreed record identifier. Applications need to define how that context is connected to the ciphertext.</p><p>Hybrid encryption combines symmetric data protection with a separate mechanism for establishing or protecting the symmetric key. For example, a file can be encrypted under a random data key, with an RSA-based scheme protecting that key for a recipient.</p><p>The secret may also be derived from a password, but a human password is not equivalent to a uniformly random high-strength encryption key. Password-based protection needs an appropriate key-derivation process and still depends on the password&#39;s resistance to guessing.</p></section><section><h2 id="why-does-symmetric-encryption-matter">Why does symmetric encryption matter</h2><p>Symmetric encryption handles much of the actual data protection inside internet services. Public-key cryptography often helps authenticate endpoints or establish secrets, while symmetric algorithms protect the larger stream of application data.</p><p>This separation explains an important consequence of an RSA compromise. If RSA protected the key needed to decrypt a file, recovering that key can expose the file even though the symmetric algorithm remains sound. A strong cipher does not compensate for an exposed usable key.</p><p>Access to ciphertext alone is different from access to a key or a running endpoint. An attacker who copies encrypted storage may face a cryptographic barrier. An attacker controlling an authorized application after decryption may obtain plaintext through the application&#39;s normal capabilities.</p><p>Integrity also needs deliberate treatment. Encryption without suitable authentication can leave some schemes vulnerable to undetected changes or problematic error behavior. Using an authenticated construction correctly helps address those risks.</p><p>Key management determines operational outcomes as well as attack resistance. Losing the only usable key can make legitimate data unrecoverable. Keeping too many uncontrolled key copies increases the number of places an attacker can target.</p><p>Quantum-risk discussions should distinguish symmetric protection from RSA and elliptic-curve cryptography. The known algorithmic threats are different. A larger symmetric security margin does not, by itself, make the public-key establishment and recovery paths around it quantum-resistant.</p></section><section><h2 id="common-usage-and-examples">Common usage and examples</h2><p>Secure connections: after a suitable handshake establishes traffic secrets, a protocol such as TLS uses symmetric authenticated encryption to protect application records. Each endpoint has the relevant traffic-key capability for the direction of communication.</p><p>Files and backups: an application encrypts stored information under a data key. That key may be controlled by a user, a managed service, or a separate key-management system. The security boundary depends on who can obtain or use it.</p><p>Password-manager vaults: a vault can use symmetric encryption for its contents while using other mechanisms for authentication, sharing, or recovery. Evaluating the product requires examining those layers separately.</p><p>Databases and object storage: a service may encrypt many records using a hierarchy of data and key-encryption keys. This can help separate storage access from authority to decrypt, depending on the implementation and permissions.</p><p>For example, a company encrypts a medical archive with a random symmetric key and stores the ciphertext in cloud storage. If a separate system protects that key, copying the storage does not automatically reveal the archive. If the key-protection system is compromised, the outcome changes without an attack on the cipher.</p><p>The useful questions are therefore who controls the key, how it is established, where plaintext appears, and what happens during sharing or recovery. The label encrypted is only the beginning of that assessment.</p></section></div>
+		</div>
+		<div class="va-container ln-entry__after">
+			
+	<section class="ln-rel" aria-labelledby="related-terms-title">
+		<h2 id="related-terms-title">Related terms</h2>
+		<p class="ln-term__related"><a href="/learning/glossary/aes/">Advanced Encryption Standard (AES)</a><span class="ln-dot" aria-hidden="true">·</span><a href="/learning/glossary/rsa-encryption/">RSA Encryption</a><span class="ln-dot" aria-hidden="true">·</span><span>Public-Key Cryptography</span><span class="ln-dot" aria-hidden="true">·</span><a href="/learning/glossary/tls/">Transport Layer Security (TLS)</a><span class="ln-dot" aria-hidden="true">·</span><a href="/learning/glossary/ml-kem/">Key Encapsulation Mechanism (KEM)</a><span class="ln-dot" aria-hidden="true">·</span><span>ChaCha20-Poly1305</span><span class="ln-dot" aria-hidden="true">·</span><a href="/learning/glossary/encryption/">Encryption</a></p>
+	</section>
+			
+	<section class="ln-rel" aria-labelledby="references-title">
+		<h2 id="references-title">Primary references</h2>
+		<ul><li>NIST symmetric-key algorithm glossary</li><li>NIST FIPS 197 AES</li><li>NIST SP 800-57 key management</li><li>RFC 8446 traffic protection</li></ul>
+	</section>
+		</div>
+	</article>
+	
+	<section class="ln-cta" aria-labelledby="ln-cta-title">
+		<div class="va-container">
+			<div class="ln-cta__panel">
+				<div>
+					<p class="ln-kicker">Next step</p>
+					<h2 id="ln-cta-title">Walk a real verification flow.</h2>
+					<p>Book a meeting and we will go through the product with you.</p>
+				</div>
+				<a class="va-btn va-btn--violet va-btn--lg" href="/en/book-meeting/">Book a meeting <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10.5 8.5L14 12l-3.5 3.5"/></svg></a>
+			</div>
+		</div>
+	</section>
+	</main>
+	
+	<footer class="va-foot">
+		<div class="va-container va-foot__inner">
+			<div class="va-foot__brand">
+				<a class="va-logo va-logo--lg" href="/" aria-label="HumanAuthn home"><span class="va-logo__text">Human<span class="va-logo__lambda">Λ</span>uthn</span></a>
+				<p>Authentication that checks the person, not the device. Built by Verifik.</p>
+				<div class="va-foot__social"><a href="https://www.linkedin.com/company/humanauthn/" target="_blank" rel="noopener noreferrer" aria-label="HumanAuthn on LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM3.3 9h3.4v11.5H3.3zM9 9h3.3v1.6c.5-.9 1.7-1.9 3.5-1.9 3.6 0 4.3 2.4 4.3 5.4v6.4h-3.4v-5.7c0-1.4 0-3.1-1.9-3.1s-2.2 1.5-2.2 3v5.8H9z"/></svg></a><a href="https://www.youtube.com/channel/UCVe8WbruOzlGur3UJNiwxPg" target="_blank" rel="noopener noreferrer" aria-label="HumanAuthn on YouTube"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.6 2.6 0 0 0 2.4 7.2 27 27 0 0 0 2 12a27 27 0 0 0 .4 4.8 2.6 2.6 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.6 2.6 0 0 0 1.8-1.8A27 27 0 0 0 22 12a27 27 0 0 0-.4-4.8zM10 15V9l5.2 3z"/></svg></a><a href="https://x.com/humanauthn" target="_blank" rel="noopener noreferrer" aria-label="HumanAuthn on X"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.727-8.835L1.254 2.25H8.08l4.253 5.622L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a></div>
+			</div>
+			<div class="va-foot__cols">
+				<div class="va-foot__col">
+					<h4>Learning</h4>
+					<a href="/learning/#guides">Identity</a><a href="/learning/#guides">Cybersecurity</a><a href="/learning/#guides">Technology</a>
+					<a href="/learning/glossary/">Glossary</a>
+				</div>
+				<div class="va-foot__col">
+					<h4>Product</h4>
+					<a href="/">Home</a>
+					<a href="/en/book-meeting/">Book a meeting</a>
+					<a href="https://docs.verifik.co/" target="_blank" rel="noopener">Developer docs</a>
+					<a href="https://verifik.co/en/" target="_blank" rel="noopener">About Verifik</a>
+					<a href="https://ai.verifik.co/human-authn">Log in</a>
+				</div>
+			</div>
+		</div>
+		<div class="va-foot__bar">
+			<div class="va-container va-foot__bar-inner">
+				<span>© 2026 HumanAuthn. All rights reserved.</span>
+				<span>Face ID is a trademark of Apple Inc. Okta and Auth0 are trademarks of Okta, Inc. HumanAuthn is not affiliated with either company.</span>
+			</div>
+		</div>
+	</footer>
+	<script type="module" src="/src/learning/ui.js"></script>
+</body>
+</html>
