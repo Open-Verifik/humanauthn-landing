@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>What Is SHA-256? Hashing and Integrity | HumanAuthn</title>
+	<meta name="description" content="Learn what SHA-256 produces, how hashing supports integrity and signatures, and why a hash is different from encryption, a password hash, or proof of origin." />
+	<meta name="robots" content="index, follow" />
+	<link rel="canonical" href="https://humanauthn.com/learning/glossary/sha-256/" />
+	<link rel="alternate" hreflang="en" href="https://humanauthn.com/learning/glossary/sha-256/" />
+	<link rel="alternate" hreflang="x-default" href="https://humanauthn.com/learning/glossary/sha-256/" />
+	<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+	<meta name="theme-color" content="#ffffff" />
+	<meta property="og:site_name" content="HumanAuthn" />
+	<meta property="og:type" content="website" />
+	<meta property="og:url" content="https://humanauthn.com/learning/glossary/sha-256/" />
+	<meta property="og:title" content="What Is SHA-256? Hashing and Integrity | HumanAuthn" />
+	<meta property="og:description" content="Learn what SHA-256 produces, how hashing supports integrity and signatures, and why a hash is different from encryption, a password hash, or proof of origin." />
+	<meta property="og:image" content="https://humanauthn.com/og/og-humanauthn.png" />
+	<meta property="og:image:width" content="1200" />
+	<meta property="og:image:height" content="630" />
+	<meta property="og:image:type" content="image/png" />
+	<meta property="og:image:alt" content="HumanAuthn: Know it&#39;s your customer, on any device, without storing their face." />
+	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:site" content="@humanauthn" />
+	<meta name="twitter:title" content="What Is SHA-256? Hashing and Integrity | HumanAuthn" />
+	<meta name="twitter:description" content="Learn what SHA-256 produces, how hashing supports integrity and signatures, and why a hash is different from encryption, a password hash, or proof of origin." />
+	<meta name="twitter:image" content="https://humanauthn.com/og/og-humanauthn.png" />
+	<meta name="twitter:image:alt" content="HumanAuthn: Know it&#39;s your customer, on any device, without storing their face." />
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap" rel="stylesheet" />
+	<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://humanauthn.com/"},{"@type":"ListItem","position":2,"name":"Learning","item":"https://humanauthn.com/learning/"},{"@type":"ListItem","position":3,"name":"Glossary","item":"https://humanauthn.com/learning/glossary/"},{"@type":"ListItem","position":4,"name":"SHA-256","item":"https://humanauthn.com/learning/glossary/sha-256/"}]},{"@type":"DefinedTerm","name":"SHA-256","description":"SHA-256 is a cryptographic hash function in the SHA-2 family that maps an input to a fixed 256-bit digest for uses such as integrity checking and cryptographic constructions.","url":"https://humanauthn.com/learning/glossary/sha-256/","inDefinedTermSet":"https://humanauthn.com/learning/glossary/"}]}</script>
+</head>
+<body class="va page-learning" data-page="glossary-term" data-draft="false">
+	<!-- Generated from src/learning/content.js. -->
+	<a class="ln-skip" href="#main">Skip to content</a>
+	
+	<header class="ln-header">
+		<div class="va-container ln-header__inner">
+			<a class="va-logo" href="/" aria-label="HumanAuthn home"><span class="va-logo__text">Human<span class="va-logo__lambda">Λ</span>uthn</span></a>
+			<nav class="ln-nav" aria-label="Learning">
+				<a href="/learning/">Learning</a>
+				<a href="/learning/glossary/" aria-current="true">Glossary</a>
+			</nav>
+			<div class="ln-header__actions">
+				<a class="va-btn va-btn--violet va-btn--sm ln-book" href="/en/book-meeting/">Book a meeting</a>
+				<button type="button" class="ln-burger" aria-expanded="false" aria-controls="ln-mobile" data-menu data-label-open="Open menu" data-label-close="Close menu">
+					<span class="ln-sr">Open menu</span>
+					<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+				</button>
+			</div>
+		</div>
+		<div class="ln-mobile" id="ln-mobile" data-mobile-menu hidden>
+			<a href="/learning/">Learning</a>
+			<a href="/learning/glossary/" aria-current="true">Glossary</a>
+			<a class="va-btn va-btn--violet" href="/en/book-meeting/">Book a meeting</a>
+		</div>
+	</header>
+	<div class="ln-progress" aria-hidden="true"><span data-progress></span></div>
+	<main id="main">
+		
+		
+	<article class="ln-entry">
+		<header class="ln-entry__head">
+			<div class="va-container ln-entry__intro">
+				
+	<nav class="ln-crumbs" aria-label="Breadcrumb">
+		<ol>
+			<li><a href="/">Home</a></li><li><a href="/learning/">Learning</a></li><li><a href="/learning/glossary/">Glossary</a></li><li aria-current="page">SHA-256</li>
+		</ol>
+	</nav>
+				<p class="ln-kicker">Cryptography and Security</p>
+				<h1>SHA-256</h1>
+				<p class="ln-definition">SHA-256 is a cryptographic hash function in the SHA-2 family that maps an input to a fixed 256-bit digest for uses such as integrity checking and cryptographic constructions.</p>
+			</div>
+		</header>
+		<div class="va-container ln-entry__grid">
+			<nav class="ln-toc" aria-label="On this page">
+				<p class="ln-toc__label">On this page</p>
+				<button type="button" class="ln-toc__toggle" aria-expanded="true" aria-controls="ln-toc-list">On this page</button>
+				<ol id="ln-toc-list"><li><a href="#what-is-sha-256">What is SHA-256?</a></li><li><a href="#how-does-sha-256-work">How does SHA-256 work?</a></li><li><a href="#why-does-sha-256-matter">Why does SHA-256 matter?</a></li><li><a href="#common-usage-and-examples">Common usage and examples</a></li></ol>
+			</nav>
+			<div class="ln-prose"><section><h2 id="what-is-sha-256">What is SHA-256?</h2><p>A hash function takes input bytes and produces a digest. SHA-256 always produces 256 bits of output regardless of the input&#39;s ordinary length. A hexadecimal representation of that digest contains 64 characters, because each hexadecimal character represents four bits.</p><p>SHA-256 is specified in the Secure Hash Standard, FIPS 180-4. It belongs to SHA-2, alongside related functions with different output sizes and processing characteristics. It should not be confused with SHA-3, which uses a different construction.</p><p>Hashing is not encryption. There is no SHA-256 decryption key that recovers the original input. The same input bytes produce the same digest, making hashing useful for comparisons but also allowing guesses when the input comes from a small or predictable set.</p><p>The relevant security goals include resistance to finding an input for a specified digest, a different input matching a given input&#39;s digest, or any two distinct inputs with the same digest. These are different problems with different generic attack costs.</p></section><section><h2 id="how-does-sha-256-work">How does SHA-256 work?</h2><ol><li>Define the input bytes. An application decides exactly what representation will be hashed. Differences in encoding, whitespace, or serialization change the input.</li><li>Apply specified padding. SHA-256 appends padding and information about the message length so the input can be processed in its defined block structure.</li><li>Process message blocks. The algorithm updates an internal state through a fixed sequence of operations using the current block and values derived from it.</li><li>Produce the digest. After all blocks are processed, the resulting state supplies the fixed-length 256-bit output.</li><li>Use the digest within the application. A system may compare it with a trusted expected value or incorporate it into a specified signature, authentication, or key-derivation construction.</li></ol><p>A small change in input normally produces a very different-looking digest. That behavior helps make accidental modifications apparent, but appearance alone is not a security test. Implementations should be tested against authoritative vectors and used within the correct construction.</p><p>An unkeyed digest does not prove who created a message. An attacker who can replace both a downloaded file and its advertised digest can make the two match. The expected digest therefore needs a trusted distribution path when authenticity matters.</p><p>Applications should not invent a message-authentication scheme by casually attaching a secret to a hash input. A specified construction such as HMAC defines how a hash function is used with a secret key. Likewise, signature and derivation standards define their own processing requirements.</p><p>For an ideal 256-bit hash, generic classical collision search has a different scale from preimage search: roughly 128-bit versus 256-bit work factors respectively. These are model-based comparisons, not guarantees that every system containing SHA-256 has that overall security strength.</p></section><section><h2 id="why-does-sha-256-matter">Why does SHA-256 matter?</h2><p>Hashing lets systems work with compact representations of data when checking integrity, defining identifiers, or constructing signatures. Its usefulness depends on preserving the connection between the digest and the exact data or context the application intends to protect.</p><p>A signature scheme may process a message through a hash function before signing its defined representation. If the signing algorithm is compromised, the continued security of the hash does not prevent an attacker from producing signatures accepted under the recovered signing capability.</p><p>An RSA-specific break therefore does not directly break SHA-256. It can still defeat an RSA-based signature system that happens to use SHA-256. The hash and signature algorithm protect different parts of that construction.</p><p>SHA-256 also should not be described as a suitable password-storage system by itself. Passwords are often guessable, and a fast hash makes repeated guesses efficient. Password storage needs a purpose-built, salted password-hashing or derivation construction with appropriate cost parameters.</p><p>Quantum analysis differs between hashing and public-key factorization or discrete logarithms. A claim about RSA becoming vulnerable should not be extended automatically to every hash-based mechanism. Each construction and security goal requires its own assessment.</p></section><section><h2 id="common-usage-and-examples">Common usage and examples</h2><p>File integrity: a recipient computes a file&#39;s digest and compares it with an expected value obtained through a trusted channel. A match supports the intended integrity check under the hash&#39;s assumptions.</p><p>Digital signatures: a specified signature scheme can use SHA-256 as part of message processing. The verifier must validate the complete scheme and trust relationship, rather than check only that a digest matches.</p><p>Message authentication: HMAC-SHA-256 combines SHA-256 with a shared secret under a defined construction. It is different from publishing an ordinary SHA-256 digest beside the message.</p><p>Key derivation: constructions such as HKDF can use HMAC with SHA-256 to derive purpose-specific key material. They require the correct input assumptions and context binding.</p><p>For example, a vendor signs a manifest containing the SHA-256 digest of a software package. The customer verifies the manifest&#39;s signature using a trusted publisher key, then hashes the downloaded package and compares the digest. Hashing checks the artifact against the signed information; the signature establishes the intended key-based origin check.</p><p>If the publisher&#39;s signing key becomes recoverable, the attacker may sign a different manifest containing a perfectly valid digest of malicious software. SHA-256 has not failed in that scenario; the trust attached to the signature has.</p><p>A useful review identifies the role of the digest, its trusted reference value, the message encoding, and the surrounding construction. That makes the claim of integrity specific enough to evaluate.</p></section></div>
+		</div>
+		<div class="va-container ln-entry__after">
+			
+	<section class="ln-rel" aria-labelledby="related-terms-title">
+		<h2 id="related-terms-title">Related terms</h2>
+		<p class="ln-term__related"><span>Hash Function</span><span class="ln-dot" aria-hidden="true">·</span><span>Digital Signature</span><span class="ln-dot" aria-hidden="true">·</span><span>Public-Key Cryptography</span><span class="ln-dot" aria-hidden="true">·</span><a href="/learning/glossary/rsa-encryption/">RSA Encryption</a><span class="ln-dot" aria-hidden="true">·</span><a href="/learning/glossary/symmetric-encryption/">Symmetric Encryption</a><span class="ln-dot" aria-hidden="true">·</span><a href="/learning/glossary/slh-dsa/">SLH-DSA</a><span class="ln-dot" aria-hidden="true">·</span><a href="/learning/glossary/cryptanalysis/">Cryptanalysis</a></p>
+	</section>
+			
+	<section class="ln-rel" aria-labelledby="references-title">
+		<h2 id="references-title">Primary references</h2>
+		<ul><li>NIST FIPS 180-4 secure hashes</li><li>RFC 2104 HMAC</li><li>RFC 5869 HKDF</li><li>NIST SP 800-63B-4 password verifiers</li></ul>
+	</section>
+		</div>
+	</article>
+	
+	<section class="ln-cta" aria-labelledby="ln-cta-title">
+		<div class="va-container">
+			<div class="ln-cta__panel">
+				<div>
+					<p class="ln-kicker">Next step</p>
+					<h2 id="ln-cta-title">Walk a real verification flow.</h2>
+					<p>Book a meeting and we will go through the product with you.</p>
+				</div>
+				<a class="va-btn va-btn--violet va-btn--lg" href="/en/book-meeting/">Book a meeting <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10.5 8.5L14 12l-3.5 3.5"/></svg></a>
+			</div>
+		</div>
+	</section>
+	</main>
+	
+	<footer class="va-foot">
+		<div class="va-container va-foot__inner">
+			<div class="va-foot__brand">
+				<a class="va-logo va-logo--lg" href="/" aria-label="HumanAuthn home"><span class="va-logo__text">Human<span class="va-logo__lambda">Λ</span>uthn</span></a>
+				<p>Authentication that checks the person, not the device. Built by Verifik.</p>
+				<div class="va-foot__social"><a href="https://www.linkedin.com/company/humanauthn/" target="_blank" rel="noopener noreferrer" aria-label="HumanAuthn on LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM3.3 9h3.4v11.5H3.3zM9 9h3.3v1.6c.5-.9 1.7-1.9 3.5-1.9 3.6 0 4.3 2.4 4.3 5.4v6.4h-3.4v-5.7c0-1.4 0-3.1-1.9-3.1s-2.2 1.5-2.2 3v5.8H9z"/></svg></a><a href="https://www.youtube.com/channel/UCVe8WbruOzlGur3UJNiwxPg" target="_blank" rel="noopener noreferrer" aria-label="HumanAuthn on YouTube"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.6 2.6 0 0 0 2.4 7.2 27 27 0 0 0 2 12a27 27 0 0 0 .4 4.8 2.6 2.6 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.6 2.6 0 0 0 1.8-1.8A27 27 0 0 0 22 12a27 27 0 0 0-.4-4.8zM10 15V9l5.2 3z"/></svg></a><a href="https://x.com/humanauthn" target="_blank" rel="noopener noreferrer" aria-label="HumanAuthn on X"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.727-8.835L1.254 2.25H8.08l4.253 5.622L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a></div>
+			</div>
+			<div class="va-foot__cols">
+				<div class="va-foot__col">
+					<h4>Learning</h4>
+					<a href="/learning/?category=identity">Identity</a><a href="/learning/?category=cybersecurity">Cybersecurity</a><a href="/learning/?category=technology">Technology</a>
+					<a href="/learning/glossary/">Glossary</a>
+				</div>
+				<div class="va-foot__col">
+					<h4>Product</h4>
+					<a href="/">Home</a>
+					<a href="/en/book-meeting/">Book a meeting</a>
+					<a href="https://docs.verifik.co/" target="_blank" rel="noopener">Developer docs</a>
+					<a href="https://verifik.co/en/" target="_blank" rel="noopener">About Verifik</a>
+					<a href="https://ai.verifik.co/human-authn">Log in</a>
+				</div>
+			</div>
+		</div>
+		<div class="va-foot__bar">
+			<div class="va-container va-foot__bar-inner">
+				<span>© 2026 HumanAuthn. All rights reserved.</span>
+				<span>Face ID is a trademark of Apple Inc. Okta and Auth0 are trademarks of Okta, Inc. HumanAuthn is not affiliated with either company.</span>
+			</div>
+		</div>
+	</footer>
+	<script type="module" src="/src/learning/ui.js"></script>
+</body>
+</html>

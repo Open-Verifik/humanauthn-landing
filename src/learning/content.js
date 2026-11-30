@@ -1,10 +1,11 @@
 import { glossaryEntries } from "./glossary.js";
+import { rsa2048Article } from "./rsa-article.js";
 
 /**
  * Learning library content.
  * The glossary (src/learning/glossary.js) is published and indexable.
- * `articles` is empty until a real guide is ready. The hub then shows the
- * glossary and an "Articles coming soon" state for each category.
+ * `articles` holds published guides. An empty list shows the glossary and an
+ * "Articles coming soon" state for each category.
  *
  * Adding a real article: append an object to `articles` and rebuild.
  * Required: slug, category, title, description, summary, sections.
@@ -56,7 +57,7 @@ export const learningEn = {
 		kicker: "HumanAuthn Learning",
 		heroTitle: "A clearer language for identity.",
 		heroLead:
-			"The glossary is published: identity protocols, certification, cryptography, and authentication. Guides for each topic are on the way.",
+			"The glossary is published: identity protocols, certification, cryptography, and authentication. The featured guide explains what an RSA-2048 break would change.",
 		searchLabel: "Search guides",
 		searchPlaceholder: "Search guides",
 		filterLabel: "Filter by category",
@@ -114,7 +115,7 @@ export const learningEn = {
 			"Face ID is a trademark of Apple Inc. Okta and Auth0 are trademarks of Okta, Inc. HumanAuthn is not affiliated with either company.",
 		metaHubTitle: "Learning | HumanAuthn",
 		metaHubDescription:
-			"Glossary of identity protocols, certification, cryptography, and authentication. Guides to identity, cybersecurity, and technology are on the way.",
+			"Glossary of identity protocols, certification, cryptography, and authentication, with a guide to what an RSA-2048 break would change.",
 		metaGlossaryTitle: "HumanAuthn Glossary",
 		metaGlossaryDescription:
 			"Glossary entries for HumanAuthn Insights covering identity protocols, certification, post-quantum cryptography, authentication, identity systems, automated activity, and cryptography.",
@@ -137,6 +138,6 @@ export const learningEn = {
 			blurb: "Protocols and roles that connect an application to an identity provider.",
 		},
 	],
-	articles: [],
+	articles: [rsa2048Article],
 	glossary: glossaryEntries,
 };

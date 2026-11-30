@@ -8,6 +8,7 @@
  */
 import { esc, logo, IA } from "../pageA.js";
 import { learningEn } from "./content.js";
+import { articleFigure } from "./figures.js";
 
 const SOCIAL = [
 	["linkedin", "https://www.linkedin.com/company/humanauthn/", "HumanAuthn on LinkedIn"],
@@ -37,12 +38,22 @@ function formatDate(iso) {
 	return `${MONTHS[month - 1]} ${day}, ${year}`;
 }
 
+function plainText(value) {
+	return String(value)
+		.replace(/\[\[g:[a-z0-9-]+\|([^\]]+)\]\]/g, "$1")
+		.replace(/\[\[c:[^\]]+\]\]/g, "");
+}
+
 function wordsOf(article) {
-	const parts = [article.summary, article.description];
+	const parts = [article.summary, article.description, ...(article.intro || []), article.referencesNote || ""];
 	for (const section of article.sections) {
 		parts.push(section.heading, ...(section.paragraphs || []), ...(section.bullets || []), section.note || "");
+		for (const block of section.blocks || []) {
+			parts.push(block.p || "", block.h3 || "", block.note || "", ...(block.ul || []));
+		}
 	}
-	return parts.join(" ").trim().split(/\s+/).filter(Boolean).length;
+	for (const ref of article.references || []) parts.push(ref.label);
+	return plainText(parts.join(" ")).trim().split(/\s+/).filter(Boolean).length;
 }
 
 function pageFile(urlPath) {
@@ -77,6 +88,14 @@ export function prepare(bundle = learningEn) {
 			ids.add(id);
 			return { ...section, id };
 		});
+		if (article.references?.length) {
+			sections.push({
+				heading: "Primary references",
+				id: "primary-references",
+				references: true,
+			});
+		}
+		const isoDate = article.date || bundle.draftDate;
 		const href = `${bundle.basePath}/${article.category}/${article.slug}/`;
 		return {
 			...article,
@@ -85,7 +104,8 @@ export function prepare(bundle = learningEn) {
 			index: String(index + 1).padStart(2, "0"),
 			minutes: Math.max(1, Math.round(wordsOf(article) / 200)),
 			categoryLabel: category.label,
-			dateLabel: formatDate(bundle.draftDate),
+			isoDate,
+			dateLabel: formatDate(isoDate),
 		};
 	});
 
@@ -120,10 +140,15 @@ export function prepare(bundle = learningEn) {
 	});
 	const glossaryTeaser = [...glossary];
 	const byLabel = new Map();
+	const claimLabel = (key, term) => {
+		const prev = byLabel.get(key);
+		if (prev && prev !== term) throw new Error(`Glossary label "${key}" is claimed by ${prev.id} and ${term.id}`);
+		byLabel.set(key, term);
+	};
 	for (const term of glossary) {
-		byLabel.set(term.term.trim().toLowerCase(), term);
-		byLabel.set(term.id, term);
-		for (const alias of term.aliases || []) byLabel.set(alias.trim().toLowerCase(), term);
+		claimLabel(term.term.trim().toLowerCase(), term);
+		claimLabel(term.id, term);
+		for (const alias of term.aliases || []) claimLabel(alias.trim().toLowerCase(), term);
 	}
 	const resolveLabel = (label) => byLabel.get(String(label).trim().toLowerCase()) || null;
 	for (const term of glossary) {
@@ -140,6 +165,34 @@ export function prepare(bundle = learningEn) {
 			if (!term) throw new Error(`Article ${article.slug} glossary term missing: ${id}`);
 			return term;
 		});
+		const linked = new Set();
+		const texts = [...(article.intro || []), article.referencesNote || ""];
+		for (const section of article.sections) {
+			for (const block of section.blocks || []) {
+				texts.push(block.p || "", block.h3 || "", block.note || "", ...(block.ul || []));
+				if (block.figure) articleFigure(block.figure);
+			}
+		}
+		for (const text of texts) {
+			for (const match of String(text).matchAll(/\[\[g:([a-z0-9-]+)\|/g)) linked.add(match[1]);
+			for (const match of String(text).matchAll(/\[\[c:([0-9,\-]+)\]\]/g)) {
+				const nums = match[1].split(",").flatMap((part) => {
+					const range = part.match(/^(\d+)-(\d+)$/);
+					if (range) return [Number(range[1]), Number(range[2])];
+					if (!/^\d+$/.test(part)) throw new Error(`Article ${article.slug} has a bad citation: ${match[0]}`);
+					return [Number(part)];
+				});
+				for (const n of nums) {
+					if (!article.references || n < 1 || n > article.references.length) {
+						throw new Error(`Article ${article.slug} cites missing reference ${n}`);
+					}
+				}
+			}
+		}
+		for (const id of linked) {
+			if (!seenTerms.has(id)) throw new Error(`Article ${article.slug} links a missing glossary term: ${id}`);
+			if (!(article.glossaryTerms || []).includes(id)) throw new Error(`Article ${article.slug} links ${id} without listing it in glossaryTerms`);
+		}
 	}
 
 	const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").map((letter) => ({
@@ -425,11 +478,14 @@ function hub(bundle) {
 				</form>
 				<div class="ln-filters" role="group" aria-label="${esc(ui.filterLabel)}">${chips}</div>
 				<noscript><p class="ln-note-inline">${esc(ui.filtersNeedJs)}</p></noscript>
+				${rest.length ? "" : `<p class="ln-empty" data-empty hidden>${esc(ui.empty)}</p>`}
 			</div>
 			${featuredCard(bundle)}
 		</div>
 	</section>
-	<section class="ln-block" aria-labelledby="guides-title">
+	${
+		rest.length
+			? `<section class="ln-block" aria-labelledby="guides-title">
 		<div class="va-container">
 			<div class="ln-section__head">
 				<div>
@@ -441,7 +497,9 @@ function hub(bundle) {
 			<div class="ln-grid" id="ln-library">${rest.map((article) => card(bundle, article)).join("")}</div>
 			<p class="ln-empty" data-empty hidden>${esc(ui.empty)}</p>
 		</div>
-	</section>
+	</section>`
+			: ""
+	}
 	<section class="ln-block ln-block--tight" aria-labelledby="glossary-teaser-title">
 		<div class="va-container">
 			<div class="ln-glossary-teaser">
@@ -523,19 +581,74 @@ function glossaryPage(bundle) {
 	${cta(bundle, true)}`;
 }
 
+function citeHtml(token) {
+	const parts = token.split(",").map((part) => {
+		const range = part.match(/^(\d+)-(\d+)$/);
+		if (range) return `<a href="#ref-${range[1]}">${range[1]}</a>–<a href="#ref-${range[2]}">${range[2]}</a>`;
+		return `<a href="#ref-${part}">${part}</a>`;
+	});
+	return `<sup class="ln-cite">[${parts.join(", ")}]</sup>`;
+}
+
+function richText(bundle, value) {
+	const text = String(value ?? "");
+	const re = /\[\[(?:g:([a-z0-9-]+)\|([^\]]+)|c:([0-9,\-]+))\]\]/g;
+	let out = "";
+	let last = 0;
+	for (const match of text.matchAll(re)) {
+		out += esc(text.slice(last, match.index));
+		if (match[3]) out += citeHtml(match[3]);
+		else out += `<a class="ln-termref" href="${esc(`${bundle.basePath}/glossary/${match[1]}/`)}">${esc(match[2])}</a>`;
+		last = match.index + match[0].length;
+	}
+	return out + esc(text.slice(last));
+}
+
+function renderBlock(bundle, block, ids) {
+	if (block.p) return `<p>${richText(bundle, block.p)}</p>`;
+	if (block.note) return `<aside class="ln-callout"><p>${richText(bundle, block.note)}</p></aside>`;
+	if (block.h3) {
+		const base = slugify(plainText(block.h3));
+		let id = base;
+		let n = 2;
+		while (ids.has(id)) id = `${base}-${n++}`;
+		ids.add(id);
+		return `<h3 id="${esc(id)}">${richText(bundle, block.h3)}</h3>`;
+	}
+	if (block.ul) return `<ul>${block.ul.map((item) => `<li>${richText(bundle, item)}</li>`).join("")}</ul>`;
+	if (block.figure) return articleFigure(block.figure);
+	throw new Error("Unknown article block");
+}
+
+function renderArticleSection(bundle, article, section) {
+	if (section.references) {
+		const items = article.references
+			.map((ref, index) => {
+				const body = ref.href ? `<a href="${esc(ref.href)}" rel="noopener noreferrer">${esc(ref.label)}</a>` : esc(ref.label);
+				return `<li id="ref-${index + 1}">${body}</li>`;
+			})
+			.join("");
+		const note = article.referencesNote ? `<p>${richText(bundle, article.referencesNote)}</p>` : "";
+		return `<section><h2 id="${esc(section.id)}">${esc(section.heading)}</h2>${note}<ol class="ln-refs">${items}</ol></section>`;
+	}
+	const ids = new Set(article.sections.map((item) => item.id));
+	const blocks = section.blocks || [
+		...(section.paragraphs || []).map((paragraph) => ({ p: paragraph })),
+		...(section.bullets?.length ? [{ ul: section.bullets }] : []),
+		...(section.note ? [{ note: section.note }] : []),
+	];
+	return `<section><h2 id="${esc(section.id)}">${esc(section.heading)}</h2>${blocks.map((block) => renderBlock(bundle, block, ids)).join("")}</section>`;
+}
+
 function articlePage(bundle, article) {
 	const { ui } = bundle;
 	const toc = article.sections
 		.map((section) => `<li><a href="#${esc(section.id)}">${esc(section.heading)}</a></li>`)
 		.join("");
-	const body = article.sections
-		.map((section) => {
-			const paragraphs = (section.paragraphs || []).map((paragraph) => `<p>${esc(paragraph)}</p>`).join("");
-			const bullets = section.bullets?.length ? `<ul>${section.bullets.map((item) => `<li>${esc(item)}</li>`).join("")}</ul>` : "";
-			const note = section.note ? `<aside class="ln-callout"><p>${esc(section.note)}</p></aside>` : "";
-			return `<section><h2 id="${esc(section.id)}">${esc(section.heading)}</h2>${paragraphs}${bullets}${note}</section>`;
-		})
-		.join("");
+	const intro = (article.intro || []).length
+		? `<div class="ln-prose__intro">${article.intro.map((paragraph) => `<p>${richText(bundle, paragraph)}</p>`).join("")}</div>`
+		: "";
+	const body = article.sections.map((section) => renderArticleSection(bundle, article, section)).join("");
 	const terms = article.terms.length
 		? `<section class="ln-rel" aria-labelledby="terms-title"><h2 id="terms-title">${esc(ui.termsTitle)}</h2><ul class="ln-pills">${article.terms
 				.map((term) => `<li><a href="${esc(term.href)}">${esc(term.term)}</a></li>`)
@@ -562,8 +675,8 @@ function articlePage(bundle, article) {
 				<p class="ln-kicker"><a href="${esc(`${bundle.basePath}/?category=${article.category}`)}">${esc(article.categoryLabel)}</a></p>
 				<h1>${esc(article.title)}</h1>
 				<p class="ln-byline">
-					<span class="ln-badge">${esc(ui.draftNote.split(".")[0])}</span>
-					<time datetime="${esc(bundle.draftDate)}">${esc(article.dateLabel)}</time>
+					${bundle.draft ? `<span class="ln-badge">${esc(ui.draftNote.split(".")[0])}</span>` : ""}
+					<time datetime="${esc(article.isoDate || bundle.draftDate)}">${esc(article.dateLabel)}</time>
 					<span>${esc(`${article.minutes} ${ui.readSuffix}`)}</span>
 					<a rel="author" href="${esc(bundle.homeHref)}">${esc(ui.author)}</a>
 				</p>
@@ -576,14 +689,14 @@ function articlePage(bundle, article) {
 				<button type="button" class="ln-toc__toggle" aria-expanded="true" aria-controls="ln-toc-list">${esc(ui.onThisPage)}</button>
 				<ol id="ln-toc-list">${toc}</ol>
 			</nav>
-			<div class="ln-prose">${body}</div>
+			<div class="ln-prose">${intro}${body}</div>
 		</div>
 		<div class="va-container ln-entry__after">
 			${terms}
 			${related}
 		</div>
 	</article>
-	${cta(bundle)}`;
+	${cta(bundle, !bundle.draft)}`;
 }
 
 function sectionBody(section) {
@@ -770,7 +883,7 @@ function articleDocument(bundle, article) {
 	const { ui } = bundle;
 	const draft = Boolean(bundle.draft);
 	const description = draft ? `Draft. ${article.description}` : article.description;
-	const title = `${article.title} | ${ui.metaTitleSuffix}`;
+	const title = article.metaTitle || `${article.title} | ${ui.metaTitleSuffix}`;
 	return documentPage(bundle, {
 		title,
 		description,
@@ -792,8 +905,8 @@ function articleDocument(bundle, article) {
 				"@type": "Article",
 				headline: article.title,
 				description,
-				datePublished: bundle.draftDate,
-				dateModified: bundle.draftDate,
+				datePublished: article.isoDate,
+				dateModified: article.isoDate,
 				inLanguage: bundle.htmlLang,
 				creativeWorkStatus: bundle.draft ? "Draft" : "Published",
 				author: { "@type": "Organization", name: "HumanAuthn", url: `${bundle.origin}/` },
