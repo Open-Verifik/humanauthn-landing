@@ -32,6 +32,36 @@ function slugify(value) {
 	return slug || "section";
 }
 
+function uniqueSectionId(base, used) {
+	let id = /^\d/.test(base) ? `section-${base}` : base;
+	let n = 2;
+	while (used.has(id)) id = `${base}-${n++}`;
+	used.add(id);
+	return id;
+}
+
+function referenceLabel(ref) {
+	return typeof ref === "string" ? ref : ref?.label || "";
+}
+
+/** Canonical RFC URLs are determined by the number in the label. Explicit hrefs win. */
+function referenceHref(ref) {
+	if (ref && typeof ref === "object" && ref.href) return ref.href;
+	const match = referenceLabel(ref).match(/\bRFC\s+(\d{3,5})\b/i);
+	return match ? `https://www.rfc-editor.org/rfc/rfc${match[1]}` : "";
+}
+
+function referenceList(references) {
+	return `<ol class="ln-refs">${references
+		.map((ref, index) => {
+			const label = referenceLabel(ref);
+			const href = referenceHref(ref);
+			const body = href ? `<a href="${esc(href)}" rel="noopener noreferrer">${esc(label)}</a>` : esc(label);
+			return `<li id="ref-${index + 1}">${body}</li>`;
+		})
+		.join("")}</ol>`;
+}
+
 function formatDate(iso) {
 	const [year, month, day] = iso.split("-").map(Number);
 	if (!year || !month || !day || month < 1 || month > 12) throw new Error(`Bad draft date: ${iso}`);
@@ -622,14 +652,8 @@ function renderBlock(bundle, block, ids) {
 
 function renderArticleSection(bundle, article, section) {
 	if (section.references) {
-		const items = article.references
-			.map((ref, index) => {
-				const body = ref.href ? `<a href="${esc(ref.href)}" rel="noopener noreferrer">${esc(ref.label)}</a>` : esc(ref.label);
-				return `<li id="ref-${index + 1}">${body}</li>`;
-			})
-			.join("");
 		const note = article.referencesNote ? `<p>${richText(bundle, article.referencesNote)}</p>` : "";
-		return `<section><h2 id="${esc(section.id)}">${esc(section.heading)}</h2>${note}<ol class="ln-refs">${items}</ol></section>`;
+		return `<section><h2 id="${esc(section.id)}">${esc(section.heading)}</h2>${note}${referenceList(article.references)}</section>`;
 	}
 	const ids = new Set(article.sections.map((item) => item.id));
 	const blocks = section.blocks || [
@@ -718,20 +742,22 @@ function relatedItems(items) {
 
 function termPage(bundle, term) {
 	const { ui } = bundle;
-	const toc = term.sections.map((section) => `<li><a href="#${esc(section.id)}">${esc(section.heading)}</a></li>`).join("");
+	const used = new Set(term.sections.map((section) => section.id));
+	const referencesId = term.references?.length ? uniqueSectionId("primary-references", used) : "";
+	const relatedId = term.relatedItems?.length ? uniqueSectionId("related-terms", used) : "";
+	const tocItems = term.sections.map((section) => ({ id: section.id, heading: section.heading }));
+	if (referencesId) tocItems.push({ id: referencesId, heading: ui.referencesTitle });
+	if (relatedId) tocItems.push({ id: relatedId, heading: ui.relatedTerms });
+	const toc = tocItems.map((item) => `<li><a href="#${esc(item.id)}">${esc(item.heading)}</a></li>`).join("");
 	const body = term.sections
 		.map((section) => `<section><h2 id="${esc(section.id)}">${esc(section.heading)}</h2>${sectionBody(section)}</section>`)
 		.join("");
-	const related = `
-	<section class="ln-rel" aria-labelledby="related-terms-title">
-		<h2 id="related-terms-title">${esc(ui.relatedTerms)}</h2>
-		<p class="ln-term__related">${relatedItems(term.relatedItems)}</p>
-	</section>`;
-	const references = `
-	<section class="ln-rel" aria-labelledby="references-title">
-		<h2 id="references-title">${esc(ui.referencesTitle)}</h2>
-		<ul>${term.references.map((name) => `<li>${esc(name)}</li>`).join("")}</ul>
-	</section>`;
+	const references = referencesId
+		? `<section><h2 id="${esc(referencesId)}">${esc(ui.referencesTitle)}</h2>${referenceList(term.references)}</section>`
+		: "";
+	const related = relatedId
+		? `<section><h2 id="${esc(relatedId)}">${esc(ui.relatedTerms)}</h2><p class="ln-term__related">${relatedItems(term.relatedItems)}</p></section>`
+		: "";
 	return `
 	<article class="ln-entry">
 		<header class="ln-entry__head">
@@ -753,11 +779,7 @@ function termPage(bundle, term) {
 				<button type="button" class="ln-toc__toggle" aria-expanded="true" aria-controls="ln-toc-list">${esc(ui.onThisPage)}</button>
 				<ol id="ln-toc-list">${toc}</ol>
 			</nav>
-			<div class="ln-prose">${body}</div>
-		</div>
-		<div class="va-container ln-entry__after">
-			${related}
-			${references}
+			<div class="ln-prose">${body}${references}${related}</div>
 		</div>
 	</article>
 	${cta(bundle, true)}`;

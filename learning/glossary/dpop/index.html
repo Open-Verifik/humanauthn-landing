@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>What Is DPoP? OAuth 2.0 Token Protection | HumanAuthn</title>
+	<meta name="description" content="Learn how DPoP works with OAuth 2.0 to bind tokens to a client key, reduce token replay, and complement PKCE without replacing authentication." />
+	<meta name="robots" content="index, follow" />
+	<link rel="canonical" href="https://humanauthn.com/learning/glossary/dpop/" />
+	<link rel="alternate" hreflang="en" href="https://humanauthn.com/learning/glossary/dpop/" />
+	<link rel="alternate" hreflang="x-default" href="https://humanauthn.com/learning/glossary/dpop/" />
+	<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+	<meta name="theme-color" content="#ffffff" />
+	<meta property="og:site_name" content="HumanAuthn" />
+	<meta property="og:type" content="website" />
+	<meta property="og:url" content="https://humanauthn.com/learning/glossary/dpop/" />
+	<meta property="og:title" content="What Is DPoP? OAuth 2.0 Token Protection | HumanAuthn" />
+	<meta property="og:description" content="Learn how DPoP works with OAuth 2.0 to bind tokens to a client key, reduce token replay, and complement PKCE without replacing authentication." />
+	<meta property="og:image" content="https://humanauthn.com/og/og-humanauthn.png" />
+	<meta property="og:image:width" content="1200" />
+	<meta property="og:image:height" content="630" />
+	<meta property="og:image:type" content="image/png" />
+	<meta property="og:image:alt" content="HumanAuthn: Know it&#39;s your customer, on any device, without storing their face." />
+	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:site" content="@humanauthn" />
+	<meta name="twitter:title" content="What Is DPoP? OAuth 2.0 Token Protection | HumanAuthn" />
+	<meta name="twitter:description" content="Learn how DPoP works with OAuth 2.0 to bind tokens to a client key, reduce token replay, and complement PKCE without replacing authentication." />
+	<meta name="twitter:image" content="https://humanauthn.com/og/og-humanauthn.png" />
+	<meta name="twitter:image:alt" content="HumanAuthn: Know it&#39;s your customer, on any device, without storing their face." />
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap" rel="stylesheet" />
+	<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://humanauthn.com/"},{"@type":"ListItem","position":2,"name":"Learning","item":"https://humanauthn.com/learning/"},{"@type":"ListItem","position":3,"name":"Glossary","item":"https://humanauthn.com/learning/glossary/"},{"@type":"ListItem","position":4,"name":"Demonstrating Proof of Possession (DPoP)","item":"https://humanauthn.com/learning/glossary/dpop/"}]},{"@type":"DefinedTerm","name":"Demonstrating Proof of Possession (DPoP)","description":"Demonstrating Proof of Possession (DPoP) is an OAuth 2.0 extension that binds access tokens to a client's public key. The client sends a signed proof with each protected request, helping prevent misuse of a stolen token without access to the corresponding private key.","url":"https://humanauthn.com/learning/glossary/dpop/","inDefinedTermSet":"https://humanauthn.com/learning/glossary/","alternateName":["DPoP","Demonstrating Proof of Possession"]}]}</script>
+</head>
+<body class="va page-learning" data-page="glossary-term" data-draft="false">
+	<!-- Generated from src/learning/content.js. -->
+	<a class="ln-skip" href="#main">Skip to content</a>
+	
+	<header class="ln-header">
+		<div class="va-container ln-header__inner">
+			<a class="va-logo" href="/" aria-label="HumanAuthn home"><span class="va-logo__text">Human<span class="va-logo__lambda">Λ</span>uthn</span></a>
+			<nav class="ln-nav" aria-label="Learning">
+				<a href="/learning/">Learning</a>
+				<a href="/learning/glossary/" aria-current="true">Glossary</a>
+			</nav>
+			<div class="ln-header__actions">
+				<a class="va-btn va-btn--violet va-btn--sm ln-book" href="/en/book-meeting/">Book a meeting</a>
+				<button type="button" class="ln-burger" aria-expanded="false" aria-controls="ln-mobile" data-menu data-label-open="Open menu" data-label-close="Close menu">
+					<span class="ln-sr">Open menu</span>
+					<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+				</button>
+			</div>
+		</div>
+		<div class="ln-mobile" id="ln-mobile" data-mobile-menu hidden>
+			<a href="/learning/">Learning</a>
+			<a href="/learning/glossary/" aria-current="true">Glossary</a>
+			<a class="va-btn va-btn--violet" href="/en/book-meeting/">Book a meeting</a>
+		</div>
+	</header>
+	<div class="ln-progress" aria-hidden="true"><span data-progress></span></div>
+	<main id="main">
+		
+		
+	<article class="ln-entry">
+		<header class="ln-entry__head">
+			<div class="va-container ln-entry__intro">
+				
+	<nav class="ln-crumbs" aria-label="Breadcrumb">
+		<ol>
+			<li><a href="/">Home</a></li><li><a href="/learning/">Learning</a></li><li><a href="/learning/glossary/">Glossary</a></li><li aria-current="page">Demonstrating Proof of Possession (DPoP)</li>
+		</ol>
+	</nav>
+				<p class="ln-kicker">Identity Standards and Protocols</p>
+				<h1>Demonstrating Proof of Possession (DPoP)</h1>
+				<p class="ln-definition">Demonstrating Proof of Possession (DPoP) is an OAuth 2.0 extension that binds access tokens to a client&#39;s public key. The client sends a signed proof with each protected request, helping prevent misuse of a stolen token without access to the corresponding private key.</p>
+			</div>
+		</header>
+		<div class="va-container ln-entry__grid">
+			<nav class="ln-toc" aria-label="On this page">
+				<p class="ln-toc__label">On this page</p>
+				<button type="button" class="ln-toc__toggle" aria-expanded="true" aria-controls="ln-toc-list">On this page</button>
+				<ol id="ln-toc-list"><li><a href="#what-is-dpop">What is DPoP?</a></li><li><a href="#how-does-dpop-work">How does DPoP work?</a></li><li><a href="#why-does-dpop-matter">Why does DPoP matter?</a></li><li><a href="#common-usage-and-examples">Common usage and examples</a></li><li><a href="#primary-references">Primary references</a></li><li><a href="#related-terms">Related terms</a></li></ol>
+			</nav>
+			<div class="ln-prose"><section><h2 id="what-is-dpop">What is DPoP?</h2><p>DPoP, standardized in RFC 9449, adds proof of key possession to OAuth token use at the application layer. A receiving server checks that the caller can use the private key corresponding to the public key associated with the token. This is called sender constraining. DPoP itself is not a client authentication method.</p><p>OAuth 2.0 is the authorization framework around that protection. An application, called the client, obtains an access token from an authorization server and presents it to an API, called the resource server. The token represents a grant of access, such as permission to read selected account information. DPoP changes how the client demonstrates entitlement to present that token; it does not replace OAuth&#39;s roles, grants, scopes, or access decisions.</p><p>With a bearer token, possession of the token can be sufficient to use it. Sender-constrained tokens add a separate requirement: the caller must demonstrate control of associated key material. The protection therefore depends on enforcement at the receiving server, rather than merely attaching another header.</p></section><section><h2 id="how-does-dpop-work">How does DPoP work?</h2><ol><li>Create a key and proof. The client generates an asymmetric key pair and signs a DPoP proof, a JSON Web Token (JWT). Its header identifies the proof as dpop+jwt and includes the public key as a JSON Web Key (JWK). The private key stays with the client.</li><li>Obtain a bound token. The client includes the proof in the DPoP header of a token request. After validation, the authorization server binds the issued token to that public key. For JWT access tokens, cnf.jkt carries its SHA-256 JWK thumbprint; an opaque token can expose the binding through introspection.</li><li>Present the token and a fresh proof. For an API request, the client sends Authorization: DPoP &lt;access_token&gt; and a separate DPoP: &lt;proof_jwt&gt; header. Proof claims identify the method (htm), target URI without query or fragment (htu), creation time (iat), unique identifier (jti), and access-token hash (ath). A server-provided nonce is included when required.</li><li>Validate both parts. The API checks the proof&#39;s signature and key binding, request details, freshness, token hash, and applicable nonce and replay controls. It separately validates the access token and permissions. A valid signature alone does not authorize access. Reusing a captured proof must be addressed through replay checks, not just signature verification.</li></ol><p>RFC 9449 also binds refresh tokens issued to public clients to the DPoP key. Refreshing then requires proof with that same key. Losing the key can make the associated tokens unusable, so applications need an explicit reauthorization and key-lifecycle plan.</p></section><section><h2 id="why-does-dpop-matter">Why does DPoP matter?</h2><p>DPoP reduces the value of token theft. OAuth&#39;s security best practice recommends sender-constrained, audience-restricted access tokens where feasible. It also requires public-client refresh tokens to use sender constraining or refresh-token rotation. These controls address different parts of token misuse; DPoP does not make expiry, audience restrictions, or careful token handling unnecessary.</p><p>DPoP complements Proof Key for Code Exchange (PKCE). PKCE uses a per-request verifier and challenge to protect authorization-code redemption. DPoP protects subsequent use of key-bound tokens. An authorization-code flow can use both: the code must be redeemed correctly, and API requests must demonstrate possession of the bound key.</p><p>HTTPS remains mandatory. DPoP does not encrypt requests or provide a signature over the complete HTTP message. In particular, the body is not signed by the DPoP proof. A high-value transaction may need additional message-signing or transaction-authorization controls, as well as replay prevention.</p><p>Compromised client software remains a threat. Malicious code may invoke the signing key even when the key cannot be exported. Protecting the key reduces one route to misuse, but does not necessarily prevent an attacker from using the legitimate application as a signing tool.</p><p>For HumanAuthn readers, the distinction is between proof of a key and proof of a person. DPoP does not establish that a human is present, uniquely identified, or approving a specific transaction. Those conclusions require separate evidence and policy. Key binding also does not, by itself, guarantee binding to one physical device.</p></section><section><h2 id="common-usage-and-examples">Common usage and examples</h2><p>Browser and mobile applications. A supported OAuth deployment can use DPoP to reduce reuse of an exfiltrated token outside the legitimate client. Applications still need protection against malicious code and a plan for key storage and replacement.</p><p>Open banking and sensitive APIs. The FAPI 2.0 Security Profile requires sender-constrained access tokens and accepts either DPoP or mutual TLS for that binding. It requires client authentication as a separate control, supports only confidential clients, and also requires PKCE in its authorization-code flow. DPoP support alone therefore does not establish compliance with the complete profile.</p><p>Choosing between token-binding approaches. Mutual-TLS certificate-bound tokens tie token use to a certificate presented through TLS. DPoP instead carries the proof in HTTP at the application layer. The choice depends on client capabilities, infrastructure, and the applicable security profile.</p><p>Illustrative token-leak scenario. An attacker copies a valid account-read token from a log but cannot access its DPoP key. A correctly enforcing API rejects a request lacking a valid matching proof. If the attacker can also use the key, that specific protection no longer holds.</p></section><section><h2 id="primary-references">Primary references</h2><ol class="ln-refs"><li id="ref-1"><a href="https://www.rfc-editor.org/rfc/rfc9449" rel="noopener noreferrer">RFC 9449 OAuth 2.0 DPoP</a></li><li id="ref-2"><a href="https://www.rfc-editor.org/rfc/rfc6749" rel="noopener noreferrer">RFC 6749 OAuth 2.0</a></li><li id="ref-3">Auth0 Demonstrating Proof-of-Possession</li><li id="ref-4">Okta Configure OAuth 2.0 DPoP</li><li id="ref-5"><a href="https://www.rfc-editor.org/rfc/rfc9700" rel="noopener noreferrer">RFC 9700 OAuth 2.0 security</a></li><li id="ref-6"><a href="https://www.rfc-editor.org/rfc/rfc7636" rel="noopener noreferrer">RFC 7636 PKCE</a></li><li id="ref-7">FAPI 2.0 Security Profile</li><li id="ref-8"><a href="https://www.rfc-editor.org/rfc/rfc8705" rel="noopener noreferrer">RFC 8705 OAuth Mutual TLS</a></li></ol></section><section><h2 id="related-terms">Related terms</h2><p class="ln-term__related"><a href="/learning/glossary/oauth-2/">OAuth 2.0</a><span class="ln-dot" aria-hidden="true">·</span><a href="/learning/glossary/fapi/">FAPI</a><span class="ln-dot" aria-hidden="true">·</span><a href="/learning/glossary/sha-256/">SHA-256</a><span class="ln-dot" aria-hidden="true">·</span><a href="/learning/glossary/ecdsa/">ECDSA</a><span class="ln-dot" aria-hidden="true">·</span><a href="/learning/glossary/tls/">TLS</a><span class="ln-dot" aria-hidden="true">·</span><span>Access Token</span><span class="ln-dot" aria-hidden="true">·</span><span>Bearer Token</span><span class="ln-dot" aria-hidden="true">·</span><span>Sender-Constrained Token</span><span class="ln-dot" aria-hidden="true">·</span><span>PKCE</span><span class="ln-dot" aria-hidden="true">·</span><span>JSON Web Token (JWT)</span><span class="ln-dot" aria-hidden="true">·</span><span>JSON Web Key (JWK)</span><span class="ln-dot" aria-hidden="true">·</span><span>Public Key</span><span class="ln-dot" aria-hidden="true">·</span><span>Digital Signature</span><span class="ln-dot" aria-hidden="true">·</span><span>Mutual TLS</span><span class="ln-dot" aria-hidden="true">·</span><span>Authentication and Authorization</span><span class="ln-dot" aria-hidden="true">·</span><span>Proof of Presence</span></p></section></div>
+		</div>
+	</article>
+	
+	<section class="ln-cta" aria-labelledby="ln-cta-title">
+		<div class="va-container">
+			<div class="ln-cta__panel">
+				<div>
+					<p class="ln-kicker">Next step</p>
+					<h2 id="ln-cta-title">Walk a real verification flow.</h2>
+					<p>Book a meeting and we will go through the product with you.</p>
+				</div>
+				<a class="va-btn va-btn--violet va-btn--lg" href="/en/book-meeting/">Book a meeting <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10.5 8.5L14 12l-3.5 3.5"/></svg></a>
+			</div>
+		</div>
+	</section>
+	</main>
+	
+	<footer class="va-foot">
+		<div class="va-container va-foot__inner">
+			<div class="va-foot__brand">
+				<a class="va-logo va-logo--lg" href="/" aria-label="HumanAuthn home"><span class="va-logo__text">Human<span class="va-logo__lambda">Λ</span>uthn</span></a>
+				<p>Authentication that checks the person, not the device. Built by Verifik.</p>
+				<div class="va-foot__social"><a href="https://www.linkedin.com/company/humanauthn/" target="_blank" rel="noopener noreferrer" aria-label="HumanAuthn on LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM3.3 9h3.4v11.5H3.3zM9 9h3.3v1.6c.5-.9 1.7-1.9 3.5-1.9 3.6 0 4.3 2.4 4.3 5.4v6.4h-3.4v-5.7c0-1.4 0-3.1-1.9-3.1s-2.2 1.5-2.2 3v5.8H9z"/></svg></a><a href="https://www.youtube.com/channel/UCVe8WbruOzlGur3UJNiwxPg" target="_blank" rel="noopener noreferrer" aria-label="HumanAuthn on YouTube"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.6 2.6 0 0 0 2.4 7.2 27 27 0 0 0 2 12a27 27 0 0 0 .4 4.8 2.6 2.6 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.6 2.6 0 0 0 1.8-1.8A27 27 0 0 0 22 12a27 27 0 0 0-.4-4.8zM10 15V9l5.2 3z"/></svg></a><a href="https://x.com/humanauthn" target="_blank" rel="noopener noreferrer" aria-label="HumanAuthn on X"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.727-8.835L1.254 2.25H8.08l4.253 5.622L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a></div>
+			</div>
+			<div class="va-foot__cols">
+				<div class="va-foot__col">
+					<h4>Learning</h4>
+					<a href="/learning/?category=identity">Identity</a><a href="/learning/?category=cybersecurity">Cybersecurity</a><a href="/learning/?category=technology">Technology</a>
+					<a href="/learning/glossary/">Glossary</a>
+				</div>
+				<div class="va-foot__col">
+					<h4>Product</h4>
+					<a href="/">Home</a>
+					<a href="/en/book-meeting/">Book a meeting</a>
+					<a href="https://docs.verifik.co/" target="_blank" rel="noopener">Developer docs</a>
+					<a href="https://verifik.co/en/" target="_blank" rel="noopener">About Verifik</a>
+					<a href="https://ai.verifik.co/human-authn">Log in</a>
+				</div>
+			</div>
+		</div>
+		<div class="va-foot__bar">
+			<div class="va-container va-foot__bar-inner">
+				<span>© 2026 HumanAuthn. All rights reserved.</span>
+				<span>Face ID is a trademark of Apple Inc. Okta and Auth0 are trademarks of Okta, Inc. HumanAuthn is not affiliated with either company.</span>
+			</div>
+		</div>
+	</footer>
+	<script type="module" src="/src/learning/ui.js"></script>
+</body>
+</html>
