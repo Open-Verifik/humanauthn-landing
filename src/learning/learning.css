@@ -994,6 +994,15 @@
 	overflow-wrap: anywhere;
 }
 
+/* Glossary heroes only. Article pages share the entry intro. */
+[data-page="glossary-term"] .ln-entry__intro .ln-kicker {
+	margin-bottom: 16px;
+}
+
+[data-page="glossary-term"] .ln-entry__intro h1 {
+	line-height: 1.15;
+}
+
 .ln-definition {
 	max-width: 68ch;
 	margin-top: 22px;
@@ -1006,6 +1015,10 @@
 	color: var(--ln-ink);
 	font-size: 1.15rem;
 	line-height: 1.6;
+}
+
+[data-page="glossary-term"] .ln-definition {
+	margin-top: 36px;
 }
 
 .ln-feature__copy h2,
@@ -1299,6 +1312,14 @@
 
 	.ln-display {
 		font-size: clamp(42px, 12vw, 64px);
+	}
+
+	[data-page="glossary-term"] .ln-entry__intro .ln-kicker {
+		margin-bottom: 12px;
+	}
+
+	[data-page="glossary-term"] .ln-definition {
+		margin-top: 28px;
 	}
 
 	.ln-termlist,
