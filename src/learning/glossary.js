@@ -124,8 +124,88 @@ export const glossaryEntries = [
 				],
 			},
 		],
-		related: ["OIDC", "FAPI", "CIBA", "Security Token"],
+		related: ["OIDC", "FAPI", "CIBA", "DPoP", "Security Token"],
 		references: ["RFC 6749", "RFC 9700"],
+	},
+	{
+		id: "dpop",
+		term: "Demonstrating Proof of Possession (DPoP)",
+		aliases: ["DPoP", "Demonstrating Proof of Possession"],
+		title: "What Is DPoP? OAuth 2.0 Token Protection | HumanAuthn",
+		description:
+			"Learn how DPoP works with OAuth 2.0 to bind tokens to a client key, reduce token replay, and complement PKCE without replacing authentication.",
+		topic: "Identity Standards and Protocols",
+		definition:
+			"Demonstrating Proof of Possession (DPoP) is an OAuth 2.0 extension that binds access tokens to a client's public key. The client sends a signed proof with each protected request, helping prevent misuse of a stolen token without access to the corresponding private key.",
+		sections: [
+			{
+				heading: "What is DPoP?",
+				paragraphs: [
+					"DPoP, standardized in RFC 9449, adds proof of key possession to OAuth token use at the application layer. A receiving server checks that the caller can use the private key corresponding to the public key associated with the token. This is called sender constraining. DPoP itself is not a client authentication method.",
+					"OAuth 2.0 is the authorization framework around that protection. An application, called the client, obtains an access token from an authorization server and presents it to an API, called the resource server. The token represents a grant of access, such as permission to read selected account information. DPoP changes how the client demonstrates entitlement to present that token; it does not replace OAuth's roles, grants, scopes, or access decisions.",
+					"With a bearer token, possession of the token can be sufficient to use it. Sender-constrained tokens add a separate requirement: the caller must demonstrate control of associated key material. The protection therefore depends on enforcement at the receiving server, rather than merely attaching another header.",
+				],
+			},
+			{
+				heading: "How does DPoP work?",
+				steps: [
+					"Create a key and proof. The client generates an asymmetric key pair and signs a DPoP proof, a JSON Web Token (JWT). Its header identifies the proof as dpop+jwt and includes the public key as a JSON Web Key (JWK). The private key stays with the client.",
+					"Obtain a bound token. The client includes the proof in the DPoP header of a token request. After validation, the authorization server binds the issued token to that public key. For JWT access tokens, cnf.jkt carries its SHA-256 JWK thumbprint; an opaque token can expose the binding through introspection.",
+					"Present the token and a fresh proof. For an API request, the client sends Authorization: DPoP <access_token> and a separate DPoP: <proof_jwt> header. Proof claims identify the method (htm), target URI without query or fragment (htu), creation time (iat), unique identifier (jti), and access-token hash (ath). A server-provided nonce is included when required.",
+					"Validate both parts. The API checks the proof's signature and key binding, request details, freshness, token hash, and applicable nonce and replay controls. It separately validates the access token and permissions. A valid signature alone does not authorize access. Reusing a captured proof must be addressed through replay checks, not just signature verification.",
+				],
+				after: [
+					"RFC 9449 also binds refresh tokens issued to public clients to the DPoP key. Refreshing then requires proof with that same key. Losing the key can make the associated tokens unusable, so applications need an explicit reauthorization and key-lifecycle plan.",
+				],
+			},
+			{
+				heading: "Why does DPoP matter?",
+				paragraphs: [
+					"DPoP reduces the value of token theft. OAuth's security best practice recommends sender-constrained, audience-restricted access tokens where feasible. It also requires public-client refresh tokens to use sender constraining or refresh-token rotation. These controls address different parts of token misuse; DPoP does not make expiry, audience restrictions, or careful token handling unnecessary.",
+					"DPoP complements Proof Key for Code Exchange (PKCE). PKCE uses a per-request verifier and challenge to protect authorization-code redemption. DPoP protects subsequent use of key-bound tokens. An authorization-code flow can use both: the code must be redeemed correctly, and API requests must demonstrate possession of the bound key.",
+					"HTTPS remains mandatory. DPoP does not encrypt requests or provide a signature over the complete HTTP message. In particular, the body is not signed by the DPoP proof. A high-value transaction may need additional message-signing or transaction-authorization controls, as well as replay prevention.",
+					"Compromised client software remains a threat. Malicious code may invoke the signing key even when the key cannot be exported. Protecting the key reduces one route to misuse, but does not necessarily prevent an attacker from using the legitimate application as a signing tool.",
+					"For HumanAuthn readers, the distinction is between proof of a key and proof of a person. DPoP does not establish that a human is present, uniquely identified, or approving a specific transaction. Those conclusions require separate evidence and policy. Key binding also does not, by itself, guarantee binding to one physical device.",
+				],
+			},
+			{
+				heading: "Common usage and examples",
+				paragraphs: [
+					"Browser and mobile applications. A supported OAuth deployment can use DPoP to reduce reuse of an exfiltrated token outside the legitimate client. Applications still need protection against malicious code and a plan for key storage and replacement.",
+					"Open banking and sensitive APIs. The FAPI 2.0 Security Profile requires sender-constrained access tokens and accepts either DPoP or mutual TLS for that binding. It requires client authentication as a separate control, supports only confidential clients, and also requires PKCE in its authorization-code flow. DPoP support alone therefore does not establish compliance with the complete profile.",
+					"Choosing between token-binding approaches. Mutual-TLS certificate-bound tokens tie token use to a certificate presented through TLS. DPoP instead carries the proof in HTTP at the application layer. The choice depends on client capabilities, infrastructure, and the applicable security profile.",
+					"Illustrative token-leak scenario. An attacker copies a valid account-read token from a log but cannot access its DPoP key. A correctly enforcing API rejects a request lacking a valid matching proof. If the attacker can also use the key, that specific protection no longer holds.",
+				],
+			},
+		],
+		related: [
+			"OAuth 2.0",
+			"FAPI",
+			"SHA-256",
+			"ECDSA",
+			"TLS",
+			"Access Token",
+			"Bearer Token",
+			"Sender-Constrained Token",
+			"PKCE",
+			"JSON Web Token (JWT)",
+			"JSON Web Key (JWK)",
+			"Public Key",
+			"Digital Signature",
+			"Mutual TLS",
+			"Authentication and Authorization",
+			"Proof of Presence",
+		],
+		references: [
+			"RFC 9449 OAuth 2.0 DPoP",
+			"RFC 6749 OAuth 2.0",
+			"Auth0 Demonstrating Proof-of-Possession",
+			"Okta Configure OAuth 2.0 DPoP",
+			"RFC 9700 OAuth 2.0 security",
+			"RFC 7636 PKCE",
+			"FAPI 2.0 Security Profile",
+			"RFC 8705 OAuth Mutual TLS",
+		],
 	},
 	{
 		id: "saml",
@@ -326,7 +406,7 @@ export const glossaryEntries = [
 				],
 			},
 		],
-		related: ["OAuth 2.0", "OIDC", "CIBA", "OpenID Certification"],
+		related: ["OAuth 2.0", "OIDC", "CIBA", "DPoP", "OpenID Certification"],
 		references: ["FAPI charter", "FAPI 2.0 Security Profile", "FAPI 1.0 Advanced"],
 	},
 	{
