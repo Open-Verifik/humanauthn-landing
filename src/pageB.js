@@ -123,9 +123,9 @@ function trioMock(card, i) {
 
 /* Same film for both locales. Ids from the product walkthroughs (youtu.be). */
 const TRIO_VIDEOS = [
-	{ id: "eiAUv8hfUYU", track: "trio_digital_id" },
-	{ id: "-jbARDjta9s", track: "trio_private_data" },
-	{ id: "eTlGS9zsO_Y", track: "trio_customer_iam" },
+	{ id: "jCcvYPe6kpM", track: "trio_digital_id" },
+	{ id: "-uXYPKIM_dI", track: "trio_private_data" },
+	{ id: "7P-Ylnc1qXs", track: "trio_customer_iam" },
 ];
 
 function trio(t) {
