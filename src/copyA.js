@@ -64,6 +64,7 @@ export const COPY_A = {
 			caseName: "Zelf",
 			caseBody:
 				"Crypto wallet, password manager and 2FA where users sign in and recover access with a face scan instead of a seed phrase.",
+			poLine: "Protecting personal data with HumanAuthn encryption.",
 			builtBy: "Built by Verifik, the identity verification company behind HumanAuthn.",
 			stackTitle: "Drops into the login stack you already run",
 			stack: [
@@ -419,6 +420,7 @@ export const COPY_A = {
 			caseName: "Zelf",
 			caseBody:
 				"Billetera cripto, gestor de contraseñas y 2FA donde los usuarios ingresan y recuperan su acceso con un escaneo facial en lugar de una frase semilla.",
+			poLine: "Protegiendo los datos personales con el cifrado de HumanAuthn.",
 			builtBy: "Creado por Verifik, la compañía de verificación de identidad detrás de HumanAuthn.",
 			stackTitle: "Se integra al stack de login que ya usas",
 			stack: [

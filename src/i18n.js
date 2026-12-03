@@ -335,12 +335,10 @@ export const LINKS = {
 };
 
 /**
- * "See how it works" videos (YouTube ids). Spanish was shared by Johan on 2026-11-09.
- * English was shared by Johan on 2026-11-10.
- * The Spanish id ends in a capital "I", not a lowercase "l": with "l" YouTube showed
- * "Este vídeo no está disponible" (app.verifik.co#1178).
+ * "See how it works" videos (YouTube ids), chosen by language for both variants.
+ * English was ceJDAn1QoW8. Spanish was PQpyeU0BgcI (capital I, not a lowercase l).
  */
 export const VIDEOS = {
-	es: "PQpyeU0BgcI",
-	en: "ceJDAn1QoW8",
+	es: "J6wODGETOSI",
+	en: "zY0g2A8cWzA",
 };
