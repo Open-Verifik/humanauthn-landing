@@ -335,10 +335,10 @@ export const LINKS = {
 };
 
 /**
- * "See how it works" video (YouTube id). One film for both languages.
- * English was ceJDAn1QoW8 and Spanish was PQpyeU0BgcI until this film replaced both.
+ * "See how it works" videos (YouTube ids), chosen by language for both variants.
+ * English was ceJDAn1QoW8. Spanish was PQpyeU0BgcI (capital I, not a lowercase l).
  */
 export const VIDEOS = {
-	es: "zY0g2A8cWzA",
+	es: "J6wODGETOSI",
 	en: "zY0g2A8cWzA",
 };

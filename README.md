@@ -48,7 +48,7 @@ Page copy lives in `src/copyA.js` and `src/copyB.js`. Meta tags, links and video
 
 ## "See how it works" video
 
-YouTube id in `VIDEOS` (`src/i18n.js`): `zY0g2A8cWzA` for both English and Spanish.
+YouTube ids in `VIDEOS` (`src/i18n.js`), used by both variants. English: `zY0g2A8cWzA`. Spanish: `J6wODGETOSI`.
 
 ## Domains
 
