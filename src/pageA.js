@@ -117,9 +117,18 @@ function hero(t, links) {
 			<div class="va-trust">
 				<div class="va-trust__col">
 					<h2 class="va-trust__title">${esc(tr.title)}</h2>
-					<div class="va-trust__case">
-						<img class="va-trust__logo" src="/logos/zelf.webp" srcset="/logos/zelf.webp 1x, /logos/zelf@2x.webp 2x" alt="Zelf logo" width="44" height="44" />
-						<div><strong>${esc(tr.caseName)}</strong><p>${esc(tr.caseBody)}</p></div>
+					<div class="va-trust__cases">
+						<div class="va-trust__case">
+							<img class="va-trust__logo" src="/logos/zelf.webp" srcset="/logos/zelf.webp 1x, /logos/zelf@2x.webp 2x" alt="Zelf logo" width="44" height="44" />
+							<div><strong>${esc(tr.caseName)}</strong><p>${esc(tr.caseBody)}</p></div>
+						</div>
+						<div class="va-trust__case va-trust__case--po">
+							<a class="va-trust__mark" href="https://privateoffice.so/" target="_blank" rel="noopener">
+								<img src="/logos/private-office.svg" alt="Private Office" width="22" height="27" />
+								<span class="va-trust__mark-word" aria-hidden="true">PrivateOffice<span class="va-trust__mark-suffix">.So</span></span>
+							</a>
+							<p>${esc(tr.poLine)}</p>
+						</div>
 					</div>
 					<p class="va-trust__built"><span class="va-trust__tick">${IA.check}</span>${esc(tr.builtBy)}</p>
 				</div>

@@ -515,6 +515,12 @@
 	margin-bottom: 22px !important;
 }
 
+.va-trust__cases {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
 .va-trust__case {
 	display: flex;
 	align-items: flex-start;
@@ -523,6 +529,49 @@
 	border-radius: 10px;
 	background: rgba(255, 255, 255, 0.05);
 	border: 1px solid var(--a-glass-line);
+}
+
+/* Same icon-plus-word lockup as the variant B logo strip, set under the Zelf card.
+   The sentence sits under the lockup so the column stays readable on a phone. */
+.va-trust__case--po {
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 10px;
+}
+
+.va-trust__case--po p {
+	margin-top: 0 !important;
+}
+
+.va-trust__mark {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.41em;
+	flex: none;
+	color: #fff;
+	text-decoration: none;
+	font: 500 20px/1 var(--font-body);
+	letter-spacing: -0.045em;
+	white-space: nowrap;
+}
+
+.va-trust__mark:focus-visible {
+	outline: 2px solid #fff;
+	outline-offset: 4px;
+	border-radius: 4px;
+}
+
+.va-trust__mark img {
+	display: block;
+	width: auto;
+	height: 1.48em;
+}
+
+.va-trust__mark-suffix {
+	font-size: 0.875em;
+	font-weight: 400;
+	letter-spacing: -0.015em;
+	opacity: 0.72;
 }
 
 .va-trust__case strong {
