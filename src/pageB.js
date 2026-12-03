@@ -128,7 +128,12 @@ const TRIO_VIDEOS = [
 	{ id: "7P-Ylnc1qXs", track: "trio_customer_iam" },
 ];
 
-function trio(t) {
+/* These two buttons are not How It Works. They used to fall through to VIDEOS.
+   Keep the previous language-specific films. The Spanish id ends in a capital I. */
+const PREVIOUS_DEMO = { en: "ceJDAn1QoW8", es: "PQpyeU0BgcI" };
+const previousDemo = (lang) => PREVIOUS_DEMO[lang] || PREVIOUS_DEMO.en;
+
+function trio(t, lang) {
 	const x = t.trio;
 	return `
 	<section class="va-section" id="experience">
@@ -137,7 +142,7 @@ function trio(t) {
 				<div>
 					${eyebrow(x.eyebrow, "tint")}
 					<h2 class="va-h2 vb-stack"><span>${esc(x.title1)}</span><span>${esc(x.title2)}</span></h2>
-					<button type="button" class="va-btn va-btn--outline-dark vb-mt" data-open-video data-track="simulate_sign_in">${esc(x.cta)} ${IA.circleChevron}</button>
+					<button type="button" class="va-btn va-btn--outline-dark vb-mt" data-open-video data-video-id="${esc(previousDemo(lang))}" data-track="simulate_sign_in">${esc(x.cta)} ${IA.circleChevron}</button>
 				</div>
 				<p class="va-side">${esc(x.side)}</p>
 			</div>
@@ -170,7 +175,7 @@ function trio(t) {
 	</section>`;
 }
 
-function faceId(t) {
+function faceId(t, lang) {
 	const f = t.faceId;
 	return `
 	<section class="va-section vb-face" id="how">
@@ -180,7 +185,7 @@ function faceId(t) {
 					<div class="vb-face__photo"><img src="/img/face-verify.webp" alt="" width="700" height="612" loading="lazy" /></div>
 					<strong>${esc(f.card.title)}</strong>
 					<span>${esc(f.card.sub)}</span>
-					<button type="button" class="va-btn va-btn--violet va-btn--block" data-open-video data-track="access_now">${esc(f.card.cta)}</button>
+					<button type="button" class="va-btn va-btn--violet va-btn--block" data-open-video data-video-id="${esc(previousDemo(lang))}" data-track="access_now">${esc(f.card.cta)}</button>
 				</div>
 			</div>
 			<div>
@@ -457,7 +462,7 @@ export function renderB(lang, links) {
 	const t = COPY_B[lang];
 	return [
 		nav(t, lang, links, { label: t.nav.cta, href: links.trial, track: "free_trial_nav" }),
-		`<main class="vb">${hero(t)}${trio(t)}${faceId(t)}${products(t, links)}${custody(t)}${records(t)}${standards(t, links)}${compareB(t)}${security(t, links)}${resources(t, lang, true)}${faq(t)}${plan(t)}${finalB(t)}</main>`,
+		`<main class="vb">${hero(t)}${trio(t, lang)}${faceId(t, lang)}${products(t, links)}${custody(t)}${records(t)}${standards(t, links)}${compareB(t)}${security(t, links)}${resources(t, lang, true)}${faq(t)}${plan(t)}${finalB(t)}</main>`,
 		footer(t, links),
 	].join("");
 }

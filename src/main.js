@@ -225,9 +225,10 @@ function openVideo(opener, viaPointer = false) {
 	iframe.title = title;
 	iframe.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
 	iframe.allowFullscreen = true;
-	// Card films stay out of the tab order. A focused cross-origin player swallows Escape,
+	// Trio-card films stay out of the tab order. A focused cross-origin player swallows Escape,
 	// so those dialogs keep focus on the close button and pull it back if the player takes it.
-	const cardFilm = Boolean(requested);
+	// Other buttons may set data-video-id without that treatment.
+	const cardFilm = Boolean(opener?.classList?.contains("vb-trio__trigger"));
 	iframe.tabIndex = cardFilm ? -1 : 0;
 	frame.appendChild(iframe);
 	modalEl.setAttribute("aria-label", title);
