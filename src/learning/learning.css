@@ -134,6 +134,32 @@
 	gap: 8px;
 }
 
+.ln-lang {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 40px;
+	height: 36px;
+	padding: 0 10px;
+	border: 1px solid rgba(13, 11, 74, 0.14);
+	border-radius: 999px;
+	color: var(--ln-ink);
+	font: 600 13px/1 var(--font-display);
+	letter-spacing: 0.04em;
+	text-decoration: none;
+}
+
+.ln-lang:hover {
+	color: var(--ln-accent);
+	border-color: rgba(106, 44, 245, 0.45);
+}
+
+.ln-mobile .ln-lang {
+	justify-content: flex-start;
+	width: fit-content;
+	margin: 4px 8px 0;
+}
+
 .ln-burger {
 	display: none;
 	align-items: center;

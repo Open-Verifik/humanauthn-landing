@@ -4,6 +4,7 @@ export const rsa2048Article = {
 	slug: "if-rsa-2048-were-broken",
 	category: "cybersecurity",
 	featured: true,
+	related: ["god-mode-at-the-border"],
 	date: "2026-11-30",
 	title: "If RSA-2048 Were Broken, What Would Happen to Internet Security?",
 	metaTitle: "If RSA-2048 Were Broken: Internet Security | HumanAuthn",

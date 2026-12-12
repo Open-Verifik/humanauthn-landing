@@ -1,19 +1,25 @@
 import { existsSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
-import { buildLearningPages } from "../src/learning/render.js";
+import { learningEn, learningEs } from "../src/learning/content.js";
+import { buildAllLearningPages } from "../src/learning/render.js";
 
 const defaultRoot = join(dirname(fileURLToPath(import.meta.url)), "..");
 
-/** Writes /learning/**\/index.html from src/learning/content.js. */
+/** Writes /learning and /es/aprendizaje from the locale bundles. Does not touch /es/index.html. */
 export function generateLearningPages(root = defaultRoot) {
-	const pages = buildLearningPages();
-	const learningRoot = join(root, "learning");
-	const prefix = learningRoot.endsWith(sep) ? learningRoot : learningRoot + sep;
-	if (existsSync(learningRoot)) rmSync(learningRoot, { recursive: true, force: true });
+	const pages = buildAllLearningPages([learningEn, learningEs]);
+	const roots = [join(root, "learning"), join(root, "es", "aprendizaje")];
+	for (const dir of roots) {
+		if (existsSync(dir)) rmSync(dir, { recursive: true, force: true });
+	}
 	for (const [rel, html] of Object.entries(pages)) {
 		const abs = join(root, rel);
-		if (!abs.startsWith(prefix)) throw new Error(`Refusing to write outside learning/: ${rel}`);
+		const allowed = roots.some((dir) => {
+			const prefix = dir.endsWith(sep) ? dir : dir + sep;
+			return abs.startsWith(prefix);
+		});
+		if (!allowed) throw new Error(`Refusing to write outside learning locales: ${rel}`);
 		mkdirSync(dirname(abs), { recursive: true });
 		writeFileSync(abs, html.endsWith("\n") ? html : `${html}\n`);
 	}

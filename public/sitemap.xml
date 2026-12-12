@@ -13,8 +13,31 @@
 		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/"/>
 		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/"/>
 	</url>
-	<url><loc>https://humanauthn.com/learning/</loc></url>
+	<url>
+		<loc>https://humanauthn.com/learning/</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/learning/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/aprendizaje/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/learning/"/>
+	</url>
+	<url>
+		<loc>https://humanauthn.com/es/aprendizaje/</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/learning/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/aprendizaje/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/learning/"/>
+	</url>
 	<url><loc>https://humanauthn.com/learning/cybersecurity/if-rsa-2048-were-broken/</loc></url>
+	<url>
+		<loc>https://humanauthn.com/learning/cybersecurity/god-mode-at-the-border/</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/learning/cybersecurity/god-mode-at-the-border/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/aprendizaje/cybersecurity/god-mode-at-the-border/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/learning/cybersecurity/god-mode-at-the-border/"/>
+	</url>
+	<url>
+		<loc>https://humanauthn.com/es/aprendizaje/cybersecurity/god-mode-at-the-border/</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/learning/cybersecurity/god-mode-at-the-border/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/aprendizaje/cybersecurity/god-mode-at-the-border/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/learning/cybersecurity/god-mode-at-the-border/"/>
+	</url>
 	<url><loc>https://humanauthn.com/learning/glossary/</loc></url>
 	<url><loc>https://humanauthn.com/learning/glossary/aes/</loc></url>
 	<url><loc>https://humanauthn.com/learning/glossary/bot/</loc></url>

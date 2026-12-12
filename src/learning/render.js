@@ -19,12 +19,17 @@ const SOCIAL = [
 const OG_IMAGE = "https://humanauthn.com/og/og-humanauthn.png";
 const OG_IMAGE_ALT = "HumanAuthn: Know it's your customer, on any device, without storing their face.";
 
-const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+const MONTHS = {
+	en: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
+	es: ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"],
+};
 
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 function slugify(value) {
 	const slug = String(value)
+		.normalize("NFD")
+		.replace(/[\u0300-\u036f]/g, "")
 		.toLowerCase()
 		.replace(/&/g, " and ")
 		.replace(/[^a-z0-9]+/g, "-")
@@ -62,10 +67,15 @@ function referenceList(references) {
 		.join("")}</ol>`;
 }
 
-function formatDate(iso) {
+function formatDate(iso, lang = "en") {
 	const [year, month, day] = iso.split("-").map(Number);
 	if (!year || !month || !day || month < 1 || month > 12) throw new Error(`Bad draft date: ${iso}`);
-	return `${MONTHS[month - 1]} ${day}, ${year}`;
+	if (lang === "es") return `${day} de ${MONTHS.es[month - 1]} de ${year}`;
+	return `${MONTHS.en[month - 1]} ${day}, ${year}`;
+}
+
+function glossaryRoot(bundle) {
+	return bundle.glossaryBasePath || bundle.basePath;
 }
 
 function plainText(value) {
@@ -120,7 +130,7 @@ export function prepare(bundle = learningEn) {
 		});
 		if (article.references?.length) {
 			sections.push({
-				heading: "Primary references",
+				heading: article.referencesHeading || bundle.ui.referencesTitle,
 				id: "primary-references",
 				references: true,
 			});
@@ -135,7 +145,7 @@ export function prepare(bundle = learningEn) {
 			minutes: Math.max(1, Math.round(wordsOf(article) / 200)),
 			categoryLabel: category.label,
 			isoDate,
-			dateLabel: formatDate(isoDate),
+			dateLabel: formatDate(isoDate, bundle.htmlLang),
 		};
 	});
 
@@ -166,7 +176,7 @@ export function prepare(bundle = learningEn) {
 			ids.add(id);
 			return { ...section, id };
 		});
-		return { ...term, sections, letter, href: `${bundle.basePath}/glossary/${term.id}/` };
+		return { ...term, sections, letter, href: `${glossaryRoot(bundle)}/glossary/${term.id}/` };
 	});
 	const glossaryTeaser = [...glossary];
 	const byLabel = new Map();
@@ -205,6 +215,12 @@ export function prepare(bundle = learningEn) {
 		}
 		for (const text of texts) {
 			for (const match of String(text).matchAll(/\[\[g:([a-z0-9-]+)\|/g)) linked.add(match[1]);
+			for (const match of String(text).matchAll(/\[\[a:([a-z0-9-]+)\|/g)) {
+				if (!seenSlugs.has(match[1])) throw new Error(`Article ${article.slug} links a missing article: ${match[1]}`);
+			}
+			for (const match of String(text).matchAll(/\[\[u:([^\]|]+)\|/g)) {
+				if (!/^\/[a-z0-9/-]+\/$/.test(match[1])) throw new Error(`Article ${article.slug} has a bad page link: ${match[1]}`);
+			}
 			for (const match of String(text).matchAll(/\[\[c:([0-9,\-]+)\]\]/g)) {
 				const nums = match[1].split(",").flatMap((part) => {
 					const range = part.match(/^(\d+)-(\d+)$/);
@@ -230,7 +246,7 @@ export function prepare(bundle = learningEn) {
 		terms: glossary.filter((term) => term.letter === letter),
 	}));
 
-	return { ...bundle, categories, articles, featured, glossary, glossaryTeaser, letters, dateLabel: formatDate(bundle.draftDate) };
+	return { ...bundle, categories, articles, featured, glossary, glossaryTeaser, letters, dateLabel: formatDate(bundle.draftDate, bundle.htmlLang) };
 }
 
 function jsonScript(data) {
@@ -262,13 +278,24 @@ function arrow() {
 	return `<span class="ln-arrow" aria-hidden="true">${IA.arrowR}</span>`;
 }
 
-function header(bundle, path) {
+function langSwitch(bundle, alternates) {
+	if (!alternates || alternates.length < 2) return "";
+	const other = alternates.find((item) => item.lang !== bundle.htmlLang);
+	if (!other) return "";
+	const label = other.lang === "es" ? "ES" : "EN";
+	const name = other.lang === "es" ? bundle.ui.readInSpanish : bundle.ui.readInEnglish;
+	const path = new URL(other.href).pathname;
+	return `<a class="ln-lang" href="${esc(path)}" hreflang="${esc(other.lang)}" lang="${esc(other.lang)}" aria-label="${esc(name)}">${label}</a>`;
+}
+
+function header(bundle, path, alternates) {
 	const { ui } = bundle;
 	const learning = `${bundle.basePath}/`;
-	const glossary = `${bundle.basePath}/glossary/`;
+	const glossary = `${glossaryRoot(bundle)}/glossary/`;
+	const lang = langSwitch(bundle, alternates);
 	const current = (href) => {
 		if (path === href) return ' aria-current="page"';
-		if (href === `${bundle.basePath}/glossary/` && path.startsWith(href)) return ' aria-current="true"';
+		if (href === `${glossaryRoot(bundle)}/glossary/` && path.startsWith(href)) return ' aria-current="true"';
 		return "";
 	};
 	const link = (href, label) => `<a href="${esc(href)}"${current(href)}>${esc(label)}</a>`;
@@ -280,7 +307,7 @@ function header(bundle, path) {
 				${link(learning, ui.navLearning)}
 				${link(glossary, ui.navGlossary)}
 			</nav>
-			<div class="ln-header__actions">
+			<div class="ln-header__actions">${lang}
 				<a class="va-btn va-btn--violet va-btn--sm ln-book" href="${esc(bundle.bookHref)}">${esc(ui.navBook)}</a>
 				<button type="button" class="ln-burger" aria-expanded="false" aria-controls="ln-mobile" data-menu data-label-open="${esc(ui.menu)}" data-label-close="${esc(ui.closeMenu)}">
 					<span class="ln-sr">${esc(ui.menu)}</span>
@@ -290,7 +317,7 @@ function header(bundle, path) {
 		</div>
 		<div class="ln-mobile" id="ln-mobile" data-mobile-menu hidden>
 			${link(learning, ui.navLearning)}
-			${link(glossary, ui.navGlossary)}
+			${link(glossary, ui.navGlossary)}${lang ? `\n\t\t\t${lang}` : ""}
 			<a class="va-btn va-btn--violet" href="${esc(bundle.bookHref)}">${esc(ui.navBook)}</a>
 		</div>
 	</header>`;
@@ -316,7 +343,7 @@ function footer(bundle) {
 				<div class="va-foot__col">
 					<h4>${esc(ui.footerLearning)}</h4>
 					${learningLinks}
-					<a href="${esc(`${bundle.basePath}/glossary/`)}">${esc(ui.navGlossary)}</a>
+					<a href="${esc(`${glossaryRoot(bundle)}/glossary/`)}">${esc(ui.navGlossary)}</a>
 				</div>
 				<div class="va-foot__col">
 					<h4>${esc(ui.footerProduct)}</h4>
@@ -429,11 +456,11 @@ function emptyHub(bundle) {
 				<h1 class="ln-display">${esc(ui.heroTitle)}</h1>
 				<p class="ln-lead">${esc(ui.heroLead)}</p>
 				<div class="ln-hero__actions">
-					<a class="va-btn va-btn--violet va-btn--lg" href="${esc(`${bundle.basePath}/glossary/`)}">${esc(ui.glossaryBrowse)} ${IA.circleChevron}</a>
+					<a class="va-btn va-btn--violet va-btn--lg" href="${esc(`${glossaryRoot(bundle)}/glossary/`)}">${esc(ui.glossaryBrowse)} ${IA.circleChevron}</a>
 				</div>
 			</div>
 			<div class="ln-hero__feature">
-				<a class="ln-feature" href="${esc(`${bundle.basePath}/glossary/`)}">
+				<a class="ln-feature" href="${esc(`${glossaryRoot(bundle)}/glossary/`)}">
 					<span class="ln-feature__copy">
 						<span class="ln-kicker">${esc(ui.glossaryFeatureKicker)} · ${esc(countLabel)}</span>
 						<h2>${esc(ui.glossaryFeatureTitle)}</h2>
@@ -459,7 +486,7 @@ function emptyHub(bundle) {
 					<p class="ln-kicker">${esc(ui.glossaryKicker)}</p>
 					<h2 id="glossary-teaser-title">${esc(ui.glossaryTitle)}</h2>
 					<p>${esc(ui.glossaryTeaser)}</p>
-					<a class="ln-textlink" href="${esc(`${bundle.basePath}/glossary/`)}">${esc(ui.glossaryBrowse)} ${arrow()}</a>
+					<a class="ln-textlink" href="${esc(`${glossaryRoot(bundle)}/glossary/`)}">${esc(ui.glossaryBrowse)} ${arrow()}</a>
 				</div>
 				<ul class="ln-termlist">${terms}</ul>
 			</div>
@@ -537,7 +564,7 @@ function hub(bundle) {
 					<p class="ln-kicker">${esc(ui.glossaryKicker)}</p>
 					<h2 id="glossary-teaser-title">${esc(ui.glossaryTitle)}</h2>
 					<p>${esc(ui.glossaryTeaser)}</p>
-					<a class="ln-textlink" href="${esc(`${bundle.basePath}/glossary/`)}">${esc(ui.glossaryBrowse)} ${arrow()}</a>
+					<a class="ln-textlink" href="${esc(`${glossaryRoot(bundle)}/glossary/`)}">${esc(ui.glossaryBrowse)} ${arrow()}</a>
 				</div>
 				<ul class="ln-termlist">
 					${teaser
@@ -622,13 +649,18 @@ function citeHtml(token) {
 
 function richText(bundle, value) {
 	const text = String(value ?? "");
-	const re = /\[\[(?:g:([a-z0-9-]+)\|([^\]]+)|c:([0-9,\-]+))\]\]/g;
+	const re = /\[\[(?:g:([a-z0-9-]+)\|([^\]]+)|a:([a-z0-9-]+)\|([^\]]+)|u:(\/[a-z0-9/-]+\/)\|([^\]]+)|c:([0-9,\-]+))\]\]/g;
 	let out = "";
 	let last = 0;
 	for (const match of text.matchAll(re)) {
 		out += esc(text.slice(last, match.index));
-		if (match[3]) out += citeHtml(match[3]);
-		else out += `<a class="ln-termref" href="${esc(`${bundle.basePath}/glossary/${match[1]}/`)}">${esc(match[2])}</a>`;
+		if (match[1]) out += `<a class="ln-termref" href="${esc(`${glossaryRoot(bundle)}/glossary/${match[1]}/`)}">${esc(match[2])}</a>`;
+		else if (match[3]) {
+			const target = bundle.articles.find((item) => item.slug === match[3]);
+			if (!target) throw new Error(`Missing article link: ${match[3]}`);
+			out += `<a href="${esc(target.href)}">${esc(match[4])}</a>`;
+		} else if (match[5]) out += `<a href="${esc(match[5])}">${esc(match[6])}</a>`;
+		else if (match[7]) out += citeHtml(match[7]);
 		last = match.index + match[0].length;
 	}
 	return out + esc(text.slice(last));
@@ -675,7 +707,7 @@ function articlePage(bundle, article) {
 	const body = article.sections.map((section) => renderArticleSection(bundle, article, section)).join("");
 	const terms = article.terms.length
 		? `<section class="ln-rel" aria-labelledby="terms-title"><h2 id="terms-title">${esc(ui.termsTitle)}</h2><ul class="ln-pills">${article.terms
-				.map((term) => `<li><a href="${esc(term.href)}">${esc(term.term)}</a></li>`)
+				.map((term) => `<li><a href="${esc(term.href)}">${esc(article.glossaryLabels?.[term.id] || term.term)}</a></li>`)
 				.join("")}</ul></section>`
 		: "";
 	const relatedArticles = (article.related || []).map((slug) => bundle.articles.find((item) => item.slug === slug)).filter(Boolean);
@@ -765,7 +797,7 @@ function termPage(bundle, term) {
 				${breadcrumb(bundle, [
 					{ name: ui.crumbHome, href: bundle.homeHref },
 					{ name: ui.crumbLearning, href: `${bundle.basePath}/` },
-					{ name: ui.glossaryTitle, href: `${bundle.basePath}/glossary/` },
+					{ name: ui.glossaryTitle, href: `${glossaryRoot(bundle)}/glossary/` },
 					{ name: term.term },
 				])}
 				<p class="ln-kicker">${esc(term.topic)}</p>
@@ -785,12 +817,16 @@ function termPage(bundle, term) {
 	${cta(bundle, true)}`;
 }
 
-function documentPage(bundle, { title, description, canonical, path, page, jsonLd, main, progress, indexable = false, showDraft = false }) {
+function hreflangTags(canonical, lang, alternates) {
+	const list = alternates && alternates.length > 1 ? alternates : [{ lang, href: canonical }];
+	const ordered = [...list].sort((a, b) => (a.lang === "en" ? -1 : b.lang === "en" ? 1 : a.lang.localeCompare(b.lang)));
+	const xDefault = ordered.find((item) => item.lang === "en") || ordered[0];
+	const links = ordered.map((item) => `\t<link rel="alternate" hreflang="${esc(item.lang)}" href="${esc(item.href)}" />`).join("\n");
+	return `${links}\n\t<link rel="alternate" hreflang="x-default" href="${esc(xDefault.href)}" />`;
+}
+
+function documentPage(bundle, { title, description, canonical, path, page, jsonLd, main, progress, indexable = false, showDraft = false, alternates = [] }) {
 	const robots = indexable ? "index, follow" : "noindex, nofollow";
-	const spanishNote =
-		page === "hub"
-			? "\n\t<!-- Spanish: add hreflang es at /es/aprendizaje when that locale ships. Keep English slugs. -->"
-			: "";
 	return `<!doctype html>
 <html lang="${esc(bundle.htmlLang)}">
 <head>
@@ -800,8 +836,7 @@ function documentPage(bundle, { title, description, canonical, path, page, jsonL
 	<meta name="description" content="${esc(description)}" />
 	<meta name="robots" content="${robots}" />
 	<link rel="canonical" href="${esc(canonical)}" />
-	<link rel="alternate" hreflang="${esc(bundle.htmlLang)}" href="${esc(canonical)}" />
-	<link rel="alternate" hreflang="x-default" href="${esc(canonical)}" />
+${hreflangTags(canonical, bundle.htmlLang, alternates)}
 	<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 	<meta name="theme-color" content="#ffffff" />
 	<meta property="og:site_name" content="HumanAuthn" />
@@ -823,12 +858,12 @@ function documentPage(bundle, { title, description, canonical, path, page, jsonL
 	<link rel="preconnect" href="https://fonts.googleapis.com" />
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap" rel="stylesheet" />
-	${jsonScript(jsonLd)}${spanishNote}
+	${jsonScript(jsonLd)}
 </head>
 <body class="va page-learning" data-page="${esc(page)}" data-draft="${showDraft ? "true" : "false"}">
 	${showDraft ? "<!-- DRAFT. Generated from src/learning/content.js. Edit the data, then rebuild. -->" : "<!-- Generated from src/learning/content.js. -->"}
 	<a class="ln-skip" href="#main">${esc(bundle.ui.skip)}</a>
-	${header(bundle, path)}
+	${header(bundle, path, alternates)}
 	${progress ? '<div class="ln-progress" aria-hidden="true"><span data-progress></span></div>' : ""}
 	<main id="main">
 		${showDraft ? `<p class="ln-draft" role="note">${esc(bundle.ui.draftNote)}</p>` : ""}
@@ -841,7 +876,7 @@ function documentPage(bundle, { title, description, canonical, path, page, jsonL
 `;
 }
 
-function hubDocument(bundle) {
+function hubDocument(bundle, alternates) {
 	const path = `${bundle.basePath}/`;
 	const canonical = abs(bundle, path);
 	const { ui } = bundle;
@@ -853,6 +888,7 @@ function hubDocument(bundle) {
 		page: "hub",
 		indexable: !bundle.draft,
 		showDraft: Boolean(bundle.draft),
+		alternates,
 		main: hub(bundle),
 		jsonLd: graph([
 			crumbs([
@@ -863,8 +899,8 @@ function hubDocument(bundle) {
 	});
 }
 
-function glossaryDocument(bundle) {
-	const path = `${bundle.basePath}/glossary/`;
+function glossaryDocument(bundle, alternates) {
+	const path = `${glossaryRoot(bundle)}/glossary/`;
 	const canonical = abs(bundle, path);
 	const { ui } = bundle;
 	return documentPage(bundle, {
@@ -874,6 +910,7 @@ function glossaryDocument(bundle) {
 		path,
 		page: "glossary",
 		indexable: true,
+		alternates,
 		main: glossaryPage(bundle),
 		jsonLd: graph([
 			crumbs([
@@ -900,7 +937,7 @@ function glossaryDocument(bundle) {
 	});
 }
 
-function articleDocument(bundle, article) {
+function articleDocument(bundle, article, alternates) {
 	const canonical = abs(bundle, article.href);
 	const { ui } = bundle;
 	const draft = Boolean(bundle.draft);
@@ -915,6 +952,7 @@ function articleDocument(bundle, article) {
 		indexable: !draft,
 		progress: true,
 		showDraft: draft,
+		alternates,
 		main: articlePage(bundle, article),
 		jsonLd: graph([
 			crumbs([
@@ -940,17 +978,45 @@ function articleDocument(bundle, article) {
 }
 
 /** @returns {Record<string, string>} project-relative HTML path to document */
-export function buildLearningPages(bundle = prepare()) {
+export function buildLearningPages(bundle = prepare(), altLookup = () => []) {
 	const pages = {
-		[pageFile(`${bundle.basePath}/`)]: hubDocument(bundle),
-		[pageFile(`${bundle.basePath}/glossary/`)]: glossaryDocument(bundle),
+		[pageFile(`${bundle.basePath}/`)]: hubDocument(bundle, altLookup("hub")),
 	};
-	for (const article of bundle.articles) pages[pageFile(article.href)] = articleDocument(bundle, article);
-	for (const term of bundle.glossary) pages[pageFile(term.href)] = termDocument(bundle, term);
+	if (bundle.publishGlossary !== false) {
+		pages[pageFile(`${glossaryRoot(bundle)}/glossary/`)] = glossaryDocument(bundle, altLookup("glossary"));
+		for (const term of bundle.glossary) pages[pageFile(term.href)] = termDocument(bundle, term, altLookup(`term:${term.id}`));
+	}
+	for (const article of bundle.articles) {
+		pages[pageFile(article.href)] = articleDocument(bundle, article, altLookup(`article:${article.category}/${article.slug}`));
+	}
 	return pages;
 }
 
-function termDocument(bundle, term) {
+/** Renders every locale bundle and wires hreflang between pages that share a logical key. */
+export function buildAllLearningPages(bundles) {
+	const prepared = bundles.map((bundle) => prepare(bundle));
+	const groups = new Map();
+	const add = (key, lang, href) => {
+		const list = groups.get(key) || [];
+		list.push({ lang, href });
+		groups.set(key, list);
+	};
+	for (const bundle of prepared) {
+		add("hub", bundle.htmlLang, abs(bundle, `${bundle.basePath}/`));
+		if (bundle.publishGlossary !== false) {
+			add("glossary", bundle.htmlLang, abs(bundle, `${glossaryRoot(bundle)}/glossary/`));
+			for (const term of bundle.glossary) add(`term:${term.id}`, bundle.htmlLang, abs(bundle, term.href));
+		}
+		for (const article of bundle.articles) {
+			add(`article:${article.category}/${article.slug}`, bundle.htmlLang, abs(bundle, article.href));
+		}
+	}
+	const pages = {};
+	for (const bundle of prepared) Object.assign(pages, buildLearningPages(bundle, (key) => groups.get(key) || []));
+	return pages;
+}
+
+function termDocument(bundle, term, alternates) {
 	const canonical = abs(bundle, term.href);
 	const { ui } = bundle;
 	return documentPage(bundle, {
@@ -961,12 +1027,13 @@ function termDocument(bundle, term) {
 		page: "glossary-term",
 		indexable: true,
 		progress: true,
+		alternates,
 		main: termPage(bundle, term),
 		jsonLd: graph([
 			crumbs([
 				{ name: ui.crumbHome, url: abs(bundle, bundle.homeHref) },
 				{ name: ui.crumbLearning, url: abs(bundle, `${bundle.basePath}/`) },
-				{ name: ui.glossaryTitle, url: abs(bundle, `${bundle.basePath}/glossary/`) },
+				{ name: ui.glossaryTitle, url: abs(bundle, `${glossaryRoot(bundle)}/glossary/`) },
 				{ name: term.term, url: canonical },
 			]),
 			{
@@ -974,7 +1041,7 @@ function termDocument(bundle, term) {
 				name: term.term,
 				description: term.definition,
 				url: canonical,
-				inDefinedTermSet: abs(bundle, `${bundle.basePath}/glossary/`),
+				inDefinedTermSet: abs(bundle, `${glossaryRoot(bundle)}/glossary/`),
 				...(term.aliases?.length ? { alternateName: term.aliases } : {}),
 			},
 		]),
