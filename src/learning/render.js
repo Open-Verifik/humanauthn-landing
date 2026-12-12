@@ -85,7 +85,7 @@ function plainText(value) {
 }
 
 function wordsOf(article) {
-	const parts = [article.summary, article.description, ...(article.intro || []), article.referencesNote || ""];
+	const parts = [article.summary, article.description, ...(article.intro || []), ...(article.takeaways || []), article.referencesNote || ""];
 	for (const section of article.sections) {
 		parts.push(section.heading, ...(section.paragraphs || []), ...(section.bullets || []), section.note || "");
 		for (const block of section.blocks || []) {
@@ -206,7 +206,7 @@ export function prepare(bundle = learningEn) {
 			return term;
 		});
 		const linked = new Set();
-		const texts = [...(article.intro || []), article.referencesNote || ""];
+		const texts = [...(article.intro || []), ...(article.takeaways || []), article.referencesNote || ""];
 		for (const section of article.sections) {
 			for (const block of section.blocks || []) {
 				texts.push(block.p || "", block.h3 || "", block.note || "", ...(block.ul || []));
@@ -704,6 +704,11 @@ function articlePage(bundle, article) {
 	const intro = (article.intro || []).length
 		? `<div class="ln-prose__intro">${article.intro.map((paragraph) => `<p>${richText(bundle, paragraph)}</p>`).join("")}</div>`
 		: "";
+	const takeaways = (article.takeaways || []).length
+		? `<aside class="ln-takeaways" aria-labelledby="key-takeaways"><h2 id="key-takeaways">${esc(ui.takeawaysTitle)}</h2><ul>${article.takeaways
+				.map((item) => `<li>${richText(bundle, item)}</li>`)
+				.join("")}</ul></aside>`
+		: "";
 	const body = article.sections.map((section) => renderArticleSection(bundle, article, section)).join("");
 	const terms = article.terms.length
 		? `<section class="ln-rel" aria-labelledby="terms-title"><h2 id="terms-title">${esc(ui.termsTitle)}</h2><ul class="ln-pills">${article.terms
@@ -745,7 +750,7 @@ function articlePage(bundle, article) {
 				<button type="button" class="ln-toc__toggle" aria-expanded="true" aria-controls="ln-toc-list">${esc(ui.onThisPage)}</button>
 				<ol id="ln-toc-list">${toc}</ol>
 			</nav>
-			<div class="ln-prose">${intro}${body}</div>
+			<div class="ln-prose">${intro}${takeaways}${body}</div>
 		</div>
 		<div class="va-container ln-entry__after">
 			${terms}

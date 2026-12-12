@@ -29,6 +29,13 @@ export const borderArticle = {
 			href: "https://www.zerohedge.com/technology/god-mode-border-researcher-finds-security-flaws-exposed-passports-world-leaders-bill",
 		},
 	],
+	takeaways: [
+		"In December 2026, Eaton Zveare reported that passport and visa systems in Nigeria, Ethiopia, Fiji, Sri Lanka, Zambia, and Ghana returned other people's records, sometimes with no login. He says those vulnerabilities are fixed.",
+		"Nigeria's traveler records were AES-encrypted. The page's own JavaScript decrypted them, so encryption did not stop someone who could fool the application.",
+		"The failures were missing authentication, swapping an ID to read another record, a normal account calling administrator actions, and login or role checks decided in the browser.",
+		"HumanAuthn's design keeps decryption keys outside the application and releases one record at a time, only after a server-side live face check of an enrolled officer. A token in the browser is not enough. Bulk export and admin changes can require the face check of one or two administrators.",
+		"That design does not replace server-side authorization, keeping these systems off the open internet, or an independent security test. A face check is not a certification, and it would not have made a broken API correct.",
+	],
 	intro: [
 		"On 10 December 2026, at Black Hat Europe in London, Eaton Zveare presented a year of work on passport, visa, and immigration systems in Nigeria, Ethiopia, Fiji, Sri Lanka, Zambia, and Ghana. The figures below are from his report, God Mode at the Border. He says every vulnerability in it is fixed, and that there is no active threat. [[c:1]]",
 		"Nigeria's border system encrypted traveler data with [[g:aes|AES]]. He did not break AES. The application treated him as staff, or skipped the check. This guide follows the report, then describes a design that keeps decryption keys outside the application and releases them one record at a time, only after a server-side face check of an enrolled officer.",

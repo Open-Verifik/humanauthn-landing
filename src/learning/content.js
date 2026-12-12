@@ -94,6 +94,7 @@ export const learningEn = {
 		readSuffix: "min read",
 		author: "HumanAuthn",
 		onThisPage: "On this page",
+		takeawaysTitle: "Key takeaways",
 		relatedTitle: "Related guides",
 		termsTitle: "Terms in this guide",
 		back: "All guides",

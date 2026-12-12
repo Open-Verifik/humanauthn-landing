@@ -12,6 +12,13 @@ export const rsa2048Article = {
 		"How an RSA-2048 break could affect banking, ecommerce, software trust, databases, password managers, and what would remain separate.",
 	summary:
 		"A practical RSA-2048 break could undermine accepted signatures and expose secrets protected through affected RSA keys. The consequences would depend on each key's role, the surrounding protocol, and the systems that still trust it.",
+	takeaways: [
+		"A usable break of properly generated RSA-2048 keys would threaten signatures and secrets that still depend on those keys. This article treats that as a hypothetical. It does not say the break has happened.",
+		"RSA-2048 names a 2,048-bit modulus, which NIST compares with about 112 bits of security strength. That is not the same as breaking larger RSA keys, elliptic-curve cryptography, AES, or SHA-256.",
+		"The effect follows the key's job. A decryption key can reveal captured secrets. A signing key can create signatures that verifiers still accept. Data protected with AES stays protected unless an RSA layer around it gives up the data key.",
+		"TLS 1.3 does not encrypt the session with RSA. Later compromise of an RSA authentication key does not, by itself, open old sessions that used a separate ephemeral exchange. Sessions that transported a secret with RSA are the ones that can become readable.",
+		"Proving a person is present and choosing which algorithms a verifier accepts are different layers. Not storing a private key does not help if an attacker can derive the signing capability from public information.",
+	],
 	intro: [
 		"A practical method for breaking properly generated [[g:rsa-2048|RSA-2048]] keys would create a serious internet security incident. Websites could lose a trusted way to authenticate themselves. Signed software, identity assertions, and protected [[g:encryption|encryption]] keys could become vulnerable where they depend on affected RSA keys.",
 		"The disruption would not come from every encrypted system suddenly using the same broken cipher. Internet services combine several kinds of cryptography. A signing key, a connection's key-establishment mechanism, and the cipher protecting its data can belong to different mathematical families.",

@@ -38,6 +38,13 @@ export const borderArticleEs = {
 			href: "https://www.zerohedge.com/technology/god-mode-border-researcher-finds-security-flaws-exposed-passports-world-leaders-bill",
 		},
 	],
+	takeaways: [
+		"En diciembre de 2026, Eaton Zveare informó que sistemas de pasaportes y visas de Nigeria, Etiopía, Fiyi, Sri Lanka, Zambia y Ghana devolvían registros de otras personas, a veces sin iniciar sesión. Dice que esas vulnerabilidades ya están corregidas.",
+		"Los registros de viajeros de Nigeria estaban cifrados con AES. El JavaScript de la propia página los descifraba, así que el cifrado no detuvo a quien podía engañar a la aplicación.",
+		"Las fallas fueron la falta de autenticación, cambiar un identificador para leer el registro de otra persona, una cuenta normal que llamaba funciones de administrador, y controles de acceso decididos en el navegador.",
+		"El diseño de HumanAuthn deja las claves fuera de la aplicación y libera un registro a la vez, solo después de una verificación facial en vivo en el servidor de un oficial inscrito. Un token en el navegador no alcanza. La exportación masiva y los cambios de administración pueden exigir la verificación facial de uno o dos administradores.",
+		"Ese diseño no reemplaza la autorización en el servidor, sacar estos sistemas de internet abierto, ni una prueba de seguridad independiente. Una verificación facial no es una certificación, y no habría vuelto correcta una API rota.",
+	],
 	intro: [
 		"El 10 de diciembre de 2026, en Black Hat Europe en Londres, Eaton Zveare presentó un año de trabajo sobre sistemas de pasaportes, visas e inmigración de Nigeria, Etiopía, Fiyi, Sri Lanka, Zambia y Ghana. Las cifras de esta guía salen de su informe, God Mode at the Border. Afirma que cada vulnerabilidad descrita ya está corregida y que no hay una amenaza activa. [[c:1]]",
 		"El sistema fronterizo de Nigeria cifraba los datos del viajero con [[g:aes|AES]]. No rompió AES. La aplicación lo trató como personal, o se saltó el control. Esta guía sigue el informe y después describe un diseño que deja las claves de descifrado fuera de la aplicación y las libera de un registro a la vez, solo después de una verificación facial en el servidor de un oficial inscrito.",

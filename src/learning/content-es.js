@@ -76,6 +76,7 @@ export const learningEs = {
 		readSuffix: "min de lectura",
 		author: "HumanAuthn",
 		onThisPage: "En esta página",
+		takeawaysTitle: "Puntos clave",
 		relatedTitle: "Guías relacionadas",
 		termsTitle: "Términos de esta guía",
 		back: "Todas las guías",
