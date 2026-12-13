@@ -1,3 +1,4 @@
+import { borderArticle } from "./border-article.js";
 import { glossaryEntries } from "./glossary.js";
 import { rsa2048Article } from "./rsa-article.js";
 
@@ -15,15 +16,11 @@ import { rsa2048Article } from "./rsa-article.js";
  * new article pages noindex while they are still being written. The glossary
  * stays indexable either way.
  *
- * Spanish (not shipped):
- * Add a second bundle with the same shape, `htmlLang: "es"`, and
- * `basePath: "/es/aprendizaje"`. Keep `categories[].id`, article `slug`, and
- * glossary `id` in English so related links match across locales. Translate
- * `ui`, category labels, titles, summaries, sections, and definitions.
- * Recommendation: publish Spanish at /es/aprendizaje (Spanish copy, stable
- * English slugs). Leave /learning as the English URL, because the site root
- * is the English canonical rather than /en. Add hreflang only when the
- * Spanish pages exist. Generate that bundle with the same renderer.
+ * Spanish:
+ * `learningEs` in content-es.js is published at /es/aprendizaje with the same
+ * article slugs and category ids. The glossary stays English at /learning/glossary/.
+ * Spanish pages link those terms instead of duplicating them. hreflang is emitted
+ * only for pages that exist in both locales (the hub and translated articles).
  *
  * Adding a category: append to `categories`. Articles point at it with
  * `category`. Filters, paths, and cards pick it up without a layout change.
@@ -48,6 +45,8 @@ export const learningEn = {
 		navLearning: "Learning",
 		navGlossary: "Glossary",
 		navBook: "Book a meeting",
+		readInSpanish: "Read in Spanish",
+		readInEnglish: "Read in English",
 		menu: "Open menu",
 		closeMenu: "Close menu",
 		homeLabel: "HumanAuthn home",
@@ -57,7 +56,7 @@ export const learningEn = {
 		kicker: "HumanAuthn Learning",
 		heroTitle: "A clearer language for identity.",
 		heroLead:
-			"The glossary is published: identity protocols, certification, cryptography, and authentication. The featured guide explains what an RSA-2048 break would change.",
+			"The glossary is published: identity protocols, certification, cryptography, and authentication. The featured guide explains what an RSA-2048 break would change. Another guide looks at a December 2026 border-system disclosure, and why encryption did not stop it.",
 		searchLabel: "Search guides",
 		searchPlaceholder: "Search guides",
 		filterLabel: "Filter by category",
@@ -95,6 +94,7 @@ export const learningEn = {
 		readSuffix: "min read",
 		author: "HumanAuthn",
 		onThisPage: "On this page",
+		takeawaysTitle: "Key takeaways",
 		relatedTitle: "Related guides",
 		termsTitle: "Terms in this guide",
 		back: "All guides",
@@ -115,7 +115,7 @@ export const learningEn = {
 			"Face ID is a trademark of Apple Inc. Okta and Auth0 are trademarks of Okta, Inc. HumanAuthn is not affiliated with either company.",
 		metaHubTitle: "Learning | HumanAuthn",
 		metaHubDescription:
-			"Glossary of identity protocols, certification, cryptography, and authentication, with a guide to what an RSA-2048 break would change.",
+			"Glossary of identity, cryptography, and authentication, plus guides on an RSA-2048 break and a 2026 border-system disclosure.",
 		metaGlossaryTitle: "HumanAuthn Glossary",
 		metaGlossaryDescription:
 			"Glossary entries for HumanAuthn Insights covering identity protocols, certification, post-quantum cryptography, authentication, identity systems, automated activity, and cryptography.",
@@ -138,6 +138,8 @@ export const learningEn = {
 			blurb: "Protocols and roles that connect an application to an identity provider.",
 		},
 	],
-	articles: [rsa2048Article],
+	articles: [rsa2048Article, borderArticle],
 	glossary: glossaryEntries,
 };
+
+export { learningEs } from "./content-es.js";

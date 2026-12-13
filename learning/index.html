@@ -4,10 +4,11 @@
 	<meta charset="UTF-8" />
 	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 	<title>Learning | HumanAuthn</title>
-	<meta name="description" content="Glossary of identity protocols, certification, cryptography, and authentication, with a guide to what an RSA-2048 break would change." />
+	<meta name="description" content="Glossary of identity, cryptography, and authentication, plus guides on an RSA-2048 break and a 2026 border-system disclosure." />
 	<meta name="robots" content="index, follow" />
 	<link rel="canonical" href="https://humanauthn.com/learning/" />
 	<link rel="alternate" hreflang="en" href="https://humanauthn.com/learning/" />
+	<link rel="alternate" hreflang="es" href="https://humanauthn.com/es/aprendizaje/" />
 	<link rel="alternate" hreflang="x-default" href="https://humanauthn.com/learning/" />
 	<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 	<meta name="theme-color" content="#ffffff" />
@@ -15,7 +16,7 @@
 	<meta property="og:type" content="website" />
 	<meta property="og:url" content="https://humanauthn.com/learning/" />
 	<meta property="og:title" content="Learning | HumanAuthn" />
-	<meta property="og:description" content="Glossary of identity protocols, certification, cryptography, and authentication, with a guide to what an RSA-2048 break would change." />
+	<meta property="og:description" content="Glossary of identity, cryptography, and authentication, plus guides on an RSA-2048 break and a 2026 border-system disclosure." />
 	<meta property="og:image" content="https://humanauthn.com/og/og-humanauthn.png" />
 	<meta property="og:image:width" content="1200" />
 	<meta property="og:image:height" content="630" />
@@ -24,14 +25,13 @@
 	<meta name="twitter:card" content="summary_large_image" />
 	<meta name="twitter:site" content="@humanauthn" />
 	<meta name="twitter:title" content="Learning | HumanAuthn" />
-	<meta name="twitter:description" content="Glossary of identity protocols, certification, cryptography, and authentication, with a guide to what an RSA-2048 break would change." />
+	<meta name="twitter:description" content="Glossary of identity, cryptography, and authentication, plus guides on an RSA-2048 break and a 2026 border-system disclosure." />
 	<meta name="twitter:image" content="https://humanauthn.com/og/og-humanauthn.png" />
 	<meta name="twitter:image:alt" content="HumanAuthn: Know it&#39;s your customer, on any device, without storing their face." />
 	<link rel="preconnect" href="https://fonts.googleapis.com" />
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap" rel="stylesheet" />
 	<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://humanauthn.com/"},{"@type":"ListItem","position":2,"name":"Learning","item":"https://humanauthn.com/learning/"}]}]}</script>
-	<!-- Spanish: add hreflang es at /es/aprendizaje when that locale ships. Keep English slugs. -->
 </head>
 <body class="va page-learning" data-page="hub" data-draft="false">
 	<!-- Generated from src/learning/content.js. -->
@@ -44,7 +44,7 @@
 				<a href="/learning/" aria-current="page">Learning</a>
 				<a href="/learning/glossary/">Glossary</a>
 			</nav>
-			<div class="ln-header__actions">
+			<div class="ln-header__actions"><a class="ln-lang" href="/es/aprendizaje/" hreflang="es" lang="es" aria-label="Read in Spanish">ES</a>
 				<a class="va-btn va-btn--violet va-btn--sm ln-book" href="/en/book-meeting/">Book a meeting</a>
 				<button type="button" class="ln-burger" aria-expanded="false" aria-controls="ln-mobile" data-menu data-label-open="Open menu" data-label-close="Close menu">
 					<span class="ln-sr">Open menu</span>
@@ -55,6 +55,7 @@
 		<div class="ln-mobile" id="ln-mobile" data-mobile-menu hidden>
 			<a href="/learning/" aria-current="page">Learning</a>
 			<a href="/learning/glossary/">Glossary</a>
+			<a class="ln-lang" href="/es/aprendizaje/" hreflang="es" lang="es" aria-label="Read in Spanish">ES</a>
 			<a class="va-btn va-btn--violet" href="/en/book-meeting/">Book a meeting</a>
 		</div>
 	</header>
@@ -67,15 +68,15 @@
 			<div class="ln-hero__copy">
 				<p class="ln-kicker">HumanAuthn Learning</p>
 				<h1 class="ln-display">A clearer language for identity.</h1>
-				<p class="ln-lead">The glossary is published: identity protocols, certification, cryptography, and authentication. The featured guide explains what an RSA-2048 break would change.</p>
+				<p class="ln-lead">The glossary is published: identity protocols, certification, cryptography, and authentication. The featured guide explains what an RSA-2048 break would change. Another guide looks at a December 2026 border-system disclosure, and why encryption did not stop it.</p>
 				<form class="ln-search" role="search" data-learning-form>
 					<label class="ln-sr" for="ln-q">Search guides</label>
 					<svg class="ln-search__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M16 16.5L20 20.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
 					<input id="ln-q" type="search" name="q" placeholder="Search guides" autocomplete="off" enterkeyhint="search" data-learning-search />
 				</form>
-				<div class="ln-filters" role="group" aria-label="Filter by category"><button type="button" class="ln-chip" data-category-filter="all" aria-pressed="true">All <span class="ln-chip__n">1</span></button><button type="button" class="ln-chip" data-category-filter="identity" aria-pressed="false">Identity <span class="ln-chip__n">0</span></button><button type="button" class="ln-chip" data-category-filter="cybersecurity" aria-pressed="false">Cybersecurity <span class="ln-chip__n">1</span></button><button type="button" class="ln-chip" data-category-filter="technology" aria-pressed="false">Technology <span class="ln-chip__n">0</span></button></div>
+				<div class="ln-filters" role="group" aria-label="Filter by category"><button type="button" class="ln-chip" data-category-filter="all" aria-pressed="true">All <span class="ln-chip__n">2</span></button><button type="button" class="ln-chip" data-category-filter="identity" aria-pressed="false">Identity <span class="ln-chip__n">0</span></button><button type="button" class="ln-chip" data-category-filter="cybersecurity" aria-pressed="false">Cybersecurity <span class="ln-chip__n">2</span></button><button type="button" class="ln-chip" data-category-filter="technology" aria-pressed="false">Technology <span class="ln-chip__n">0</span></button></div>
 				<noscript><p class="ln-note-inline">Filters need JavaScript. Every guide is listed below.</p></noscript>
-				<p class="ln-empty" data-empty hidden>No guides match that search.</p>
+				
 			</div>
 			
 	<div class="ln-hero__feature" data-featured data-category="cybersecurity" data-search="if rsa-2048 were broken, what would happen to internet security? a practical rsa-2048 break could undermine accepted signatures and expose secrets protected through affected rsa keys. the consequences would depend on each key&#39;s role, the surrounding protocol, and the systems that still trust it. cybersecurity cybersecurity">
@@ -84,7 +85,7 @@
 			<span class="ln-kicker">Featured · Cybersecurity</span>
 			<h2>If RSA-2048 Were Broken, What Would Happen to Internet Security?</h2>
 			<p>A practical RSA-2048 break could undermine accepted signatures and expose secrets protected through affected RSA keys. The consequences would depend on each key&#39;s role, the surrounding protocol, and the systems that still trust it.</p>
-			<span class="ln-card__meta"><span>17 min read</span><span>November 30, 2026</span><span class="ln-arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+			<span class="ln-card__meta"><span>18 min read</span><span>November 30, 2026</span><span class="ln-arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
 		</span>
 		<span class="ln-signal" aria-hidden="true">
 			<span class="ln-signal__ring"></span>
@@ -98,7 +99,26 @@
 	</div>
 		</div>
 	</section>
-	
+	<section class="ln-block" aria-labelledby="guides-title">
+		<div class="va-container">
+			<div class="ln-section__head">
+				<div>
+					<p class="ln-kicker">Library</p>
+					<h2 id="guides-title">Guides</h2>
+				</div>
+				<p class="ln-live" data-result-count data-one="Showing 1 guide" data-many="Showing {n} guides">Showing 2 guides</p>
+			</div>
+			<div class="ln-grid" id="ln-library">
+	<a class="ln-card" href="/learning/cybersecurity/god-mode-at-the-border/" data-article-card data-category="cybersecurity" data-search="god mode at the border: why encryption failed, and how human-bound keys change it in december 2026, eaton zveare showed that passport and visa systems in six countries returned other people&#39;s records, sometimes with no login. nigeria&#39;s border management information system encrypted traveler records with aes, and the page&#39;s javascript could still decrypt them. cybersecurity cybersecurity">
+		<span class="ln-card__index" aria-hidden="true">02</span>
+		<span class="ln-kicker">Cybersecurity</span>
+		<h3>God Mode at the Border: Why Encryption Failed, and How Human-Bound Keys Change It</h3>
+		<p>In December 2026, Eaton Zveare showed that passport and visa systems in six countries returned other people&#39;s records, sometimes with no login. Nigeria&#39;s Border Management Information System encrypted traveler records with AES, and the page&#39;s JavaScript could still decrypt them.</p>
+		<span class="ln-card__meta"><span>12 min read</span><span class="ln-arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+	</a></div>
+			<p class="ln-empty" data-empty hidden>No guides match that search.</p>
+		</div>
+	</section>
 	<section class="ln-block ln-block--tight" aria-labelledby="glossary-teaser-title">
 		<div class="va-container">
 			<div class="ln-glossary-teaser">
