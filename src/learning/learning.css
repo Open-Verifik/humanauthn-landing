@@ -1221,7 +1221,7 @@
 
 .ln-prose .ln-takeaways h2 {
 	margin: 0 0 18px;
-	color: var(--ln-ink);
+	color: var(--ln-accent);
 	font: 600 13px/1.2 var(--font-display);
 	letter-spacing: 0.16em;
 	text-transform: uppercase;
