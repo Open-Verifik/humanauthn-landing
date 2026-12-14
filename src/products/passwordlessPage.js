@@ -109,25 +109,6 @@ function mockFields(labels) {
 	return `<ul class="vb-mock__fields">${labels.map((label) => `<li><span class="vb-mock__ok">${IA.check}</span>${esc(label)}</li>`).join("")}</ul>`;
 }
 
-const chipIcon = (body) =>
-	`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
-
-const DIFFERENT_MOCKS = [
-	`<div class="vb-mock">${mockHead("Face key")}<div class="vb-mock__person"><img src="/img/avatar-man.webp" alt="" width="44" height="44" /><div><i></i><i></i><i></i></div></div>${mockStatus("Token rebuilt")}</div>`,
-	`<div class="vb-mock">${mockHead("Vault")}${mockStatus("0 face templates stored")}</div>`,
-	`<div class="vb-mock">${mockHead("1:1 match")}<div class="vb-mock__person"><img src="/img/avatar-man.webp" alt="" width="44" height="44" /><img src="/img/avatar-welcome.webp" alt="" width="44" height="44" /></div>${mockStatus("One enrolled ID")}</div>`,
-	`<div class="vb-mock">${mockHead("Token")}${mockFields(["Reissue"])}${mockStatus("Unlinkable across services")}</div>`,
-];
-
-const PLATFORM_MOCK = `<div class="vb-trio__stage pp-illust">
-	<div class="vb-mock">${mockHead("Sign in")}${mockFields(["Passkey", "Face match"])}${mockStatus("Signed in, no reset needed")}</div>
-	<div class="vb-chips">
-		<span class="vb-chip">${chipIcon('<rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/>')}Phone</span>
-		<span class="vb-chip">${chipIcon('<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M10 18h4"/>')}Tablet</span>
-		<span class="vb-chip">${chipIcon('<rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 20h8M12 17v3"/>')}Laptop</span>
-	</div>
-</div>`;
-
 const STEP_MOCKS = [
 	`<div class="vb-mock">${mockHead("Humanauthn")}<div class="vb-mock__person"><img src="/img/avatar-man.webp" alt="" width="44" height="44" /><div><i></i><i></i><i></i></div></div>${mockStatus("Face token created")}</div>`,
 	`<div class="vb-mock">${mockHead("Sign in")}${mockFields(["Passkey verified", "Liveness confirmed"])}${mockStatus("1:1 face match")}</div>`,
@@ -143,7 +124,7 @@ function rows(items) {
 	return items
 		.map(
 			([icon, title, body]) => `
-			<div class="vb-row">
+			<div class="vb-row" tabindex="0">
 				<span class="vb-row__icon">${icon}</span>
 				<div><strong>${esc(title)}</strong><span>${esc(body)}</span></div>
 			</div>`,
@@ -238,23 +219,21 @@ function pageBody() {
 				</div>
 			</section>
 			<section class="va-section" id="different">
-				<div class="va-container vb-two">
+				<div class="va-container vb-two pp-split">
 					<div>
 						<h2 class="va-h2">${esc("Why HumanAuthn Is Different")}</h2>
 						<p class="vb-body">${esc("HumanAuthn turns a live face into a cryptographic key. You prove the real person and never keep their face.")}</p>
-						<div class="vb-trio__stage pp-illust pp-illust--grid">${DIFFERENT_MOCKS.join("")}</div>
 					</div>
-					<div class="vb-panel">${rows(DIFFERENT)}</div>
+					<div class="vb-panel pp-points">${rows(DIFFERENT)}</div>
 				</div>
 			</section>
 			<section class="va-section va-section--tight" id="platform">
-				<div class="va-container vb-two">
+				<div class="va-container vb-two pp-split">
 					<div>
 						<h2 class="va-h2">${esc("A Passwordless Authentication Platform Built for Customers")}</h2>
 						<p class="vb-body">${esc("Stronger security for you. An easier sign-in for them.")}</p>
-						${PLATFORM_MOCK}
 					</div>
-					<div class="vb-panel">${rows(BENEFITS)}</div>
+					<div class="vb-panel pp-points">${rows(BENEFITS)}</div>
 				</div>
 			</section>
 			<section class="vb-final">
