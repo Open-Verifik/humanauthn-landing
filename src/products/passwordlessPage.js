@@ -68,11 +68,30 @@ const CHECKS = [
 	"Quantum-safe encryption built to withstand attacks from quantum computers",
 ];
 
+const lineIcon = (body) =>
+	`<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
+
 const INDUSTRIES = [
-	["Banking and Fintech", "Stop account takeover and confirm the account owner before transfers and payments."],
-	["Crypto and Web3", "Let users sign in and recover wallets with a face scan instead of a seed phrase."],
-	["E-commerce and Marketplaces", "Keep buyer and seller accounts in the right hands, with no password resets."],
-	["SaaS and Online Services", "Stop account sharing and make sure the account owner is the one signing in."],
+	[
+		lineIcon('<path d="M4 10 12 5l8 5"/><path d="M6 10v7M10 10v7M14 10v7M18 10v7"/><path d="M4 17h16M3 20h18"/>'),
+		"Banking and Fintech",
+		"Stop account takeover and confirm the account owner before transfers and payments.",
+	],
+	[
+		lineIcon('<rect x="3" y="6.5" width="18" height="12" rx="2"/><path d="M3 10.5h18"/><circle cx="16.5" cy="14.5" r="1" fill="currentColor" stroke="none"/>'),
+		"Crypto and Web3",
+		"Let users sign in and recover wallets with a face scan instead of a seed phrase.",
+	],
+	[
+		lineIcon('<path d="M6.5 8h11l-.8 11.5H7.3L6.5 8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/>'),
+		"E-commerce and Marketplaces",
+		"Keep buyer and seller accounts in the right hands, with no password resets.",
+	],
+	[
+		lineIcon('<path d="M7.5 17.5h9.2a3.6 3.6 0 0 0 .3-7.2 5 5 0 0 0-9.6 1.4 2.9 2.9 0 0 0 .1 5.8z"/>'),
+		"SaaS and Online Services",
+		"Stop account sharing and make sure the account owner is the one signing in.",
+	],
 ];
 
 const arrow = `<svg class="pp-gap__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 9.5L12 15l5.5-5.5"/></svg>`;
@@ -89,6 +108,25 @@ function mockStatus(label) {
 function mockFields(labels) {
 	return `<ul class="vb-mock__fields">${labels.map((label) => `<li><span class="vb-mock__ok">${IA.check}</span>${esc(label)}</li>`).join("")}</ul>`;
 }
+
+const chipIcon = (body) =>
+	`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
+
+const DIFFERENT_MOCKS = [
+	`<div class="vb-mock">${mockHead("Face key")}<div class="vb-mock__person"><img src="/img/avatar-man.webp" alt="" width="44" height="44" /><div><i></i><i></i><i></i></div></div>${mockStatus("Token rebuilt")}</div>`,
+	`<div class="vb-mock">${mockHead("Vault")}${mockStatus("0 face templates stored")}</div>`,
+	`<div class="vb-mock">${mockHead("1:1 match")}<div class="vb-mock__person"><img src="/img/avatar-man.webp" alt="" width="44" height="44" /><img src="/img/avatar-welcome.webp" alt="" width="44" height="44" /></div>${mockStatus("One enrolled ID")}</div>`,
+	`<div class="vb-mock">${mockHead("Token")}${mockFields(["Reissue"])}${mockStatus("Unlinkable across services")}</div>`,
+];
+
+const PLATFORM_MOCK = `<div class="vb-trio__stage pp-illust">
+	<div class="vb-mock">${mockHead("Sign in")}${mockFields(["Passkey", "Face match"])}${mockStatus("Signed in, no reset needed")}</div>
+	<div class="vb-chips">
+		<span class="vb-chip">${chipIcon('<rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/>')}Phone</span>
+		<span class="vb-chip">${chipIcon('<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M10 18h4"/>')}Tablet</span>
+		<span class="vb-chip">${chipIcon('<rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 20h8M12 17v3"/>')}Laptop</span>
+	</div>
+</div>`;
 
 const STEP_MOCKS = [
 	`<div class="vb-mock">${mockHead("Humanauthn")}<div class="vb-mock__person"><img src="/img/avatar-man.webp" alt="" width="44" height="44" /><div><i></i><i></i><i></i></div></div>${mockStatus("Face token created")}</div>`,
@@ -199,20 +237,22 @@ function pageBody() {
 					<div class="vb-mt">${button("va-btn--outline-dark", "#steps", "See How It Works")}</div>
 				</div>
 			</section>
-			<section class="va-section">
+			<section class="va-section" id="different">
 				<div class="va-container vb-two">
 					<div>
 						<h2 class="va-h2">${esc("Why HumanAuthn Is Different")}</h2>
 						<p class="vb-body">${esc("HumanAuthn turns a live face into a cryptographic key. You prove the real person and never keep their face.")}</p>
+						<div class="vb-trio__stage pp-illust pp-illust--grid">${DIFFERENT_MOCKS.join("")}</div>
 					</div>
 					<div class="vb-panel">${rows(DIFFERENT)}</div>
 				</div>
 			</section>
-			<section class="va-section va-section--tight">
+			<section class="va-section va-section--tight" id="platform">
 				<div class="va-container vb-two">
 					<div>
 						<h2 class="va-h2">${esc("A Passwordless Authentication Platform Built for Customers")}</h2>
 						<p class="vb-body">${esc("Stronger security for you. An easier sign-in for them.")}</p>
+						${PLATFORM_MOCK}
 					</div>
 					<div class="vb-panel">${rows(BENEFITS)}</div>
 				</div>
@@ -242,7 +282,7 @@ function pageBody() {
 					</div>
 				</div>
 			</section>
-			<section class="vb-products">
+			<section class="vb-products" id="industries">
 				<div class="va-container">
 					<div class="va-center">
 						<h2 class="va-h2 va-h2--light vb-products__title">${esc("Passwordless Login for Businesses Where Every Login Matters")}</h2>
@@ -250,8 +290,9 @@ function pageBody() {
 					</div>
 					<div class="va-grid2 vb-products__grid">
 						${INDUSTRIES.map(
-							([title, body]) => `
+							([icon, title, body]) => `
 							<article class="vb-product">
+								<span class="pp-industry-icon">${icon}</span>
 								<h3>${esc(title)}</h3>
 								<p>${esc(body)}</p>
 							</article>`,
