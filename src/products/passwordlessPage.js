@@ -250,10 +250,10 @@ function pageBody() {
 						<p class="vb-body">${esc("Quantum computers are expected to break much of today's encryption, and attackers are already storing stolen data to decrypt later. HumanAuthn protects every login with quantum-safe encryption built to withstand them.")}</p>
 						<div class="vb-mt">${button("va-btn--violet", DEMO, "Talk to Us About Quantum-Safe Security")}</div>
 					</div>
-					<div class="vb-panel">
+					<div class="vb-panel pp-checks">
 						${CHECKS.map(
 							(line) => `
-							<div class="vb-row">
+							<div class="vb-row" tabindex="0">
 								<span class="vb-row__icon">${IA.checkCircle}</span>
 								<div><span>${esc(line)}</span></div>
 							</div>`,

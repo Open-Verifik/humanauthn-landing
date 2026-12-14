@@ -157,11 +157,11 @@ export function checkList({ title, lead, lines, cta }) {
 				<p class="vb-body">${esc(lead)}</p>
 				${cta ? `<div class="vb-mt">${button("va-btn--violet", cta.href, cta.label, cta)}</div>` : ""}
 			</div>
-			<div class="vb-panel">
+			<div class="vb-panel pp-checks">
 				${lines
 					.map(
 						(line) => `
-						<div class="vb-row">
+						<div class="vb-row" tabindex="0">
 							<span class="vb-row__icon">${IA.checkCircle}</span>
 							<div><span>${esc(line)}</span></div>
 						</div>`,
@@ -196,7 +196,7 @@ export function compare({ title, lead, left, right, rows: tableRows, note, cta }
 						${tableRows
 							.map(
 								([label, other, ours]) => `
-								<tr>
+								<tr tabindex="0">
 									<th scope="row">${esc(label)}</th>
 									<td data-col="${esc(left)}">${mark("no")}<span>${esc(other)}</span></td>
 									<td class="is-ha" data-col="${esc(right)}">${mark("yes")}<span>${esc(ours)}</span></td>

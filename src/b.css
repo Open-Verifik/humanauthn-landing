@@ -549,9 +549,75 @@ body.no-scroll .vb-trio__stage {
 	display: flex;
 	align-items: center;
 	gap: 10px;
-	padding: 6px 0;
+	padding: 6px 8px;
+	margin: 0 -8px;
+	border-radius: 6px;
 	color: var(--a-muted);
 	font-size: 11px;
+}
+
+.vb .vb-mock__fields li,
+.vb .vb-mock__status,
+.vb .vb-mock__ok,
+.vb .va-table tbody tr,
+.vb .va-table__ok {
+	transition:
+		background 200ms ease,
+		color 200ms ease,
+		box-shadow 200ms ease;
+}
+
+body:not(.no-scroll) .vb .vb-mock__fields li:hover .vb-mock__ok,
+body:not(.no-scroll) .vb .va-table tbody tr:hover .va-table__ok,
+.vb .va-table tbody tr:focus-visible .va-table__ok {
+	background: #22a560;
+	color: #fff;
+}
+
+body:not(.no-scroll) .vb .va-table tbody tr:hover .va-table__ok,
+.vb .va-table tbody tr:focus-visible .va-table__ok {
+	width: 22px;
+	height: 22px;
+	border-radius: 50%;
+	place-items: center;
+	vertical-align: middle;
+}
+
+body:not(.no-scroll) .vb .va-table tbody tr:hover .va-table__ok svg circle,
+.vb .va-table tbody tr:focus-visible .va-table__ok svg circle {
+	stroke: transparent;
+}
+
+.vb .va-table tbody tr:focus-visible {
+	outline: 3px solid #fff;
+	outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.vb .vb-mock__fields li,
+	.vb .vb-mock__status,
+	.vb .va-table tbody tr {
+		transition:
+			transform 200ms ease,
+			box-shadow 200ms ease,
+			background 200ms ease,
+			filter 200ms ease;
+	}
+
+	body:not(.no-scroll) .vb .vb-mock__fields li:hover,
+	body:not(.no-scroll) .vb .vb-mock__status:hover {
+		transform: translateY(-2px);
+		box-shadow: 0 8px 16px rgba(20, 16, 70, 0.1);
+		background: #f7f7fb;
+	}
+
+	body:not(.no-scroll) .vb .va-table tbody tr:hover,
+	.vb .va-table tbody tr:focus-visible {
+		position: relative;
+		z-index: 1;
+		transform: translateY(-2px);
+		filter: drop-shadow(0 10px 16px rgba(20, 16, 70, 0.18));
+	}
 }
 
 .vb-mock__ok {
