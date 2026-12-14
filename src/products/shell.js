@@ -81,8 +81,9 @@ export function hero({ title, lead, leadHtml, primary, secondary }) {
 	</section>`;
 }
 
-export function gaps({ title, lead, items, two = false, cta }) {
-	return `<section class="va-section pp-gaps">
+export function gaps({ title, lead, items, two = false, cta, variant = "" }) {
+	const haChip = variant === "enc" ? "✓ WITH H/" : "✓ WITH HUMANAUTHN";
+	return `<section class="va-section pp-gaps${variant ? ` pp-gaps--${variant}` : ""}">
 		<div class="va-container">
 			<div class="va-center">
 				<h2 class="va-h2 va-h2--center">${esc(title)}</h2>
@@ -100,7 +101,7 @@ export function gaps({ title, lead, items, two = false, cta }) {
 							</div>
 							<span class="pp-gap__arrow" aria-hidden="true">${arrow}</span>
 							<div class="pp-gap__bottom">
-								<span class="pp-gap__chip pp-gap__chip--ha">✓ WITH HUMANAUTHN</span>
+								<span class="pp-gap__chip pp-gap__chip--ha">${haChip}</span>
 								<h3>${esc(good)}</h3>
 								<p>${goodBody}</p>
 							</div>

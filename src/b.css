@@ -583,11 +583,6 @@ body:not(.no-scroll) .vb .va-table tbody tr:hover .va-table__ok,
 	vertical-align: middle;
 }
 
-body:not(.no-scroll) .vb .va-table tbody tr:hover .va-table__ok svg circle,
-.vb .va-table tbody tr:focus-visible .va-table__ok svg circle {
-	stroke: transparent;
-}
-
 .vb .va-table tbody tr:focus-visible {
 	outline: 3px solid #fff;
 	outline-offset: 2px;
