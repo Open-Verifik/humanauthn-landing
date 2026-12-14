@@ -7,6 +7,8 @@
  * resolves to its own entry. Hybrid Key Establishment resolves to its own entry;
  * X25519MLKEM768 is one hybrid construction, not a synonym for the whole idea.
  * TLS and Public Key Infrastructure resolve to those glossary entries.
+ * Core identity entries: Authentication, Authorization, Identity Proofing,
+ * Account Recovery, Proof of Humanity, Proof of Presence, and Proof of Authenticity.
  */
 
 export const glossaryEntries = [
@@ -2607,5 +2609,446 @@ export const glossaryEntries = [
 		],
 		related: ["ML-KEM", "Key Encapsulation Mechanism (KEM)", "Elliptic-Curve Diffie–Hellman (ECDH)", "Transport Layer Security (TLS)", "Post-Quantum Cryptography (PQC)", "Forward Secrecy", "Crypto Agility"],
 		references: ["RFC 9954 hybrid TLS construction", "RFC 10024 hybrid TLS groups", "NIST SP 800-227 KEM recommendations", "NIST IR 8547 migration"],
+	},
+	{
+		id: "proof-of-humanity",
+		term: "Proof of Humanity",
+		aliases: [],
+		title: "What Is Proof of Humanity? Human Verification | HumanAuthn",
+		description: "Learn how proof of humanity establishes human participation, how it differs from identity verification, and where it helps protect digital services.",
+		topic: "Identity and Access Management",
+		definition: "Proof of humanity is evidence that a human participated in a particular digital interaction, assessed using a defined verification method and set of security assumptions.",
+		sections: [
+			{
+				heading: "What is Proof of Humanity?",
+				paragraphs: [
+					"Proof of humanity addresses a practical question: does this interaction include a real person, or can software complete it without one? A service might ask this when creating an account, requesting access to a limited benefit, or protecting an important account change from automated abuse.",
+					"The term describes a goal rather than one universal protocol. Different systems use challenges, live biometric capture, supervised checks, or credentials issued after an earlier verification. Their results have different meanings. A credential recording a past check does not automatically demonstrate that a human is participating in the current request.",
+					"Human participation, identity, and uniqueness are separate claims. A check may establish that someone is live without establishing their legal name. It may recognize an enrolled person without checking whether that person holds other accounts. A one-person-one-account rule therefore needs additional enrollment and duplicate-account controls.",
+					"For an application using HumanAuthn, the useful question is more specific: what evidence connects this interaction to the person enrolled for this account? Live person verification can contribute to that answer when the deployment includes the required capture, matching, and request-binding controls.",
+				],
+			},
+			{
+				heading: "How does it work?",
+				steps: [
+					"Define the claim. The application decides whether it needs evidence of any human participant, the enrolled account holder, or a person with a separately verified identity. It also identifies the attack it is trying to reduce, such as automated registrations or use of a stolen session.",
+					"Collect appropriate evidence. A basic challenge and a live face verification provide different evidence. A biometric approach may assess whether the capture comes from a live presentation and whether it corresponds to an enrolled person. Capture integrity also matters: an injected video can attack a different part of the system from a photograph held in front of a camera.",
+					"Associate the result with the interaction. The service connects the result to its request, account, intended recipient, and validity window. Otherwise, evidence obtained for one operation could be reused for another. A successful check should not become a permanent label attached to every future session.",
+					"Apply policy and handle exceptions. The server decides what the result permits, records enough information to explain the decision, and provides an accessible alternative when the normal method cannot be completed. The evidence supports a decision; it does not define the person's permissions.",
+				],
+			},
+			{
+				heading: "Why does it matter?",
+				paragraphs: [
+					"Automation can create accounts and submit requests at a scale that ordinary customer-service processes cannot absorb. Human participation checks can introduce a useful constraint at selected points, especially when combined with rate limits, account history, and monitoring. Their value depends on how difficult they are to bypass or outsource.",
+					"A live human can still act dishonestly, operate many accounts, or help an attacker. Passing a humanity check therefore does not establish good intentions or make a transaction safe. Likewise, a genuine person can approve an initial step while automated software performs later actions. The service must decide which actions need fresh evidence.",
+					"Privacy and usability affect the design. Collect only what the decision needs, explain the purpose of the check, and define retention and fallback arrangements. A service should be able to explain what was established without implying that a person's whole identity or behavior has been certified.",
+					"Evaluation should match the promised claim. A service can assess how often automated or impersonation attempts are accepted, how often legitimate people are rejected, and which attacks were included in testing. Those results are more informative than a generic statement that a check is impossible to bypass. Operational monitoring is also needed because attack methods and the population using the service can change after launch.",
+				],
+			},
+			{
+				heading: "Common usage and examples",
+				paragraphs: [
+					"Customer enrollment: a subscription service adds a human participation check when an unusual burst of registrations occurs. It separately validates contact details and enforces its account policy. The human check reduces one route for automated abuse without becoming a substitute for enrollment controls.",
+					"Sensitive account changes: a portal may require a fresh enrolled-person check before adding a new recovery method. The result is tied to that change request, while the application still checks whether the account is eligible to make the change.",
+					"Limited-access programs: a service may require verified human participation before accepting an application. If the program also promises one application per person, it needs a separate way to detect duplicate applicants and an appeal process for incorrect decisions.",
+				],
+			},
+		],
+		related: [
+			"Proof of Presence",
+			"Identity Proofing",
+			"Authentication",
+			"Proof of Authenticity",
+			"Authorization",
+			"WebAuthn",
+			"Passkey",
+		],
+		references: [
+			{ label: "NIST SP 800-63A-4 — identity proofing and presentation attack detection", href: "https://pages.nist.gov/800-63-4/sp800-63a.html" },
+			{ label: "W3C Web Authentication Level 2 — user presence and user verification", href: "https://www.w3.org/TR/webauthn-2/" },
+			{ label: "HumanAuthn overview — enrolled-person authentication", href: "https://docs.verifik.co/biometrics/humanauthn/" },
+		],
+	},
+	{
+		id: "proof-of-presence",
+		term: "Proof of Presence",
+		aliases: [],
+		title: "What Is Proof of Presence? Fresh Verification | HumanAuthn",
+		description: "Understand proof of presence, its relationship to liveness and WebAuthn user presence, and why sensitive requests may need fresh verification.",
+		topic: "Identity and Access Management",
+		definition: "Proof of presence is evidence that a person participated in a specified interaction at a relevant time, with the meaning of presence determined by the verification method.",
+		sections: [
+			{
+				heading: "What is Proof of Presence?",
+				paragraphs: [
+					"Proof of presence answers a time-sensitive question: is the required person participating in this interaction now? An account may have been enrolled correctly and authenticated earlier, yet the application may need new evidence before a sensitive change. Presence concerns that moment rather than the entire lifetime of the account.",
+					"The term requires context. Physical presence at a location, interaction with an authenticator, and a fresh live-person check are different claims. A remote face check does not establish that someone is inside a particular building. A device's location does not establish who is using it.",
+					"WebAuthn defines a specific user presence signal, usually involving an interaction such as touching a security key. It distinguishes this from user verification, which may involve a PIN or local biometric check. Neither signal should be silently reinterpreted as a new facial comparison against a service's enrolled customer.",
+					"In a HumanAuthn integration, an application can request fresh verification against an enrolled person when its policy requires that evidence. It must still specify the operation and the time window to which the result applies.",
+				],
+			},
+			{
+				heading: "How does it work?",
+				steps: [
+					"Identify the event. The service starts with a concrete request, such as registering a new authenticator or changing a payment destination. It associates that request with the account, session, and details that matter to its decision.",
+					"Request the appropriate participation. A WebAuthn ceremony can require its defined presence or verification conditions. A separate live-person ceremony can evaluate a fresh capture and, where required, compare it with an enrolled identity. These methods should be named accurately because their evidence is not interchangeable.",
+					"Establish freshness and binding. The verifier checks that the response belongs to the current request and intended service. Depending on the protocol, this can involve a fresh challenge, a short validity period, and protection against accepting the same response again. A timestamp without trustworthy validation is insufficient.",
+					"Make the decision on the server. The application validates the evidence and checks whether the proposed action is allowed. If important details change after the check, the application may need to request verification again. The decision must not rely solely on a screen saying that verification succeeded.",
+					"Distinguish participation from consent. When a person must approve a particular transaction, the interface should present meaningful details and record an explicit approval. A live face or a touched key alone does not establish that the person understood a hidden change to an amount or recipient.",
+				],
+			},
+			{
+				heading: "Why does it matter?",
+				paragraphs: [
+					"Sessions can outlast the interaction that originally established access. A browser may remain open, a device may change hands, or a session token may be stolen. Fresh presence evidence can help reduce reliance on an old sign-in when the consequences of a new action are substantial.",
+					"The protection is strongest when its scope is narrow and clear. A check tied to one recovery-method change is more informative than a general claim that the account holder was present sometime that day. Conversely, requesting a live check for every harmless page view can add friction without a corresponding security benefit.",
+					"Presence methods have practical limits. Devices can be compromised, biometric capture can be attacked, and people can be coerced or deceived. Risk assessment must consider these possibilities alongside false rejections, accessibility, and reliable alternatives. Presence is useful evidence within a wider control system, rather than a guarantee that an interaction is legitimate.",
+					"A practical policy specifies how old the evidence may be and what invalidates it. For example, a check completed before changing the payment recipient may no longer support approval of the revised instruction. The application should preserve the association between the displayed request and the accepted result, rather than treating a recent timestamp as sufficient evidence for any action that follows.",
+				],
+			},
+			{
+				heading: "Common usage and examples",
+				paragraphs: [
+					"Payroll changes: an employee signs in normally, then completes fresh verification before replacing the account used for salary deposits. The approval refers to the displayed replacement details and is accepted only for that change.",
+					"Authenticator enrollment: a service requests an additional enrolled-person check before binding a new sign-in credential. This helps connect the enrollment request to the existing person while the server separately enforces the credential-registration policy.",
+					"Remote service access: a support portal may check live participation before revealing a sensitive record. If the business also requires presence at a branch, it needs additional location or supervised-process evidence; a remote live check does not meet that requirement by itself.",
+				],
+			},
+		],
+		related: [
+			"Proof of Humanity",
+			"Authentication",
+			"Identity Proofing",
+			"Authorization",
+			"Transaction Approval",
+			"WebAuthn User Presence",
+			"User Verification",
+			"Biometric Liveness",
+			"Session Management",
+		],
+		references: [
+			{ label: "W3C Web Authentication Level 2 — presence and verification semantics", href: "https://www.w3.org/TR/webauthn-2/" },
+			{ label: "OpenID Connect Core 1.0 — authentication time and maximum age", href: "https://openid.net/specs/openid-connect-core-1_0.html" },
+			{ label: "OWASP Session Management Cheat Sheet — reauthentication and sessions", href: "https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html" },
+		],
+	},
+	{
+		id: "proof-of-authenticity",
+		term: "Proof of Authenticity",
+		aliases: [],
+		title: "What Is Proof of Authenticity? Trust Evidence | HumanAuthn",
+		description: "Learn how signatures, trusted issuers, and verification support proof of authenticity, and why authentic evidence does not establish every identity claim.",
+		topic: "Identity and Access Management",
+		definition: "Proof of authenticity is evidence supporting a claim that a message, credential, or other digital object comes from its stated source and has the integrity required by the verification process.",
+		sections: [
+			{
+				heading: "What is Proof of Authenticity?",
+				paragraphs: [
+					"Proof of authenticity helps a recipient decide whether to rely on a digital object. A signed authentication result, an employee credential, and a software package can each require authenticity checks. The object, claimed source, and trust relationship determine what those checks must establish.",
+					"The phrase does not identify a single universal standard. Digital signatures, message authentication codes, certificates, and issuer verification can contribute different forms of evidence. The verifier needs a defined method and a reason to trust the key or authority behind it.",
+					"Authenticity is also narrower than truth. A trusted organization can sign an inaccurate statement, and a legitimate key can be misused after compromise. A signature can protect a document without proving that its presenter is the person named in it. A validly issued credential can later expire or be revoked.",
+					"For HumanAuthn applications, the useful distinction is between the authenticity of a verification result and the identity claim that result supports. The application must evaluate both: did the expected service issue this result, and what did that service actually verify?",
+				],
+			},
+			{
+				heading: "How does it work?",
+				steps: [
+					"Identify the object and claim. The verifier determines which data is protected and what source it is supposed to represent. This avoids treating a signed envelope as protection for information that was never included in the authenticated content.",
+					"Validate the cryptographic evidence. With a digital signature, the verifier checks the signature using the appropriate public key and an accepted algorithm. A successful check supports integrity and a connection to the corresponding signing key. It does not, by itself, establish why that key should be trusted.",
+					"Establish the trust relationship. The verifier may use a configured trusted issuer, a validated certificate chain, or another documented trust mechanism. It checks that the key is authorized for the claimed purpose. A certificate bearing a familiar organization's name is not sufficient without validation.",
+					"Check the surrounding conditions. Depending on the format, relevant checks include intended audience, recipient, issuer, expiry, status, and a challenge or request identifier. These conditions can prevent an authentic result intended for one service or an earlier request from being accepted in another context.",
+					"Interpret the supported claim. The application considers exactly what the issuer attests to and whether further evidence is needed. A credential about professional qualifications, for example, may require a separate holder-binding check before it is attributed to the person currently presenting it.",
+				],
+			},
+			{
+				heading: "Why does it matter?",
+				paragraphs: [
+					"Applications increasingly consume decisions and credentials produced elsewhere. Without reliable authenticity checks, a forged success response or altered identity assertion can cross a trust boundary and influence access. Verification must therefore happen where the result is relied upon, rather than only in the user interface.",
+					"Authenticity also helps explain responsibility. A service should know which issuer made a claim, which policy it followed, and what evidence was within scope. That record supports incident analysis when a result was correctly signed but incorrectly interpreted, or when a formerly trusted key must be withdrawn.",
+					"The distinction matters for product language. Calling something authentic should not imply that its contents are universally true, that its holder has passed a live check, or that an action is authorized. Clear claims make integrations easier to assess and prevent a narrow cryptographic success from being treated as a complete identity decision.",
+					"The chosen mechanism also affects who can verify or create the evidence. A message authentication code relies on a shared secret, while a digital signature supports verification with a public key. Calling both a proof of authenticity without explaining the trust arrangement can hide an important difference in responsibility. The application should document which party can produce an accepted result and how compromised trust material is replaced.",
+				],
+			},
+			{
+				heading: "Common usage and examples",
+				paragraphs: [
+					"Federated sign-in: a business application validates an identity provider's assertion, including its issuer, recipient, and applicable time limits. It then maps the authenticated subject to a local account and makes its own permissions decision. A copied assertion should not bypass the protocol's replay controls.",
+					"Professional credentials: a hospital verifies that a qualification credential was issued by an accepted authority and meets its status policy. It separately establishes that the applicant is entitled to present that credential. The two checks answer different questions.",
+					"Verification results: a customer portal receives a person-verification result over its configured integration. It checks the result's source and association with the current request before using it. A screenshot of a successful check does not provide the same evidence as a validated response.",
+				],
+			},
+		],
+		related: [
+			"Digital Signature",
+			"Public Key",
+			"Public Key Infrastructure",
+			"Verifiable Credential",
+			"Authentication",
+			"Identity Proofing",
+			"Proof of Presence",
+			"Authorization",
+		],
+		references: [
+			{ label: "RFC 7515 — JSON Web Signature", href: "https://www.rfc-editor.org/rfc/rfc7515.html" },
+			{ label: "RFC 5280 — X.509 certificate and certification-path validation", href: "https://www.rfc-editor.org/rfc/rfc5280.html" },
+			{ label: "W3C Verifiable Credentials Data Model 2.0 — claims and verification", href: "https://www.w3.org/TR/vc-data-model-2.0/" },
+			{ label: "NIST SP 800-63C-4 — federation and assertions", href: "https://pages.nist.gov/800-63-4/sp800-63c.html" },
+		],
+	},
+	{
+		id: "authentication",
+		term: "Authentication",
+		aliases: [],
+		title: "What Is Authentication? Account Access Explained | HumanAuthn",
+		description: "Understand authentication, authenticators, sessions, and step-up checks, plus how account access differs from identity proofing and authorization.",
+		topic: "Identity and Access Management",
+		definition: "Authentication is the process of establishing that a claimant controls one or more accepted authenticators associated with a particular account.",
+		sections: [
+			{
+				heading: "What is Authentication?",
+				paragraphs: [
+					"Authentication lets a service recognize a returning account holder through evidence it has agreed to accept. That evidence might involve a password, a cryptographic security key, or a passkey. The important connection is between the presented authenticator and the account to which it was securely bound.",
+					"The account may represent a named customer, an employee, or a pseudonymous user. Authentication does not necessarily establish a legal identity. That confidence depends on enrollment and any identity proofing performed before or after the account was created.",
+					"Authentication factors are commonly described as something a person knows, has, or is. The actual mechanism matters: using a PIN to activate a cryptographic authenticator differs from sending a password to a website. Two prompts do not automatically provide independent factors or equivalent assurance.",
+					"HumanAuthn can contribute verification against an enrolled person within an application's authentication design. A service can also retain passkey access and request additional person verification for selected operations. The integration must explain which evidence is required and how it is connected to the account.",
+				],
+			},
+			{
+				heading: "How does it work?",
+				steps: [
+					"Bind an authenticator. During enrollment or an authorized account change, the service associates an authenticator with the account. This step is security-sensitive: a strong credential registered by an attacker can reliably authenticate the wrong claimant later.",
+					"Request evidence. At sign-in, the service asks for the evidence required by its policy. In a public-key challenge-response mechanism, the claimant's authenticator signs a fresh challenge and the service verifies it against the registered public key. A passkey can support this process without disclosing a reusable password to the service.",
+					"Validate the attempt. The server checks the submitted evidence and relevant protocol conditions. These can include challenge freshness, intended service, credential status, and required verification flags. It also applies controls for abusive attempts and provides useful failure handling without exposing unnecessary account information.",
+					"Establish a session or consume an assertion. The application may issue a session after successful authentication. In a federated arrangement, it can rely on a properly validated assertion from an identity provider. It must map the subject to the correct local account and respect the assurance and freshness requirements of the application.",
+					"Reauthenticate when needed. A sensitive operation may need newer or stronger evidence than an existing session provides. The application can request step-up authentication and bind the outcome to the operation. It still makes a separate decision about whether the account is allowed to perform that action.",
+				],
+			},
+			{
+				heading: "Why does it matter?",
+				paragraphs: [
+					"Authentication protects the boundary between an account and the people attempting to use it. Its strength depends on the entire lifecycle: initial enrollment, credential storage, sign-in validation, session handling, authenticator changes, and recovery. Improving one step can leave another as the easiest route to takeover.",
+					"The method also affects the attacks it can resist. A reusable password can be disclosed to a fraudulent website. Properly implemented WebAuthn credentials are scoped to the intended relying party and provide phishing resistance. That property does not eliminate risks from compromised devices, stolen sessions, or poorly protected recovery processes.",
+					"For HumanAuthn deployments, a useful design goal is to make the evidence explicit. Credential control, local device verification, and a fresh check against the enrolled person serve related purposes, but they do not all establish the same fact. A clear policy helps the service request the evidence appropriate to each operation.",
+					"The session created after authentication deserves particular attention. Possession of an active session token can permit access without repeating the original sign-in ceremony. Applications therefore need appropriate token protection, expiry, and handling of suspicious or revoked sessions. The strength of the original authenticator should not become a reason to ignore the credentials that the application subsequently issues to maintain access.",
+				],
+			},
+			{
+				heading: "Common usage and examples",
+				paragraphs: [
+					"Customer portal: a customer signs in with a passkey and receives an application session. The application protects the session token and limits its lifetime. It does not treat the original sign-in as unlimited approval for future profile changes or disclosure of every record.",
+					"Workforce single sign-on: an employee authenticates through an identity provider, and a business application validates the resulting assertion. The application identifies the employee's local account and applies its own access policy instead of assuming that successful single sign-on grants an administrative role.",
+					"Sensitive profile update: a service requests fresh verification before changing a recovery destination. An enrolled-person check may contribute to the step-up process, while the server ensures that the result belongs to the current account and the exact update being requested.",
+				],
+			},
+		],
+		related: [
+			"Identity Proofing",
+			"Authorization",
+			"Account Recovery",
+			"Passkey",
+			"WebAuthn",
+			"Multi-Factor Authentication",
+			"OpenID Connect",
+			"Session Management",
+			"Proof of Presence",
+		],
+		references: [
+			{ label: "NIST SP 800-63B-4 — authentication and authenticator management", href: "https://pages.nist.gov/800-63-4/sp800-63b.html" },
+			{ label: "OWASP Authentication Cheat Sheet — application authentication controls", href: "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html" },
+			{ label: "FIDO Alliance — passkeys and phishing-resistant sign-in", href: "https://fidoalliance.org/passkeys/" },
+			{ label: "NIST SP 800-63C-4 — federation and relying parties", href: "https://pages.nist.gov/800-63-4/sp800-63c.html" },
+		],
+	},
+	{
+		id: "authorization",
+		term: "Authorization",
+		aliases: [],
+		title: "What Is Authorization? Access Permissions | HumanAuthn",
+		description: "Learn how authorization controls access to resources, how it differs from authentication, and how roles, attributes, and policies shape permissions.",
+		topic: "Identity and Access Management",
+		definition: "Authorization is the process of deciding whether a subject is permitted to perform a particular action on a resource under the application's access policy.",
+		sections: [
+			{
+				heading: "What is Authorization?",
+				paragraphs: [
+					"Authorization answers a concrete question: may this account do this thing to this resource now? The subject can be a person, application, or service account. The resource might be a customer record, payment instruction, administrative function, or document.",
+					"A successful sign-in establishes authentication evidence. It does not determine all permissions. Two employees can authenticate with the same strong method while having different rights: one may view invoices, another may approve payments, and neither may change the other's role.",
+					"Policies can use roles, attributes, relationships, and context. A role may grant a job-related capability. Attributes may include a resource's classification or an account's status. A relationship may connect a patient to their record or a manager to a team. The policy determines which combination is sufficient.",
+					"HumanAuthn verification can supply evidence about the person participating in a request. An application may require that evidence for a sensitive operation, but it must still decide whether that person's account has permission. Person verification does not automatically grant a role or override an access restriction.",
+				],
+			},
+			{
+				heading: "How does it work?",
+				steps: [
+					"Describe the request. The application identifies the subject, action, and actual resource. Checking only that someone is signed in is insufficient when a request also needs to establish ownership, tenant membership, or authority over a particular record.",
+					"Evaluate the applicable policy. The service checks the permissions and contextual conditions needed for the action. A payment-approval policy might require an active finance role, an amount within the approver's limit, and separation from the person who created the payment.",
+					"Enforce the decision on the server. The system applies the result where access occurs, including APIs, background operations, file retrieval, and administrative routes. Hiding a button in the interface can improve usability, but it does not stop a direct unauthorized request.",
+					"Use appropriate defaults and scope. Least privilege limits permissions to what the task needs. Denying access unless a policy permits it reduces accidental exposure. Object-level checks prevent a user from accessing another customer's record merely by replacing an identifier in a URL or request.",
+					"Maintain permissions over time. Access can change when a person changes jobs, an organization relationship ends, or a resource becomes more sensitive. The service needs a way to apply these changes to active access and to explain important decisions through suitable logs and reviews.",
+				],
+			},
+			{
+				heading: "Why does it matter?",
+				paragraphs: [
+					"Strong authentication cannot compensate for an application that grants excessive access. An attacker using a genuine low-privilege account may still cause a breach if the server fails to check which records that account may read or change. Authorization therefore protects boundaries within a service as well as its sign-in boundary.",
+					"Consistent enforcement is especially important in multi-tenant applications. A valid employee from one customer organization should not obtain another organization's records through a search endpoint, export tool, or predictable file address. Every relevant route must apply the same intended boundary.",
+					"Authorization also supports operational accountability. Clear policies help administrators explain why access was granted, remove permissions when responsibilities change, and avoid granting permanent administrative access to solve a temporary problem. Fresh HumanAuthn verification can be one condition for an approval without replacing the business rules that make the approval valid.",
+					"Business changes need to reach enforcement points. Removing an employee from a group has little effect if an export service continues to accept an outdated permission snapshot indefinitely. The architecture should define when policy changes take effect, which operations require a current decision, and how exceptional grants expire. This makes the intended permission boundary understandable to both developers and the administrators who maintain it.",
+				],
+			},
+			{
+				heading: "Common usage and examples",
+				paragraphs: [
+					"Healthcare records: a patient may view their own documents, while a clinician may access records covered by an authorized care relationship. Authentication identifies the account; authorization checks the specific record and allowed action. A correct identity match alone does not create a care relationship.",
+					"Payment approvals: a finance employee can approve payments within a defined limit, but cannot approve a payment they initiated. The application can require fresh person verification in addition to these rules. Passing the verification does not remove the limit or the separation-of-duties requirement.",
+					"Delegated API access: an application receives an OAuth access token with a permitted scope. The resource server validates the token and checks the applicable resource policy. The token's existence does not mean every endpoint, customer record, or administrative operation is available.",
+				],
+			},
+		],
+		related: [
+			"Authentication",
+			"Identity Proofing",
+			"Proof of Presence",
+			"OAuth 2.0",
+			"Access Tokens",
+			"Scopes",
+			"Role-Based Access Control",
+			"Attribute-Based Access Control",
+			"Least Privilege",
+			"Account Recovery",
+		],
+		references: [
+			{ label: "OWASP Authorization Cheat Sheet — least privilege and access checks", href: "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html" },
+			{ label: "RFC 9700 — OAuth 2.0 Security Best Current Practice", href: "https://www.rfc-editor.org/rfc/rfc9700.html" },
+			{ label: "RFC 9449 — sender-constrained OAuth tokens with DPoP", href: "https://www.rfc-editor.org/rfc/rfc9449.html" },
+		],
+	},
+	{
+		id: "identity-proofing",
+		term: "Identity Proofing",
+		aliases: [],
+		title: "What Is Identity Proofing? Enrollment Explained | HumanAuthn",
+		description: "Learn how identity proofing resolves an identity, validates evidence, and verifies the applicant before that identity is connected to an account.",
+		topic: "Identity and Access Management",
+		definition: "Identity proofing is the process of collecting and evaluating evidence to establish a level of confidence that an applicant is the person associated with a claimed identity.",
+		sections: [
+			{
+				heading: "What is Identity Proofing?",
+				paragraphs: [
+					"Identity proofing establishes the identity relationship on which later account use may depend. Before a service treats a new account as belonging to a particular customer or employee, it needs appropriate evidence connecting the applicant to that identity.",
+					"The process can involve identity documents, authoritative records, digital credentials, supervised interactions, and biometric comparison. The appropriate combination depends on the service, the risk of an incorrect result, and the assurance required. Collecting a name and email address is different from verifying the person associated with an identity document.",
+					"NIST describes identity proofing through identity resolution, evidence validation, and applicant verification. These are related but distinct tasks: identify the claimed person in the relevant population, assess the evidence, and establish that the applicant is associated with it.",
+					"Identity proofing differs from authentication. Proofing establishes confidence in an identity claim; authentication later checks accepted account authenticators. A well-protected login can still provide access to an account that was created using a false identity. Conversely, careful initial proofing does not prevent later compromise of a weak recovery process.",
+				],
+			},
+			{
+				heading: "How does it work?",
+				steps: [
+					"Define the required identity and assurance. The service decides which attributes it needs, which evidence it accepts, and what level of confidence is appropriate. It should avoid collecting identity information simply because it is available. Applicants need clear instructions and a route for handling errors or unsupported evidence.",
+					"Resolve the claimed identity. The process uses appropriate attributes to distinguish the applicant's claimed identity within the relevant context. This is not a promise of worldwide uniqueness. The population, available records, and rules for resolving ambiguous matches affect the result.",
+					"Validate the evidence and attributes. The service assesses whether submitted evidence is genuine, accurate, and acceptable for its purpose. Reading a document with OCR extracts text; it does not, by itself, establish that the document is authentic or that its information is current.",
+					"Verify the applicant's association. The process connects the person applying with the validated evidence. A remote workflow may compare a fresh facial capture with a suitable identity portrait and include presentation attack detection. It must also consider capture-channel attacks, failed matches, and an accessible alternative process.",
+					"Enroll and preserve the relationship. After a successful outcome, the service creates or updates the account and securely binds the accepted authenticators. It records the necessary proofing outcome and handles retained evidence according to its purpose and retention policy. Any later recovery process must respect the identity relationship that enrollment established.",
+				],
+			},
+			{
+				heading: "Why does it matter?",
+				paragraphs: [
+					"Identity proofing affects whom an organization believes it is serving. Errors can allow impersonation, misdirect sensitive information, or create accounts that are difficult for the real person to recover. False rejections can also exclude legitimate applicants, so accuracy must be assessed in both directions.",
+					"The distinction between liveness and identity is especially important. Evidence of a live capture addresses a presentation or participation question. It does not establish that the person holds the identity claimed in a document. Matching, evidence validation, and enrollment controls supply other parts of that conclusion.",
+					"HumanAuthn can be used in a wider design that connects an enrolled identity with later person verification. That design still needs a defensible initial enrollment process. A later successful comparison demonstrates continuity with the enrolled person under the method used; it cannot retroactively correct an identity claim that was never properly validated.",
+					"Proofing outcomes should remain interpretable over time. An account record can distinguish the process completed, the attributes established, and the date of the decision without retaining every raw capture indefinitely. If an important attribute changes or a customer disputes the identity relationship, the service needs a controlled update or redress process. Treating enrollment as an irreversible assertion makes both mistakes and legitimate life changes harder to handle.",
+				],
+			},
+			{
+				heading: "Common usage and examples",
+				paragraphs: [
+					"Financial onboarding: a service evaluates accepted identity evidence, checks relevant attributes, and verifies that the applicant is associated with the evidence. Sanctions screening, customer-risk assessment, and other compliance decisions remain additional processes; proofing alone does not complete every onboarding obligation.",
+					"Employee enrollment: an employer establishes the incoming employee's identity before issuing account access. The identity record is then linked to the correct employment relationship and authenticators. Department, job role, and system permissions are assigned through separate authorization processes.",
+					"Patient portal registration: a healthcare provider connects an applicant to the correct patient record using its approved proofing process. When records are ambiguous or evidence cannot be validated remotely, the provider uses a controlled exception process rather than attaching the account to the nearest apparent match.",
+				],
+			},
+		],
+		related: [
+			"Authentication",
+			"Proof of Humanity",
+			"Proof of Presence",
+			"Proof of Authenticity",
+			"Account Recovery",
+			"Authorization",
+			"Liveness Detection",
+			"Biometric Comparison",
+			"Verifiable Credential",
+		],
+		references: [
+			{ label: "NIST SP 800-63A-4 — identity resolution, validation, verification, and enrollment", href: "https://pages.nist.gov/800-63-4/sp800-63a.html" },
+			{ label: "NIST SP 800-63-4 — digital identity risk and assurance", href: "https://pages.nist.gov/800-63-4/sp800-63.html" },
+			{ label: "W3C Verifiable Credentials Data Model 2.0 — issuer claims and verification", href: "https://www.w3.org/TR/vc-data-model-2.0/" },
+			{ label: "HumanAuthn overview — enrollment and later verification", href: "https://docs.verifik.co/biometrics/humanauthn/" },
+		],
+	},
+	{
+		id: "account-recovery",
+		term: "Account Recovery",
+		aliases: [],
+		title: "What Is Account Recovery? Restoring Access | HumanAuthn",
+		description: "Understand secure account recovery, replacement authenticators, recovery codes, identity checks, and why restoring access differs from recovering encrypted data.",
+		topic: "Identity and Access Management",
+		definition: "Account recovery is the controlled process of restoring access to an existing account when the account holder cannot use the authenticators normally required to sign in.",
+		sections: [
+			{
+				heading: "What is Account Recovery?",
+				paragraphs: [
+					"Account recovery handles situations such as a lost security key, an unavailable credential-provider account, or the loss of every accepted sign-in method. Its purpose is to restore access while preventing an attacker from using the same exception process to take over the account.",
+					"Recovery is broader than resetting a password. A passwordless service may need to register a replacement passkey, restore an approved authentication route, or re-establish an account binding. An ordinary credential change performed from a sufficiently authenticated session may follow a different process.",
+					"The service needs a recovery policy before an incident occurs. That policy identifies acceptable evidence, permitted changes, restrictions, notifications, and exception handling. An informal helpdesk decision can undermine the protection provided by a strong sign-in method if it permits an attacker to replace that method.",
+					"Restoring account access also differs from recovering encrypted information. If data is protected by a key that the service cannot reconstruct or replace, a successful account-recovery process may not restore that data. The application must explain the consequences of its key-management and recovery design.",
+				],
+			},
+			{
+				heading: "How does it work?",
+				steps: [
+					"Start with a controlled request. The service collects the information needed to locate the recovery process without unnecessarily disclosing whether an account exists. It limits abusive requests and avoids allowing recovery attempts to become an easy way to lock out another person.",
+					"Evaluate accepted recovery evidence. Depending on the account and policy, this may include saved recovery codes, access to a previously established recovery channel, a recovery contact, remaining authenticators, or repeated identity proofing. A newly supplied email address is not equivalent to a previously verified recovery destination.",
+					"Re-establish the correct account relationship. The process must connect the claimant to the existing account. A biometric comparison can contribute when it is securely linked to the person previously enrolled. A live face by itself does not prove ownership of an arbitrary account, and repeating identity proofing requires a suitable earlier identity relationship.",
+					"Replace or bind authenticators under policy. Once the evidence is accepted, the service permits only the changes required for recovery. Recovery tokens should be appropriately protected, time-limited, and usable only as intended. A reset link should not become a reusable substitute for normal authentication.",
+					"Contain and notify. The service informs the account holder through established channels, addresses lost or compromised authenticators, and handles active sessions according to the incident. It records important changes and provides a way to report a recovery that the legitimate account holder did not initiate.",
+				],
+			},
+			{
+				heading: "Why does it matter?",
+				paragraphs: [
+					"Attackers can target exceptions instead of defeating normal sign-in. A convincing support request, a compromised mailbox, or a poorly protected reset token can give an attacker the power to register a new authenticator. Recovery therefore deserves the same design attention as authentication.",
+					"Usable alternatives matter as well. People lose devices and change contact details, and legitimate applicants may be unable to complete a standard remote check. A documented escalation route should preserve the intended assurance while giving staff clear limits, suitable evidence requirements, and an auditable decision process.",
+					"HumanAuthn can contribute person-verification evidence to a recovery design where it is linked to the existing enrollment. Its role should be stated precisely: it may help establish continuity with the enrolled person, while the application controls account restoration, replacement credentials, permissions, and access to any encrypted data.",
+					"Recovery channels need their own lifecycle management. An old telephone number or abandoned mailbox can become an attacker's opportunity if it remains accepted indefinitely. Changes to recovery destinations should receive suitable protection and notifications. A service can also encourage customers to establish more than one approved access or recovery option while they still control the account, reducing dependence on an emergency support decision later.",
+				],
+			},
+			{
+				heading: "Common usage and examples",
+				paragraphs: [
+					"Lost passkey device: a customer loses a phone. If the passkey is safely available through the customer's credential provider or another registered authenticator, ordinary sign-in may still work. If no accepted method remains available, the application follows its recovery policy before registering a replacement credential.",
+					"Workforce helpdesk: an employee reports a lost security key. Support follows a documented verification process, revokes the lost authenticator where appropriate, and authorizes a replacement. The employee's manager cannot bypass every check simply by sending an informal approval message.",
+					"Sensitive customer account: a service may combine previously established recovery evidence with fresh enrolled-person verification. It notifies the customer and reviews active sessions when compromise is suspected. Recovery restores the approved account relationship without automatically increasing the customer's existing permissions.",
+				],
+			},
+		],
+		related: [
+			"Authentication",
+			"Identity Proofing",
+			"Passkey",
+			"Proof of Presence",
+			"Proof of Authenticity",
+			"Authorization",
+			"Authenticator Binding",
+			"Session Management",
+		],
+		references: [
+			{ label: "NIST SP 800-63B-4, section 4.2 — account recovery", href: "https://pages.nist.gov/800-63-4/sp800-63b.html#recovery" },
+			{ label: "OWASP Forgot Password Cheat Sheet — recovery tokens and request handling", href: "https://cheatsheetseries.owasp.org/cheatsheets/Forgot_Password_Cheat_Sheet.html" },
+			{ label: "OWASP Session Management Cheat Sheet — handling sessions and reauthentication", href: "https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html" },
+			{ label: "Passkey Central — synced and device-bound passkeys", href: "https://www.passkeycentral.org/introduction-to-passkeys/passkey-types" },
+		],
 	},
 ];

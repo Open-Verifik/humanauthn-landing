@@ -39,7 +39,10 @@
 		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/learning/cybersecurity/god-mode-at-the-border/"/>
 	</url>
 	<url><loc>https://humanauthn.com/learning/glossary/</loc></url>
+	<url><loc>https://humanauthn.com/learning/glossary/account-recovery/</loc></url>
 	<url><loc>https://humanauthn.com/learning/glossary/aes/</loc></url>
+	<url><loc>https://humanauthn.com/learning/glossary/authentication/</loc></url>
+	<url><loc>https://humanauthn.com/learning/glossary/authorization/</loc></url>
 	<url><loc>https://humanauthn.com/learning/glossary/bot/</loc></url>
 	<url><loc>https://humanauthn.com/learning/glossary/chacha20-poly1305/</loc></url>
 	<url><loc>https://humanauthn.com/learning/glossary/ciba/</loc></url>
@@ -57,6 +60,7 @@
 	<url><loc>https://humanauthn.com/learning/glossary/harvest-now-decrypt-later/</loc></url>
 	<url><loc>https://humanauthn.com/learning/glossary/hybrid-key-establishment/</loc></url>
 	<url><loc>https://humanauthn.com/learning/glossary/identity-provider/</loc></url>
+	<url><loc>https://humanauthn.com/learning/glossary/identity-proofing/</loc></url>
 	<url><loc>https://humanauthn.com/learning/glossary/integer-factorization/</loc></url>
 	<url><loc>https://humanauthn.com/learning/glossary/key-encapsulation-mechanism/</loc></url>
 	<url><loc>https://humanauthn.com/learning/glossary/ml-kem/</loc></url>
@@ -66,6 +70,9 @@
 	<url><loc>https://humanauthn.com/learning/glossary/openid-connect/</loc></url>
 	<url><loc>https://humanauthn.com/learning/glossary/phishing/</loc></url>
 	<url><loc>https://humanauthn.com/learning/glossary/post-quantum-cryptography/</loc></url>
+	<url><loc>https://humanauthn.com/learning/glossary/proof-of-authenticity/</loc></url>
+	<url><loc>https://humanauthn.com/learning/glossary/proof-of-humanity/</loc></url>
+	<url><loc>https://humanauthn.com/learning/glossary/proof-of-presence/</loc></url>
 	<url><loc>https://humanauthn.com/learning/glossary/public-key-infrastructure/</loc></url>
 	<url><loc>https://humanauthn.com/learning/glossary/rsa-2048/</loc></url>
 	<url><loc>https://humanauthn.com/learning/glossary/rsa-encryption/</loc></url>
