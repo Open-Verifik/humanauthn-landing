@@ -1,4 +1,6 @@
 import "./styles.css";
+import "./mega-menu.css";
+import { bindMegaMenu } from "./megaMenu.js";
 import { COPY, LINKS, META, VIDEOS } from "./i18n.js";
 import { ICONS } from "./icons.js";
 import { esc, renderA } from "./pageA.js";
@@ -526,4 +528,5 @@ document.addEventListener("click", (event) => {
 window.addEventListener("popstate", () => showRoute());
 
 // These routes skip the A/B rewrite and the saved/browser language so /en/ and /es/ stay as written.
+bindMegaMenu();
 showRoute();

@@ -8,7 +8,9 @@
 		{ "source": "/en/book-meeting", "destination": "/en/book-meeting/index.html" },
 		{ "source": "/en/book-meeting/", "destination": "/en/book-meeting/index.html" },
 		{ "source": "/es/book-meeting", "destination": "/es/book-meeting/index.html" },
-		{ "source": "/es/book-meeting/", "destination": "/es/book-meeting/index.html" }
+		{ "source": "/es/book-meeting/", "destination": "/es/book-meeting/index.html" },
+		{ "source": "/products/passwordless-login", "destination": "/products/passwordless-login/index.html" },
+		{ "source": "/products/passwordless-login/", "destination": "/products/passwordless-login/index.html" }
 	],
 	"headers": [
 		{

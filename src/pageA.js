@@ -1,4 +1,5 @@
 import { COPY_A, SOLUTION_KEYS } from "./copyA.js";
+import { megaMobile, megaPanels, megaTriggers } from "./megaMenu.js";
 
 /* Landing A: built from the Figma frame "humanauthn.com V1.0 (A)". Styles live in a.css under .va. */
 
@@ -45,8 +46,11 @@ export const IA = {
 export const esc = (value) =>
 	String(value).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
-/** "@docs" style hrefs point at LINKS entries; "#x" stays an in-page anchor. */
-const href = (target, links) => (target.startsWith("@") ? links[target.slice(1)] || "#" : target);
+/** "@docs" style hrefs point at LINKS entries. hashBase prefixes in-page anchors for pages outside the landing. */
+const href = (target, links, hashBase = "") => {
+	const url = target.startsWith("@") ? links[target.slice(1)] || "#" : target;
+	return hashBase && url.startsWith("#") ? `${hashBase}${url}` : url;
+};
 const ext = (target) => (target.startsWith("@") ? ' target="_blank" rel="noopener"' : "");
 
 export const logo = `<span class="va-logo__text">Human<span class="va-logo__lambda">Λ</span>uthn</span>`;
@@ -55,23 +59,15 @@ export function eyebrow(text, tone = "light") {
 	return `<p class="va-eyebrow va-eyebrow--${tone}">${IA.arrow}<span>${esc(text)}</span></p>`;
 }
 
-export function nav(t, lang, links, cta = { label: t.nav.demo, href: "#demo", track: "demo_nav" }) {
-	const items = t.nav.items
-		.map(
-			(item, i) => `
-		<div class="va-nav__item">
-			<button type="button" class="va-nav__trigger" aria-expanded="false" aria-controls="va-menu-${i}" data-dropdown>${esc(item.label)} ${IA.chevron}</button>
-			<div class="va-nav__menu" id="va-menu-${i}">
-				${item.links.map(([label, target]) => `<a href="${href(target, links)}"${ext(target)}>${esc(label)}</a>`).join("")}
-			</div>
-		</div>`,
-		)
-		.join("");
+export function nav(t, lang, links, cta = { label: t.nav.demo, href: "#demo", track: "demo_nav" }, options = {}) {
+	const logoHref = options.logoHref || "#top";
+	const current = options.current || "";
+	const navLabel = lang === "es" ? "Principal" : "Main";
 	return `
-	<header class="va-nav" id="top">
+	<header class="va-nav mega-host" id="top">
 		<div class="va-container va-nav__inner">
-			<a class="va-logo" href="#top" aria-label="HumanAuthn">${logo}</a>
-			<nav class="va-nav__links" aria-label="Main">${items}</nav>
+			<a class="va-logo" href="${esc(logoHref)}" aria-label="HumanAuthn">${logo}</a>
+			<nav class="mega-nav" aria-label="${navLabel}">${megaTriggers(lang, { current })}</nav>
 			<div class="va-nav__actions">
 				<div class="va-lang">
 					<button type="button" class="va-lang__btn" aria-label="${esc(t.nav.langLabel)}" aria-expanded="false" data-dropdown>${IA.globe}<span class="va-lang__code">${lang.toUpperCase()}</span></button>
@@ -85,13 +81,9 @@ export function nav(t, lang, links, cta = { label: t.nav.demo, href: "#demo", tr
 				<button type="button" class="va-nav__burger" aria-label="${esc(t.nav.menu)}" aria-expanded="false" data-menu>${IA.menu}</button>
 			</div>
 		</div>
+		<div class="mega-slot"><div class="va-container mega-slot__inner">${megaPanels(lang, { current })}</div></div>
 		<div class="va-nav__mobile" data-mobile-menu hidden>
-			${t.nav.items
-				.map(
-					(item) =>
-						`<p>${esc(item.label)}</p>${item.links.map(([label, target]) => `<a href="${href(target, links)}"${ext(target)}>${esc(label)}</a>`).join("")}`,
-				)
-				.join("")}
+			${megaMobile(lang, { current })}
 			<div class="va-nav__mobile-ctas">
 				<a class="va-btn va-btn--outline" href="${links.login}" data-track="login">${esc(t.nav.login)}</a>
 				<a class="va-btn va-btn--violet" href="${cta.href}" data-track="${cta.track}">${esc(cta.label)}</a>
@@ -417,24 +409,29 @@ function finalCta(t, links) {
 	</section>`;
 }
 
-export function footer(t, links) {
+export function footer(t, links, options = {}) {
 	const year = new Date().getFullYear();
+	const hashBase = options.hashBase || "";
+	const logoHref = options.logoHref || "#top";
 	const col = (c) => `
 		<div class="va-foot__col">
 			<h4>${esc(c.title)}</h4>
 			${
 				c.groups
 					? c.groups
-							.map(([g, items]) => `<p class="va-foot__group">${esc(g)}</p>${items.map((x) => `<a href="#solutions">${esc(x)}</a>`).join("")}`)
+							.map(
+								([g, items]) =>
+									`<p class="va-foot__group">${esc(g)}</p>${items.map((x) => `<a href="${hashBase ? `${hashBase}#solutions` : "#solutions"}">${esc(x)}</a>`).join("")}`,
+							)
 							.join("")
-					: c.links.map(([label, target]) => `<a href="${href(target, links)}"${ext(target)}>${esc(label)}</a>`).join("")
+					: c.links.map(([label, target]) => `<a href="${href(target, links, hashBase)}"${ext(target)}>${esc(label)}</a>`).join("")
 			}
 		</div>`;
 	return `
 	<footer class="va-foot">
 		<div class="va-container va-foot__inner">
 			<div class="va-foot__brand">
-				<a class="va-logo va-logo--lg" href="#top">${logo}</a>
+				<a class="va-logo va-logo--lg" href="${esc(logoHref)}">${logo}</a>
 				<p>${esc(t.footer.brand)}</p>
 				<div class="va-foot__social">${SOCIAL.map(([k, url, name]) => `<a href="${url}" target="_blank" rel="noopener noreferrer" aria-label="${name}">${IA[k]}</a>`).join("")}</div>
 			</div>

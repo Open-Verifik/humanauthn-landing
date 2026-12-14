@@ -6,6 +6,7 @@
  * An empty articles list renders the hub with the glossary and a
  * coming-soon state for each category.
  */
+import { megaMobile, megaPanels, megaTriggers } from "../megaMenu.js";
 import { esc, logo, IA } from "../pageA.js";
 import { learningEn } from "./content.js";
 import { articleFigure } from "./figures.js";
@@ -288,25 +289,16 @@ function langSwitch(bundle, alternates) {
 	return `<a class="ln-lang" href="${esc(path)}" hreflang="${esc(other.lang)}" lang="${esc(other.lang)}" aria-label="${esc(name)}">${label}</a>`;
 }
 
-function header(bundle, path, alternates) {
+function header(bundle, _path, alternates) {
 	const { ui } = bundle;
-	const learning = `${bundle.basePath}/`;
-	const glossary = `${glossaryRoot(bundle)}/glossary/`;
 	const lang = langSwitch(bundle, alternates);
-	const current = (href) => {
-		if (path === href) return ' aria-current="page"';
-		if (href === `${glossaryRoot(bundle)}/glossary/` && path.startsWith(href)) return ' aria-current="true"';
-		return "";
-	};
-	const link = (href, label) => `<a href="${esc(href)}"${current(href)}>${esc(label)}</a>`;
+	const menuLang = bundle.htmlLang === "es" ? "es" : "en";
+	const menuLabel = menuLang === "es" ? "Principal" : "Main";
 	return `
-	<header class="ln-header">
+	<header class="ln-header mega-host">
 		<div class="va-container ln-header__inner">
 			<a class="va-logo" href="${esc(bundle.homeHref)}" aria-label="${esc(ui.homeLabel)}">${logo}</a>
-			<nav class="ln-nav" aria-label="${esc(ui.navLabel)}">
-				${link(learning, ui.navLearning)}
-				${link(glossary, ui.navGlossary)}
-			</nav>
+			<nav class="mega-nav mega-nav--light" aria-label="${menuLabel}">${megaTriggers(menuLang)}</nav>
 			<div class="ln-header__actions">${lang}
 				<a class="va-btn va-btn--violet va-btn--sm ln-book" href="${esc(bundle.bookHref)}">${esc(ui.navBook)}</a>
 				<button type="button" class="ln-burger" aria-expanded="false" aria-controls="ln-mobile" data-menu data-label-open="${esc(ui.menu)}" data-label-close="${esc(ui.closeMenu)}">
@@ -315,9 +307,9 @@ function header(bundle, path, alternates) {
 				</button>
 			</div>
 		</div>
+		<div class="mega-slot"><div class="va-container mega-slot__inner">${megaPanels(menuLang)}</div></div>
 		<div class="ln-mobile" id="ln-mobile" data-mobile-menu hidden>
-			${link(learning, ui.navLearning)}
-			${link(glossary, ui.navGlossary)}${lang ? `\n\t\t\t${lang}` : ""}
+			${megaMobile(menuLang)}${lang ? `\n\t\t\t${lang}` : ""}
 			<a class="va-btn va-btn--violet" href="${esc(bundle.bookHref)}">${esc(ui.navBook)}</a>
 		</div>
 	</header>`;
