@@ -105,7 +105,6 @@ export function encryptionDocument() {
 			cta: { href: DEMO, label: "Book a Live Demo" },
 		}),
 		gaps({
-			variant: "enc",
 			title: "Data Encryption With Built-In Quantum-Safe Encryption",
 			lead: "Attackers steal encrypted data today to open it once quantum computers are ready. Personal data stays valuable for years, so its protection has to last.",
 			two: true,

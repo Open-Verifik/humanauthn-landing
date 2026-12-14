@@ -191,7 +191,7 @@ function pageBody() {
 								</div>
 								<span class="pp-gap__arrow" aria-hidden="true">${arrow}</span>
 								<div class="pp-gap__bottom">
-									<span class="pp-gap__chip pp-gap__chip--ha">✓ WITH HUMANAUTHN</span>
+									<span class="pp-gap__chip pp-gap__chip--ha">✓ WITH H/</span>
 									<h3>${esc(good)}</h3>
 									<p>${esc(goodBody)}</p>
 								</div>
