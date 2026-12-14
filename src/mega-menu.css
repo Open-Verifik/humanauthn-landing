@@ -347,6 +347,10 @@ a.mega-link {
 	cursor: default;
 }
 
+a.mega-card__btn {
+	cursor: pointer;
+}
+
 .mega-card__glow {
 	position: absolute;
 	left: 50%;

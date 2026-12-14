@@ -1,6 +1,6 @@
 /**
  * Desktop mega menus and the mobile accordion.
- * Every panel control is non-navigating except Products → Passwordless Login.
+ * Panel controls stay non-navigating except the four product pages.
  */
 
 const esc = (value) =>
@@ -20,6 +20,9 @@ const ICON = {
 };
 
 const PASSWORDLESS = "/products/passwordless-login/";
+const SSO = "/products/passwordless-sso/";
+const FACE = "/products/face-authentication/";
+const DIGITAL = "/products/digital-id-platform/";
 
 const COPY = {
 	en: {
@@ -41,9 +44,9 @@ const COPY = {
 					heading: ["IDENTITY & ACCESS", "MANAGEMENT"],
 					items: [
 						["Passwordless Login", PASSWORDLESS],
-						["Single Sign On (SSO)"],
-						["Face Authentication"],
-						["Digital ID"],
+						["Single Sign On (SSO)", SSO],
+						["Face Authentication", FACE],
+						["Digital ID", DIGITAL],
 					],
 				},
 				{ icon: ICON.lock, heading: "SECURITY", items: [["Data Encryption"], ["Public Key Infrastructure (PKI)"]] },
@@ -64,6 +67,7 @@ const COPY = {
 				},
 			],
 			button: "digitalId",
+			buttonHref: DIGITAL,
 		},
 		resources: {
 			id: "resources",
@@ -97,9 +101,9 @@ const COPY = {
 					heading: ["IDENTIDAD Y ACCESO", "GESTIÓN"],
 					items: [
 						["Inicio de sesión sin contraseña", PASSWORDLESS],
-						["Inicio de sesión único (SSO)"],
-						["Autenticación facial"],
-						["Identidad digital"],
+						["Inicio de sesión único (SSO)", SSO],
+						["Autenticación facial", FACE],
+						["Identidad digital", DIGITAL],
 					],
 				},
 				{ icon: ICON.lock, heading: "SEGURIDAD", items: [["Cifrado de datos"], ["Infraestructura de clave pública (PKI)"]] },
@@ -120,6 +124,7 @@ const COPY = {
 				},
 			],
 			button: "digitalId",
+			buttonHref: DIGITAL,
 		},
 		resources: {
 			id: "resources",
@@ -163,8 +168,12 @@ function itemGlow() {
 	return `<img class="mega-link__glow" src="${ICON.itemGlow}" alt="" width="384" height="82" />`;
 }
 
-function featured(copy, buttonKey) {
+function featured(copy, buttonKey, href) {
 	const label = copy[buttonKey];
+	const inner = `<img class="mega-card__glow" src="${ICON.buttonGlow}" alt="" width="163" height="45" /><span>${esc(label)}</span><img class="mega-card__arrow" src="${ICON.arrow}" alt="" width="16" height="16" />`;
+	const button = href
+		? `<a class="mega-card__btn" href="${esc(href)}">${inner}</a>`
+		: `<span class="mega-card__btn" aria-disabled="true">${inner}</span>`;
 	return `<div class="mega-feature">
 		<div class="mega-feature__head">
 			<span class="mega-feature__label">${esc(copy.featured)}</span>
@@ -176,11 +185,7 @@ function featured(copy, buttonKey) {
 					<p class="mega-card__eyebrow">${esc(copy.eyebrow)}</p>
 					<p class="mega-card__title"><span>${esc(copy.title[0])}</span><span>${esc(copy.title[1])}</span></p>
 				</div>
-				<span class="mega-card__btn" aria-disabled="true">
-					<img class="mega-card__glow" src="${ICON.buttonGlow}" alt="" width="163" height="45" />
-					<span>${esc(label)}</span>
-					<img class="mega-card__arrow" src="${ICON.arrow}" alt="" width="16" height="16" />
-				</span>
+				${button}
 			</div>
 			<p class="mega-card__caption">${esc(copy.caption)}</p>
 		</div>
@@ -207,7 +212,7 @@ function wideColumns(copy, menu, current) {
 			</div>`;
 		})
 		.join("");
-	return `<div class="mega-cols">${cols}${featured(copy, menu.button)}</div>`;
+	return `<div class="mega-cols">${cols}${featured(copy, menu.button, menu.buttonHref)}</div>`;
 }
 
 function narrowColumns(copy, menu, current) {
@@ -217,7 +222,7 @@ function narrowColumns(copy, menu, current) {
 			<div class="mega-col__spacer" aria-hidden="true"></div>
 			<div class="mega-col__items mega-col__items--narrow">${items}</div>
 		</div>
-		${featured(copy, menu.button)}
+		${featured(copy, menu.button, menu.buttonHref)}
 	</div>`;
 }
 
@@ -265,7 +270,7 @@ export function megaMobile(lang, { current = "" } = {}) {
 			<div class="mega-acc__panel" id="${panelId}" hidden>
 				${accItems(menu, current)}
 				<p class="mega-acc__label">${esc(copy.featured)}</p>
-				${control(copy[menu.button])}
+				${control(copy[menu.button], menu.buttonHref, current)}
 				${control(copy.docs)}
 			</div>
 		</div>`;

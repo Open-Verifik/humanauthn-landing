@@ -10,7 +10,13 @@
 		{ "source": "/es/book-meeting", "destination": "/es/book-meeting/index.html" },
 		{ "source": "/es/book-meeting/", "destination": "/es/book-meeting/index.html" },
 		{ "source": "/products/passwordless-login", "destination": "/products/passwordless-login/index.html" },
-		{ "source": "/products/passwordless-login/", "destination": "/products/passwordless-login/index.html" }
+		{ "source": "/products/passwordless-login/", "destination": "/products/passwordless-login/index.html" },
+		{ "source": "/products/passwordless-sso", "destination": "/products/passwordless-sso/index.html" },
+		{ "source": "/products/passwordless-sso/", "destination": "/products/passwordless-sso/index.html" },
+		{ "source": "/products/face-authentication", "destination": "/products/face-authentication/index.html" },
+		{ "source": "/products/face-authentication/", "destination": "/products/face-authentication/index.html" },
+		{ "source": "/products/digital-id-platform", "destination": "/products/digital-id-platform/index.html" },
+		{ "source": "/products/digital-id-platform/", "destination": "/products/digital-id-platform/index.html" }
 	],
 	"headers": [
 		{
