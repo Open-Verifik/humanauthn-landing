@@ -8,6 +8,10 @@ export const PASSWORDLESS = "/products/passwordless-login/";
 export const SSO = "/products/passwordless-sso/";
 export const FACE = "/products/face-authentication/";
 export const DIGITAL = "/products/digital-id-platform/";
+export const VC = "/products/verifiable-credentials/";
+export const CIAM = "/products/customer-iam/";
+export const ENCRYPT = "/products/data-encryption/";
+export const PKI = "/products/public-key-infrastructure/";
 
 export { esc };
 
@@ -64,11 +68,11 @@ function rows(items) {
 		.join("");
 }
 
-export function hero({ title, lead, primary, secondary }) {
+export function hero({ title, lead, leadHtml, primary, secondary }) {
 	return `<section class="vb-hero">
 		<div class="va-container vb-hero__inner">
 			<h1 class="vb-hero__title">${esc(title)}</h1>
-			<p class="va-hero__sub">${esc(lead)}</p>
+			<p class="va-hero__sub">${leadHtml || esc(lead)}</p>
 			<div class="va-ctas">
 				${button("va-btn--violet va-btn--lg", primary.href, primary.label, primary)}
 				${button(secondary.className || "va-btn--glass va-btn--lg", secondary.href, secondary.label, secondary)}
@@ -168,7 +172,11 @@ export function checkList({ title, lead, lines, cta }) {
 	</section>`;
 }
 
-export function compare({ title, lead, left, right, rows: tableRows }) {
+export function compare({ title, lead, left, right, rows: tableRows, note, cta }) {
+	const after =
+		note || cta
+			? `<div class="va-center pp-cmp__after">${note ? `<p class="va-lead">${esc(note)}</p>` : ""}${cta ? button("va-btn--violet va-btn--lg", cta.href, cta.label, cta) : ""}</div>`
+			: "";
 	return `<section class="va-section" id="compare">
 		<div class="va-container">
 			<div class="va-center">
@@ -198,6 +206,7 @@ export function compare({ title, lead, left, right, rows: tableRows }) {
 					</tbody>
 				</table>
 			</div>
+			${after}
 		</div>
 	</section>`;
 }
@@ -226,13 +235,13 @@ export function industries({ title, lead, items, cta }) {
 	</section>`;
 }
 
-export function proof({ title, lead, cta }) {
+export function proof({ title, lead, leadHtml, cta }) {
 	return `<section class="va-section">
 		<div class="va-container">
 			<div class="vb-panel pp-proof">
 				<h2 class="va-h2">${esc(title)}</h2>
-				<p class="vb-body">${esc(lead)}</p>
-				<div class="vb-mt">${button("va-btn--violet", cta.href, cta.label, cta)}</div>
+				<p class="vb-body">${leadHtml || esc(lead)}</p>
+				${cta ? `<div class="vb-mt">${button("va-btn--violet", cta.href, cta.label, cta)}</div>` : ""}
 			</div>
 		</div>
 	</section>`;
@@ -249,7 +258,7 @@ export function faq(items) {
 						return `
 						<details class="va-faq__item"${open ? " open" : ""}>
 							<summary aria-expanded="${open ? "true" : "false"}"><span class="va-faq__n">${String(i + 1).padStart(2, "0")}.</span><span class="va-faq__q">${esc(item.q)}</span><span class="va-faq__i va-faq__i--open">${IA.minus}</span><span class="va-faq__i va-faq__i--closed">${IA.plus}</span></summary>
-							<p>${esc(item.a)}</p>
+							<p>${item.aHtml || esc(item.a)}</p>
 						</details>`;
 					})
 					.join("")}

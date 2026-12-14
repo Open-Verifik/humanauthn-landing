@@ -17,6 +17,10 @@
 	<url><loc>https://humanauthn.com/products/passwordless-sso/</loc></url>
 	<url><loc>https://humanauthn.com/products/face-authentication/</loc></url>
 	<url><loc>https://humanauthn.com/products/digital-id-platform/</loc></url>
+	<url><loc>https://humanauthn.com/products/verifiable-credentials/</loc></url>
+	<url><loc>https://humanauthn.com/products/customer-iam/</loc></url>
+	<url><loc>https://humanauthn.com/products/data-encryption/</loc></url>
+	<url><loc>https://humanauthn.com/products/public-key-infrastructure/</loc></url>
 	<url>
 		<loc>https://humanauthn.com/learning/</loc>
 		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/learning/"/>

@@ -1,6 +1,6 @@
 /**
  * Desktop mega menus and the mobile accordion.
- * Panel controls stay non-navigating except the four product pages.
+ * Panel controls stay non-navigating except the product pages.
  */
 
 const esc = (value) =>
@@ -23,6 +23,10 @@ const PASSWORDLESS = "/products/passwordless-login/";
 const SSO = "/products/passwordless-sso/";
 const FACE = "/products/face-authentication/";
 const DIGITAL = "/products/digital-id-platform/";
+const VC = "/products/verifiable-credentials/";
+const CIAM = "/products/customer-iam/";
+const ENCRYPT = "/products/data-encryption/";
+const PKI = "/products/public-key-infrastructure/";
 
 const COPY = {
 	en: {
@@ -47,9 +51,10 @@ const COPY = {
 						["Single Sign On (SSO)", SSO],
 						["Face Authentication", FACE],
 						["Digital ID", DIGITAL],
+						["Verifiable Credentials", VC],
 					],
 				},
-				{ icon: ICON.lock, heading: "SECURITY", items: [["Data Encryption"], ["Public Key Infrastructure (PKI)"]] },
+				{ icon: ICON.lock, heading: "SECURITY", items: [["Data Encryption", ENCRYPT], ["Public Key Infrastructure (PKI)", PKI]] },
 				{ icon: ICON.capabilities, heading: "CAPABILITIES", items: [["Proof of Humanity"]] },
 			],
 			button: "explore",
@@ -58,7 +63,7 @@ const COPY = {
 			id: "solutions",
 			wide: true,
 			columns: [
-				{ icon: ICON.identityType, heading: "BY IDENTITY TYPE", items: [["Customer IAM"], ["Workforce IAM"]] },
+				{ icon: ICON.identityType, heading: "BY IDENTITY TYPE", items: [["Customer IAM", CIAM], ["Workforce IAM"]] },
 				{ icon: ICON.lock, heading: "BY USE CASE", items: [["Reusable eKYC"], ["Account Recovery"], ["Fraud Prevention"]] },
 				{
 					icon: ICON.industry,
@@ -104,9 +109,10 @@ const COPY = {
 						["Inicio de sesión único (SSO)", SSO],
 						["Autenticación facial", FACE],
 						["Identidad digital", DIGITAL],
+						["Credenciales verificables", VC],
 					],
 				},
-				{ icon: ICON.lock, heading: "SEGURIDAD", items: [["Cifrado de datos"], ["Infraestructura de clave pública (PKI)"]] },
+				{ icon: ICON.lock, heading: "SEGURIDAD", items: [["Cifrado de datos", ENCRYPT], ["Infraestructura de clave pública (PKI)", PKI]] },
 				{ icon: ICON.capabilities, heading: "CAPACIDADES", items: [["Prueba de humanidad"]] },
 			],
 			button: "explore",
@@ -115,7 +121,7 @@ const COPY = {
 			id: "solutions",
 			wide: true,
 			columns: [
-				{ icon: ICON.identityType, heading: "POR TIPO DE IDENTIDAD", items: [["IAM de clientes"], ["IAM de empleados"]] },
+				{ icon: ICON.identityType, heading: "POR TIPO DE IDENTIDAD", items: [["IAM de clientes", CIAM], ["IAM de empleados"]] },
 				{ icon: ICON.lock, heading: "POR CASO DE USO", items: [["eKYC reutilizable"], ["Recuperación de cuenta"], ["Prevención de fraude"]] },
 				{
 					icon: ICON.industry,
