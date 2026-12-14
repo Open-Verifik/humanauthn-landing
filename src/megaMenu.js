@@ -341,9 +341,24 @@ function focusableIn(panelEl) {
 	return panelEl?.querySelector("a[href]");
 }
 
+function bindLogoCollapse() {
+	if (document.documentElement.dataset.logoBound === "true") return;
+	document.documentElement.dataset.logoBound = "true";
+	const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+	const apply = () => {
+		const logo = document.querySelector(".va-logo--collapse");
+		if (!logo) return;
+		if (reduced) logo.classList.add("is-instant");
+		logo.classList.toggle("is-collapsed", window.scrollY > 40);
+	};
+	apply();
+	window.addEventListener("scroll", apply, { passive: true });
+}
+
 export function bindMegaMenu() {
 	if (bound || typeof document === "undefined") return;
 	bound = true;
+	bindLogoCollapse();
 
 	document.addEventListener("mouseover", (event) => {
 		const trigger = event.target.closest?.(".mega-nav [data-mega-trigger]");

@@ -1,6 +1,6 @@
 import { COPY_B } from "../copyB.js";
 import { LINKS } from "../i18n.js";
-import { IA, esc, footer, nav } from "../pageA.js";
+import { IA, esc, footer, logoMark, nav } from "../pageA.js";
 
 const PAGE = "https://humanauthn.com/products/passwordless-login/";
 const DEMO = "/en/book-meeting/";
@@ -160,7 +160,7 @@ function jsonLd() {
 function pageBody() {
 	const t = COPY_B.en;
 	const links = LINKS.en;
-	const options = { logoHref: "/", hashBase: "/", current: "/products/passwordless-login/" };
+	const options = { logoHref: "/", hashBase: "/", current: "/products/passwordless-login/", mark: logoMark };
 	return [
 		nav(t, "en", links, { label: t.nav.cta, href: links.trial, track: "free_trial_nav" }, options),
 		`<main class="vb">

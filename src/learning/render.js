@@ -7,7 +7,7 @@
  * coming-soon state for each category.
  */
 import { megaMobile, megaPanels, megaTriggers } from "../megaMenu.js";
-import { esc, logo, IA } from "../pageA.js";
+import { esc, logo, logoMark, IA } from "../pageA.js";
 import { learningEn } from "./content.js";
 import { articleFigure } from "./figures.js";
 
@@ -297,7 +297,7 @@ function header(bundle, _path, alternates) {
 	return `
 	<header class="ln-header mega-host">
 		<div class="va-container ln-header__inner">
-			<a class="va-logo" href="${esc(bundle.homeHref)}" aria-label="${esc(ui.homeLabel)}">${logo}</a>
+			<a class="va-logo va-logo--collapse" href="${esc(bundle.homeHref)}" aria-label="${esc(ui.homeLabel)}">${logoMark}</a>
 			<nav class="mega-nav mega-nav--light" aria-label="${menuLabel}">${megaTriggers(menuLang)}</nav>
 			<div class="ln-header__actions">${lang}
 				<a class="va-btn va-btn--violet va-btn--sm ln-book" href="${esc(bundle.bookHref)}">${esc(ui.navBook)}</a>

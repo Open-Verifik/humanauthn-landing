@@ -115,25 +115,55 @@
 	opacity: 0;
 }
 
-.vb-scan.is-scanning .vb-scan__corners {
-	animation: vb-scan-verify 2.5s linear;
-}
-
 .vb-scan.is-scanning .vb-scan__line {
 	animation: vb-scan-line 2.5s linear;
 }
 
-@keyframes vb-scan-line {
-	0% { top: 16%; opacity: 0; }
-	10% { opacity: 1; }
-	76% { top: 80%; opacity: 1; color: #7c3aed; }
-	88% { opacity: 0; }
-	100% { top: 80%; opacity: 0; }
+.vb-oval {
+	position: absolute;
+	left: 12%;
+	top: 1%;
+	width: 76%;
+	height: 94%;
+	overflow: visible;
+	pointer-events: none;
 }
 
-@keyframes vb-scan-verify {
-	0%, 74% { color: #ddd6fe; }
-	88%, 100% { color: #22a560; }
+.vb-oval__track,
+.vb-oval__draw {
+	fill: none;
+	stroke-linecap: round;
+}
+
+.vb-oval__track {
+	stroke: rgba(221, 214, 254, 0.72);
+	stroke-width: 2.2;
+}
+
+.vb-oval__draw {
+	stroke: #22a560;
+	stroke-width: 2.8;
+	stroke-dasharray: 100;
+	stroke-dashoffset: 100;
+	opacity: 0;
+}
+
+.vb-scan.is-scanning .vb-oval__draw {
+	animation: vb-oval-draw 2.5s linear forwards;
+}
+
+@keyframes vb-scan-line {
+	0% { top: 16%; opacity: 0; }
+	8% { opacity: 1; }
+	46% { top: 78%; opacity: 1; }
+	56% { opacity: 0; }
+	100% { top: 78%; opacity: 0; }
+}
+
+@keyframes vb-oval-draw {
+	0%, 42% { stroke-dashoffset: 100; opacity: 0; }
+	50% { stroke-dashoffset: 100; opacity: 1; }
+	100% { stroke-dashoffset: 0; opacity: 1; }
 }
 
 /* One size for the set. Sits in the top-right margin, clear of the pill. */
@@ -271,12 +301,18 @@
 	.vb-logos__track,
 	.vb-scan__line,
 	.vb-scan__corners,
-	.vb-face__photo::after {
+	.vb-oval__draw {
 		animation: none;
 	}
 
-	.vb-scan__line {
+	.vb-scan__line,
+	.vb-scan__corners {
 		opacity: 0;
+	}
+
+	.vb-oval__draw {
+		stroke-dashoffset: 0;
+		opacity: 1;
 	}
 }
 
@@ -667,25 +703,36 @@ body:not(.no-scroll) .page-product .vb-mock__fields li:hover .vb-mock__ok {
 	margin-bottom: 12px;
 }
 
-/* Green progress ring. The photo's old purple arc was flattened to the gray track. */
-.vb-face__photo::after {
-	content: "";
-	position: absolute;
-	left: 49.4%;
-	top: 43.5%;
-	width: 55%;
-	height: 63%;
-	border-radius: 50%;
-	background: conic-gradient(#22a560 0 110deg, transparent 110deg 360deg);
-	-webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 8px), #000 calc(100% - 6px));
-	mask: radial-gradient(farthest-side, transparent calc(100% - 8px), #000 calc(100% - 6px));
+.vb-face__oval {
+	left: 50%;
+	top: 43%;
+	width: 48%;
+	height: 70%;
 	transform: translate(-50%, -50%);
-	animation: vb-face-spin 2.6s linear infinite;
-	pointer-events: none;
 }
 
-@keyframes vb-face-spin {
-	to { transform: translate(-50%, -50%) rotate(360deg); }
+.vb-face__oval .vb-oval__track {
+	stroke: #e4e2ee;
+	stroke-width: 2.6;
+}
+
+.vb-face__oval .vb-oval__draw {
+	opacity: 1;
+	stroke-width: 3;
+	animation: vb-oval-loop 2.6s linear infinite;
+}
+
+@keyframes vb-oval-loop {
+	to { stroke-dashoffset: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.vb-face__oval .vb-oval__draw,
+	.vb-scan.is-scanning .vb-oval__draw {
+		animation: none;
+		stroke-dashoffset: 0;
+		opacity: 1;
+	}
 }
 
 .vb-face__photo img {

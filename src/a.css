@@ -263,6 +263,107 @@
 	font-weight: 400;
 }
 
+.va-logo--collapse {
+	display: inline-flex;
+	align-items: baseline;
+}
+
+.va-logo__mark {
+	display: inline-flex;
+	align-items: baseline;
+	white-space: nowrap;
+}
+
+.va-logo__h,
+.va-logo__uman,
+.va-logo__ch,
+.va-logo__lam,
+.va-logo__tail {
+	display: inline-block;
+	letter-spacing: -0.02em;
+}
+
+.va-logo__uman {
+	white-space: nowrap;
+}
+
+.va-logo__ch {
+	overflow: hidden;
+	max-width: 0.85em;
+	transition:
+		opacity 560ms cubic-bezier(0.45, 0, 0.2, 1),
+		transform 560ms cubic-bezier(0.45, 0, 0.2, 1),
+		max-width 560ms cubic-bezier(0.45, 0, 0.2, 1);
+	transition-delay: calc(var(--d, 0) * 28ms);
+}
+
+.va-logo__lam {
+	position: relative;
+	display: inline-grid;
+	width: 0.68em;
+	font-weight: 400;
+	transition:
+		width 560ms cubic-bezier(0.45, 0, 0.2, 1);
+}
+
+.va-logo__lam-l,
+.va-logo__lam-r {
+	grid-area: 1 / 1;
+	font-weight: 400;
+	transition:
+		opacity 480ms ease,
+		transform 560ms cubic-bezier(0.45, 0, 0.2, 1);
+}
+
+.va-logo__lam-l {
+	clip-path: inset(0 47% -20% -20%);
+}
+
+.va-logo__lam-r {
+	clip-path: inset(-20% -20% -20% 47%);
+}
+
+.va-logo__tail {
+	overflow: visible;
+	max-width: 3.4em;
+	transition:
+		opacity 520ms ease,
+		transform 560ms cubic-bezier(0.45, 0, 0.2, 1),
+		max-width 560ms cubic-bezier(0.45, 0, 0.2, 1);
+}
+
+.va-logo--collapse.is-collapsed .va-logo__ch {
+	opacity: 0;
+	max-width: 0;
+	transform: translateX(0.2em);
+}
+
+.va-logo--collapse.is-collapsed .va-logo__lam {
+	width: 0.38em;
+}
+
+.va-logo--collapse.is-collapsed .va-logo__lam-r,
+.va-logo--collapse.is-collapsed .va-logo__tail {
+	opacity: 0;
+	transform: translateX(0.85em);
+}
+
+.va-logo--collapse.is-collapsed .va-logo__tail {
+	max-width: 0;
+}
+
+.va-logo--collapse.is-instant,
+.va-logo--collapse.is-instant * {
+	transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.va-logo--collapse,
+	.va-logo--collapse * {
+		transition: none !important;
+	}
+}
+
 /* ---------- nav ---------- */
 
 .va-nav {
