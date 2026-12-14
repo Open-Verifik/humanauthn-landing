@@ -18,7 +18,7 @@ import { rsa2048Article } from "./rsa-article.js";
  *
  * Spanish:
  * `learningEs` in content-es.js is published at /es/aprendizaje with the same
- * article slugs and category ids. Seven identity terms also have Spanish pages at
+ * article slugs and category ids. Identity terms, passkey, and WebAuthn also have Spanish pages at
  * /es/aprendizaje/glosario/<slug>/. Every other glossary term stays English at
  * /learning/glossary/. hreflang is emitted only for pages that exist in both locales.
  *

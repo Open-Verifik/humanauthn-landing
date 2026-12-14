@@ -183,7 +183,20 @@ export function prepare(bundle = learningEn) {
 			let n = 2;
 			while (ids.has(id)) id = `${slugify(section.heading)}-${n++}`;
 			ids.add(id);
-			return { ...section, id };
+			const next = { ...section, id };
+			if (section.blocks?.length) {
+				const used = new Set([id]);
+				next.blocks = section.blocks.map((block) => {
+					if (!block.h3) return block;
+					const base = slugify(block.h3);
+					let hid = /^\d/.test(base) ? `section-${base}` : base;
+					let i = 2;
+					while (used.has(hid)) hid = `${base}-${i++}`;
+					used.add(hid);
+					return { ...block, id: hid };
+				});
+			}
+			return next;
 		});
 		const href = term.href || `${glossaryIndexPath(bundle)}${term.id}/`;
 		return { ...term, sections, letter, href };
@@ -776,6 +789,15 @@ function articlePage(bundle, article) {
 }
 
 function sectionBody(section) {
+	if (section.blocks?.length) {
+		return section.blocks
+			.map((block) => {
+				if (block.h3) return `<h3 id="${esc(block.id)}">${esc(block.h3)}</h3>`;
+				if (block.p) return `<p>${esc(block.p)}</p>`;
+				throw new Error(`Glossary section ${section.heading} has an unknown block`);
+			})
+			.join("");
+	}
 	const paras = (list) => (list || []).map((paragraph) => `<p>${esc(paragraph)}</p>`).join("");
 	const steps = section.steps?.length ? `<ol>${section.steps.map((step) => `<li>${esc(step)}</li>`).join("")}</ol>` : "";
 	const bullets = section.bullets?.length ? `<ul>${section.bullets.map((item) => `<li>${esc(item)}</li>`).join("")}</ul>` : "";

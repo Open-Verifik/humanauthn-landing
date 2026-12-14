@@ -123,6 +123,18 @@
 	<url><loc>https://humanauthn.com/learning/glossary/oauth-2/</loc></url>
 	<url><loc>https://humanauthn.com/learning/glossary/openid-certification/</loc></url>
 	<url><loc>https://humanauthn.com/learning/glossary/openid-connect/</loc></url>
+	<url>
+		<loc>https://humanauthn.com/learning/glossary/passkey/</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/learning/glossary/passkey/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/aprendizaje/glosario/passkey/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/learning/glossary/passkey/"/>
+	</url>
+	<url>
+		<loc>https://humanauthn.com/es/aprendizaje/glosario/passkey/</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/learning/glossary/passkey/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/aprendizaje/glosario/passkey/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/learning/glossary/passkey/"/>
+	</url>
 	<url><loc>https://humanauthn.com/learning/glossary/phishing/</loc></url>
 	<url><loc>https://humanauthn.com/learning/glossary/post-quantum-cryptography/</loc></url>
 	<url>
@@ -172,6 +184,18 @@
 	<url><loc>https://humanauthn.com/learning/glossary/symmetric-encryption/</loc></url>
 	<url><loc>https://humanauthn.com/learning/glossary/tls/</loc></url>
 	<url><loc>https://humanauthn.com/learning/glossary/two-factor-authentication/</loc></url>
+	<url>
+		<loc>https://humanauthn.com/learning/glossary/webauthn/</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/learning/glossary/webauthn/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/aprendizaje/glosario/webauthn/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/learning/glossary/webauthn/"/>
+	</url>
+	<url>
+		<loc>https://humanauthn.com/es/aprendizaje/glosario/webauthn/</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/learning/glossary/webauthn/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/aprendizaje/glosario/webauthn/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/learning/glossary/webauthn/"/>
+	</url>
 	<url><loc>https://humanauthn.com/learning/glossary/x25519mlkem768/</loc></url>
 	<url><loc>https://humanauthn.com/learning/glossary/zero-trust/</loc></url>
 	<url>
