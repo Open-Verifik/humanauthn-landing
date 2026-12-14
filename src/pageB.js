@@ -74,6 +74,12 @@ function logoTrack() {
 	return `<div class="vb-logos__track">${sets.join("")}</div>`;
 }
 
+const scanFrame = `<span class="vb-scan__ui" aria-hidden="true"><svg class="vb-scan__corners" viewBox="0 0 100 100"><path d="M22 8H10v12M78 8h12v12M90 78v12H78M22 92H10V80" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg><span class="vb-scan__line"></span></span>`;
+
+function facePortrait(modifier, src) {
+	return `<span class="vb-hero__avatar ${modifier} vb-scan"><img src="${src}" alt="" width="88" height="88" />${scanFrame}</span>`;
+}
+
 function hero(t) {
 	const h = t.hero;
 	/* Three generated full-bleed portraits on the same purple field. The older framed tiles
@@ -81,19 +87,19 @@ function hero(t) {
 	return `
 	<section class="vb-hero">
 		<div class="va-container vb-hero__inner">
-			<img class="vb-hero__avatar vb-hero__avatar--r" src="/img/hero-face-r.webp" alt="" width="88" height="88" />
+			${facePortrait("vb-hero__avatar--r", "/img/hero-face-r.webp")}
 			<p class="va-pill"><span class="va-pill__new">${esc(h.badgeNew)}</span>${IA.arrow}<span>${esc(h.badge)}</span></p>
 			<h1 class="vb-hero__title"><span>${esc(h.title1)}</span><span>${esc(h.title2)}</span></h1>
 			<p class="va-hero__sub">${esc(h.subtitle)}</p>
 			<div class="vb-hero__cta-row">
-				<img class="vb-hero__avatar vb-hero__avatar--l" src="/img/hero-face-l.webp" alt="" width="88" height="88" />
+				${facePortrait("vb-hero__avatar--l", "/img/hero-face-l.webp")}
 				<div class="va-ctas">
 					<button type="button" class="va-btn va-btn--violet va-btn--lg" data-open-video data-track="see_how_it_works">${esc(h.ctaVideo)} ${IA.circleChevron}</button>
 					<a class="va-btn va-btn--glass va-btn--lg" href="#plan" data-track="book_demo_hero">${esc(h.ctaDemo)} ${IA.circleChevron}</a>
 				</div>
 			</div>
 		</div>
-		<img class="vb-hero__avatar vb-hero__avatar--br" src="/img/hero-avatar-br.webp" alt="" width="88" height="88" />
+		${facePortrait("vb-hero__avatar--br", "/img/hero-avatar-br.webp")}
 		<div class="va-container vb-logos" aria-label="Customers">${logoTrack()}</div>
 	</section>`;
 }

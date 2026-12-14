@@ -77,11 +77,63 @@
 .vb-hero__avatar {
 	position: absolute;
 	z-index: 1;
+	pointer-events: none;
+	animation: vb-float 6s ease-in-out infinite;
+}
+
+.vb-hero__avatar img {
+	display: block;
+	width: 100%;
+	height: 100%;
 	border-radius: 22%;
 	object-fit: cover;
 	box-shadow: 0 10px 30px rgba(10, 5, 50, 0.4);
-	pointer-events: none;
-	animation: vb-float 6s ease-in-out infinite;
+}
+
+.vb-scan__ui {
+	position: absolute;
+	inset: -8px;
+}
+
+.vb-scan__corners {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	color: rgba(196, 181, 253, 0.42);
+}
+
+.vb-scan__line {
+	position: absolute;
+	left: 14%;
+	right: 14%;
+	top: 18%;
+	height: 2px;
+	border-radius: 2px;
+	background: linear-gradient(90deg, transparent, #ddd6fe 15%, #7c3aed 50%, #ddd6fe 85%, transparent);
+	box-shadow: 0 0 10px rgba(167, 139, 250, 0.9);
+	opacity: 0;
+}
+
+.vb-scan.is-scanning .vb-scan__corners {
+	animation: vb-scan-verify 2.5s linear;
+}
+
+.vb-scan.is-scanning .vb-scan__line {
+	animation: vb-scan-line 2.5s linear;
+}
+
+@keyframes vb-scan-line {
+	0% { top: 16%; opacity: 0; }
+	10% { opacity: 1; }
+	76% { top: 80%; opacity: 1; color: #7c3aed; }
+	88% { opacity: 0; }
+	100% { top: 80%; opacity: 0; }
+}
+
+@keyframes vb-scan-verify {
+	0%, 74% { color: #ddd6fe; }
+	88%, 100% { color: #22a560; }
 }
 
 /* One size for the set. Sits in the top-right margin, clear of the pill. */
@@ -216,8 +268,15 @@
 
 @media (prefers-reduced-motion: reduce) {
 	.vb-hero__avatar,
-	.vb-logos__track {
+	.vb-logos__track,
+	.vb-scan__line,
+	.vb-scan__corners,
+	.vb-face__photo::after {
 		animation: none;
+	}
+
+	.vb-scan__line {
+		opacity: 0;
 	}
 }
 
@@ -569,11 +628,33 @@ body.no-scroll .vb-trio__stage {
 }
 
 .vb-face__photo {
+	position: relative;
 	width: 100%;
 	aspect-ratio: 1.14;
 	overflow: hidden;
 	border-radius: 10px;
 	margin-bottom: 12px;
+}
+
+/* Green progress ring. The photo's old purple arc was flattened to the gray track. */
+.vb-face__photo::after {
+	content: "";
+	position: absolute;
+	left: 49.4%;
+	top: 43.5%;
+	width: 55%;
+	height: 63%;
+	border-radius: 50%;
+	background: conic-gradient(#22a560 0 110deg, transparent 110deg 360deg);
+	-webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 8px), #000 calc(100% - 6px));
+	mask: radial-gradient(farthest-side, transparent calc(100% - 8px), #000 calc(100% - 6px));
+	transform: translate(-50%, -50%);
+	animation: vb-face-spin 2.6s linear infinite;
+	pointer-events: none;
+}
+
+@keyframes vb-face-spin {
+	to { transform: translate(-50%, -50%) rotate(360deg); }
 }
 
 .vb-face__photo img {
