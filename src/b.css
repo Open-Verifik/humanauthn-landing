@@ -104,7 +104,7 @@
 /* Above the logo strip, in the right side of the gap under the CTAs. */
 .vb-hero__avatar--br {
 	right: max(28px, calc((100% - 1312px) / 2 + 64px));
-	bottom: 108px;
+	bottom: 268px;
 	width: 88px;
 	height: 88px;
 	animation-delay: -1.6s;
@@ -116,11 +116,12 @@
 	}
 }
 
-.vb-logos {
+/* Higher specificity than .va-container, whose margin/padding shorthand was cancelling this. */
+.vb-hero .vb-logos {
 	position: relative;
 	z-index: 2;
-	margin-top: 150px;
-	padding-bottom: 40px;
+	margin-top: 88px;
+	padding-bottom: 72px;
 	overflow: hidden;
 	color: rgba(255, 255, 255, 0.9);
 	-webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
@@ -130,14 +131,14 @@
 .vb-logos__track {
 	display: flex;
 	width: max-content;
-	animation: vb-marquee 46s linear infinite;
+	animation: vb-marquee 57.5s linear infinite;
 }
 
 .vb-logos__set {
 	display: flex;
 	align-items: center;
-	gap: 72px;
-	padding-right: 72px;
+	gap: 120px;
+	padding-right: 120px;
 	flex: none;
 }
 
@@ -207,6 +208,10 @@
 
 .vb-logo--chollo img {
 	height: 28px;
+}
+
+.vb-logo--insurama img {
+	height: 22px;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1261,8 +1266,9 @@ body.no-scroll .vb-trio__stage {
 		padding-top: 160px;
 	}
 
-	.vb-logos {
-		margin-top: 128px;
+	.vb-hero .vb-logos {
+		margin-top: 72px;
+		padding-bottom: 56px;
 	}
 
 	.vb-hero__avatar--r {
@@ -1283,12 +1289,12 @@ body.no-scroll .vb-trio__stage {
 		width: 72px;
 		height: 72px;
 		right: 16px;
-		bottom: 96px;
+		bottom: 224px;
 	}
 
 	.vb-logos__set {
-		gap: 56px;
-		padding-right: 56px;
+		gap: 96px;
+		padding-right: 96px;
 	}
 }
 
@@ -1307,8 +1313,9 @@ body.no-scroll .vb-trio__stage {
 		margin-top: 0;
 	}
 
-	.vb-logos {
-		margin-top: 108px;
+	.vb-hero .vb-logos {
+		margin-top: 96px;
+		padding-bottom: 48px;
 	}
 
 	.vb-hero__avatar--r {
@@ -1329,12 +1336,12 @@ body.no-scroll .vb-trio__stage {
 		width: 72px;
 		height: 72px;
 		right: 12px;
-		bottom: 96px;
+		bottom: 88px;
 	}
 
 	.vb-logos__set {
-		gap: 32px;
-		padding-right: 32px;
+		gap: 72px;
+		padding-right: 72px;
 	}
 
 	.vb-sec__track {

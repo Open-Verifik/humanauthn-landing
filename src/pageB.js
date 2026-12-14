@@ -46,6 +46,7 @@ const CUSTOMERS = [
 		suffix: ".So",
 	},
 	{ slug: "chollo", name: "Chollo", href: "https://chollo.app/", src: "/logos/chollo.webp", w: 118, h: 28 },
+	{ slug: "insurama", name: "Insurama", href: "https://insurama.com/", src: "/logos/insurama.svg", w: 128, h: 25 },
 ];
 
 /* Each half of the track is repeated until it is wider than the hero, so three logos still fill the strip. */

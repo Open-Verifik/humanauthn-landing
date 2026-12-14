@@ -76,13 +76,29 @@ const INDUSTRIES = [
 ];
 
 const arrow = `<svg class="pp-gap__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 9.5L12 15l5.5-5.5"/></svg>`;
+const sparkle = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM18.5 15l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/></svg>`;
 
-function button(className, href, label) {
-	return `<a class="va-btn ${className}" href="${esc(href)}">${esc(label)} ${IA.circleChevron}</a>`;
+function mockHead(title) {
+	return `<div class="vb-mock__head"><span class="vb-mock__brand">${sparkle}${esc(title)}</span><span class="vb-mock__dot"></span></div>`;
 }
 
-function disabledButton(className, label) {
-	return `<span class="va-btn ${className} pp-disabled" role="link" aria-disabled="true">${esc(label)} ${IA.circleChevron}</span>`;
+function mockStatus(label) {
+	return `<p class="vb-mock__status">${IA.checkCircle}${esc(label)}</p>`;
+}
+
+function mockFields(labels) {
+	return `<ul class="vb-mock__fields">${labels.map((label) => `<li><span class="vb-mock__ok">${IA.check}</span>${esc(label)}</li>`).join("")}</ul>`;
+}
+
+const STEP_MOCKS = [
+	`<div class="vb-mock">${mockHead("Humanauthn")}<div class="vb-mock__person"><img src="/img/avatar-man.webp" alt="" width="44" height="44" /><div><i></i><i></i><i></i></div></div>${mockStatus("Face token created")}</div>`,
+	`<div class="vb-mock">${mockHead("Sign in")}${mockFields(["Passkey verified", "Liveness confirmed"])}${mockStatus("1:1 face match")}</div>`,
+	`<div class="vb-mock vb-mock--welcome"><img src="/img/avatar-welcome.webp" alt="" width="52" height="52" /><strong>${esc("Welcome")}</strong><span>${esc("Verified: yes")}</span><span>${esc("SAML / OpenID Connect")}</span>${mockStatus("Access granted")}</div>`,
+];
+
+function button(className, href, label, { external = false } = {}) {
+	const attrs = external ? ' target="_blank" rel="noopener"' : "";
+	return `<a class="va-btn ${className}" href="${esc(href)}"${attrs}>${esc(label)} ${IA.circleChevron}</a>`;
 }
 
 function rows(items) {
@@ -167,21 +183,20 @@ function pageBody() {
 			</section>
 			<section class="va-section" id="steps">
 				<div class="va-container">
-					<div class="va-panel vb-std">
-						<h2 class="va-h2">${esc("Passwordless Login in Three Steps")}</h2>
-						<p class="vb-body">${esc("A simple flow your customers learn once.")}</p>
-						<div class="va-grid3 va-int-cards">
-							${STEPS.map(
-								([title, body], i) => `
-								<article class="va-int">
-									<span class="va-int__tag">${esc(String(i + 1).padStart(2, "0"))}</span>
-									<h3>${esc(title)}</h3>
-									<p>${esc(body)}</p>
-								</article>`,
-							).join("")}
-						</div>
-						<div class="vb-mt">${button("va-btn--outline-dark", "#steps", "See How It Works")}</div>
+					<h2 class="va-h2">${esc("Passwordless Login in Three Steps")}</h2>
+					<p class="vb-body">${esc("A simple flow your customers learn once.")}</p>
+					<div class="va-grid3 vb-trio">
+						${STEPS.map(
+							([title, body], i) => `
+							<article class="vb-trio__card">
+								<div class="vb-trio__stage">${STEP_MOCKS[i]}</div>
+								<span class="vb-tag">${esc(String(i + 1).padStart(2, "0"))}</span>
+								<h3>${esc(title)}</h3>
+								<p>${esc(body)}</p>
+							</article>`,
+						).join("")}
 					</div>
+					<div class="vb-mt">${button("va-btn--outline-dark", "#steps", "See How It Works")}</div>
 				</div>
 			</section>
 			<section class="va-section">
@@ -249,7 +264,7 @@ function pageBody() {
 					<div class="vb-panel pp-proof">
 						<h2 class="va-h2">${esc("Already Verifying Real People in Production")}</h2>
 						<p class="vb-body">${esc("Zelf uses HumanAuthn so users sign in and recover access with a face scan instead of a seed phrase.")}</p>
-						<div class="vb-mt">${disabledButton("va-btn--outline-dark", "Read the Zelf Story")}</div>
+						<div class="vb-mt">${button("va-btn--outline-dark", "https://zelf.world", "Read the Zelf Story", { external: true })}</div>
 					</div>
 				</div>
 			</section>
