@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="es">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>¿Qué es la recuperación de cuenta? Restaurar el acceso | HumanAuthn</title>
+	<meta name="description" content="Comprenda la recuperación segura de cuentas, los autenticadores de reemplazo, los códigos de recuperación y los controles de identidad, y por qué restaurar el acceso es distinto de recuperar datos cifrados." />
+	<meta name="robots" content="index, follow" />
+	<link rel="canonical" href="https://humanauthn.com/es/aprendizaje/glosario/account-recovery/" />
+	<link rel="alternate" hreflang="en" href="https://humanauthn.com/learning/glossary/account-recovery/" />
+	<link rel="alternate" hreflang="es" href="https://humanauthn.com/es/aprendizaje/glosario/account-recovery/" />
+	<link rel="alternate" hreflang="x-default" href="https://humanauthn.com/learning/glossary/account-recovery/" />
+	<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+	<meta name="theme-color" content="#ffffff" />
+	<meta property="og:site_name" content="HumanAuthn" />
+	<meta property="og:type" content="website" />
+	<meta property="og:url" content="https://humanauthn.com/es/aprendizaje/glosario/account-recovery/" />
+	<meta property="og:title" content="¿Qué es la recuperación de cuenta? Restaurar el acceso | HumanAuthn" />
+	<meta property="og:description" content="Comprenda la recuperación segura de cuentas, los autenticadores de reemplazo, los códigos de recuperación y los controles de identidad, y por qué restaurar el acceso es distinto de recuperar datos cifrados." />
+	<meta property="og:image" content="https://humanauthn.com/og/og-humanauthn.png" />
+	<meta property="og:image:width" content="1200" />
+	<meta property="og:image:height" content="630" />
+	<meta property="og:image:type" content="image/png" />
+	<meta property="og:image:alt" content="HumanAuthn: Know it&#39;s your customer, on any device, without storing their face." />
+	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:site" content="@humanauthn" />
+	<meta name="twitter:title" content="¿Qué es la recuperación de cuenta? Restaurar el acceso | HumanAuthn" />
+	<meta name="twitter:description" content="Comprenda la recuperación segura de cuentas, los autenticadores de reemplazo, los códigos de recuperación y los controles de identidad, y por qué restaurar el acceso es distinto de recuperar datos cifrados." />
+	<meta name="twitter:image" content="https://humanauthn.com/og/og-humanauthn.png" />
+	<meta name="twitter:image:alt" content="HumanAuthn: Know it&#39;s your customer, on any device, without storing their face." />
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap" rel="stylesheet" />
+	<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://humanauthn.com/es/"},{"@type":"ListItem","position":2,"name":"Aprendizaje","item":"https://humanauthn.com/es/aprendizaje/"},{"@type":"ListItem","position":3,"name":"Glosario","item":"https://humanauthn.com/es/aprendizaje/glosario/"},{"@type":"ListItem","position":4,"name":"Recuperación de cuenta","item":"https://humanauthn.com/es/aprendizaje/glosario/account-recovery/"}]},{"@type":"DefinedTerm","name":"Recuperación de cuenta","description":"La recuperación de cuenta es el proceso controlado de restaurar el acceso a una cuenta existente cuando el titular no puede usar los autenticadores que normalmente se exigen para iniciar sesión.","url":"https://humanauthn.com/es/aprendizaje/glosario/account-recovery/","inLanguage":"es","inDefinedTermSet":"https://humanauthn.com/es/aprendizaje/glosario/"}]}</script>
+</head>
+<body class="va page-learning" data-page="glossary-term" data-draft="false">
+	<!-- Generated from src/learning/content.js. -->
+	<a class="ln-skip" href="#main">Saltar al contenido</a>
+	
+	<header class="ln-header">
+		<div class="va-container ln-header__inner">
+			<a class="va-logo" href="/es/" aria-label="Inicio de HumanAuthn"><span class="va-logo__text">Human<span class="va-logo__lambda">Λ</span>uthn</span></a>
+			<nav class="ln-nav" aria-label="Aprendizaje">
+				<a href="/es/aprendizaje/">Aprendizaje</a>
+				<a href="/es/aprendizaje/glosario/" aria-current="true">Glosario</a>
+			</nav>
+			<div class="ln-header__actions"><a class="ln-lang" href="/learning/glossary/account-recovery/" hreflang="en" lang="en" aria-label="Leer en inglés">EN</a>
+				<a class="va-btn va-btn--violet va-btn--sm ln-book" href="/es/book-meeting/">Agenda una reunión</a>
+				<button type="button" class="ln-burger" aria-expanded="false" aria-controls="ln-mobile" data-menu data-label-open="Abrir menú" data-label-close="Cerrar menú">
+					<span class="ln-sr">Abrir menú</span>
+					<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+				</button>
+			</div>
+		</div>
+		<div class="ln-mobile" id="ln-mobile" data-mobile-menu hidden>
+			<a href="/es/aprendizaje/">Aprendizaje</a>
+			<a href="/es/aprendizaje/glosario/" aria-current="true">Glosario</a>
+			<a class="ln-lang" href="/learning/glossary/account-recovery/" hreflang="en" lang="en" aria-label="Leer en inglés">EN</a>
+			<a class="va-btn va-btn--violet" href="/es/book-meeting/">Agenda una reunión</a>
+		</div>
+	</header>
+	<div class="ln-progress" aria-hidden="true"><span data-progress></span></div>
+	<main id="main">
+		
+		
+	<article class="ln-entry">
+		<header class="ln-entry__head">
+			<div class="va-container ln-entry__intro">
+				
+	<nav class="ln-crumbs" aria-label="Ruta de navegación">
+		<ol>
+			<li><a href="/es/">Inicio</a></li><li><a href="/es/aprendizaje/">Aprendizaje</a></li><li><a href="/es/aprendizaje/glosario/">Glosario</a></li><li aria-current="page">Recuperación de cuenta</li>
+		</ol>
+	</nav>
+				<p class="ln-kicker">Gestión de identidad y acceso</p>
+				<h1>Recuperación de cuenta</h1>
+				<p class="ln-definition">La recuperación de cuenta es el proceso controlado de restaurar el acceso a una cuenta existente cuando el titular no puede usar los autenticadores que normalmente se exigen para iniciar sesión.</p>
+			</div>
+		</header>
+		<div class="va-container ln-entry__grid">
+			<nav class="ln-toc" aria-label="En esta página">
+				<p class="ln-toc__label">En esta página</p>
+				<button type="button" class="ln-toc__toggle" aria-expanded="true" aria-controls="ln-toc-list">En esta página</button>
+				<ol id="ln-toc-list"><li><a href="#que-es-la-recuperacion-de-cuenta">¿Qué es la recuperación de cuenta?</a></li><li><a href="#como-funciona">¿Cómo funciona?</a></li><li><a href="#por-que-es-importante">¿Por qué es importante?</a></li><li><a href="#uso-habitual-y-ejemplos">Uso habitual y ejemplos</a></li><li><a href="#primary-references">Referencias principales</a></li><li><a href="#related-terms">Términos relacionados</a></li></ol>
+			</nav>
+			<div class="ln-prose"><section><h2 id="que-es-la-recuperacion-de-cuenta">¿Qué es la recuperación de cuenta?</h2><p>La recuperación de cuenta atiende situaciones como una llave de seguridad perdida, una cuenta del proveedor de credenciales no disponible o la pérdida de todos los métodos aceptados de inicio de sesión. Su propósito es restaurar el acceso e impedir que un atacante use el mismo proceso de excepción para tomar el control de la cuenta.</p><p>La recuperación es más amplia que restablecer una contraseña. Un servicio sin contraseña puede necesitar registrar una passkey de reemplazo, restaurar una vía de autenticación aprobada o restablecer la vinculación de la cuenta. Un cambio ordinario de credencial realizado desde una sesión autenticada de forma suficiente puede seguir un proceso distinto.</p><p>El servicio necesita una política de recuperación antes de que ocurra un incidente. Esa política identifica la evidencia aceptable, los cambios permitidos, las restricciones, las notificaciones y el manejo de excepciones. Una decisión informal de la mesa de ayuda puede debilitar la protección de un método fuerte de inicio de sesión si permite que un atacante reemplace ese método.</p><p>Restaurar el acceso a la cuenta también es distinto de recuperar información cifrada. Si los datos están protegidos por una clave que el servicio no puede reconstruir ni reemplazar, un proceso exitoso de recuperación de cuenta puede no restaurar esos datos. La aplicación debe explicar las consecuencias de su diseño de gestión de claves y de recuperación.</p></section><section><h2 id="como-funciona">¿Cómo funciona?</h2><ol><li>Empezar con una solicitud controlada. El servicio recopila la información necesaria para localizar el proceso de recuperación sin revelar de forma innecesaria si una cuenta existe. Limita las solicitudes abusivas y evita que los intentos de recuperación se conviertan en una forma fácil de bloquear a otra persona.</li><li>Evaluar la evidencia de recuperación aceptada. Según la cuenta y la política, esto puede incluir códigos de recuperación guardados, acceso a un canal de recuperación establecido antes, un contacto de recuperación, autenticadores restantes o una repetición de la verificación de identidad. Una dirección de correo recién suministrada no equivale a un destino de recuperación verificado con anterioridad.</li><li>Restablecer la relación correcta con la cuenta. El proceso debe conectar al reclamante con la cuenta existente. Una comparación biométrica puede contribuir cuando está vinculada de forma segura con la persona enrolada antes. Un rostro en vivo por sí solo no prueba la titularidad de una cuenta arbitraria, y repetir la verificación de identidad exige una relación de identidad anterior adecuada.</li><li>Reemplazar o vincular autenticadores según la política. Una vez aceptada la evidencia, el servicio permite solo los cambios necesarios para la recuperación. Los tokens de recuperación deben protegerse de forma adecuada, tener un tiempo limitado y poder usarse solo para lo previsto. Un enlace de restablecimiento no debería convertirse en un sustituto reutilizable de la autenticación normal.</li><li>Contener y notificar. El servicio informa al titular de la cuenta por los canales establecidos, atiende los autenticadores perdidos o comprometidos y maneja las sesiones activas según el incidente. Registra los cambios importantes y ofrece una forma de reportar una recuperación que el titular legítimo no inició.</li></ol></section><section><h2 id="por-que-es-importante">¿Por qué es importante?</h2><p>Los atacantes pueden apuntar a las excepciones en lugar de vencer el inicio de sesión normal. Una solicitud convincente de soporte, un buzón comprometido o un token de restablecimiento mal protegido pueden dar a un atacante el poder de registrar un autenticador nuevo. La recuperación merece, por lo tanto, la misma atención de diseño que la autenticación.</p><p>Las alternativas usables también importan. Las personas pierden dispositivos y cambian sus datos de contacto, y los solicitantes legítimos pueden no poder completar un control remoto estándar. Una vía documentada de escalamiento debe conservar el nivel de seguridad previsto y dar al personal límites claros, requisitos adecuados de evidencia y un proceso de decisión auditable.</p><p>HumanAuthn puede aportar evidencia de verificación de la persona a un diseño de recuperación cuando está vinculada con el enrolamiento existente. Su papel debe enunciarse con precisión: puede ayudar a establecer continuidad con la persona enrolada, mientras la aplicación controla la restauración de la cuenta, las credenciales de reemplazo, los permisos y el acceso a cualquier dato cifrado.</p><p>Los canales de recuperación necesitan su propia gestión de ciclo de vida. Un número de teléfono antiguo o un buzón abandonado puede convertirse en una oportunidad para un atacante si sigue aceptándose de forma indefinida. Los cambios de destinos de recuperación deben recibir protección y notificaciones adecuadas. Un servicio también puede animar a los clientes a establecer más de una opción aprobada de acceso o de recuperación mientras todavía controlan la cuenta, para reducir la dependencia de una decisión de emergencia del soporte más adelante.</p></section><section><h2 id="uso-habitual-y-ejemplos">Uso habitual y ejemplos</h2><p>Dispositivo con passkey perdido: un cliente pierde un teléfono. Si la passkey sigue disponible de forma segura mediante el proveedor de credenciales del cliente u otro autenticador registrado, el inicio de sesión ordinario puede seguir funcionando. Si no queda ningún método aceptado, la aplicación sigue su política de recuperación antes de registrar una credencial de reemplazo.</p><p>Mesa de ayuda de la fuerza laboral: un empleado reporta una llave de seguridad perdida. Soporte sigue un proceso documentado de verificación, revoca el autenticador perdido cuando corresponde y autoriza un reemplazo. El gerente del empleado no puede omitir todos los controles solo por enviar un mensaje informal de aprobación.</p><p>Cuenta sensible de un cliente: un servicio puede combinar evidencia de recuperación establecida antes con una verificación reciente de la persona inscrita. Notifica al cliente y revisa las sesiones activas cuando se sospecha un compromiso. La recuperación restaura la relación aprobada con la cuenta sin aumentar de forma automática los permisos existentes del cliente.</p></section><section><h2 id="primary-references">Referencias principales</h2><ol class="ln-refs"><li id="ref-1"><a href="https://pages.nist.gov/800-63-4/sp800-63b.html#recovery" rel="noopener noreferrer">NIST SP 800-63B-4, sección 4.2 — recuperación de cuenta</a></li><li id="ref-2"><a href="https://cheatsheetseries.owasp.org/cheatsheets/Forgot_Password_Cheat_Sheet.html" rel="noopener noreferrer">OWASP Forgot Password Cheat Sheet — tokens de recuperación y manejo de solicitudes</a></li><li id="ref-3"><a href="https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html" rel="noopener noreferrer">OWASP Session Management Cheat Sheet — manejo de sesiones y reautenticación</a></li><li id="ref-4"><a href="https://www.passkeycentral.org/introduction-to-passkeys/passkey-types" rel="noopener noreferrer">Passkey Central — passkeys sincronizadas y vinculadas al dispositivo</a></li></ol></section><section><h2 id="related-terms">Términos relacionados</h2><p class="ln-term__related"><a href="/es/aprendizaje/glosario/authentication/">Autenticación</a><span class="ln-dot" aria-hidden="true">·</span><a href="/es/aprendizaje/glosario/identity-proofing/">Verificación de identidad</a><span class="ln-dot" aria-hidden="true">·</span><span>Passkey</span><span class="ln-dot" aria-hidden="true">·</span><a href="/es/aprendizaje/glosario/proof-of-presence/">Prueba de presencia</a><span class="ln-dot" aria-hidden="true">·</span><a href="/es/aprendizaje/glosario/proof-of-authenticity/">Prueba de autenticidad</a><span class="ln-dot" aria-hidden="true">·</span><a href="/es/aprendizaje/glosario/authorization/">Autorización</a><span class="ln-dot" aria-hidden="true">·</span><span>Vinculación del autenticador</span><span class="ln-dot" aria-hidden="true">·</span><span>Gestión de sesiones</span></p></section></div>
+		</div>
+	</article>
+	
+	<section class="ln-cta" aria-labelledby="ln-cta-title">
+		<div class="va-container">
+			<div class="ln-cta__panel">
+				<div>
+					<p class="ln-kicker">Siguiente paso</p>
+					<h2 id="ln-cta-title">Recorre un flujo de verificación real.</h2>
+					<p>Agenda una reunión y revisamos el producto contigo.</p>
+				</div>
+				<a class="va-btn va-btn--violet va-btn--lg" href="/es/book-meeting/">Agenda una reunión <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10.5 8.5L14 12l-3.5 3.5"/></svg></a>
+			</div>
+		</div>
+	</section>
+	</main>
+	
+	<footer class="va-foot">
+		<div class="va-container va-foot__inner">
+			<div class="va-foot__brand">
+				<a class="va-logo va-logo--lg" href="/es/" aria-label="Inicio de HumanAuthn"><span class="va-logo__text">Human<span class="va-logo__lambda">Λ</span>uthn</span></a>
+				<p>Autenticación que comprueba a la persona, no al dispositivo. Hecho por Verifik.</p>
+				<div class="va-foot__social"><a href="https://www.linkedin.com/company/humanauthn/" target="_blank" rel="noopener noreferrer" aria-label="HumanAuthn on LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM3.3 9h3.4v11.5H3.3zM9 9h3.3v1.6c.5-.9 1.7-1.9 3.5-1.9 3.6 0 4.3 2.4 4.3 5.4v6.4h-3.4v-5.7c0-1.4 0-3.1-1.9-3.1s-2.2 1.5-2.2 3v5.8H9z"/></svg></a><a href="https://www.youtube.com/channel/UCVe8WbruOzlGur3UJNiwxPg" target="_blank" rel="noopener noreferrer" aria-label="HumanAuthn on YouTube"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.6 2.6 0 0 0 2.4 7.2 27 27 0 0 0 2 12a27 27 0 0 0 .4 4.8 2.6 2.6 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.6 2.6 0 0 0 1.8-1.8A27 27 0 0 0 22 12a27 27 0 0 0-.4-4.8zM10 15V9l5.2 3z"/></svg></a><a href="https://x.com/humanauthn" target="_blank" rel="noopener noreferrer" aria-label="HumanAuthn on X"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.727-8.835L1.254 2.25H8.08l4.253 5.622L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a></div>
+			</div>
+			<div class="va-foot__cols">
+				<div class="va-foot__col">
+					<h4>Aprendizaje</h4>
+					<a href="/es/aprendizaje/?category=identity">Identidad</a><a href="/es/aprendizaje/?category=cybersecurity">Ciberseguridad</a><a href="/es/aprendizaje/?category=technology">Tecnología</a>
+					<a href="/es/aprendizaje/glosario/">Glosario</a>
+				</div>
+				<div class="va-foot__col">
+					<h4>Producto</h4>
+					<a href="/es/">Inicio</a>
+					<a href="/es/book-meeting/">Agenda una reunión</a>
+					<a href="https://docs.verifik.co/" target="_blank" rel="noopener">Documentación</a>
+					<a href="https://verifik.co/en/" target="_blank" rel="noopener">Sobre Verifik</a>
+					<a href="https://ai.verifik.co/human-authn">Entrar</a>
+				</div>
+			</div>
+		</div>
+		<div class="va-foot__bar">
+			<div class="va-container va-foot__bar-inner">
+				<span>© 2026 HumanAuthn. Todos los derechos reservados.</span>
+				<span>Face ID es una marca de Apple Inc. Okta y Auth0 son marcas de Okta, Inc. HumanAuthn no está afiliado con ninguna de las dos.</span>
+			</div>
+		</div>
+	</footer>
+	<script type="module" src="/src/learning/ui.js"></script>
+</body>
+</html>
