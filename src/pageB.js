@@ -342,7 +342,7 @@ function compareB(t) {
 							${c.rows
 								.map(
 									([a, b, h]) =>
-										`<tr tabindex="0"><th scope="row">${esc(a)}</th><td>${esc(b)}</td><td class="is-ha"><span class="va-table__ok">${IA.checkCircle}</span>${esc(h)}</td></tr>`,
+										`<tr><th scope="row">${esc(a)}</th><td>${esc(b)}</td><td class="is-ha"><span class="va-table__ok">${IA.checkCircle}</span>${esc(h)}</td></tr>`,
 								)
 								.join("")}
 						</tbody>
