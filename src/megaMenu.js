@@ -341,18 +341,98 @@ function focusableIn(panelEl) {
 	return panelEl?.querySelector("a[href]");
 }
 
-function bindLogoCollapse() {
-	if (document.documentElement.dataset.logoBound === "true") return;
-	document.documentElement.dataset.logoBound = "true";
-	const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-	const apply = () => {
-		const logo = document.querySelector(".va-logo--collapse");
-		if (!logo) return;
-		if (reduced) logo.classList.add("is-instant");
-		logo.classList.toggle("is-collapsed", window.scrollY > 40);
+function measureGlyphs(base) {
+	const wordmark = base.querySelector(".va-logo__text") || base;
+	const root = base.getBoundingClientRect();
+	const glyphs = [];
+	const pushRange = (node, start, end, role) => {
+		const range = document.createRange();
+		range.setStart(node, start);
+		range.setEnd(node, end);
+		const box = range.getBoundingClientRect();
+		if (box.width <= 0) return;
+		glyphs.push({ role, box });
 	};
-	apply();
-	window.addEventListener("scroll", apply, { passive: true });
+	for (const node of wordmark.childNodes) {
+		if (node.nodeType === Node.TEXT_NODE) {
+			const word = node.textContent || "";
+			const role = node.previousSibling ? "tail" : "head";
+			for (let i = 0; i < word.length; i++) pushRange(node, i, i + 1, role);
+		} else if (node.nodeType === Node.ELEMENT_NODE && node.classList.contains("va-logo__lambda")) {
+			const box = node.getBoundingClientRect();
+			const mid = box.left + box.width / 2;
+			glyphs.push({ role: "slash", box: new DOMRect(box.left, box.top, box.width / 2, box.height) });
+			glyphs.push({ role: "drift", box: new DOMRect(mid, box.top, box.width / 2, box.height) });
+		}
+	}
+	/* "Human" is one text node: H stays, uman fades right to left. "uthn" drifts with the right lambda stroke. */
+	const head = glyphs.filter((glyph) => glyph.role === "head");
+	if (head.length >= 5) {
+		head[0].role = "keep";
+		head[1].role = "uman";
+		head[1].d = 3;
+		head[2].role = "uman";
+		head[2].d = 2;
+		head[3].role = "uman";
+		head[3].d = 1;
+		head[4].role = "uman";
+		head[4].d = 0;
+	}
+	for (const glyph of glyphs) {
+		if (glyph.role === "tail") glyph.role = "drift";
+	}
+	return { root, glyphs };
+}
+
+function enhanceLogo(logo) {
+	if (logo.dataset.enhanced === "true" || logo.classList.contains("is-still")) return;
+	const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+	if (reduced) {
+		logo.classList.add("is-still");
+		return;
+	}
+	const base = document.createElement("span");
+	base.className = "va-logo__base";
+	base.innerHTML = logo.innerHTML;
+	logo.replaceChildren(base);
+	const { root, glyphs } = measureGlyphs(base);
+	const keep = glyphs.find((glyph) => glyph.role === "keep");
+	const slash = glyphs.find((glyph) => glyph.role === "slash");
+	if (!keep || !slash || glyphs.length < 8) return;
+	/* Travel is the real gap from H to the lambda, so "/" lands against H. */
+	const uman = slash.box.left - keep.box.right;
+	const mark = keep.box.right - root.left + slash.box.width;
+	logo.style.setProperty("--full-w", `${root.width}px`);
+	logo.style.setProperty("--mark-w", `${mark}px`);
+	logo.style.setProperty("--uman-w", `${uman}px`);
+	const anim = document.createElement("span");
+	anim.className = "va-logo__anim";
+	anim.setAttribute("aria-hidden", "true");
+	const html = base.innerHTML;
+	const overlap = 0.75;
+	glyphs.forEach((glyph, index) => {
+		const slice = document.createElement("span");
+		slice.className = `va-logo__slice va-logo__slice--${glyph.role}`;
+		if (glyph.d != null) slice.style.setProperty("--d", String(glyph.d));
+		slice.innerHTML = html;
+		const prev = glyphs[index - 1];
+		const next = glyphs[index + 1];
+		const left = glyph.box.left - root.left - (prev ? overlap : 0);
+		const right = root.right - glyph.box.right - (next ? overlap : 0);
+		const top = glyph.box.top - root.top - 2;
+		const bottom = root.bottom - glyph.box.bottom - 2;
+		slice.style.clipPath = `inset(${top}px ${right}px ${bottom}px ${left}px)`;
+		anim.appendChild(slice);
+	});
+	logo.appendChild(anim);
+	logo.dataset.enhanced = "true";
+	logo.classList.add("is-ready");
+}
+
+export function bindLogoCollapse() {
+	const run = () => document.querySelectorAll(".va-logo--play").forEach(enhanceLogo);
+	if (document.fonts?.ready) document.fonts.ready.then(run);
+	else run();
 }
 
 export function bindMegaMenu() {

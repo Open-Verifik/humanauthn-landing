@@ -1,6 +1,6 @@
 import { COPY_B } from "../copyB.js";
 import { LINKS } from "../i18n.js";
-import { IA, esc, footer, logoMark, nav } from "../pageA.js";
+import { IA, esc, footer, nav } from "../pageA.js";
 
 export const DEMO = "/en/book-meeting/";
 export const DOCS = LINKS.en.docs;
@@ -306,7 +306,7 @@ function jsonLd(page) {
 export function productDocument(page) {
 	const t = COPY_B.en;
 	const links = LINKS.en;
-	const options = { logoHref: "/", hashBase: "/", current: page.path, mark: logoMark };
+	const options = { logoHref: "/", hashBase: "/", current: page.path, playLogo: true };
 	const body = [
 		nav(t, "en", links, { label: t.nav.cta, href: links.trial, track: "free_trial_nav" }, options),
 		`<main class="vb">${page.main}</main>`,

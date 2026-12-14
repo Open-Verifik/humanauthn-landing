@@ -55,9 +55,6 @@ const ext = (target) => (target.startsWith("@") ? ' target="_blank" rel="noopene
 
 export const logo = `<span class="va-logo__text">Human<span class="va-logo__lambda">Λ</span>uthn</span>`;
 
-/** Header wordmark that can collapse to H/. Variant A keeps `logo`. */
-export const logoMark = `<span class="va-logo__mark" aria-hidden="true"><span class="va-logo__h">H</span><span class="va-logo__uman"><span class="va-logo__ch" style="--d:3">u</span><span class="va-logo__ch" style="--d:2">m</span><span class="va-logo__ch" style="--d:1">a</span><span class="va-logo__ch" style="--d:0">n</span></span><span class="va-logo__lam"><span class="va-logo__lam-l">Λ</span><span class="va-logo__lam-r">Λ</span></span><span class="va-logo__tail">uthn</span></span>`;
-
 export function eyebrow(text, tone = "light") {
 	return `<p class="va-eyebrow va-eyebrow--${tone}">${IA.arrow}<span>${esc(text)}</span></p>`;
 }
@@ -69,7 +66,7 @@ export function nav(t, lang, links, cta = { label: t.nav.demo, href: "#demo", tr
 	return `
 	<header class="va-nav mega-host" id="top">
 		<div class="va-container va-nav__inner">
-			<a class="va-logo${options.mark ? " va-logo--collapse" : ""}" href="${esc(logoHref)}" aria-label="HumanAuthn">${options.mark || logo}</a>
+			<a class="va-logo${options.playLogo ? " va-logo--play" : ""}" href="${esc(logoHref)}" aria-label="HumanAuthn">${logo}</a>
 			<nav class="mega-nav" aria-label="${navLabel}">${megaTriggers(lang, { current })}</nav>
 			<div class="va-nav__actions">
 				<div class="va-lang">

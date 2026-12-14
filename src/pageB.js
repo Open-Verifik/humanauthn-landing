@@ -1,5 +1,5 @@
 import { COPY_B } from "./copyB.js";
-import { IA, esc, eyebrow, faq, footer, logoMark, nav, resources } from "./pageA.js";
+import { IA, esc, eyebrow, faq, footer, nav, resources } from "./pageA.js";
 
 /* Landing B: built from the Figma page "humanauthn.com V1.0 (B)" (desktop frame of "Diseño de Home de HumanAuthn").
    Shares the .va base styles with landing A; B-only styles live in b.css under .vb. */
@@ -75,7 +75,7 @@ function logoTrack() {
 }
 
 const faceOval = `<svg class="vb-oval" viewBox="0 0 80 110" aria-hidden="true"><ellipse class="vb-oval__track" cx="40" cy="54" rx="30" ry="46"/><ellipse class="vb-oval__draw" cx="40" cy="54" rx="30" ry="46" pathLength="100"/></svg>`;
-const scanFrame = `<span class="vb-scan__ui" aria-hidden="true"><svg class="vb-scan__corners" viewBox="0 0 100 100"><path d="M22 8H10v12M78 8h12v12M90 78v12H78M22 92H10V80" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg><span class="vb-scan__line"></span>${faceOval}</span>`;
+const scanFrame = `<span class="vb-scan__ui" aria-hidden="true"><span class="vb-scan__line"></span>${faceOval}</span>`;
 
 function facePortrait(modifier, src) {
 	return `<span class="vb-hero__avatar ${modifier} vb-scan"><img src="${src}" alt="" width="88" height="88" />${scanFrame}</span>`;
@@ -469,7 +469,7 @@ export function buildBrief(lang, focus, challenge, demoUrl) {
 export function renderB(lang, links) {
 	const t = COPY_B[lang];
 	return [
-		nav(t, lang, links, { label: t.nav.cta, href: links.trial, track: "free_trial_nav" }, { mark: logoMark }),
+		nav(t, lang, links, { label: t.nav.cta, href: links.trial, track: "free_trial_nav" }, { playLogo: true }),
 		`<main class="vb">${hero(t)}${trio(t, lang)}${faceId(t, lang)}${products(t, links)}${custody(t)}${records(t)}${standards(t, links)}${compareB(t)}${security(t, links)}${resources(t, lang, true)}${faq(t)}${plan(t)}${finalB(t)}</main>`,
 		footer(t, links),
 	].join("");

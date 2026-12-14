@@ -263,104 +263,122 @@
 	font-weight: 400;
 }
 
-.va-logo--collapse {
-	display: inline-flex;
-	align-items: baseline;
-}
-
-.va-logo__mark {
-	display: inline-flex;
-	align-items: baseline;
-	white-space: nowrap;
-}
-
-.va-logo__h,
-.va-logo__uman,
-.va-logo__ch,
-.va-logo__lam,
-.va-logo__tail {
-	display: inline-block;
-	letter-spacing: -0.02em;
-}
-
-.va-logo__uman {
-	white-space: nowrap;
-}
-
-.va-logo__ch {
-	overflow: hidden;
-	max-width: 0.85em;
-	transition:
-		opacity 560ms cubic-bezier(0.45, 0, 0.2, 1),
-		transform 560ms cubic-bezier(0.45, 0, 0.2, 1),
-		max-width 560ms cubic-bezier(0.45, 0, 0.2, 1);
-	transition-delay: calc(var(--d, 0) * 28ms);
-}
-
-.va-logo__lam {
+/* Collapse plays on copies of the original wordmark, so the resting logo is unchanged.
+   5s full, ~0.56s collapse, 2s on H/, ~0.56s expand. Vertical padding keeps the
+   glyphs from being cropped while the width clips the wordmark down to H/. */
+.va-logo--play {
 	position: relative;
-	display: inline-grid;
-	width: 0.68em;
-	font-weight: 400;
-	transition:
-		width 560ms cubic-bezier(0.45, 0, 0.2, 1);
+	display: inline-block;
+	vertical-align: baseline;
+	width: var(--full-w, auto);
+	animation: va-logo-width 8.12s cubic-bezier(0.45, 0, 0.2, 1) infinite;
 }
 
-.va-logo__lam-l,
-.va-logo__lam-r {
-	grid-area: 1 / 1;
-	font-weight: 400;
-	transition:
-		opacity 480ms ease,
-		transform 560ms cubic-bezier(0.45, 0, 0.2, 1);
+.va-logo--play.is-ready {
+	overflow: hidden;
+	padding-block: 8px;
+	margin-block: -8px;
 }
 
-.va-logo__lam-l {
-	clip-path: inset(0 47% -20% -20%);
-}
-
-.va-logo__lam-r {
-	clip-path: inset(-20% -20% -20% 47%);
-}
-
-.va-logo__tail {
+.va-logo--play:not(.is-ready),
+.va-logo--play.is-still {
+	animation: none;
+	width: auto;
 	overflow: visible;
-	max-width: 3.4em;
-	transition:
-		opacity 520ms ease,
-		transform 560ms cubic-bezier(0.45, 0, 0.2, 1),
-		max-width 560ms cubic-bezier(0.45, 0, 0.2, 1);
+	padding: 0;
+	margin: 0;
 }
 
-.va-logo--collapse.is-collapsed .va-logo__ch {
-	opacity: 0;
-	max-width: 0;
-	transform: translateX(0.2em);
+.va-logo__base {
+	display: inline;
 }
 
-.va-logo--collapse.is-collapsed .va-logo__lam {
-	width: 0.38em;
+.va-logo--play.is-ready .va-logo__base {
+	visibility: hidden;
 }
 
-.va-logo--collapse.is-collapsed .va-logo__lam-r,
-.va-logo--collapse.is-collapsed .va-logo__tail {
-	opacity: 0;
-	transform: translateX(0.85em);
+.va-logo__anim {
+	position: absolute;
+	top: 8px;
+	left: 0;
+	width: var(--full-w);
+	height: calc(100% - 16px);
+	pointer-events: none;
 }
 
-.va-logo--collapse.is-collapsed .va-logo__tail {
-	max-width: 0;
+.va-logo--play:not(.is-ready) .va-logo__anim,
+.va-logo--play.is-still .va-logo__anim {
+	display: none;
 }
 
-.va-logo--collapse.is-instant,
-.va-logo--collapse.is-instant * {
-	transition: none !important;
+.va-logo__slice {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: var(--full-w);
+	height: 100%;
+	color: inherit;
+	font: inherit;
+	letter-spacing: inherit;
+	white-space: nowrap;
+}
+
+.va-logo__slice--uman {
+	animation: va-logo-uman 8.12s linear infinite;
+	animation-delay: calc(var(--d) * 40ms);
+}
+
+.va-logo__slice--slash {
+	animation: va-logo-slash 8.12s cubic-bezier(0.45, 0, 0.2, 1) infinite;
+}
+
+.va-logo__slice--drift {
+	animation: va-logo-drift 8.12s cubic-bezier(0.45, 0, 0.2, 1) infinite;
+}
+
+@keyframes va-logo-width {
+	0%, 61.58% { width: var(--full-w); }
+	68.47%, 93.1% { width: var(--mark-w); }
+	100% { width: var(--full-w); }
+}
+
+@keyframes va-logo-uman {
+	0%, 61.58% { opacity: 1; transform: none; }
+	66%, 93.1% { opacity: 0; transform: translateX(6px); }
+	97%, 100% { opacity: 1; transform: none; }
+}
+
+@keyframes va-logo-slash {
+	0%, 61.58% { transform: translateX(0); }
+	68.47%, 93.1% { transform: translateX(calc(-1 * var(--uman-w))); }
+	100% { transform: translateX(0); }
+}
+
+@keyframes va-logo-drift {
+	0%, 61.58% { opacity: 1; transform: none; }
+	68.47%, 93.1% { opacity: 0; transform: translateX(16px); }
+	100% { opacity: 1; transform: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.va-logo--collapse,
-	.va-logo--collapse * {
-		transition: none !important;
+	.va-logo--play,
+	.va-logo__slice {
+		animation: none !important;
+	}
+
+	.va-logo--play {
+		width: auto;
+		overflow: visible;
+		padding: 0;
+		margin: 0;
+	}
+
+	.va-logo__anim {
+		display: none !important;
+	}
+
+	.va-logo__base {
+		visibility: visible !important;
 	}
 }
 
