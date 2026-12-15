@@ -77,11 +77,93 @@
 .vb-hero__avatar {
 	position: absolute;
 	z-index: 1;
+	pointer-events: none;
+	animation: vb-float 6s ease-in-out infinite;
+}
+
+.vb-hero__avatar img {
+	display: block;
+	width: 100%;
+	height: 100%;
 	border-radius: 22%;
 	object-fit: cover;
 	box-shadow: 0 10px 30px rgba(10, 5, 50, 0.4);
+}
+
+.vb-scan__ui {
+	position: absolute;
+	inset: -8px;
+}
+
+.vb-scan__corners {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	color: rgba(196, 181, 253, 0.42);
+}
+
+.vb-scan__line {
+	position: absolute;
+	left: 14%;
+	right: 14%;
+	top: 18%;
+	height: 2px;
+	border-radius: 2px;
+	background: linear-gradient(90deg, transparent, #ddd6fe 15%, #7c3aed 50%, #ddd6fe 85%, transparent);
+	box-shadow: 0 0 10px rgba(167, 139, 250, 0.9);
+	opacity: 0;
+}
+
+.vb-scan.is-scanning .vb-scan__line {
+	animation: vb-scan-line 2.5s linear;
+}
+
+.vb-oval {
+	position: absolute;
+	left: 12%;
+	top: 1%;
+	width: 76%;
+	height: 94%;
+	overflow: visible;
 	pointer-events: none;
-	animation: vb-float 6s ease-in-out infinite;
+}
+
+.vb-oval__track,
+.vb-oval__draw {
+	fill: none;
+	stroke-linecap: round;
+}
+
+.vb-oval__track {
+	stroke: rgba(221, 214, 254, 0.72);
+	stroke-width: 2.2;
+}
+
+.vb-oval__draw {
+	stroke: #22a560;
+	stroke-width: 2.8;
+	stroke-dasharray: 100;
+	stroke-dashoffset: 100;
+	opacity: 0;
+}
+
+.vb-scan.is-scanning .vb-oval__draw {
+	animation: vb-oval-draw 2.5s linear forwards;
+}
+
+@keyframes vb-scan-line {
+	0% { top: 16%; opacity: 0; }
+	8% { opacity: 1; }
+	46% { top: 78%; opacity: 1; }
+	56% { opacity: 0; }
+	100% { top: 78%; opacity: 0; }
+}
+
+@keyframes vb-oval-draw {
+	0%, 42% { stroke-dashoffset: 100; opacity: 0; }
+	50% { stroke-dashoffset: 100; opacity: 1; }
+	100% { stroke-dashoffset: 0; opacity: 1; }
 }
 
 /* One size for the set. Sits in the top-right margin, clear of the pill. */
@@ -104,7 +186,7 @@
 /* Above the logo strip, in the right side of the gap under the CTAs. */
 .vb-hero__avatar--br {
 	right: max(28px, calc((100% - 1312px) / 2 + 64px));
-	bottom: 108px;
+	bottom: 268px;
 	width: 88px;
 	height: 88px;
 	animation-delay: -1.6s;
@@ -116,11 +198,12 @@
 	}
 }
 
-.vb-logos {
+/* Higher specificity than .va-container, whose margin/padding shorthand was cancelling this. */
+.vb-hero .vb-logos {
 	position: relative;
 	z-index: 2;
-	margin-top: 150px;
-	padding-bottom: 40px;
+	margin-top: 88px;
+	padding-bottom: 72px;
 	overflow: hidden;
 	color: rgba(255, 255, 255, 0.9);
 	-webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
@@ -130,14 +213,14 @@
 .vb-logos__track {
 	display: flex;
 	width: max-content;
-	animation: vb-marquee 46s linear infinite;
+	animation: vb-marquee 57.5s linear infinite;
 }
 
 .vb-logos__set {
 	display: flex;
 	align-items: center;
-	gap: 72px;
-	padding-right: 72px;
+	gap: 120px;
+	padding-right: 120px;
 	flex: none;
 }
 
@@ -209,10 +292,27 @@
 	height: 28px;
 }
 
+.vb-logo--insurama img {
+	height: 22px;
+}
+
 @media (prefers-reduced-motion: reduce) {
 	.vb-hero__avatar,
-	.vb-logos__track {
+	.vb-logos__track,
+	.vb-scan__line,
+	.vb-scan__corners,
+	.vb-oval__draw {
 		animation: none;
+	}
+
+	.vb-scan__line,
+	.vb-scan__corners {
+		opacity: 0;
+	}
+
+	.vb-oval__draw {
+		stroke-dashoffset: 0;
+		opacity: 1;
 	}
 }
 
@@ -490,6 +590,37 @@ body.no-scroll .vb-trio__stage {
 	font-size: 11px;
 }
 
+.page-product .vb-mock__fields li,
+.page-product .vb-mock__status,
+.page-product .vb-mock__ok {
+	transition:
+		background 200ms ease,
+		color 200ms ease,
+		box-shadow 200ms ease;
+}
+
+body:not(.no-scroll) .page-product .vb-mock__fields li:hover .vb-mock__ok {
+	background: #22a560;
+	color: #fff;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.page-product .vb-mock__fields li,
+	.page-product .vb-mock__status {
+		transition:
+			transform 200ms ease,
+			box-shadow 200ms ease,
+			background 200ms ease;
+	}
+
+	body:not(.no-scroll) .page-product .vb-mock__fields li:hover,
+	body:not(.no-scroll) .page-product .vb-mock__status:hover {
+		transform: translateY(-2px);
+		box-shadow: 0 8px 16px rgba(20, 16, 70, 0.1);
+		background: #f7f7fb;
+	}
+}
+
 .vb-mock__ok {
 	display: grid;
 	place-items: center;
@@ -564,11 +695,44 @@ body.no-scroll .vb-trio__stage {
 }
 
 .vb-face__photo {
+	position: relative;
 	width: 100%;
 	aspect-ratio: 1.14;
 	overflow: hidden;
 	border-radius: 10px;
 	margin-bottom: 12px;
+}
+
+.vb-face__oval {
+	left: 50%;
+	top: 46%;
+	width: 70%;
+	height: 95%;
+	transform: translate(-50%, -50%);
+}
+
+.vb-face__oval .vb-oval__track {
+	stroke: #e4e2ee;
+	stroke-width: 2.6;
+}
+
+.vb-face__oval .vb-oval__draw {
+	opacity: 1;
+	stroke-width: 3;
+	animation: vb-oval-loop 2.6s linear infinite;
+}
+
+@keyframes vb-oval-loop {
+	to { stroke-dashoffset: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.vb-face__oval .vb-oval__draw,
+	.vb-scan.is-scanning .vb-oval__draw {
+		animation: none;
+		stroke-dashoffset: 0;
+		opacity: 1;
+	}
 }
 
 .vb-face__photo img {
@@ -1261,8 +1425,9 @@ body.no-scroll .vb-trio__stage {
 		padding-top: 160px;
 	}
 
-	.vb-logos {
-		margin-top: 128px;
+	.vb-hero .vb-logos {
+		margin-top: 72px;
+		padding-bottom: 56px;
 	}
 
 	.vb-hero__avatar--r {
@@ -1283,12 +1448,12 @@ body.no-scroll .vb-trio__stage {
 		width: 72px;
 		height: 72px;
 		right: 16px;
-		bottom: 96px;
+		bottom: 224px;
 	}
 
 	.vb-logos__set {
-		gap: 56px;
-		padding-right: 56px;
+		gap: 96px;
+		padding-right: 96px;
 	}
 }
 
@@ -1307,8 +1472,9 @@ body.no-scroll .vb-trio__stage {
 		margin-top: 0;
 	}
 
-	.vb-logos {
-		margin-top: 108px;
+	.vb-hero .vb-logos {
+		margin-top: 96px;
+		padding-bottom: 48px;
 	}
 
 	.vb-hero__avatar--r {
@@ -1329,12 +1495,12 @@ body.no-scroll .vb-trio__stage {
 		width: 72px;
 		height: 72px;
 		right: 12px;
-		bottom: 96px;
+		bottom: 88px;
 	}
 
 	.vb-logos__set {
-		gap: 32px;
-		padding-right: 32px;
+		gap: 72px;
+		padding-right: 72px;
 	}
 
 	.vb-sec__track {

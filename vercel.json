@@ -8,7 +8,23 @@
 		{ "source": "/en/book-meeting", "destination": "/en/book-meeting/index.html" },
 		{ "source": "/en/book-meeting/", "destination": "/en/book-meeting/index.html" },
 		{ "source": "/es/book-meeting", "destination": "/es/book-meeting/index.html" },
-		{ "source": "/es/book-meeting/", "destination": "/es/book-meeting/index.html" }
+		{ "source": "/es/book-meeting/", "destination": "/es/book-meeting/index.html" },
+		{ "source": "/products/passwordless-login", "destination": "/products/passwordless-login/index.html" },
+		{ "source": "/products/passwordless-login/", "destination": "/products/passwordless-login/index.html" },
+		{ "source": "/products/passwordless-sso", "destination": "/products/passwordless-sso/index.html" },
+		{ "source": "/products/passwordless-sso/", "destination": "/products/passwordless-sso/index.html" },
+		{ "source": "/products/face-authentication", "destination": "/products/face-authentication/index.html" },
+		{ "source": "/products/face-authentication/", "destination": "/products/face-authentication/index.html" },
+		{ "source": "/products/digital-id-platform", "destination": "/products/digital-id-platform/index.html" },
+		{ "source": "/products/digital-id-platform/", "destination": "/products/digital-id-platform/index.html" },
+		{ "source": "/products/verifiable-credentials", "destination": "/products/verifiable-credentials/index.html" },
+		{ "source": "/products/verifiable-credentials/", "destination": "/products/verifiable-credentials/index.html" },
+		{ "source": "/products/customer-iam", "destination": "/products/customer-iam/index.html" },
+		{ "source": "/products/customer-iam/", "destination": "/products/customer-iam/index.html" },
+		{ "source": "/products/data-encryption", "destination": "/products/data-encryption/index.html" },
+		{ "source": "/products/data-encryption/", "destination": "/products/data-encryption/index.html" },
+		{ "source": "/products/public-key-infrastructure", "destination": "/products/public-key-infrastructure/index.html" },
+		{ "source": "/products/public-key-infrastructure/", "destination": "/products/public-key-infrastructure/index.html" }
 	],
 	"headers": [
 		{

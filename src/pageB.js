@@ -46,6 +46,7 @@ const CUSTOMERS = [
 		suffix: ".So",
 	},
 	{ slug: "chollo", name: "Chollo", href: "https://chollo.app/", src: "/logos/chollo.webp", w: 118, h: 28 },
+	{ slug: "insurama", name: "Insurama", href: "https://insurama.com/", src: "/logos/insurama.svg", w: 128, h: 25 },
 ];
 
 /* Each half of the track is repeated until it is wider than the hero, so three logos still fill the strip. */
@@ -73,6 +74,13 @@ function logoTrack() {
 	return `<div class="vb-logos__track">${sets.join("")}</div>`;
 }
 
+const faceOval = `<svg class="vb-oval" viewBox="0 0 80 110" aria-hidden="true"><ellipse class="vb-oval__track" cx="40" cy="54" rx="30" ry="46"/><ellipse class="vb-oval__draw" cx="40" cy="54" rx="30" ry="46" pathLength="100"/></svg>`;
+const scanFrame = `<span class="vb-scan__ui" aria-hidden="true"><span class="vb-scan__line"></span>${faceOval}</span>`;
+
+function facePortrait(modifier, src) {
+	return `<span class="vb-hero__avatar ${modifier} vb-scan"><img src="${src}" alt="" width="88" height="88" />${scanFrame}</span>`;
+}
+
 function hero(t) {
 	const h = t.hero;
 	/* Three generated full-bleed portraits on the same purple field. The older framed tiles
@@ -80,19 +88,19 @@ function hero(t) {
 	return `
 	<section class="vb-hero">
 		<div class="va-container vb-hero__inner">
-			<img class="vb-hero__avatar vb-hero__avatar--r" src="/img/hero-face-r.webp" alt="" width="88" height="88" />
+			${facePortrait("vb-hero__avatar--r", "/img/hero-face-r.webp")}
 			<p class="va-pill"><span class="va-pill__new">${esc(h.badgeNew)}</span>${IA.arrow}<span>${esc(h.badge)}</span></p>
 			<h1 class="vb-hero__title"><span>${esc(h.title1)}</span><span>${esc(h.title2)}</span></h1>
 			<p class="va-hero__sub">${esc(h.subtitle)}</p>
 			<div class="vb-hero__cta-row">
-				<img class="vb-hero__avatar vb-hero__avatar--l" src="/img/hero-face-l.webp" alt="" width="88" height="88" />
+				${facePortrait("vb-hero__avatar--l", "/img/hero-face-l.webp")}
 				<div class="va-ctas">
 					<button type="button" class="va-btn va-btn--violet va-btn--lg" data-open-video data-track="see_how_it_works">${esc(h.ctaVideo)} ${IA.circleChevron}</button>
 					<a class="va-btn va-btn--glass va-btn--lg" href="#plan" data-track="book_demo_hero">${esc(h.ctaDemo)} ${IA.circleChevron}</a>
 				</div>
 			</div>
 		</div>
-		<img class="vb-hero__avatar vb-hero__avatar--br" src="/img/hero-avatar-br.webp" alt="" width="88" height="88" />
+		${facePortrait("vb-hero__avatar--br", "/img/hero-avatar-br.webp")}
 		<div class="va-container vb-logos" aria-label="Customers">${logoTrack()}</div>
 	</section>`;
 }
@@ -182,7 +190,7 @@ function faceId(t, lang) {
 		<div class="va-container vb-face__inner">
 			<div class="vb-face__visual">
 				<div class="vb-face__card">
-					<div class="vb-face__photo"><img src="/img/face-verify.webp" alt="" width="700" height="612" loading="lazy" /></div>
+					<div class="vb-face__photo"><img src="/img/face-verify.webp" alt="" width="700" height="612" loading="lazy" />${faceOval.replace('class="vb-oval"', 'class="vb-oval vb-face__oval"')}</div>
 					<strong>${esc(f.card.title)}</strong>
 					<span>${esc(f.card.sub)}</span>
 					<button type="button" class="va-btn va-btn--violet va-btn--block" data-open-video data-video-id="${esc(previousDemo(lang))}" data-track="access_now">${esc(f.card.cta)}</button>
@@ -461,7 +469,7 @@ export function buildBrief(lang, focus, challenge, demoUrl) {
 export function renderB(lang, links) {
 	const t = COPY_B[lang];
 	return [
-		nav(t, lang, links, { label: t.nav.cta, href: links.trial, track: "free_trial_nav" }),
+		nav(t, lang, links, { label: t.nav.cta, href: links.trial, track: "free_trial_nav" }, { playLogo: true }),
 		`<main class="vb">${hero(t)}${trio(t, lang)}${faceId(t, lang)}${products(t, links)}${custody(t)}${records(t)}${standards(t, links)}${compareB(t)}${security(t, links)}${resources(t, lang, true)}${faq(t)}${plan(t)}${finalB(t)}</main>`,
 		footer(t, links),
 	].join("");

@@ -1,6 +1,10 @@
 import "../styles.css";
 import "../a.css";
+import "../mega-menu.css";
 import "./learning.css";
+import { bindMegaMenu } from "../megaMenu.js";
+
+bindMegaMenu();
 
 const menuButton = document.querySelector("[data-menu]");
 const menu = document.querySelector("[data-mobile-menu]");

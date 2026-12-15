@@ -263,6 +263,125 @@
 	font-weight: 400;
 }
 
+/* Collapse plays on copies of the original wordmark, so the resting logo is unchanged.
+   5s full, ~0.56s collapse, 2s on H/, ~0.56s expand. Vertical padding keeps the
+   glyphs from being cropped while the width clips the wordmark down to H/. */
+.va-logo--play {
+	position: relative;
+	display: inline-block;
+	vertical-align: baseline;
+	width: var(--full-w, auto);
+	animation: va-logo-width 8.12s cubic-bezier(0.45, 0, 0.2, 1) infinite;
+}
+
+.va-logo--play.is-ready {
+	overflow: hidden;
+	padding-block: 8px;
+	margin-block: -8px;
+}
+
+.va-logo--play:not(.is-ready),
+.va-logo--play.is-still {
+	animation: none;
+	width: auto;
+	overflow: visible;
+	padding: 0;
+	margin: 0;
+}
+
+.va-logo__base {
+	display: inline;
+}
+
+.va-logo--play.is-ready .va-logo__base {
+	visibility: hidden;
+}
+
+.va-logo__anim {
+	position: absolute;
+	top: 8px;
+	left: 0;
+	width: var(--full-w);
+	height: calc(100% - 16px);
+	pointer-events: none;
+}
+
+.va-logo--play:not(.is-ready) .va-logo__anim,
+.va-logo--play.is-still .va-logo__anim {
+	display: none;
+}
+
+.va-logo__slice {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: var(--full-w);
+	height: 100%;
+	color: inherit;
+	font: inherit;
+	letter-spacing: inherit;
+	white-space: nowrap;
+}
+
+.va-logo__slice--uman {
+	animation: va-logo-uman 8.12s linear infinite;
+	animation-delay: calc(var(--d) * 40ms);
+}
+
+.va-logo__slice--slash {
+	animation: va-logo-slash 8.12s cubic-bezier(0.45, 0, 0.2, 1) infinite;
+}
+
+.va-logo__slice--drift {
+	animation: va-logo-drift 8.12s cubic-bezier(0.45, 0, 0.2, 1) infinite;
+}
+
+@keyframes va-logo-width {
+	0%, 61.58% { width: var(--full-w); }
+	68.47%, 93.1% { width: var(--mark-w); }
+	100% { width: var(--full-w); }
+}
+
+@keyframes va-logo-uman {
+	0%, 61.58% { opacity: 1; transform: none; }
+	66%, 93.1% { opacity: 0; transform: translateX(6px); }
+	97%, 100% { opacity: 1; transform: none; }
+}
+
+@keyframes va-logo-slash {
+	0%, 61.58% { transform: translateX(0); }
+	68.47%, 93.1% { transform: translateX(calc(-1 * var(--uman-w))); }
+	100% { transform: translateX(0); }
+}
+
+@keyframes va-logo-drift {
+	0%, 61.58% { opacity: 1; transform: none; }
+	68.47%, 93.1% { opacity: 0; transform: translateX(16px); }
+	100% { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.va-logo--play,
+	.va-logo__slice {
+		animation: none !important;
+	}
+
+	.va-logo--play {
+		width: auto;
+		overflow: visible;
+		padding: 0;
+		margin: 0;
+	}
+
+	.va-logo__anim {
+		display: none !important;
+	}
+
+	.va-logo__base {
+		visibility: visible !important;
+	}
+}
+
 /* ---------- nav ---------- */
 
 .va-nav {
