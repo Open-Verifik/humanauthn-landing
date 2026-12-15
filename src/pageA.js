@@ -257,7 +257,7 @@ function solutions(t) {
 			</div>
 			<div class="va-used">
 				<span>${esc(so.usedIn)}</span>
-				${so.industries.map((x) => `<span class="va-used__chip">${esc(x)}</span>`).join("")}
+				${so.industries.map((x) => `<span class="va-used__chip" tabindex="0">${esc(x)}</span>`).join("")}
 			</div>
 		</div>
 	</section>`;
