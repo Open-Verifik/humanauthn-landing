@@ -46,8 +46,55 @@
 		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/aprendizaje/cybersecurity/god-mode-at-the-border/"/>
 		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/learning/cybersecurity/god-mode-at-the-border/"/>
 	</url>
-	<url><loc>https://humanauthn.com/learning/glossary/</loc></url>
+	<url>
+		<loc>https://humanauthn.com/learning/glossary/</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/learning/glossary/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/aprendizaje/glosario/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/learning/glossary/"/>
+	</url>
+	<url>
+		<loc>https://humanauthn.com/es/aprendizaje/glosario/</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/learning/glossary/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/aprendizaje/glosario/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/learning/glossary/"/>
+	</url>
+	<url>
+		<loc>https://humanauthn.com/learning/glossary/account-recovery/</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/learning/glossary/account-recovery/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/aprendizaje/glosario/account-recovery/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/learning/glossary/account-recovery/"/>
+	</url>
+	<url>
+		<loc>https://humanauthn.com/es/aprendizaje/glosario/account-recovery/</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/learning/glossary/account-recovery/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/aprendizaje/glosario/account-recovery/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/learning/glossary/account-recovery/"/>
+	</url>
 	<url><loc>https://humanauthn.com/learning/glossary/aes/</loc></url>
+	<url>
+		<loc>https://humanauthn.com/learning/glossary/authentication/</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/learning/glossary/authentication/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/aprendizaje/glosario/authentication/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/learning/glossary/authentication/"/>
+	</url>
+	<url>
+		<loc>https://humanauthn.com/es/aprendizaje/glosario/authentication/</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/learning/glossary/authentication/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/aprendizaje/glosario/authentication/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/learning/glossary/authentication/"/>
+	</url>
+	<url>
+		<loc>https://humanauthn.com/learning/glossary/authorization/</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/learning/glossary/authorization/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/aprendizaje/glosario/authorization/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/learning/glossary/authorization/"/>
+	</url>
+	<url>
+		<loc>https://humanauthn.com/es/aprendizaje/glosario/authorization/</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/learning/glossary/authorization/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/aprendizaje/glosario/authorization/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/learning/glossary/authorization/"/>
+	</url>
 	<url><loc>https://humanauthn.com/learning/glossary/bot/</loc></url>
 	<url><loc>https://humanauthn.com/learning/glossary/chacha20-poly1305/</loc></url>
 	<url><loc>https://humanauthn.com/learning/glossary/ciba/</loc></url>
@@ -65,6 +112,18 @@
 	<url><loc>https://humanauthn.com/learning/glossary/harvest-now-decrypt-later/</loc></url>
 	<url><loc>https://humanauthn.com/learning/glossary/hybrid-key-establishment/</loc></url>
 	<url><loc>https://humanauthn.com/learning/glossary/identity-provider/</loc></url>
+	<url>
+		<loc>https://humanauthn.com/learning/glossary/identity-proofing/</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/learning/glossary/identity-proofing/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/aprendizaje/glosario/identity-proofing/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/learning/glossary/identity-proofing/"/>
+	</url>
+	<url>
+		<loc>https://humanauthn.com/es/aprendizaje/glosario/identity-proofing/</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/learning/glossary/identity-proofing/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/aprendizaje/glosario/identity-proofing/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/learning/glossary/identity-proofing/"/>
+	</url>
 	<url><loc>https://humanauthn.com/learning/glossary/integer-factorization/</loc></url>
 	<url><loc>https://humanauthn.com/learning/glossary/key-encapsulation-mechanism/</loc></url>
 	<url><loc>https://humanauthn.com/learning/glossary/ml-kem/</loc></url>
@@ -72,8 +131,56 @@
 	<url><loc>https://humanauthn.com/learning/glossary/oauth-2/</loc></url>
 	<url><loc>https://humanauthn.com/learning/glossary/openid-certification/</loc></url>
 	<url><loc>https://humanauthn.com/learning/glossary/openid-connect/</loc></url>
+	<url>
+		<loc>https://humanauthn.com/learning/glossary/passkey/</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/learning/glossary/passkey/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/aprendizaje/glosario/passkey/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/learning/glossary/passkey/"/>
+	</url>
+	<url>
+		<loc>https://humanauthn.com/es/aprendizaje/glosario/passkey/</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/learning/glossary/passkey/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/aprendizaje/glosario/passkey/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/learning/glossary/passkey/"/>
+	</url>
 	<url><loc>https://humanauthn.com/learning/glossary/phishing/</loc></url>
 	<url><loc>https://humanauthn.com/learning/glossary/post-quantum-cryptography/</loc></url>
+	<url>
+		<loc>https://humanauthn.com/learning/glossary/proof-of-authenticity/</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/learning/glossary/proof-of-authenticity/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/aprendizaje/glosario/proof-of-authenticity/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/learning/glossary/proof-of-authenticity/"/>
+	</url>
+	<url>
+		<loc>https://humanauthn.com/es/aprendizaje/glosario/proof-of-authenticity/</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/learning/glossary/proof-of-authenticity/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/aprendizaje/glosario/proof-of-authenticity/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/learning/glossary/proof-of-authenticity/"/>
+	</url>
+	<url>
+		<loc>https://humanauthn.com/learning/glossary/proof-of-humanity/</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/learning/glossary/proof-of-humanity/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/aprendizaje/glosario/proof-of-humanity/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/learning/glossary/proof-of-humanity/"/>
+	</url>
+	<url>
+		<loc>https://humanauthn.com/es/aprendizaje/glosario/proof-of-humanity/</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/learning/glossary/proof-of-humanity/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/aprendizaje/glosario/proof-of-humanity/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/learning/glossary/proof-of-humanity/"/>
+	</url>
+	<url>
+		<loc>https://humanauthn.com/learning/glossary/proof-of-presence/</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/learning/glossary/proof-of-presence/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/aprendizaje/glosario/proof-of-presence/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/learning/glossary/proof-of-presence/"/>
+	</url>
+	<url>
+		<loc>https://humanauthn.com/es/aprendizaje/glosario/proof-of-presence/</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/learning/glossary/proof-of-presence/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/aprendizaje/glosario/proof-of-presence/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/learning/glossary/proof-of-presence/"/>
+	</url>
 	<url><loc>https://humanauthn.com/learning/glossary/public-key-infrastructure/</loc></url>
 	<url><loc>https://humanauthn.com/learning/glossary/rsa-2048/</loc></url>
 	<url><loc>https://humanauthn.com/learning/glossary/rsa-encryption/</loc></url>
@@ -85,6 +192,18 @@
 	<url><loc>https://humanauthn.com/learning/glossary/symmetric-encryption/</loc></url>
 	<url><loc>https://humanauthn.com/learning/glossary/tls/</loc></url>
 	<url><loc>https://humanauthn.com/learning/glossary/two-factor-authentication/</loc></url>
+	<url>
+		<loc>https://humanauthn.com/learning/glossary/webauthn/</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/learning/glossary/webauthn/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/aprendizaje/glosario/webauthn/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/learning/glossary/webauthn/"/>
+	</url>
+	<url>
+		<loc>https://humanauthn.com/es/aprendizaje/glosario/webauthn/</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/learning/glossary/webauthn/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/aprendizaje/glosario/webauthn/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/learning/glossary/webauthn/"/>
+	</url>
 	<url><loc>https://humanauthn.com/learning/glossary/x25519mlkem768/</loc></url>
 	<url><loc>https://humanauthn.com/learning/glossary/zero-trust/</loc></url>
 	<url>

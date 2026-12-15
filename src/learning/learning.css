@@ -968,6 +968,10 @@
 	line-height: 1.75;
 }
 
+.ln-prose .ln-term__related > * {
+	display: inline-block;
+}
+
 .ln-prose .ln-term__related a {
 	color: var(--ln-accent);
 	font-weight: 500;
