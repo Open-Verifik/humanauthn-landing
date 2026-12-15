@@ -1,24 +1,10 @@
 import "../styles.css";
 import "../a.css";
-import "../mega-menu.css";
 import "./tool.css";
 import { SIGN_FONTS } from "./content.js";
-import { bindLangHover } from "../langMenu.js";
-import { bindMegaMenu } from "../megaMenu.js";
+import { bindLogoCollapse } from "../megaMenu.js";
 
-bindMegaMenu();
-bindLangHover();
-
-const PATHS = { en: "/signature-generator/", es: "/es/generador-de-firmas/" };
-
-document.addEventListener("click", (event) => {
-	const choice = event.target.closest("[data-lang]");
-	if (!choice) return;
-	const path = PATHS[choice.dataset.lang];
-	if (path && path !== window.location.pathname.replace(/\/index\.html$/, "").replace(/\/?$/, "/")) {
-		window.location.assign(path);
-	}
-});
+bindLogoCollapse();
 
 const canvas = document.getElementById("sg-canvas");
 if (!canvas) throw new Error("Signature canvas missing");

@@ -1,6 +1,6 @@
 import { COPY_A } from "../copyA.js";
 import { LINKS } from "../i18n.js";
-import { IA, footer, nav } from "../pageA.js";
+import { IA, footer, logo } from "../pageA.js";
 import { SIGN_FONTS, signCopy } from "./content.js";
 
 const FONT_HREF =
@@ -170,7 +170,12 @@ export function signatureDocument(lang) {
 	const home = lang === "es" ? "/es/" : "/";
 	const options = { logoHref: home, hashBase: home, current: copy.path, playLogo: true, lang };
 	const body = [
-		nav(t, lang, links, { label: copy.navCta, href: copy.signHref, track: "humanauthn_sign" }, options),
+		`<header class="sg-bar">
+			<div class="va-container sg-bar__inner">
+				<a class="va-logo va-logo--play" href="${home}" aria-label="HumanAuthn">${logo}</a>
+				<a class="va-btn va-btn--violet va-btn--sm" href="${copy.signHref}">${copy.navCta}</a>
+			</div>
+		</header>`,
 		`<main>
 			<section class="sg-hero">
 				<div class="va-container sg-hero__inner">

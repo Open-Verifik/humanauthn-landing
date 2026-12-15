@@ -2,9 +2,23 @@
 	background: #f7f6fb;
 }
 
-.page-sign .va-nav {
-	position: relative;
-	background: #0b0a24;
+.sg-bar {
+	position: sticky;
+	top: 0;
+	z-index: 30;
+	background: rgba(247, 246, 251, 0.94);
+	backdrop-filter: blur(12px);
+}
+
+.sg-bar__inner {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	height: 72px;
+}
+
+.page-sign .sg-bar .va-logo {
+	color: #16143a;
 }
 
 .sg-hero {
