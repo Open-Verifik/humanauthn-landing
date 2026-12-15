@@ -2290,7 +2290,7 @@
 
 .va-foot__cols {
 	display: grid;
-	grid-template-columns: 1.15fr 1.05fr 0.85fr 0.72fr 0.95fr;
+	grid-template-columns: 1.1fr 1fr 0.75fr 0.75fr;
 	gap: 28px;
 }
 
@@ -2306,6 +2306,10 @@
 	gap: 10px;
 	margin: 0 0 6px;
 	font: 500 15px/1 var(--font-display);
+}
+
+.va-foot__col h4.va-foot__follow {
+	margin-top: 18px;
 }
 
 .va-foot__col h4::before {
@@ -2437,10 +2441,6 @@
 @media (max-width: 640px) {
 	.va-container {
 		padding: 0 16px;
-	}
-
-	.va-foot__cols {
-		grid-template-columns: 1fr;
 	}
 
 	.va-nav__inner {

@@ -354,15 +354,26 @@ export const COPY_A = {
 						["By industry", ["Banking", "Fintech", "Ticketing", "Crypto", "Gaming & Casinos", "Cybersecurity", "E-commerce"]],
 					],
 				},
-				{ title: "Resources", links: [["Developer docs", "@docs"], ["Articles", "#resources"], ["Learning", "/learning/"], ["FAQ", "#faq"], ["Pricing", "@pricing"]] },
-				{ title: "Company", links: [["About Verifik", "@about"], ["Contact", "@contact"], ["Log in", "@login"]] },
-				{
-					title: "Free Tools",
+{
+					title: "Resources",
 					links: [
-						["Document Signing", "https://sign.humanauthn.com/"],
-						["Signature Generator", ""],
+						["Developer docs", "@docs"],
+						["Articles", "#resources"],
+						["Learning Center", "/learning/"],
+						["FAQ", "#faq"],
+						["Pricing", "@pricing"],
+					],
+					more: [
+						{
+							title: "Free Tools",
+							links: [
+								["Document Signing", "https://sign.humanauthn.com/"],
+								["Signature Generator", ""],
+							],
+						},
 					],
 				},
+				{ title: "Company", links: [["About Verifik", "@about"], ["Contact", "@contact"], ["Log in", "@login"]] },
 			],
 			rights: "All rights reserved.",
 			legal: "Face ID is a trademark of Apple Inc. Okta and Auth0 are trademarks of Okta, Inc. HumanAuthn is not affiliated with either company.",
@@ -721,15 +732,26 @@ export const COPY_A = {
 						["Por industria", ["Banca", "Fintech", "Boletería", "Cripto", "Juegos y casinos", "Ciberseguridad", "Comercio electrónico"]],
 					],
 				},
-				{ title: "Recursos", links: [["Documentación", "@docs"], ["Artículos", "#resources"], ["Aprendizaje", "/es/aprendizaje/"], ["Preguntas frecuentes", "#faq"], ["Precios", "@pricing"]] },
-				{ title: "Compañía", links: [["Sobre Verifik", "@about"], ["Contacto", "@contact"], ["Ingresar", "@login"]] },
-				{
-					title: "Herramientas gratuitas",
+{
+					title: "Recursos",
 					links: [
-						["Firma de documentos", "https://sign.humanauthn.com/"],
-						["Generador de firmas", ""],
+						["Documentación", "@docs"],
+						["Artículos", "#resources"],
+						["Centro de aprendizaje", "/es/aprendizaje/"],
+						["Preguntas frecuentes", "#faq"],
+						["Precios", "@pricing"],
+					],
+					more: [
+						{
+							title: "Herramientas gratuitas",
+							links: [
+								["Firma de documentos", "https://sign.humanauthn.com/"],
+								["Generador de firmas", ""],
+							],
+						},
 					],
 				},
+				{ title: "Compañía", links: [["Sobre Verifik", "@about"], ["Contacto", "@contact"], ["Ingresar", "@login"]] },
 			],
 			rights: "Todos los derechos reservados.",
 			legal: "Face ID es una marca registrada de Apple Inc. Okta y Auth0 son marcas registradas de Okta, Inc. HumanAuthn no está afiliado con ninguna de las dos.",

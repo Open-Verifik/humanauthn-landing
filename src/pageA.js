@@ -417,6 +417,14 @@ export function footer(t, links, options = {}) {
 	const year = new Date().getFullYear();
 	const hashBase = options.hashBase || "";
 	const logoHref = options.logoHref || "#top";
+	const footLinks = (items) =>
+		items
+			.map(([label, target]) =>
+				target
+					? `<a href="${esc(href(target, links, hashBase))}"${ext(target)}>${esc(label)}</a>`
+					: `<span class="va-foot__text">${esc(label)}</span>`,
+			)
+			.join("");
 	const col = (c) => `
 		<div class="va-foot__col">
 			<h4>${esc(c.title)}</h4>
@@ -428,17 +436,12 @@ export function footer(t, links, options = {}) {
 									`<p class="va-foot__group">${esc(g)}</p>${items.map((x) => `<a href="${hashBase ? `${hashBase}#solutions` : "#solutions"}">${esc(x)}</a>`).join("")}`,
 							)
 							.join("")
-					: c.links
-							.map(([label, target]) =>
-								target
-									? `<a href="${esc(href(target, links, hashBase))}"${ext(target)}>${esc(label)}</a>`
-									: `<span class="va-foot__text">${esc(label)}</span>`,
-							)
-							.join("")
+					: footLinks(c.links)
 			}
+			${(c.more || []).map((section) => `<h4 class="va-foot__follow">${esc(section.title)}</h4>${footLinks(section.links)}`).join("")}
 		</div>`;
 	return `
-	<footer class="va-foot">
+	<footer class="va-foot" id="footer">
 		<div class="va-container va-foot__inner">
 			<div class="va-foot__brand">
 				<a class="va-logo va-logo--lg" href="${esc(logoHref)}">${logo}</a>

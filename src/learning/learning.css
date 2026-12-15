@@ -1329,8 +1329,8 @@
 /* ---------- footer tweaks ---------- */
 
 .page-learning .va-foot__cols {
-	grid-template-columns: 1fr 1fr 1fr;
-	max-width: 760px;
+	grid-template-columns: 1fr 1fr;
+	max-width: 520px;
 }
 
 .page-learning .va-foot .va-logo {
@@ -1449,11 +1449,6 @@
 
 	.ln-watermark {
 		display: none;
-	}
-
-	.page-learning .va-foot__cols {
-		grid-template-columns: 1fr;
-		max-width: none;
 	}
 
 	.page-learning .va-foot__bar-inner {

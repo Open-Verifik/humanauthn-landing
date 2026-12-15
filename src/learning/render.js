@@ -369,7 +369,7 @@ function footer(bundle) {
 		.map((category) => `<a href="${esc(categoryHref(category))}">${esc(category.label)}</a>`)
 		.join("");
 	return `
-	<footer class="va-foot">
+	<footer class="va-foot" id="footer">
 		<div class="va-container va-foot__inner">
 			<div class="va-foot__brand">
 				<a class="va-logo va-logo--lg" href="${esc(bundle.homeHref)}" aria-label="${esc(ui.homeLabel)}">${logo}</a>
@@ -389,9 +389,7 @@ function footer(bundle) {
 					<a href="${esc(bundle.docsHref)}" target="_blank" rel="noopener">${esc(ui.footerDocs)}</a>
 					<a href="${esc(bundle.aboutHref)}" target="_blank" rel="noopener">${esc(ui.footerAbout)}</a>
 					<a href="${esc(bundle.loginHref)}">${esc(ui.footerLogin)}</a>
-				</div>
-				<div class="va-foot__col">
-					<h4>${esc(ui.footerTools)}</h4>
+					<h4 class="va-foot__follow">${esc(ui.footerTools)}</h4>
 					<a href="https://sign.humanauthn.com/" target="_blank" rel="noopener">${esc(ui.footerSign)}</a>
 					<span class="va-foot__text">${esc(ui.footerSignature)}</span>
 				</div>
