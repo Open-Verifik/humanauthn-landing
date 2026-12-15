@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Free Signature Generator | Draw or Type | HumanAuthn</title>
+	<meta name="description" content="Create a signature in your browser. Draw it or type your name in a handwriting font, then download a transparent PNG or SVG. Nothing is uploaded." />
+	<link rel="canonical" href="https://humanauthn.com/signature-generator/" />
+	<link rel="alternate" hreflang="en" href="https://humanauthn.com/signature-generator/" />
+	<link rel="alternate" hreflang="es" href="https://humanauthn.com/es/generador-de-firmas/" />
+	<link rel="alternate" hreflang="x-default" href="https://humanauthn.com/signature-generator/" />
+	<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+	<meta name="theme-color" content="#0a0830" />
+	<meta property="og:type" content="website" />
+	<meta property="og:site_name" content="HumanAuthn" />
+	<meta property="og:url" content="https://humanauthn.com/signature-generator/" />
+	<meta property="og:title" content="Free Signature Generator | Draw or Type | HumanAuthn" />
+	<meta property="og:description" content="Create a signature in your browser. Draw it or type your name in a handwriting font, then download a transparent PNG or SVG. Nothing is uploaded." />
+	<meta property="og:image" content="https://humanauthn.com/og/og-humanauthn.png" />
+	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:title" content="Free Signature Generator | Draw or Type | HumanAuthn" />
+	<meta name="twitter:description" content="Create a signature in your browser. Draw it or type your name in a handwriting font, then download a transparent PNG or SVG. Nothing is uploaded." />
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link href="https://fonts.googleapis.com/css2?family=Allura&family=Caveat:wght@500;700&family=Dancing+Script:wght@600;700&family=Great+Vibes&family=Homemade+Apple&family=Inter:wght@400;500;600;700&family=Mr+Dafoe&family=Sacramento&family=Satisfy&family=Sora:wght@500;600;700&display=swap" rel="stylesheet" />
+	<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"HumanAuthn Signature Generator","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Create a signature in your browser. Draw it or type your name in a handwriting font, then download a transparent PNG or SVG. Nothing is uploaded.","url":"https://humanauthn.com/signature-generator/","inLanguage":"en","browserRequirements":"Requires JavaScript. Runs entirely in the browser.","isPartOf":{"@type":"WebSite","name":"HumanAuthn","url":"https://humanauthn.com/"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is an electronic signature?","acceptedAnswer":{"@type":"Answer","text":"An electronic signature is a way to show that a person agrees to a document without wet ink. It can be a typed name, a drawn mark, a cryptographic signature, or a biometric check. This page creates an image of a signature. It does not, by itself, identify who made it."}},{"@type":"Question","name":"Is a downloaded signature image legally binding?","acceptedAnswer":{"@type":"Answer","text":"Laws such as the ESIGN Act and eIDAS can recognize electronic signatures, but a PNG alone is weak evidence. It does not prove who created it, when, or whether the file was altered later. A process that records identity, intent, and integrity is much stronger than an image that anyone can copy."}},{"@type":"Question","name":"How is an image signature different from a biometric signature?","acceptedAnswer":{"@type":"Answer","text":"An image is a picture. Anyone who has the file can place it on another document. A biometric signature with HumanAuthn Sign checks the signer’s face at signing time and keeps that check with the record, so the signature is tied to a person rather than to a reusable picture."}},{"@type":"Question","name":"Do you store my signature?","acceptedAnswer":{"@type":"Answer","text":"No. Drawing, typing, preview, and download all happen in your browser. HumanAuthn does not receive the strokes, the name, or the file."}},{"@type":"Question","name":"Can I use the image in a document?","acceptedAnswer":{"@type":"Answer","text":"Yes. The PNG has a transparent background, so you can place it on a signature line. Treat it as a visual mark. If you need to know that a specific person signed, use HumanAuthn Sign."}}]}]}</script>
+</head>
+<body class="va page-sign">
+	
+	<header class="va-nav mega-host" id="top">
+		<div class="va-container va-nav__inner">
+			<a class="va-logo va-logo--play" href="/" aria-label="HumanAuthn"><span class="va-logo__text">Human<span class="va-logo__lambda">Λ</span>uthn</span></a>
+			<nav class="mega-nav" aria-label="Main"><button type="button" class="mega-trigger" id="mega-trigger-products" aria-expanded="false" aria-controls="mega-panel-products" aria-haspopup="true" data-mega-trigger>Products<span class="mega-chevron" aria-hidden="true">
+		<img class="mega-chevron__right mega-chevron__right--dark" src="/menu/nav-trigger-chevron-16.svg" alt="" width="16" height="16.6667" />
+		<img class="mega-chevron__down mega-chevron__down--dark" src="/menu/nav-trigger-chevron-active-16.svg" alt="" width="16" height="16.6667" />
+		<img class="mega-chevron__right mega-chevron__right--light" src="/menu/nav-trigger-chevron-active-16.svg" alt="" width="16" height="16.6667" />
+		<img class="mega-chevron__down mega-chevron__down--light" src="/menu/nav-trigger-chevron-16.svg" alt="" width="16" height="16.6667" />
+	</span></button><button type="button" class="mega-trigger" id="mega-trigger-solutions" aria-expanded="false" aria-controls="mega-panel-solutions" aria-haspopup="true" data-mega-trigger>Solutions<span class="mega-chevron" aria-hidden="true">
+		<img class="mega-chevron__right mega-chevron__right--dark" src="/menu/nav-trigger-chevron-16.svg" alt="" width="16" height="16.6667" />
+		<img class="mega-chevron__down mega-chevron__down--dark" src="/menu/nav-trigger-chevron-active-16.svg" alt="" width="16" height="16.6667" />
+		<img class="mega-chevron__right mega-chevron__right--light" src="/menu/nav-trigger-chevron-active-16.svg" alt="" width="16" height="16.6667" />
+		<img class="mega-chevron__down mega-chevron__down--light" src="/menu/nav-trigger-chevron-16.svg" alt="" width="16" height="16.6667" />
+	</span></button><button type="button" class="mega-trigger" id="mega-trigger-resources" aria-expanded="false" aria-controls="mega-panel-resources" aria-haspopup="true" data-mega-trigger>Resources<span class="mega-chevron" aria-hidden="true">
+		<img class="mega-chevron__right mega-chevron__right--dark" src="/menu/nav-trigger-chevron-16.svg" alt="" width="16" height="16.6667" />
+		<img class="mega-chevron__down mega-chevron__down--dark" src="/menu/nav-trigger-chevron-active-16.svg" alt="" width="16" height="16.6667" />
+		<img class="mega-chevron__right mega-chevron__right--light" src="/menu/nav-trigger-chevron-active-16.svg" alt="" width="16" height="16.6667" />
+		<img class="mega-chevron__down mega-chevron__down--light" src="/menu/nav-trigger-chevron-16.svg" alt="" width="16" height="16.6667" />
+	</span></button><button type="button" class="mega-trigger" id="mega-trigger-company" aria-expanded="false" aria-controls="mega-panel-company" aria-haspopup="true" data-mega-trigger>Company<span class="mega-chevron" aria-hidden="true">
+		<img class="mega-chevron__right mega-chevron__right--dark" src="/menu/nav-trigger-chevron-16.svg" alt="" width="16" height="16.6667" />
+		<img class="mega-chevron__down mega-chevron__down--dark" src="/menu/nav-trigger-chevron-active-16.svg" alt="" width="16" height="16.6667" />
+		<img class="mega-chevron__right mega-chevron__right--light" src="/menu/nav-trigger-chevron-active-16.svg" alt="" width="16" height="16.6667" />
+		<img class="mega-chevron__down mega-chevron__down--light" src="/menu/nav-trigger-chevron-16.svg" alt="" width="16" height="16.6667" />
+	</span></button></nav>
+			<div class="va-nav__actions">
+				<div class="va-lang">
+					<button type="button" class="va-lang__btn" aria-label="Language" aria-expanded="false" data-dropdown><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span class="va-lang__code">EN</span></button>
+					<div class="va-nav__menu va-nav__menu--right">
+						<button type="button" data-lang="es" class="">Español</button>
+						<button type="button" data-lang="en" class="is-active">English</button>
+					</div>
+				</div>
+				<a class="va-btn va-btn--outline va-btn--sm va-hide-sm" href="https://ai.verifik.co/human-authn" data-track="login">Log in</a>
+				<a class="va-btn va-btn--violet va-btn--sm va-hide-xs" href="https://ai.verifik.co/human-authn" data-track="free_trial_nav">Free trial <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10.5 8.5L14 12l-3.5 3.5"/></svg></a>
+				<button type="button" class="va-nav__burger" aria-label="Menu" aria-expanded="false" data-menu><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+			</div>
+		</div>
+		<div class="mega-slot"><div class="va-container mega-slot__inner"><div class="mega-panel mega-panel--wide" id="mega-panel-products" role="region" aria-labelledby="mega-trigger-products" inert>
+		<div class="mega-panel__card"><div class="mega-cols"><div class="mega-col">
+				<div class="mega-col__head"><img src="/menu/menu-icon-products-identity-access.svg" alt="" width="16" height="16" /><span class="mega-col__label mega-col__label--stack">IDENTITY &amp; ACCESS<br />MANAGEMENT</span></div>
+				<div class="mega-col__items"><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><a class="mega-link" href="/products/passwordless-login/">Passwordless Login</a></div><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><a class="mega-link" href="/products/passwordless-sso/">Single Sign On (SSO)</a></div><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><a class="mega-link" href="/products/face-authentication/">Face Authentication</a></div><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><a class="mega-link" href="/products/digital-id-platform/">Digital ID</a></div></div>
+			</div><div class="mega-col">
+				<div class="mega-col__head"><img src="/menu/menu-icon-lock-security-usecase.svg" alt="" width="16" height="16" /><span class="mega-col__label">SECURITY</span></div>
+				<div class="mega-col__items"><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><a class="mega-link" href="/products/data-encryption/">Data Encryption</a></div><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><a class="mega-link" href="/products/public-key-infrastructure/">Public Key Infrastructure (PKI)</a></div></div>
+			</div><div class="mega-col">
+				<div class="mega-col__head"><img src="/menu/menu-icon-products-capabilities.svg" alt="" width="16" height="16" /><span class="mega-col__label">CAPABILITIES</span></div>
+				<div class="mega-col__items"><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><a class="mega-link" href="/products/verifiable-credentials/">Verifiable Credentials</a></div><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">Proof of Humanity</span></div></div>
+			</div><div class="mega-feature">
+		<div class="mega-feature__head">
+			<span class="mega-feature__label">FEATURED</span>
+			<span class="mega-feature__slot" aria-hidden="true"></span>
+		</div>
+		<div class="mega-feature__body">
+			<div class="mega-card">
+				<div class="mega-card__copy">
+					<p class="mega-card__eyebrow">Discover Human Authn</p>
+					<p class="mega-card__title"><span>Secure every</span><span>digital interaction.</span></p>
+				</div>
+				<span class="mega-card__btn" aria-disabled="true"><img class="mega-card__glow" src="/menu/menu-featured-button-glow.svg" alt="" width="163" height="45" /><span>Explore solution</span><img class="mega-card__arrow" src="/menu/menu-featured-button-arrow-16.svg" alt="" width="16" height="16" /></span>
+			</div>
+			<p class="mega-card__caption">Explore identity, security and authentication in one place.</p>
+		</div>
+	</div></div><div class="mega-foot">
+		<p class="mega-foot__note">Identity · Authentication · Data security</p>
+		<span class="mega-foot__docs" aria-disabled="true"><span class="mega-foot__docs-label">Developer documentation </span><span class="mega-foot__arrow" aria-hidden="true">↗</span></span>
+	</div></div>
+	</div><div class="mega-panel mega-panel--wide" id="mega-panel-solutions" role="region" aria-labelledby="mega-trigger-solutions" inert>
+		<div class="mega-panel__card"><div class="mega-cols"><div class="mega-col">
+				<div class="mega-col__head"><img src="/menu/menu-icon-solutions-identity-type.svg" alt="" width="16" height="16" /><span class="mega-col__label">BY IDENTITY TYPE</span></div>
+				<div class="mega-col__items"><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><a class="mega-link" href="/products/customer-iam/">Customer IAM</a></div><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">Workforce IAM</span></div></div>
+			</div><div class="mega-col">
+				<div class="mega-col__head"><img src="/menu/menu-icon-lock-security-usecase.svg" alt="" width="16" height="16" /><span class="mega-col__label">BY USE CASE</span></div>
+				<div class="mega-col__items"><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">Reusable eKYC</span></div><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">Account Recovery</span></div><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">Fraud Prevention</span></div></div>
+			</div><div class="mega-col">
+				<div class="mega-col__head"><img src="/menu/menu-icon-solutions-industry.svg" alt="" width="16" height="16" /><span class="mega-col__label">BY INDUSTRY</span></div>
+				<div class="mega-col__items"><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">Banking</span></div><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">Fintech</span></div><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">Ticketing</span></div><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">E-commerce</span></div><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">eGaming &amp; Casinos</span></div><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">Crypto &amp; Web3</span></div></div>
+			</div><div class="mega-feature">
+		<div class="mega-feature__head">
+			<span class="mega-feature__label">FEATURED</span>
+			<span class="mega-feature__slot" aria-hidden="true"></span>
+		</div>
+		<div class="mega-feature__body">
+			<div class="mega-card">
+				<div class="mega-card__copy">
+					<p class="mega-card__eyebrow">Discover Human Authn</p>
+					<p class="mega-card__title"><span>Secure every</span><span>digital interaction.</span></p>
+				</div>
+				<a class="mega-card__btn" href="/products/digital-id-platform/"><img class="mega-card__glow" src="/menu/menu-featured-button-glow.svg" alt="" width="163" height="45" /><span>Digital ID</span><img class="mega-card__arrow" src="/menu/menu-featured-button-arrow-16.svg" alt="" width="16" height="16" /></a>
+			</div>
+			<p class="mega-card__caption">Explore identity, security and authentication in one place.</p>
+		</div>
+	</div></div><div class="mega-foot">
+		<p class="mega-foot__note">Identity · Authentication · Data security</p>
+		<span class="mega-foot__docs" aria-disabled="true"><span class="mega-foot__docs-label">Developer documentation </span><span class="mega-foot__arrow" aria-hidden="true">↗</span></span>
+	</div></div>
+	</div><div class="mega-panel mega-panel--narrow" id="mega-panel-resources" role="region" aria-labelledby="mega-trigger-resources" inert>
+		<div class="mega-panel__card"><div class="mega-cols mega-cols--narrow">
+		<div class="mega-col mega-col--links">
+			<div class="mega-col__spacer" aria-hidden="true"></div>
+			<div class="mega-col__items mega-col__items--narrow"><div class="mega-linkwrap mega-linkwrap--narrow"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">Blog</span></div><div class="mega-linkwrap mega-linkwrap--narrow"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><a class="mega-link" href="/learning/">Learning Center</a></div><div class="mega-linkwrap mega-linkwrap--narrow"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><a class="mega-link" href="/signature-generator/" aria-current="page">Signature Generator</a></div><div class="mega-linkwrap mega-linkwrap--narrow"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">Documentation</span></div><div class="mega-linkwrap mega-linkwrap--narrow"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">Comparison</span></div><div class="mega-linkwrap mega-linkwrap--narrow"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">Case Studies</span></div><div class="mega-linkwrap mega-linkwrap--narrow"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">Security</span></div></div>
+		</div>
+		<div class="mega-feature">
+		<div class="mega-feature__head">
+			<span class="mega-feature__label">FEATURED</span>
+			<span class="mega-feature__slot" aria-hidden="true"></span>
+		</div>
+		<div class="mega-feature__body">
+			<div class="mega-card">
+				<div class="mega-card__copy">
+					<p class="mega-card__eyebrow">Discover Human Authn</p>
+					<p class="mega-card__title"><span>Secure every</span><span>digital interaction.</span></p>
+				</div>
+				<span class="mega-card__btn" aria-disabled="true"><img class="mega-card__glow" src="/menu/menu-featured-button-glow.svg" alt="" width="163" height="45" /><span>Explore solution</span><img class="mega-card__arrow" src="/menu/menu-featured-button-arrow-16.svg" alt="" width="16" height="16" /></span>
+			</div>
+			<p class="mega-card__caption">Explore identity, security and authentication in one place.</p>
+		</div>
+	</div>
+	</div><div class="mega-foot">
+		<p class="mega-foot__note">Identity · Authentication · Data security</p>
+		<span class="mega-foot__docs" aria-disabled="true"><span class="mega-foot__docs-label">Developer documentation </span><span class="mega-foot__arrow" aria-hidden="true">↗</span></span>
+	</div></div>
+	</div><div class="mega-panel mega-panel--narrow" id="mega-panel-company" role="region" aria-labelledby="mega-trigger-company" inert>
+		<div class="mega-panel__card"><div class="mega-cols mega-cols--narrow">
+		<div class="mega-col mega-col--links">
+			<div class="mega-col__spacer" aria-hidden="true"></div>
+			<div class="mega-col__items mega-col__items--narrow"><div class="mega-linkwrap mega-linkwrap--narrow"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">About Us</span></div><div class="mega-linkwrap mega-linkwrap--narrow"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">Contact</span></div><div class="mega-linkwrap mega-linkwrap--narrow"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">Request Demo</span></div></div>
+		</div>
+		<div class="mega-feature">
+		<div class="mega-feature__head">
+			<span class="mega-feature__label">FEATURED</span>
+			<span class="mega-feature__slot" aria-hidden="true"></span>
+		</div>
+		<div class="mega-feature__body">
+			<div class="mega-card">
+				<div class="mega-card__copy">
+					<p class="mega-card__eyebrow">Discover Human Authn</p>
+					<p class="mega-card__title"><span>Secure every</span><span>digital interaction.</span></p>
+				</div>
+				<span class="mega-card__btn" aria-disabled="true"><img class="mega-card__glow" src="/menu/menu-featured-button-glow.svg" alt="" width="163" height="45" /><span>Explore solution</span><img class="mega-card__arrow" src="/menu/menu-featured-button-arrow-16.svg" alt="" width="16" height="16" /></span>
+			</div>
+			<p class="mega-card__caption">Explore identity, security and authentication in one place.</p>
+		</div>
+	</div>
+	</div><div class="mega-foot">
+		<p class="mega-foot__note">Identity · Authentication · Data security</p>
+		<span class="mega-foot__docs" aria-disabled="true"><span class="mega-foot__docs-label">Developer documentation </span><span class="mega-foot__arrow" aria-hidden="true">↗</span></span>
+	</div></div>
+	</div></div></div>
+		<div class="va-nav__mobile" data-mobile-menu hidden>
+			<div class="mega-acc">
+			<button type="button" class="mega-acc__trigger" aria-expanded="false" aria-controls="mega-acc-products" data-mega-acc>Products<img class="mega-acc__chev" src="/menu/nav-trigger-chevron-active-16.svg" alt="" width="16" height="16.6667" /></button>
+			<div class="mega-acc__panel" id="mega-acc-products" hidden>
+				<p class="mega-acc__label">IDENTITY &amp; ACCESS MANAGEMENT</p><a class="mega-link" href="/products/passwordless-login/">Passwordless Login</a><a class="mega-link" href="/products/passwordless-sso/">Single Sign On (SSO)</a><a class="mega-link" href="/products/face-authentication/">Face Authentication</a><a class="mega-link" href="/products/digital-id-platform/">Digital ID</a><p class="mega-acc__label">SECURITY</p><a class="mega-link" href="/products/data-encryption/">Data Encryption</a><a class="mega-link" href="/products/public-key-infrastructure/">Public Key Infrastructure (PKI)</a><p class="mega-acc__label">CAPABILITIES</p><a class="mega-link" href="/products/verifiable-credentials/">Verifiable Credentials</a><span class="mega-link" aria-disabled="true">Proof of Humanity</span>
+				<p class="mega-acc__label">FEATURED</p>
+				<span class="mega-link" aria-disabled="true">Explore solution</span>
+				<span class="mega-link" aria-disabled="true">Developer documentation</span>
+			</div>
+		</div><div class="mega-acc">
+			<button type="button" class="mega-acc__trigger" aria-expanded="false" aria-controls="mega-acc-solutions" data-mega-acc>Solutions<img class="mega-acc__chev" src="/menu/nav-trigger-chevron-active-16.svg" alt="" width="16" height="16.6667" /></button>
+			<div class="mega-acc__panel" id="mega-acc-solutions" hidden>
+				<p class="mega-acc__label">BY IDENTITY TYPE</p><a class="mega-link" href="/products/customer-iam/">Customer IAM</a><span class="mega-link" aria-disabled="true">Workforce IAM</span><p class="mega-acc__label">BY USE CASE</p><span class="mega-link" aria-disabled="true">Reusable eKYC</span><span class="mega-link" aria-disabled="true">Account Recovery</span><span class="mega-link" aria-disabled="true">Fraud Prevention</span><p class="mega-acc__label">BY INDUSTRY</p><span class="mega-link" aria-disabled="true">Banking</span><span class="mega-link" aria-disabled="true">Fintech</span><span class="mega-link" aria-disabled="true">Ticketing</span><span class="mega-link" aria-disabled="true">E-commerce</span><span class="mega-link" aria-disabled="true">eGaming &amp; Casinos</span><span class="mega-link" aria-disabled="true">Crypto &amp; Web3</span>
+				<p class="mega-acc__label">FEATURED</p>
+				<a class="mega-link" href="/products/digital-id-platform/">Digital ID</a>
+				<span class="mega-link" aria-disabled="true">Developer documentation</span>
+			</div>
+		</div><div class="mega-acc">
+			<button type="button" class="mega-acc__trigger" aria-expanded="false" aria-controls="mega-acc-resources" data-mega-acc>Resources<img class="mega-acc__chev" src="/menu/nav-trigger-chevron-active-16.svg" alt="" width="16" height="16.6667" /></button>
+			<div class="mega-acc__panel" id="mega-acc-resources" hidden>
+				<span class="mega-link" aria-disabled="true">Blog</span><a class="mega-link" href="/learning/">Learning Center</a><a class="mega-link" href="/signature-generator/" aria-current="page">Signature Generator</a><span class="mega-link" aria-disabled="true">Documentation</span><span class="mega-link" aria-disabled="true">Comparison</span><span class="mega-link" aria-disabled="true">Case Studies</span><span class="mega-link" aria-disabled="true">Security</span>
+				<p class="mega-acc__label">FEATURED</p>
+				<span class="mega-link" aria-disabled="true">Explore solution</span>
+				<span class="mega-link" aria-disabled="true">Developer documentation</span>
+			</div>
+		</div><div class="mega-acc">
+			<button type="button" class="mega-acc__trigger" aria-expanded="false" aria-controls="mega-acc-company" data-mega-acc>Company<img class="mega-acc__chev" src="/menu/nav-trigger-chevron-active-16.svg" alt="" width="16" height="16.6667" /></button>
+			<div class="mega-acc__panel" id="mega-acc-company" hidden>
+				<span class="mega-link" aria-disabled="true">About Us</span><span class="mega-link" aria-disabled="true">Contact</span><span class="mega-link" aria-disabled="true">Request Demo</span>
+				<p class="mega-acc__label">FEATURED</p>
+				<span class="mega-link" aria-disabled="true">Explore solution</span>
+				<span class="mega-link" aria-disabled="true">Developer documentation</span>
+			</div>
+		</div>
+			<div class="va-nav__mobile-ctas">
+				<a class="va-btn va-btn--outline" href="https://ai.verifik.co/human-authn" data-track="login">Log in</a>
+				<a class="va-btn va-btn--violet" href="https://ai.verifik.co/human-authn" data-track="free_trial_nav">Free trial</a>
+			</div>
+		</div>
+	</header><main>
+			<section class="sg-hero">
+				<div class="va-container sg-hero__inner">
+					<h1>Make a signature in a minute.</h1>
+					<p>Draw it with a mouse, finger, or pen, or type your name and pick a handwriting style. Download a transparent image. The file stays on your device.</p>
+				</div>
+			</section>
+			
+	<section class="sg-workspace" id="tool">
+		<div class="va-container sg-workspace__grid">
+			<div class="sg-board">
+				<div class="sg-tabs" role="tablist" aria-label="Signature method">
+					<button type="button" class="sg-tab is-active" id="sg-tab-draw" role="tab" aria-selected="true" aria-controls="sg-panel-draw" tabindex="0">Draw</button>
+					<button type="button" class="sg-tab" id="sg-tab-type" role="tab" aria-selected="false" aria-controls="sg-panel-type" tabindex="-1">Type</button>
+				</div>
+				<div class="sg-panel" id="sg-panel-draw" role="tabpanel" aria-labelledby="sg-tab-draw">
+					<canvas id="sg-canvas" class="sg-canvas" aria-label="Signature canvas"></canvas>
+					<p class="sg-hint" id="sg-draw-hint">Draw in the dotted area. Use a mouse, a finger, or a stylus.</p>
+				</div>
+				<div class="sg-panel" id="sg-panel-type" role="tabpanel" aria-labelledby="sg-tab-type" hidden>
+					<label class="sg-name">Your name
+						<input id="sg-name" type="text" autocomplete="name" maxlength="80" placeholder="Type your name" />
+					</label>
+					<div class="sg-typeface" id="sg-typeface" aria-live="polite">
+						<span class="sg-typeface__ghost">Your signature appears here</span>
+					</div>
+					<div class="sg-font">
+						<label id="sg-font-label" for="sg-font-btn">Handwriting style</label>
+						<button type="button" class="sg-font__btn" id="sg-font-btn" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="sg-font-label sg-font-current">
+							<span id="sg-font-current" style="font-family:'Dancing Script', cursive">Dancing Script</span>
+						</button>
+						<ul class="sg-font__list" id="sg-font-list" role="listbox" aria-labelledby="sg-font-label" hidden><li role="option" tabindex="-1" id="sg-font-dancing" data-font="dancing" aria-selected="true" style="font-family:'Dancing Script', cursive">Dancing Script</li><li role="option" tabindex="-1" id="sg-font-vibes" data-font="vibes" aria-selected="false" style="font-family:'Great Vibes', cursive">Great Vibes</li><li role="option" tabindex="-1" id="sg-font-allura" data-font="allura" aria-selected="false" style="font-family:'Allura', cursive">Allura</li><li role="option" tabindex="-1" id="sg-font-sacramento" data-font="sacramento" aria-selected="false" style="font-family:'Sacramento', cursive">Sacramento</li><li role="option" tabindex="-1" id="sg-font-caveat" data-font="caveat" aria-selected="false" style="font-family:'Caveat', cursive">Caveat</li><li role="option" tabindex="-1" id="sg-font-homemade" data-font="homemade" aria-selected="false" style="font-family:'Homemade Apple', cursive">Homemade Apple</li><li role="option" tabindex="-1" id="sg-font-dafoe" data-font="dafoe" aria-selected="false" style="font-family:'Mr Dafoe', cursive">Mr Dafoe</li><li role="option" tabindex="-1" id="sg-font-satisfy" data-font="satisfy" aria-selected="false" style="font-family:'Satisfy', cursive">Satisfy</li></ul>
+					</div>
+				</div>
+				<div class="sg-controls">
+					<div class="sg-sliders" data-draw-only>
+						<label>Stroke weight
+							<span class="sg-slider"><input id="sg-weight" type="range" min="1" max="12" step="1" value="3" /><input id="sg-weight-num" type="number" min="1" max="12" step="1" value="3" inputmode="numeric" aria-label="Stroke weight" /></span>
+						</label>
+						<label>Corner radius
+							<span class="sg-slider"><input id="sg-radius" type="range" min="0" max="10" step="1" value="4" /><input id="sg-radius-num" type="number" min="0" max="10" step="1" value="4" inputmode="numeric" aria-label="Corner radius" /></span>
+						</label>
+					</div>
+					<label class="sg-size">Size
+						<span class="sg-slider"><input id="sg-size" type="range" min="60" max="160" step="1" value="100" /><input id="sg-size-num" type="number" min="60" max="160" step="1" value="100" inputmode="numeric" aria-label="Size" /></span>
+					</label>
+					<div class="sg-tools" role="group" aria-label="Drawing tool" data-draw-only>
+						<button type="button" class="sg-tool is-active" data-tool="pen" aria-pressed="true">Pen<span>Smooth ink</span></button>
+						<button type="button" class="sg-tool" data-tool="pencil" aria-pressed="false">Pencil<span>Thinner, slightly rough line</span></button>
+					</div>
+					<div class="sg-colors" role="group" aria-label="Ink color">
+						
+			<button type="button" class="sg-swatch is-active" data-color="#0d0b4a" style="--swatch:#0d0b4a" aria-pressed="true" aria-label="Navy"></button>
+			<button type="button" class="sg-swatch" data-color="#111111" style="--swatch:#111111" aria-pressed="false" aria-label="Black"></button>
+			<button type="button" class="sg-swatch" data-color="#1d4ed8" style="--swatch:#1d4ed8" aria-pressed="false" aria-label="Blue"></button>
+						<label class="sg-custom">Custom color<input id="sg-custom" type="color" value="#0d0b4a" /></label>
+					</div>
+					<div class="sg-actions">
+						<button type="button" class="sg-textbtn" id="sg-undo">Undo</button>
+						<button type="button" class="sg-textbtn" id="sg-clear">Clear</button>
+						<button type="button" class="va-btn va-btn--violet" id="sg-png">Download PNG</button>
+						<button type="button" class="va-btn va-btn--outline-dark" id="sg-svg">Download SVG</button>
+					</div>
+					<p class="sg-private">Nothing you draw or type is uploaded or stored.</p>
+					<div class="sg-after" id="sg-after" hidden>
+						<h2>An image can be copied.</h2>
+						<p>Anyone with this file can paste it onto another document. HumanAuthn Sign ties the act of signing to the signer’s face, so the signature and the person stay connected.</p>
+						<a class="va-btn va-btn--violet" href="https://sign.humanauthn.com/">Sign with your face, free</a>
+					</div>
+				</div>
+			</div>
+			<aside class="sg-preview" aria-label="Preview">
+				<p class="sg-preview__label">Preview</p>
+				<div class="sg-doc">
+					<div class="sg-doc__bar"></div>
+					<p class="sg-doc__kicker">Sample agreement</p>
+					<p class="sg-doc__title">Acknowledgement</p>
+					<span class="sg-doc__line"></span><span class="sg-doc__line"></span><span class="sg-doc__line"></span><span class="sg-doc__line"></span>
+					<div class="sg-doc__sign">
+						<canvas id="sg-preview-draw" class="sg-doc__mark" width="280" height="90" hidden></canvas>
+						<p id="sg-preview-type" class="sg-doc__typed" hidden></p>
+						<span>Signature</span>
+					</div>
+				</div>
+			</aside>
+		</div>
+	</section>
+			
+	<section class="sg-upsell">
+		<div class="va-container sg-upsell__inner">
+			<p class="sg-kicker">Beyond an image</p>
+			<h2>A picture of a signature is not the same as a signature you can trust.</h2>
+			<p>A PNG is easy to copy, crop, and reuse. HumanAuthn Sign asks for the signer’s face at the moment of signing, so the record is tied to a person, not only to a file that anyone can duplicate.</p>
+			<a class="va-btn va-btn--violet va-btn--lg" href="https://sign.humanauthn.com/">Sign with your face, free</a>
+		</div>
+	</section>
+	<section class="sg-how">
+		<div class="va-container">
+			<p class="sg-kicker">How it works</p>
+			<h2>Three steps, all on this page.</h2>
+			<ol class="sg-steps"><li><span>01</span><h3>Choose draw or type</h3><p>Sketch the mark yourself, or type your name and choose a handwriting style.</p></li><li><span>02</span><h3>Adjust the ink</h3><p>Change the weight, the smoothness, the size, and the color until it looks like yours.</p></li><li><span>03</span><h3>Download</h3><p>Save a transparent PNG or an SVG. The file never leaves your browser.</p></li></ol>
+		</div>
+	</section>
+	<section class="sg-faq" id="faq">
+		<div class="va-container">
+			<h2>Questions about electronic signatures</h2>
+			<div class="va-faq">
+			<details class="va-faq__item" open>
+				<summary><span class="va-faq__q">What is an electronic signature?</span></summary>
+				<p>An electronic signature is a way to show that a person agrees to a document without wet ink. It can be a typed name, a drawn mark, a cryptographic signature, or a biometric check. This page creates an image of a signature. It does not, by itself, identify who made it.</p>
+			</details>
+			<details class="va-faq__item">
+				<summary><span class="va-faq__q">Is a downloaded signature image legally binding?</span></summary>
+				<p>Laws such as the ESIGN Act and eIDAS can recognize electronic signatures, but a PNG alone is weak evidence. It does not prove who created it, when, or whether the file was altered later. A process that records identity, intent, and integrity is much stronger than an image that anyone can copy.</p>
+			</details>
+			<details class="va-faq__item">
+				<summary><span class="va-faq__q">How is an image signature different from a biometric signature?</span></summary>
+				<p>An image is a picture. Anyone who has the file can place it on another document. A biometric signature with HumanAuthn Sign checks the signer’s face at signing time and keeps that check with the record, so the signature is tied to a person rather than to a reusable picture.</p>
+			</details>
+			<details class="va-faq__item">
+				<summary><span class="va-faq__q">Do you store my signature?</span></summary>
+				<p>No. Drawing, typing, preview, and download all happen in your browser. HumanAuthn does not receive the strokes, the name, or the file.</p>
+			</details>
+			<details class="va-faq__item">
+				<summary><span class="va-faq__q">Can I use the image in a document?</span></summary>
+				<p>Yes. The PNG has a transparent background, so you can place it on a signature line. Treat it as a visual mark. If you need to know that a specific person signed, use HumanAuthn Sign.</p>
+			</details></div>
+		</div>
+	</section>
+		</main>
+	<footer class="va-foot" id="footer">
+		<div class="va-container va-foot__inner">
+			<div class="va-foot__brand">
+				<a class="va-logo va-logo--lg" href="/"><span class="va-logo__text">Human<span class="va-logo__lambda">Λ</span>uthn</span></a>
+				<p>Authentication that checks the person, not the device. Built by Verifik.</p>
+				<div class="va-foot__social"><a href="https://www.linkedin.com/company/humanauthn/" target="_blank" rel="noopener noreferrer" aria-label="HumanAuthn on LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM3.3 9h3.4v11.5H3.3zM9 9h3.3v1.6c.5-.9 1.7-1.9 3.5-1.9 3.6 0 4.3 2.4 4.3 5.4v6.4h-3.4v-5.7c0-1.4 0-3.1-1.9-3.1s-2.2 1.5-2.2 3v5.8H9z"/></svg></a><a href="https://www.youtube.com/channel/UCVe8WbruOzlGur3UJNiwxPg" target="_blank" rel="noopener noreferrer" aria-label="HumanAuthn on YouTube"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.6 2.6 0 0 0 2.4 7.2 27 27 0 0 0 2 12a27 27 0 0 0 .4 4.8 2.6 2.6 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.6 2.6 0 0 0 1.8-1.8A27 27 0 0 0 22 12a27 27 0 0 0-.4-4.8zM10 15V9l5.2 3z"/></svg></a><a href="https://x.com/humanauthn" target="_blank" rel="noopener noreferrer" aria-label="HumanAuthn on X"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.727-8.835L1.254 2.25H8.08l4.253 5.622L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a></div>
+			</div>
+			<div class="va-foot__cols">
+		<div class="va-foot__col">
+			<h4>Products</h4>
+			<p class="va-foot__group">Identity &amp; Access Management</p><a href="/#solutions">Single Sign On (SSO)</a><a href="/#solutions">ID Issuance</a><a href="/#solutions">Verifiable Credential</a><a href="/#solutions">Self-sovereign Identity</a><p class="va-foot__group">Security</p><a href="/#solutions">Data Encryption</a><a href="/#solutions">Data Portability</a><a href="/#solutions">Public Key Infrastructure (PKI)</a><p class="va-foot__group">Capabilities</p><a href="/#solutions">Face Recognition</a><a href="/#solutions">Biometric Authentication</a><a href="/#solutions">Data Minimization</a>
+			
+		</div>
+		<div class="va-foot__col">
+			<h4>Solutions</h4>
+			<p class="va-foot__group">By identity type</p><a href="/#solutions">Customer IAM</a><a href="/#solutions">Workforce IAM</a><a href="/#solutions">Digital Identity eID</a><p class="va-foot__group">By security</p><a href="/#solutions">Encryption</a><a href="/#solutions">Personal Data Security</a><a href="/#solutions">Authorization</a><a href="/#solutions">Digital Signature</a><p class="va-foot__group">By industry</p><a href="/#solutions">Banking</a><a href="/#solutions">Fintech</a><a href="/#solutions">Ticketing</a><a href="/#solutions">Crypto</a><a href="/#solutions">Gaming &amp; Casinos</a><a href="/#solutions">Cybersecurity</a><a href="/#solutions">E-commerce</a>
+			
+		</div>
+		<div class="va-foot__col">
+			<h4>Resources</h4>
+			<a href="https://docs.verifik.co/" target="_blank" rel="noopener">Developer docs</a><a href="/#resources">Articles</a><a href="/learning/">Learning Center</a><a href="/#faq">FAQ</a><a href="https://ai.verifik.co/human-authn/plans" target="_blank" rel="noopener">Pricing</a>
+			<h4 class="va-foot__follow">Free Tools</h4><a href="https://sign.humanauthn.com/" target="_blank" rel="noopener">Document Signing</a><a href="/signature-generator/">Signature Generator</a>
+		</div>
+		<div class="va-foot__col">
+			<h4>Company</h4>
+			<a href="https://verifik.co/en/" target="_blank" rel="noopener">About Verifik</a><a href="https://verifik.co/en/book-meeting" target="_blank" rel="noopener">Contact</a><a href="https://ai.verifik.co/human-authn" target="_blank" rel="noopener">Log in</a>
+			
+		</div></div>
+		</div>
+		<div class="va-foot__bar">
+			<div class="va-container va-foot__bar-inner"><span>© 2026 HumanAuthn. All rights reserved.</span><span>Face ID is a trademark of Apple Inc. Okta and Auth0 are trademarks of Okta, Inc. HumanAuthn is not affiliated with either company.</span></div>
+		</div>
+	</footer>
+	<script type="module" src="/src/signature/tool.js"></script>
+</body>
+</html>
