@@ -12,7 +12,7 @@ function jsonLd(copy) {
 		"@graph": [
 			{
 				"@type": "WebApplication",
-				name: copy.lang === "es" ? "Generador de firmas HumanAuthn" : "HumanAuthn Signature Generator",
+				name: copy.title,
 				applicationCategory: "UtilitiesApplication",
 				operatingSystem: "Web",
 				offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },

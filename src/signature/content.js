@@ -28,9 +28,9 @@ export const signCopy = {
 		url: "https://humanauthn.com/signature-generator/",
 		otherPath: "/es/generador-de-firmas/",
 		otherUrl: "https://humanauthn.com/es/generador-de-firmas/",
-		title: "Free Signature Generator | Draw or Type | HumanAuthn",
+		title: "Free Signature Generator: Draw or Type Online | HumanAuthn",
 		description:
-			"Create a signature in your browser. Draw it or type your name in a handwriting font, then download a transparent PNG or SVG. Nothing is uploaded.",
+			"Create your signature online for free. Draw or type it, choose a style and color, and download a PNG. Want proof it's really you? Sign with your face.",
 		heroTitle: "Make a signature in a minute.",
 		heroLead:
 			"Draw it with a mouse, finger, or pen, or type your name and pick a handwriting style. Download a transparent image. The file stays on your device.",
@@ -113,9 +113,9 @@ export const signCopy = {
 		url: "https://humanauthn.com/es/generador-de-firmas/",
 		otherPath: "/signature-generator/",
 		otherUrl: "https://humanauthn.com/signature-generator/",
-		title: "Generador de firmas gratis | Dibuja o escribe | HumanAuthn",
+		title: "Generador de firmas gratis: dibuja o escribe | HumanAuthn",
 		description:
-			"Crea una firma en el navegador. Dibújala o escribe tu nombre con una letra manuscrita y descarga un PNG o SVG transparente. Nada se sube a un servidor.",
+			"Crea tu firma en línea gratis. Dibújala o escríbela, elige estilo y color, y descárgala en PNG. ¿Quieres probar que eres tú? Firma con tu rostro.",
 		heroTitle: "Crea una firma en un minuto.",
 		heroLead:
 			"Dibújala con el mouse, el dedo o un lápiz, o escribe tu nombre y elige un estilo manuscrito. Descarga una imagen transparente. El archivo se queda en tu dispositivo.",
