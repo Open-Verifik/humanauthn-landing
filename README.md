@@ -35,8 +35,8 @@ Visitors to `/` get a sticky 50/50 split (`ha_variant` cookie, 90 days), so retu
 version; the address bar shows `?variant=b` for B. `?variant=a|b` forces a variant without saving it, so QA links don't
 skew the split. Old links (`?v=a|b`, `/a`, `/b`) still work and are rewritten to this structure.
 
-Every page view pushes `ha_variant_view` to `window.dataLayer` (and `gtag` if present) with `ha_variant` and `ha_lang`.
-CTA clicks push `ha_cta_click` with the `cta` name. Add the GTM/GA4 snippet to `index.html` to collect them.
+Every page view pushes `ha_variant_view` to `window.dataLayer` and to `gtag` with `ha_variant` and `ha_lang`.
+CTA clicks push `ha_cta_click` with the `cta` name. The GA4 tag `G-J2MP0H4YW4` is injected once into every HTML page by `scripts/inject-ga4.mjs` (async gtag.js, `cookie_domain: "auto"` so the session cookie is shared with subdomains such as `sign.humanauthn.com`).
 
 ## Language
 

@@ -2,6 +2,7 @@ import { readdirSync, statSync } from "node:fs";
 import { dirname, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { defineConfig } from "vite";
+import { ga4Plugin } from "./scripts/inject-ga4.mjs";
 import { generateLearningPages } from "./scripts/generate-learning.mjs";
 import { generateProductPage } from "./scripts/generate-product.mjs";
 
@@ -25,6 +26,7 @@ function collectHtml(dir, acc = {}) {
 }
 
 export default defineConfig({
+	plugins: [ga4Plugin()],
 	build: {
 		outDir: "dist",
 		assetsDir: "assets",
