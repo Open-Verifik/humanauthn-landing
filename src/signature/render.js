@@ -1,5 +1,6 @@
 import { COPY_A } from "../copyA.js";
 import { LINKS } from "../i18n.js";
+import { faceScanTile } from "../faceScan.js";
 import { IA, footer, logo } from "../pageA.js";
 import { SIGN_FONTS, signCopy } from "./content.js";
 
@@ -35,6 +36,19 @@ function jsonLd(copy) {
 	return JSON.stringify(data).replace(/</g, "\\u003c");
 }
 
+function modeSwitch(copy) {
+	return `
+	<div class="sg-switch">
+		<div class="sg-tabs">
+			<div class="sg-tabs__modes" role="tablist" aria-label="${copy.tabsLabel}">
+				<button type="button" class="sg-tab is-active" id="sg-tab-draw" role="tab" aria-selected="true" aria-controls="sg-panel-draw" tabindex="0">${copy.draw}</button>
+				<button type="button" class="sg-tab" id="sg-tab-type" role="tab" aria-selected="false" aria-controls="sg-panel-type" tabindex="-1">${copy.type}</button>
+			</div>
+			<a class="sg-tab sg-tab--human" href="${copy.signHref}" aria-label="${copy.humanLabel}"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="3.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M6.5 18.5c.7-2.6 2.8-4 5.5-4s4.8 1.4 5.5 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>${copy.human}</a>
+		</div>
+	</div>`;
+}
+
 function tool(copy) {
 	const colors = copy.colors
 		.map(
@@ -51,10 +65,6 @@ function tool(copy) {
 	<section class="sg-workspace" id="tool">
 		<div class="va-container sg-workspace__grid">
 			<div class="sg-board">
-				<div class="sg-tabs" role="tablist" aria-label="${copy.tabsLabel}">
-					<button type="button" class="sg-tab is-active" id="sg-tab-draw" role="tab" aria-selected="true" aria-controls="sg-panel-draw" tabindex="0">${copy.draw}</button>
-					<button type="button" class="sg-tab" id="sg-tab-type" role="tab" aria-selected="false" aria-controls="sg-panel-type" tabindex="-1">${copy.type}</button>
-				</div>
 				<div class="sg-panel" id="sg-panel-draw" role="tabpanel" aria-labelledby="sg-tab-draw">
 					<canvas id="sg-canvas" class="sg-canvas" aria-label="${copy.canvasLabel}"></canvas>
 					<p class="sg-hint" id="sg-draw-hint">${copy.drawHint}</p>
@@ -70,6 +80,7 @@ function tool(copy) {
 						<label id="sg-font-label" for="sg-font-btn">${copy.fontLabel}</label>
 						<button type="button" class="sg-font__btn" id="sg-font-btn" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="sg-font-label sg-font-current">
 							<span id="sg-font-current" style="font-family:${SIGN_FONTS[0].family}">${SIGN_FONTS[0].name}</span>
+							<svg class="sg-font__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 9.5L12 15l5.5-5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
 						</button>
 						<ul class="sg-font__list" id="sg-font-list" role="listbox" aria-labelledby="sg-font-label" hidden>${fontOptions}</ul>
 					</div>
@@ -125,9 +136,11 @@ function tool(copy) {
 					<p class="sg-doc__title">${copy.docTitle}</p>
 					${lines}
 					<div class="sg-doc__sign">
-						<div id="sg-preview-draw" class="sg-doc__mark" hidden></div>
-						<p id="sg-preview-type" class="sg-doc__typed" hidden></p>
-						<span>${copy.signLine}</span>
+						<div class="sg-doc__slot">
+							<div id="sg-preview-draw" class="sg-doc__mark" hidden></div>
+							<p id="sg-preview-type" class="sg-doc__typed" hidden></p>
+							<p id="sg-preview-placeholder" class="sg-doc__placeholder" style="font-family:${SIGN_FONTS[0].family}">${copy.signLine}</p>
+						</div>
 					</div>
 				</div>
 			</aside>
@@ -148,11 +161,16 @@ function article(copy) {
 		.join("");
 	return `
 	<section class="sg-upsell">
-		<div class="va-container sg-upsell__inner">
-			<p class="sg-kicker">${copy.upsellKicker}</p>
-			<h2>${copy.upsellTitle}</h2>
-			<p>${copy.upsellBody}</p>
-			<a class="va-btn va-btn--violet va-btn--lg" href="${copy.signHref}">${copy.cta}</a>
+		<div class="va-container">
+			<div class="sg-upsell__card">
+				<div class="sg-upsell__copy">
+					<p class="sg-kicker">${copy.upsellKicker}</p>
+					<h2>${copy.upsellTitle}</h2>
+					<p>${copy.upsellBody}</p>
+					<a class="va-btn va-btn--violet va-btn--lg" href="${copy.signHref}">${copy.cta}</a>
+				</div>
+				<div class="sg-upsell__visual">${faceScanTile("/img/face-verify.webp", "sg-scan")}</div>
+			</div>
 		</div>
 	</section>
 	<section class="va-section va-section--tight sg-faq" id="faq">
@@ -193,6 +211,7 @@ export function signatureDocument(lang) {
 					<p>${copy.heroLead}</p>
 				</div>
 			</section>
+			${modeSwitch(copy)}
 			${tool(copy)}
 			${article(copy)}
 		</main>`,

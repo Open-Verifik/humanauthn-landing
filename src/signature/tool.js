@@ -26,6 +26,7 @@ if (!canvas) throw new Error("Signature canvas missing");
 const ctx = canvas.getContext("2d");
 const preview = document.getElementById("sg-preview-draw");
 const previewType = document.getElementById("sg-preview-type");
+const placeholder = document.getElementById("sg-preview-placeholder");
 const nameInput = document.getElementById("sg-name");
 const typeface = document.getElementById("sg-typeface");
 const fontBtn = document.getElementById("sg-font-btn");
@@ -176,31 +177,50 @@ function strokeMarkup(stroke) {
 }
 
 function paintPreview() {
-	const scale = state.size / 100;
 	const ready = signatureReady();
 	document.getElementById("sg-download").disabled = !ready;
 	if (!ready) closeDownload();
+	const font = SIGN_FONTS.find((item) => item.id === state.font) || SIGN_FONTS[0];
+	placeholder.style.fontFamily = font.family;
 	if (state.mode !== "draw") {
-		preview.hidden = true;
-		previewType.hidden = false;
-		const font = SIGN_FONTS.find((item) => item.id === state.font) || SIGN_FONTS[0];
 		const text = nameInput.value.trim();
+		if (!text) {
+			showPreview("placeholder");
+			return;
+		}
+		showPreview("type");
 		previewType.textContent = text;
 		previewType.style.fontFamily = font.family;
-		previewType.style.fontSize = `${Math.round(32 * scale)}px`;
 		previewType.style.color = state.color;
+		fitPreviewText(previewType);
 		return;
 	}
-	preview.hidden = false;
-	previewType.hidden = true;
 	const live = state.drawing ? [...state.strokes, state.drawing] : state.strokes;
 	const box = boundsOf(live);
 	if (!box) {
 		preview.innerHTML = "";
+		showPreview("placeholder");
 		return;
 	}
+	showPreview("draw");
 	const pad = 10;
-	preview.innerHTML = `<svg viewBox="${box.x - pad} ${box.y - pad} ${box.w + pad * 2} ${box.h + pad * 2}" preserveAspectRatio="xMidYMid meet" role="img">${live.map(strokeMarkup).join("")}</svg>`;
+	preview.innerHTML = `<svg viewBox="${box.x - pad} ${box.y - pad} ${box.w + pad * 2} ${box.h + pad * 2}" preserveAspectRatio="xMidYMax meet" role="img">${live.map(strokeMarkup).join("")}</svg>`;
+	showPreview("draw");
+}
+
+function showPreview(which) {
+	preview.hidden = which !== "draw";
+	previewType.hidden = which !== "type";
+	placeholder.hidden = which !== "placeholder";
+}
+
+function fitPreviewText(el) {
+	el.style.transform = "scale(1)";
+	const available = el.parentElement.clientWidth - 8;
+	const needed = el.scrollWidth;
+	if (needed > available && available > 0) {
+		el.style.transform = `scale(${available / needed})`;
+	}
 }
 
 function signatureReady() {
@@ -240,6 +260,8 @@ function setMode(mode) {
 	const draw = mode === "draw";
 	document.getElementById("sg-panel-draw").hidden = !draw;
 	document.getElementById("sg-panel-type").hidden = draw;
+	document.getElementById("sg-tab-draw").classList.toggle("is-active", draw);
+	document.getElementById("sg-tab-type").classList.toggle("is-active", !draw);
 	document.getElementById("sg-tab-draw").setAttribute("aria-selected", String(draw));
 	document.getElementById("sg-tab-type").setAttribute("aria-selected", String(!draw));
 	document.getElementById("sg-tab-draw").tabIndex = draw ? 0 : -1;
@@ -371,7 +393,8 @@ canvas.addEventListener("pointercancel", endStroke);
 
 document.getElementById("sg-tab-draw").addEventListener("click", () => setMode("draw"));
 document.getElementById("sg-tab-type").addEventListener("click", () => setMode("type"));
-document.querySelector(".sg-tabs").addEventListener("keydown", (event) => {
+document.querySelector(".sg-tabs__modes").addEventListener("keydown", (event) => {
+	if (!event.target.closest("[role='tab']")) return;
 	if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
 	event.preventDefault();
 	const next = state.mode === "draw" ? "type" : "draw";
