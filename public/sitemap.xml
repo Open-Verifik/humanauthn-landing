@@ -13,6 +13,14 @@
 		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/"/>
 		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/"/>
 	</url>
+	<url><loc>https://humanauthn.com/products/passwordless-login/</loc></url>
+	<url><loc>https://humanauthn.com/products/passwordless-sso/</loc></url>
+	<url><loc>https://humanauthn.com/products/face-authentication/</loc></url>
+	<url><loc>https://humanauthn.com/products/digital-id-platform/</loc></url>
+	<url><loc>https://humanauthn.com/products/verifiable-credentials/</loc></url>
+	<url><loc>https://humanauthn.com/products/customer-iam/</loc></url>
+	<url><loc>https://humanauthn.com/products/data-encryption/</loc></url>
+	<url><loc>https://humanauthn.com/products/public-key-infrastructure/</loc></url>
 	<url>
 		<loc>https://humanauthn.com/learning/</loc>
 		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/learning/"/>

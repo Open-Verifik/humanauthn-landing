@@ -3,10 +3,12 @@ import { dirname, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { defineConfig } from "vite";
 import { generateLearningPages } from "./scripts/generate-learning.mjs";
+import { generateProductPage } from "./scripts/generate-product.mjs";
 
 const root = dirname(fileURLToPath(import.meta.url));
 
 generateLearningPages(root);
+generateProductPage(root);
 
 function collectHtml(dir, acc = {}) {
 	for (const name of readdirSync(dir)) {

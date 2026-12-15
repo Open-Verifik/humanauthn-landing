@@ -1,4 +1,6 @@
 import "./styles.css";
+import "./mega-menu.css";
+import { bindLogoCollapse, bindMegaMenu } from "./megaMenu.js";
 import { COPY, LINKS, META, VIDEOS } from "./i18n.js";
 import { ICONS } from "./icons.js";
 import { esc, renderA } from "./pageA.js";
@@ -177,6 +179,28 @@ function render() {
 	const page = state.variant === "a" ? renderA(state.lang, links).html : renderB(state.lang, links);
 	document.getElementById("app").innerHTML = page + modal(t);
 	bindFaq();
+	bindFaceScan();
+	bindLogoCollapse();
+}
+
+let faceScanTimer = 0;
+
+/** One hero portrait scans at a time, 2.5s each, then the next. */
+function bindFaceScan() {
+	window.clearInterval(faceScanTimer);
+	faceScanTimer = 0;
+	const faces = [...document.querySelectorAll(".vb-scan")];
+	if (!faces.length) return;
+	const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+	faces.forEach((face) => face.classList.remove("is-scanning"));
+	if (reduced) return;
+	let index = 0;
+	const show = () => {
+		faces.forEach((face, i) => face.classList.toggle("is-scanning", i === index));
+		index = (index + 1) % faces.length;
+	};
+	show();
+	faceScanTimer = window.setInterval(show, 2500);
 }
 
 function bindFaq(root = document) {
@@ -526,4 +550,5 @@ document.addEventListener("click", (event) => {
 window.addEventListener("popstate", () => showRoute());
 
 // These routes skip the A/B rewrite and the saved/browser language so /en/ and /es/ stay as written.
+bindMegaMenu();
 showRoute();
