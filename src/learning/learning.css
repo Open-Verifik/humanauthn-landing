@@ -1040,6 +1040,8 @@
 
 [data-page="article"] .ln-dek {
 	margin-top: 28px;
+	margin-left: calc(220px + 64px);
+	max-width: min(62ch, calc(100% - 220px - 64px));
 }
 
 /* Glossary heroes only. Article pages share the entry intro. */
@@ -1380,6 +1382,11 @@
 		max-width: 68ch;
 	}
 
+	[data-page="article"] .ln-dek {
+		margin-left: 0;
+		max-width: 62ch;
+	}
+
 	.ln-grid {
 		grid-template-columns: 1fr 1fr;
 	}
@@ -1525,21 +1532,33 @@
 	scroll-margin-top: calc(var(--ln-header) + 20px);
 }
 
-/* Glossary term pages only. Article guides keep the shared prose rhythm. */
-[data-page="glossary-term"] .ln-prose h2 {
+/* Beats the later `.va h2/h3/p { margin: 0 }` rules. The first section heading stays flush when it opens the column, so it lines up with the table of contents. */
+[data-page="glossary-term"] .ln-prose h2,
+[data-page="article"] .ln-prose h2 {
 	margin: 40px 0 12px;
 }
 
-[data-page="glossary-term"] .ln-prose > section:first-child > h2 {
+[data-page="glossary-term"] .ln-prose > section:first-child > h2,
+[data-page="article"] .ln-prose > section:first-child > h2 {
 	margin-top: 0;
 }
 
-[data-page="glossary-term"] .ln-prose h3 {
+[data-page="article"] .ln-prose .ln-takeaways h2 {
+	margin: 0 0 18px;
+}
+
+[data-page="glossary-term"] .ln-prose h3,
+[data-page="article"] .ln-prose h3 {
 	margin: 28px 0 12px;
 }
 
-[data-page="glossary-term"] .ln-prose p {
+[data-page="glossary-term"] .ln-prose p,
+[data-page="article"] .ln-prose p {
 	margin: 0 0 16px;
+}
+
+[data-page="article"] .ln-prose .ln-callout p {
+	margin: 0;
 }
 
 .ln-prose a.ln-termref,
