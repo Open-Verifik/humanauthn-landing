@@ -1,5 +1,6 @@
 import { COPY_A, SOLUTION_KEYS } from "./copyA.js";
 import { flowMarkup } from "./howMotion.js";
+import { integrationStage } from "./integrationArt.js";
 import { megaMobile, megaPanels, megaTriggers } from "./megaMenu.js";
 import { whyArt } from "./whyArt.js";
 
@@ -280,9 +281,9 @@ function integration(t, links) {
 				<div class="va-grid3 va-int-cards">
 					${it.steps
 						.map(
-							(st) => `
+							(st, i) => `
 						<article class="va-int">
-							<span class="va-int__icon">${IA[st.icon]}</span>
+							${integrationStage(i)}
 							<span class="va-int__tag">${esc(st.tag)}</span>
 							<h3>${esc(st.title)}</h3>
 							<p>${esc(st.body)}</p>

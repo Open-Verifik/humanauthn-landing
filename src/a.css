@@ -1738,15 +1738,232 @@
 }
 
 .va-int {
-	padding: 28px 26px 30px;
+	padding: 18px 22px 26px;
 	border-radius: 14px;
 	background: #fff;
 }
 
-.va-int__icon {
+.va-int__stage {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 12px;
+	height: 104px;
+	margin-bottom: 8px;
+	color: #6a2cf5;
+}
+
+.va-int__passkey {
+	width: 52px;
+	height: 36px;
+	flex: none;
+	opacity: 0.45;
+	animation: va-int-passkey 9.6s linear infinite;
+}
+
+.va-int__join {
+	width: 22px;
+	height: 2px;
+	flex: none;
+	border-radius: 2px;
+	background: linear-gradient(90deg, rgba(196, 181, 253, 0.35), #c4b5fd);
+}
+
+.va-facescan--chain {
+	width: 68px;
+	height: 68px;
+}
+
+.va-facescan--chain.vb-scan--loop .vb-scan__line {
+	animation: va-int-scan 9.6s linear infinite;
+}
+
+.va-facescan--chain.vb-scan--loop .vb-oval__draw {
+	animation: va-int-oval 9.6s linear infinite;
+}
+
+.va-int__stage--fed {
+	justify-content: stretch;
+	gap: 10px;
+}
+
+.va-int__track {
+	position: relative;
+	flex: 1;
+	height: 2px;
+	border-radius: 2px;
+	background: linear-gradient(90deg, rgba(196, 181, 253, 0.25), #c4b5fd);
+}
+
+.va-int__track::after {
+	content: "";
+	position: absolute;
+	right: -1px;
+	top: -3px;
+	border: 4px solid transparent;
+	border-left: 5px solid #c4b5fd;
+	border-right: 0;
+}
+
+.va-int__dot {
+	position: absolute;
+	top: -5px;
+	left: 0;
+	width: 12px;
+	height: 12px;
+	border-radius: 50%;
+	background: #7c3aed;
+	box-shadow: 0 0 0 3px #fff, 0 0 12px 3px rgba(167, 139, 250, 0.95);
+	opacity: 0;
+	animation: va-int-dot 9.6s linear infinite;
+}
+
+.va-int__mark {
+	width: auto;
+	height: 32px;
+	flex: none;
+	animation: va-int-mark 9.6s linear infinite;
+}
+
+.va-int__window {
+	position: relative;
+	width: min(180px, 100%);
+	height: 86px;
+	padding: 10px 12px;
+	border-radius: 12px;
+	border: 1.6px solid #c4b5fd;
+	background: linear-gradient(180deg, #f7f5ff, #fff);
+}
+
+.va-int__chrome {
+	display: flex;
+	gap: 5px;
+}
+
+.va-int__chrome i {
+	width: 6px;
+	height: 6px;
+	border-radius: 50%;
+	background: #c4b5fd;
+}
+
+.va-int__bar {
 	display: block;
-	color: var(--a-ink);
-	margin-bottom: 50px;
+	height: 6px;
+	margin-top: 10px;
+	border-radius: 4px;
+	background: #ece8fb;
+}
+
+.va-int__bar--short {
+	width: 58%;
+}
+
+.va-int__check {
+	position: absolute;
+	right: 10px;
+	bottom: 8px;
+	width: 28px;
+	height: 28px;
+	opacity: 0;
+	animation: va-int-check 9.6s linear infinite;
+}
+
+.va-int__check svg {
+	display: block;
+	width: 100%;
+	height: 100%;
+	filter: drop-shadow(0 0 6px rgba(34, 165, 96, 0.45));
+}
+
+@keyframes va-int-passkey {
+	0%,
+	22%,
+	100% { opacity: 0.4; filter: none; }
+	6%,
+	16% {
+		opacity: 1;
+		filter: drop-shadow(0 0 8px rgba(167, 139, 250, 0.95));
+	}
+}
+
+@keyframes va-int-scan {
+	0%,
+	17% { top: 16%; opacity: 0; }
+	20% { opacity: 1; }
+	30% { top: 78%; opacity: 1; }
+	34%,
+	100% { top: 78%; opacity: 0; }
+}
+
+@keyframes va-int-oval {
+	0%,
+	28% { stroke-dashoffset: 100; opacity: 0; }
+	32% { stroke-dashoffset: 100; opacity: 1; }
+	44%,
+	52% { stroke-dashoffset: 0; opacity: 1; }
+	58%,
+	100% { stroke-dashoffset: 100; opacity: 0; }
+}
+
+@keyframes va-int-dot {
+	0%,
+	46%,
+	78%,
+	100% { opacity: 0; left: 0; }
+	52% { opacity: 1; left: 0; }
+	70% { opacity: 1; left: calc(100% - 12px); }
+	76% { opacity: 0; left: calc(100% - 12px); }
+}
+
+@keyframes va-int-mark {
+	0%,
+	66%,
+	100% { filter: none; }
+	72%,
+	86% { filter: drop-shadow(0 0 8px rgba(167, 139, 250, 0.95)); }
+}
+
+@keyframes va-int-check {
+	0%,
+	74%,
+	100% { opacity: 0; transform: scale(0.86); }
+	82%,
+	94% { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.va-int__passkey,
+	.va-facescan--chain.vb-scan--loop .vb-scan__line,
+	.va-facescan--chain.vb-scan--loop .vb-oval__draw,
+	.va-int__dot,
+	.va-int__mark,
+	.va-int__check {
+		animation: none;
+	}
+
+	.va-int__passkey {
+		opacity: 1;
+		filter: none;
+	}
+
+	.va-facescan--chain .vb-scan__line {
+		opacity: 0;
+	}
+
+	.va-facescan--chain .vb-oval__draw {
+		stroke-dashoffset: 0;
+		opacity: 1;
+	}
+
+	.va-int__dot {
+		opacity: 0;
+	}
+
+	.va-int__check {
+		opacity: 1;
+		transform: none;
+	}
 }
 
 .va-int__tag {

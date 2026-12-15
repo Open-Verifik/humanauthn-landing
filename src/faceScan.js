@@ -8,6 +8,7 @@ export function facePortrait(modifier, src) {
 }
 
 /** Same portrait, oval and scan line, looping on its own instead of taking a turn in the hero sequence. */
-export function faceScanTile(src) {
-	return `<span class="va-facescan vb-scan vb-scan--loop"><img src="${src}" alt="" width="72" height="72" />${scanFrame}</span>`;
+export function faceScanTile(src, extra = "") {
+	const classes = ["va-facescan", "vb-scan", "vb-scan--loop", extra].filter(Boolean).join(" ");
+	return `<span class="${classes}"><img src="${src}" alt="" width="72" height="72" />${scanFrame}</span>`;
 }
