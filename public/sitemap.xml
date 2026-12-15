@@ -746,6 +746,18 @@
 		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/products/verifiable-credentials/"/>
 	</url>
 	<url>
+		<loc>https://humanauthn.com/signature-generator/</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/signature-generator/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/generador-de-firmas/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/signature-generator/"/>
+	</url>
+	<url>
+		<loc>https://humanauthn.com/es/generador-de-firmas/</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/signature-generator/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/generador-de-firmas/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/signature-generator/"/>
+	</url>
+	<url>
 		<loc>https://humanauthn.com/en/book-meeting/</loc>
 		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/en/book-meeting/"/>
 		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/book-meeting/"/>

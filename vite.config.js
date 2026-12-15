@@ -4,11 +4,13 @@ import { fileURLToPath } from "node:url";
 import { defineConfig } from "vite";
 import { generateLearningPages } from "./scripts/generate-learning.mjs";
 import { generateProductPage } from "./scripts/generate-product.mjs";
+import { generateSignaturePages } from "./scripts/generate-signature.mjs";
 
 const root = dirname(fileURLToPath(import.meta.url));
 
 generateLearningPages(root);
 generateProductPage(root);
+generateSignaturePages(root);
 
 function collectHtml(dir, acc = {}) {
 	for (const name of readdirSync(dir)) {
