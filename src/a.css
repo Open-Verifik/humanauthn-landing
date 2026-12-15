@@ -2670,9 +2670,397 @@
 	margin-top: 56px;
 }
 
-.ha-proposals__step h2 {
+.ha-proposals__step h2,
+.ha-proposals__step h3 {
 	margin: 0 0 18px !important;
 	font-size: 22px;
+}
+
+.ha-proposals__step h3 {
+	margin-top: 28px !important;
+	font-size: 18px;
+}
+
+.va-solprop {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 16px;
+	height: 168px;
+	margin-bottom: 14px;
+	border-radius: 16px;
+	border: 1px solid rgba(255, 255, 255, 0.12);
+	background: linear-gradient(180deg, rgba(30, 20, 110, 0.92), rgba(10, 8, 50, 0.96));
+	color: #ddd6fe;
+	overflow: hidden;
+}
+
+.va-facescan--sol {
+	width: 64px;
+	height: 64px;
+}
+
+.va-facescan--sol.vb-scan--loop .vb-scan__line {
+	animation: va-sol-scan 7.2s linear infinite;
+}
+
+.va-facescan--sol.vb-scan--loop .vb-oval__draw {
+	animation: va-sol-oval 7.2s linear infinite;
+}
+
+.va-facescan--first.vb-scan--loop .vb-scan__line {
+	animation-name: va-sol-scan-first;
+}
+
+.va-facescan--first.vb-scan--loop .vb-oval__draw {
+	animation-name: va-sol-oval-first;
+}
+
+.va-idcard,
+.va-solphone,
+.va-wallet i,
+.va-record,
+.va-hub i {
+	border: 1.6px solid #c4b5fd;
+	border-radius: 10px;
+}
+
+.va-idcard {
+	position: relative;
+	width: 78px;
+	height: 52px;
+	padding: 8px;
+	background: rgba(255, 255, 255, 0.04);
+}
+
+.va-idcard__line,
+.va-record span {
+	display: block;
+	height: 5px;
+	margin-top: 5px;
+	border-radius: 3px;
+	background: rgba(221, 214, 254, 0.35);
+}
+
+.va-idcard__line--short,
+.va-record span:nth-child(2) {
+	width: 60%;
+}
+
+.va-idcard__qr {
+	position: absolute;
+	right: 7px;
+	bottom: 7px;
+	width: 14px;
+	height: 14px;
+	background:
+		linear-gradient(#c4b5fd, #c4b5fd) 0 0 / 4px 4px,
+		linear-gradient(#c4b5fd, #c4b5fd) 100% 0 / 4px 4px,
+		linear-gradient(#c4b5fd, #c4b5fd) 0 100% / 4px 4px,
+		linear-gradient(#c4b5fd, #c4b5fd) 100% 100% / 4px 4px;
+	background-repeat: no-repeat;
+	opacity: 0;
+	animation: va-sol-in 7.2s linear infinite;
+}
+
+.va-idcard__sign {
+	position: absolute;
+	left: 8px;
+	bottom: 8px;
+	width: 28px;
+	height: 2px;
+	border-radius: 2px;
+	background: #e9a3ff;
+	transform: scaleX(0);
+	transform-origin: left center;
+	box-shadow: 0 0 8px rgba(233, 163, 255, 0.8);
+	animation: va-sol-sign 7.2s linear infinite;
+}
+
+.va-solphone {
+	width: 36px;
+	height: 58px;
+	border-radius: 8px;
+}
+
+.va-solphone span {
+	display: block;
+	width: 10px;
+	height: 2px;
+	margin: 48px auto 0;
+	border-radius: 2px;
+	background: #c4b5fd;
+}
+
+.va-idcard--travel {
+	animation: va-sol-travel 7.2s linear infinite;
+}
+
+.va-wallet {
+	position: relative;
+	width: 70px;
+	height: 52px;
+}
+
+.va-wallet i {
+	position: absolute;
+	inset: 8px 6px 0;
+	background: rgba(124, 58, 237, 0.25);
+	animation: va-sol-stack 7.2s linear infinite;
+}
+
+.va-wallet i:nth-child(2) { animation-delay: -0.15s; }
+.va-wallet i:nth-child(3) { animation-delay: -0.3s; }
+
+.va-solprop__key {
+	width: 46px;
+	height: 30px;
+	color: #ddd6fe;
+	animation: va-sol-key 7.2s linear infinite;
+}
+
+.va-solapps {
+	display: flex;
+	gap: 6px;
+}
+
+.va-solapps i,
+.va-spokes i,
+.va-hub i {
+	width: 18px;
+	height: 18px;
+	border-radius: 5px;
+	border: 1.5px solid #c4b5fd;
+	background: rgba(124, 58, 237, 0.2);
+}
+
+.va-solapps i {
+	opacity: 0;
+	animation: va-sol-app 7.2s linear infinite;
+	animation-delay: calc(var(--i) * 0.18s);
+}
+
+.va-spokes,
+.va-hub {
+	position: relative;
+	width: 92px;
+	height: 64px;
+}
+
+.va-spokes i,
+.va-hub i {
+	position: absolute;
+}
+
+.va-spokes i:nth-child(1),
+.va-hub i:nth-child(1) { top: 0; left: 0; }
+.va-spokes i:nth-child(2),
+.va-hub i:nth-child(2) { top: 0; right: 0; }
+.va-spokes i:nth-child(3),
+.va-hub i:nth-child(3) { bottom: 0; left: 36px; }
+
+.va-spokes b {
+	position: absolute;
+	left: 8px;
+	right: 8px;
+	top: 18px;
+	height: 2px;
+	border-radius: 2px;
+	background: linear-gradient(90deg, transparent, #c4b5fd);
+	transform: scaleX(0);
+	transform-origin: left center;
+	animation: va-sol-sign 7.2s linear infinite;
+	animation-delay: -2.4s;
+}
+
+.va-spokes b::after {
+	content: "";
+	position: absolute;
+	top: -4px;
+	left: 0;
+	width: 10px;
+	height: 10px;
+	border-radius: 50%;
+	background: #7c3aed;
+	box-shadow: 0 0 10px rgba(167, 139, 250, 0.95);
+	animation: va-sol-dot 7.2s linear infinite;
+}
+
+.va-hub i {
+	animation: va-sol-hub 7.2s linear infinite;
+}
+
+.va-record {
+	position: relative;
+	width: 86px;
+	padding: 10px 10px 12px;
+	background: rgba(255, 255, 255, 0.03);
+}
+
+.va-record span {
+	animation: va-sol-field 7.2s linear infinite;
+}
+
+.va-record__lock {
+	position: absolute;
+	right: 8px;
+	top: 8px;
+	width: 14px;
+	height: 10px;
+	border: 1.6px solid #e9a3ff;
+	border-radius: 2px;
+}
+
+.va-record__lock::before {
+	content: "";
+	position: absolute;
+	left: 2px;
+	top: -7px;
+	width: 8px;
+	height: 7px;
+	border: 1.6px solid #e9a3ff;
+	border-bottom: 0;
+	border-radius: 6px 6px 0 0;
+	transform-origin: left bottom;
+	animation: va-sol-shackle 7.2s linear infinite;
+}
+
+.va-record--scramble .va-record__lock,
+.va-solprop--bind .va-record__lock {
+	display: none;
+}
+
+.va-solprop__bond {
+	width: 28px;
+	height: 2px;
+	border-radius: 2px;
+	background: #c4b5fd;
+	box-shadow: 0 0 8px rgba(167, 139, 250, 0.7);
+}
+
+@keyframes va-sol-scan {
+	0%, 38% { top: 16%; opacity: 0; }
+	44% { opacity: 1; }
+	58% { top: 78%; opacity: 1; }
+	64%, 100% { top: 78%; opacity: 0; }
+}
+
+@keyframes va-sol-oval {
+	0%, 54% { stroke-dashoffset: 100; opacity: 0; }
+	60% { stroke-dashoffset: 100; opacity: 1; }
+	76%, 90% { stroke-dashoffset: 0; opacity: 1; }
+	97%, 100% { stroke-dashoffset: 100; opacity: 0; }
+}
+
+@keyframes va-sol-scan-first {
+	0% { top: 16%; opacity: 0; }
+	6% { opacity: 1; }
+	22% { top: 78%; opacity: 1; }
+	28%, 100% { top: 78%; opacity: 0; }
+}
+
+@keyframes va-sol-oval-first {
+	0%, 18% { stroke-dashoffset: 100; opacity: 0; }
+	24% { stroke-dashoffset: 100; opacity: 1; }
+	40%, 88% { stroke-dashoffset: 0; opacity: 1; }
+	96%, 100% { stroke-dashoffset: 100; opacity: 0; }
+}
+
+@keyframes va-sol-sign {
+	0%, 8% { transform: scaleX(0); }
+	22%, 88% { transform: scaleX(1); }
+	100% { transform: scaleX(0); }
+}
+
+@keyframes va-sol-in {
+	0%, 18% { opacity: 0; }
+	32%, 88% { opacity: 1; }
+	100% { opacity: 0; }
+}
+
+@keyframes va-sol-travel {
+	0%, 100% { transform: translateX(0); }
+	28%, 70% { transform: translateX(18px); }
+}
+
+@keyframes va-sol-stack {
+	0% { transform: translate(8px, -8px) rotate(-8deg); }
+	34%, 88% { transform: none; }
+	100% { transform: translate(8px, -8px) rotate(-8deg); }
+}
+
+@keyframes va-sol-key {
+	0%, 70%, 100% { opacity: 0.35; filter: none; }
+	8%, 28% { opacity: 1; filter: drop-shadow(0 0 8px rgba(167, 139, 250, 0.95)); }
+}
+
+.va-solprop--bind .va-solprop__key {
+	animation-name: va-sol-key-late;
+}
+
+@keyframes va-sol-key-late {
+	0%, 36%, 100% { opacity: 0.3; filter: none; }
+	48%, 88% { opacity: 1; filter: drop-shadow(0 0 10px rgba(167, 139, 250, 0.95)); }
+}
+
+@keyframes va-sol-app {
+	0%, 62% { opacity: 0; transform: translateY(6px); }
+	76%, 92% { opacity: 1; transform: none; box-shadow: 0 0 10px rgba(167, 139, 250, 0.85); }
+	100% { opacity: 0; }
+}
+
+@keyframes va-sol-dot {
+	0%, 40% { opacity: 0; left: 0; }
+	48% { opacity: 1; left: 0; }
+	70% { opacity: 1; left: calc(100% - 10px); }
+	78%, 100% { opacity: 0; }
+}
+
+@keyframes va-sol-hub {
+	0%, 30% { box-shadow: none; }
+	46%, 88% { box-shadow: 0 0 10px rgba(167, 139, 250, 0.9); }
+	100% { box-shadow: none; }
+}
+
+@keyframes va-sol-field {
+	0%, 42% { filter: blur(1.5px); opacity: 0.45; transform: scaleX(0.7); }
+	70%, 90% { filter: none; opacity: 1; transform: none; background: #ddd6fe; }
+	100% { filter: blur(1.5px); opacity: 0.45; }
+}
+
+@keyframes va-sol-shackle {
+	0%, 48% { transform: none; }
+	64%, 90% { transform: translateY(-2px) rotate(-28deg); }
+	100% { transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.va-idcard__qr,
+	.va-idcard__sign,
+	.va-idcard--travel,
+	.va-wallet i,
+	.va-solprop__key,
+	.va-solapps i,
+	.va-spokes b,
+	.va-spokes b::after,
+	.va-hub i,
+	.va-record span,
+	.va-record__lock::before,
+	.va-facescan--sol.vb-scan--loop .vb-scan__line,
+	.va-facescan--sol.vb-scan--loop .vb-oval__draw {
+		animation: none;
+	}
+
+	.va-facescan--sol .vb-scan__line { opacity: 0; }
+	.va-facescan--sol .vb-oval__draw { stroke-dashoffset: 0; opacity: 1; }
+	.va-idcard__qr,
+	.va-solapps i { opacity: 1; transform: none; }
+	.va-idcard__sign,
+	.va-spokes b { transform: scaleX(1); }
+	.va-solprop__key { opacity: 1; }
+	.va-record span { filter: none; opacity: 1; transform: none; background: #ddd6fe; }
+	.va-record__lock::before { transform: translateY(-2px) rotate(-28deg); }
+	.va-hub i { box-shadow: 0 0 10px rgba(167, 139, 250, 0.9); }
 }
 
 .ha-proposals__grid {
