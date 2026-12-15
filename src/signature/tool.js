@@ -1,5 +1,6 @@
 import "../styles.css";
 import "../a.css";
+import "../b.css";
 import "./tool.css";
 import { SIGN_FONTS } from "./content.js";
 import { bindLangHover } from "../langMenu.js";
@@ -7,6 +8,11 @@ import { bindLogoCollapse } from "../megaMenu.js";
 
 bindLogoCollapse();
 bindLangHover();
+
+const bar = document.querySelector(".sg-bar");
+const markBar = () => bar?.classList.toggle("is-stuck", window.scrollY > 8);
+markBar();
+window.addEventListener("scroll", markBar, { passive: true });
 
 const PATHS = { en: "/signature-generator/", es: "/es/generador-de-firmas/" };
 
@@ -32,7 +38,6 @@ const typeface = document.getElementById("sg-typeface");
 const fontBtn = document.getElementById("sg-font-btn");
 const fontList = document.getElementById("sg-font-list");
 const fontCurrent = document.getElementById("sg-font-current");
-const after = document.getElementById("sg-after");
 const typeHint = document.querySelector(".sg-typeface__ghost")?.textContent || "";
 
 const state = {
@@ -273,13 +278,14 @@ function setMode(mode) {
 	if (!draw) syncTypeface();
 }
 
-function setColor(value) {
+function setColor(value, source = "swatch") {
 	state.color = value;
 	document.querySelectorAll(".sg-swatch").forEach((button) => {
-		const on = button.dataset.color.toLowerCase() === value.toLowerCase();
+		const on = source !== "custom" && button.dataset.color.toLowerCase() === value.toLowerCase();
 		button.classList.toggle("is-active", on);
 		button.setAttribute("aria-pressed", String(on));
 	});
+	document.getElementById("sg-custom").classList.toggle("is-active", source === "custom");
 	paint();
 	if (state.mode === "type") syncTypeface();
 }
@@ -293,8 +299,6 @@ function download(filename, blob) {
 	link.click();
 	link.remove();
 	window.setTimeout(() => URL.revokeObjectURL(url), 1000);
-	after.hidden = false;
-	after.scrollIntoView({ block: "nearest", behavior: "smooth" });
 }
 
 function exportDrawCanvas() {
@@ -433,9 +437,73 @@ document.querySelectorAll("[data-tool]").forEach((button) => {
 });
 
 document.querySelectorAll(".sg-swatch").forEach((button) => {
-	button.addEventListener("click", () => setColor(button.dataset.color));
+	button.addEventListener("click", () => {
+		closePicker();
+		setColor(button.dataset.color);
+	});
 });
-document.getElementById("sg-custom").addEventListener("input", (event) => setColor(event.target.value));
+
+const picker = document.getElementById("sg-picker");
+const plus = document.getElementById("sg-custom");
+const hueInput = document.getElementById("sg-hue");
+const valueInput = document.getElementById("sg-value");
+const pickerSwatch = document.getElementById("sg-picker-swatch");
+
+function hsvToHex(hue, saturation, value) {
+	const s = saturation / 100;
+	const v = value / 100;
+	const c = v * s;
+	const x = c * (1 - Math.abs(((hue / 60) % 2) - 1));
+	const m = v - c;
+	let r = 0;
+	let g = 0;
+	let b = 0;
+	if (hue < 60) [r, g] = [c, x];
+	else if (hue < 120) [r, g] = [x, c];
+	else if (hue < 180) [g, b] = [c, x];
+	else if (hue < 240) [g, b] = [x, c];
+	else if (hue < 300) [r, b] = [x, c];
+	else [r, b] = [c, x];
+	const channel = (n) => Math.round((n + m) * 255).toString(16).padStart(2, "0");
+	return `#${channel(r)}${channel(g)}${channel(b)}`;
+}
+
+function paintPicker() {
+	const hue = Number(hueInput.value);
+	const full = hsvToHex(hue, 100, 100);
+	valueInput.style.background = `linear-gradient(90deg, #141414, ${full})`;
+	const hex = hsvToHex(hue, 100, Number(valueInput.value));
+	pickerSwatch.style.background = hex;
+	setColor(hex, "custom");
+}
+
+function closePicker() {
+	picker.hidden = true;
+	plus.setAttribute("aria-expanded", "false");
+}
+
+function openPicker() {
+	valueInput.value = "50";
+	paintPicker();
+	picker.hidden = false;
+	plus.setAttribute("aria-expanded", "true");
+	valueInput.focus();
+}
+
+plus.addEventListener("click", () => {
+	if (picker.hidden) openPicker();
+	else closePicker();
+});
+hueInput.addEventListener("input", paintPicker);
+valueInput.addEventListener("input", paintPicker);
+document.addEventListener("keydown", (event) => {
+	if (event.key === "Escape" && !picker.hidden) closePicker();
+});
+document.addEventListener("click", (event) => {
+	if (picker.hidden) return;
+	if (event.target.closest("#sg-picker") || event.target.closest("#sg-custom")) return;
+	closePicker();
+});
 
 nameInput.addEventListener("input", () => {
 	state.names.push(nameInput.value);

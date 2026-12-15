@@ -26,7 +26,9 @@
 	<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Generador de firmas gratis: dibuja o escribe | HumanAuthn","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Crea tu firma en línea gratis. Dibújala o escríbela, elige estilo y color, y descárgala en PNG. ¿Quieres probar que eres tú? Firma con tu rostro.","url":"https://humanauthn.com/es/generador-de-firmas/","inLanguage":"es","browserRequirements":"Requires JavaScript. Runs entirely in the browser.","isPartOf":{"@type":"WebSite","name":"HumanAuthn","url":"https://humanauthn.com/"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Qué es una firma electrónica?","acceptedAnswer":{"@type":"Answer","text":"Una firma electrónica es una forma de mostrar que una persona acepta un documento sin tinta. Puede ser un nombre escrito, un trazo, una firma criptográfica o una verificación biométrica. Esta página crea la imagen de una firma. Por sí sola no identifica a quien la hizo."}},{"@type":"Question","name":"¿Una imagen de firma descargada es legalmente vinculante?","acceptedAnswer":{"@type":"Answer","text":"Normas como la ESIGN Act y eIDAS pueden reconocer firmas electrónicas, pero un PNG solo es una evidencia débil. No prueba quién lo creó, cuándo, ni si el archivo se alteró después. Un proceso que registra identidad, intención e integridad es mucho más sólido que una imagen que cualquiera puede copiar."}},{"@type":"Question","name":"¿En qué se diferencia una firma de imagen de una firma biométrica?","acceptedAnswer":{"@type":"Answer","text":"Una imagen es un dibujo. Quien tenga el archivo puede colocarlo en otro documento. Una firma biométrica con HumanAuthn Sign verifica el rostro de quien firma en ese momento y conserva esa verificación con el registro, así que la firma queda ligada a una persona y no a una imagen reutilizable."}},{"@type":"Question","name":"¿Guardan mi firma?","acceptedAnswer":{"@type":"Answer","text":"No. Dibujar, escribir, la vista previa y la descarga ocurren en tu navegador. HumanAuthn no recibe los trazos, el nombre ni el archivo."}},{"@type":"Question","name":"¿Puedo usar la imagen en un documento?","acceptedAnswer":{"@type":"Answer","text":"Sí. El PNG tiene fondo transparente, así que puedes colocarlo en una línea de firma. Trátalo como una marca visual. Si necesitas saber que firmó una persona concreta, usa HumanAuthn Sign."}}]}]}</script>
 </head>
 <body class="va page-sign">
-	<header class="sg-bar">
+	<main>
+			<div class="sg-top">
+			<header class="sg-bar">
 			<div class="va-container sg-bar__inner">
 				<a class="va-logo va-logo--play" href="/es/" aria-label="HumanAuthn"><span class="va-logo__text">Human<span class="va-logo__lambda">Λ</span>uthn</span></a>
 				<div class="sg-bar__actions">
@@ -40,7 +42,7 @@
 					<a class="va-btn va-btn--violet va-btn--sm" href="https://sign.humanauthn.com/">Prueba la Firma Humana</a>
 				</div>
 			</div>
-		</header><main>
+			</header>
 			<section class="sg-hero">
 				<div class="va-container sg-hero__inner">
 					<p class="sg-pill"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8 12.2l2.4 2.4L16.2 9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>100% gratis, sin crear una cuenta</p>
@@ -48,6 +50,7 @@
 					<p>Usa el generador de firmas gratis de HumanAuthn para dibujar, escribir y descargar tu firma personalizada. Sin marcas de agua y sin registro.</p>
 				</div>
 			</section>
+			</div>
 			
 	<div class="sg-switch">
 		<div class="sg-tabs">
@@ -105,7 +108,16 @@
 			<button type="button" class="sg-swatch is-active" data-color="#0d0b4a" style="--swatch:#0d0b4a" aria-pressed="true" aria-label="Azul marino"></button>
 			<button type="button" class="sg-swatch" data-color="#111111" style="--swatch:#111111" aria-pressed="false" aria-label="Negro"></button>
 			<button type="button" class="sg-swatch" data-color="#1d4ed8" style="--swatch:#1d4ed8" aria-pressed="false" aria-label="Azul"></button>
-								<label class="sg-plus">Color personalizado<input id="sg-custom" type="color" value="#0d0b4a" /><span aria-hidden="true">+</span></label>
+								<button type="button" class="sg-plus" id="sg-custom" aria-label="Color personalizado" aria-expanded="false" aria-controls="sg-picker"><span aria-hidden="true">+</span></button>
+								<div class="sg-picker" id="sg-picker" role="dialog" aria-label="Color personalizado" hidden>
+									<span class="sg-picker__swatch" id="sg-picker-swatch"></span>
+									<label class="sg-picker__row">Tono
+										<input id="sg-hue" type="range" min="0" max="360" step="1" value="262" />
+									</label>
+									<label class="sg-picker__row">Brillo
+										<input id="sg-value" class="sg-picker__value" type="range" min="0" max="100" step="1" value="50" />
+									</label>
+								</div>
 							</div>
 						</div>
 						<div class="sg-actions">
@@ -120,12 +132,6 @@
 						</div>
 					</div>
 					<p class="sg-private">Nada de lo que dibujas o escribes se sube ni se guarda.</p>
-					<div class="sg-after" id="sg-after" hidden>
-						<p class="sg-kicker">Más allá de las firmas</p>
-						<h2>Las firmas se pueden robar; una firma facial, no.</h2>
-						<p>Una firma en imagen se puede robar. HumanAuthn Sign pide el rostro de quien firma en el momento de firmar, así que el registro queda ligado a una persona y no solo a un archivo que cualquiera puede duplicar.</p>
-						<a class="va-btn va-btn--violet" href="https://sign.humanauthn.com/">Explora HumanAuthn Signature</a>
-					</div>
 				</div>
 			</div>
 			<aside class="sg-preview" aria-label="Vista previa">
@@ -153,10 +159,15 @@
 				<div class="sg-upsell__copy">
 					<p class="sg-kicker">Más allá de las firmas</p>
 					<h2>Las firmas se pueden robar; una firma facial, no.</h2>
-					<p>Una firma en imagen se puede robar. HumanAuthn Sign pide el rostro de quien firma en el momento de firmar, así que el registro queda ligado a una persona y no solo a un archivo que cualquiera puede duplicar.</p>
+					<p>La Firma de HumanAuthn pide el rostro del firmante en el momento de firmar, para que el registro quede ligado a una persona y no solo a un archivo que cualquiera puede duplicar.</p>
 					<a class="va-btn va-btn--violet va-btn--lg" href="https://sign.humanauthn.com/">Explora HumanAuthn Signature</a>
 				</div>
-				<div class="sg-upsell__visual"><span class="va-facescan vb-scan vb-scan--loop sg-scan"><img src="/img/face-verify.webp" alt="" width="72" height="72" /><span class="vb-scan__ui" aria-hidden="true"><span class="vb-scan__line"></span><svg class="vb-oval" viewBox="0 0 80 110" aria-hidden="true"><ellipse class="vb-oval__track" cx="40" cy="54" rx="30" ry="46"/><ellipse class="vb-oval__draw" cx="40" cy="54" rx="30" ry="46" pathLength="100"/></svg></span></span></div>
+				<div class="sg-upsell__visual">
+					<div class="vb-face__photo sg-face">
+						<img src="/img/face-signer.webp" alt="" width="779" height="717" />
+						<svg class="vb-oval vb-face__oval sg-ring" viewBox="0 0 100 100" aria-hidden="true"><circle class="vb-oval__track" cx="50" cy="50" r="42"/><circle class="vb-oval__draw" cx="50" cy="50" r="42" pathLength="100"/></svg>
+					</div>
+				</div>
 			</div>
 		</div>
 	</section>

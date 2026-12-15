@@ -1,17 +1,30 @@
-.page-sign {
-	background-color: #f8f3ef;
-	background-image:
-		radial-gradient(58% 46% at 92% -4%, rgba(198, 176, 230, 0.55), rgba(230, 214, 240, 0.22) 38%, transparent 68%),
-		linear-gradient(180deg, #f8f3ef 0%, #f6f1f4 42%, #f7f3f0 100%);
-	background-attachment: fixed;
+body.va.page-sign {
+	background: #fff;
+}
+
+.sg-top {
+	background-color: #f9f6f3;
+	background-image: radial-gradient(
+		38% 46% at 100% 0%,
+		#6d28d9 0%,
+		#7c3aed 20%,
+		#7c3aed 42%,
+		rgba(124, 58, 237, 0.7) 60%,
+		rgba(249, 246, 243, 0) 78%
+	);
 }
 
 .sg-bar {
 	position: sticky;
 	top: 0;
 	z-index: 30;
-	background: rgba(248, 243, 239, 0.72);
-	backdrop-filter: blur(14px);
+	background: transparent;
+}
+
+.sg-bar.is-stuck {
+	background-color: #f9f6f3;
+	background-image: radial-gradient(240px 100% at 100% 0%, #7c3aed 0%, rgba(249, 246, 243, 0) 74%);
+	box-shadow: 0 1px 0 rgba(19, 10, 61, 0.06);
 }
 
 .sg-bar__inner,
@@ -29,10 +42,23 @@
 	gap: 12px;
 }
 
-.page-sign .sg-bar .va-logo,
+.page-sign .sg-bar .va-logo {
+	color: #130a3d;
+}
+
 .page-sign .sg-bar .va-lang__btn,
 .page-sign .sg-bar .va-lang__code {
 	color: #130a3d;
+	opacity: 1;
+}
+
+.page-sign .sg-bar .va-lang__btn {
+	background: #f9f6f3;
+	border-radius: 999px;
+}
+
+.page-sign .sg-bar .va-btn {
+	box-shadow: 0 0 0 3px rgba(249, 246, 243, 0.96), 0 8px 18px rgba(76, 29, 149, 0.28);
 }
 
 .sg-hero {
@@ -226,15 +252,16 @@
 }
 
 .sg-slider input[type="number"] {
-	width: 52px;
+	box-sizing: border-box;
+	width: 78px;
 	height: 32px;
 	border-radius: 8px;
 	border: 1px solid #e4e1f0;
 	background: #fff;
 	color: var(--a-ink);
 	font: 500 13px/1 var(--font-body);
-	padding: 0 6px;
-	text-align: center;
+	padding: 0 22px 0 8px;
+	text-align: left;
 }
 
 .sg-font {
@@ -328,7 +355,7 @@
 
 .sg-slider {
 	display: grid;
-	grid-template-columns: 1fr 52px;
+	grid-template-columns: minmax(0, 1fr) 78px;
 	gap: 10px;
 	align-items: center;
 }
@@ -354,6 +381,10 @@
 	flex-wrap: wrap;
 	gap: 10px;
 	align-items: center;
+}
+
+.sg-colors {
+	position: relative;
 }
 
 .sg-actions {
@@ -395,23 +426,91 @@
 }
 
 .sg-plus {
-	position: relative;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
 	width: 28px;
 	height: 28px;
 	margin: 0;
+	padding: 0;
 	border-radius: 50%;
 	border: 1px dashed #c9c4dc;
+	background: #fff;
 	color: var(--a-ink);
-	font: 500 18px/26px var(--font-body);
-	text-align: center;
+	font: 500 18px/1 var(--font-body);
 	cursor: pointer;
 }
 
-.sg-plus input {
+.sg-plus.is-active {
+	border-style: solid;
+	border-color: #fff;
+	box-shadow: 0 0 0 2px var(--a-violet);
+}
+
+.sg-picker[hidden] {
+	display: none;
+}
+
+.sg-picker {
 	position: absolute;
-	inset: 0;
-	opacity: 0;
+	z-index: 8;
+	left: 0;
+	bottom: calc(100% + 10px);
+	display: grid;
+	gap: 12px;
+	width: 220px;
+	padding: 14px;
+	background: #fff;
+	border: 1px solid #e4e1f0;
+	border-radius: 16px;
+	box-shadow: 0 18px 40px rgba(13, 11, 74, 0.14);
+}
+
+.sg-picker__swatch {
+	width: 28px;
+	height: 28px;
+	border-radius: 50%;
+	box-shadow: 0 0 0 1px #d9d6e6;
+}
+
+.sg-picker__row {
+	display: grid;
+	gap: 6px;
+	margin: 0;
+	color: var(--a-ink);
+	font: 600 12px/1 var(--font-display);
+}
+
+.sg-picker input[type="range"] {
+	-webkit-appearance: none;
+	appearance: none;
+	width: 100%;
+	height: 12px;
+	margin: 0;
+	border-radius: 999px;
+	background: linear-gradient(90deg, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00);
 	cursor: pointer;
+}
+
+.sg-picker__value {
+	background: linear-gradient(90deg, #141414, #7c3aed);
+}
+
+.sg-picker input[type="range"]::-webkit-slider-thumb {
+	-webkit-appearance: none;
+	width: 16px;
+	height: 16px;
+	border-radius: 50%;
+	border: 2px solid #130a3d;
+	background: #fff;
+}
+
+.sg-picker input[type="range"]::-moz-range-thumb {
+	width: 16px;
+	height: 16px;
+	border-radius: 50%;
+	border: 2px solid #130a3d;
+	background: #fff;
 }
 
 .sg-download {
@@ -596,9 +695,16 @@
 	justify-content: center;
 }
 
-.sg-scan.va-facescan {
-	width: 220px;
-	height: 220px;
+.sg-upsell__visual .vb-face__photo {
+	width: min(100%, 280px);
+	margin-bottom: 0;
+}
+
+.sg-face .sg-ring {
+	width: 70%;
+	height: auto;
+	aspect-ratio: 1;
+	top: 42%;
 }
 
 .sg-faq {

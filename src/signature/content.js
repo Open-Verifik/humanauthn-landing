@@ -61,6 +61,8 @@ export const signCopy = {
 		colorBlack: "Black",
 		colorBlue: "Blue",
 		customColor: "Custom color",
+		hue: "Hue",
+		brightness: "Brightness",
 		undo: "Undo",
 		clear: "Clear",
 		download: "Download",
@@ -79,7 +81,7 @@ export const signCopy = {
 		upsellKicker: "Beyond Signatures",
 		upsellTitle: "Signatures can be stolen, a facial signature can't.",
 		upsellBody:
-			"An image signature can be stolen. HumanAuthn Sign asks for the signer's face at the moment of signing, so the record is tied to a person, not only to a file that anyone can duplicate.",
+			"HumanAuthn Signature asks for the signer's face at the moment of signing, so the record is tied to a person, not only to a file that anyone can duplicate.",
 		howKicker: "How it works",
 		howTitle: "Three steps, all on this page.",
 		steps: [
@@ -151,6 +153,8 @@ export const signCopy = {
 		colorBlack: "Negro",
 		colorBlue: "Azul",
 		customColor: "Color personalizado",
+		hue: "Tono",
+		brightness: "Brillo",
 		undo: "Deshacer",
 		clear: "Borrar",
 		download: "Descargar",
@@ -169,7 +173,7 @@ export const signCopy = {
 		upsellKicker: "Más allá de las firmas",
 		upsellTitle: "Las firmas se pueden robar; una firma facial, no.",
 		upsellBody:
-			"Una firma en imagen se puede robar. HumanAuthn Sign pide el rostro de quien firma en el momento de firmar, así que el registro queda ligado a una persona y no solo a un archivo que cualquiera puede duplicar.",
+			"La Firma de HumanAuthn pide el rostro del firmante en el momento de firmar, para que el registro quede ligado a una persona y no solo a un archivo que cualquiera puede duplicar.",
 		howKicker: "Cómo funciona",
 		howTitle: "Tres pasos, todos en esta página.",
 		steps: [

@@ -1,6 +1,5 @@
 import { COPY_A } from "../copyA.js";
 import { LINKS } from "../i18n.js";
-import { faceScanTile } from "../faceScan.js";
 import { IA, footer, logo } from "../pageA.js";
 import { SIGN_FONTS, signCopy } from "./content.js";
 
@@ -105,7 +104,16 @@ function tool(copy) {
 							</div>
 							<div class="sg-colors" role="group" aria-label="${copy.colorsLabel}">
 								${colors}
-								<label class="sg-plus">${copy.customColor}<input id="sg-custom" type="color" value="#0d0b4a" /><span aria-hidden="true">+</span></label>
+								<button type="button" class="sg-plus" id="sg-custom" aria-label="${copy.customColor}" aria-expanded="false" aria-controls="sg-picker"><span aria-hidden="true">+</span></button>
+								<div class="sg-picker" id="sg-picker" role="dialog" aria-label="${copy.customColor}" hidden>
+									<span class="sg-picker__swatch" id="sg-picker-swatch"></span>
+									<label class="sg-picker__row">${copy.hue}
+										<input id="sg-hue" type="range" min="0" max="360" step="1" value="262" />
+									</label>
+									<label class="sg-picker__row">${copy.brightness}
+										<input id="sg-value" class="sg-picker__value" type="range" min="0" max="100" step="1" value="50" />
+									</label>
+								</div>
 							</div>
 						</div>
 						<div class="sg-actions">
@@ -120,12 +128,6 @@ function tool(copy) {
 						</div>
 					</div>
 					<p class="sg-private">${copy.private}</p>
-					<div class="sg-after" id="sg-after" hidden>
-						<p class="sg-kicker">${copy.upsellKicker}</p>
-						<h2>${copy.afterTitle}</h2>
-						<p>${copy.afterBody}</p>
-						<a class="va-btn va-btn--violet" href="${copy.signHref}">${copy.cta}</a>
-					</div>
 				</div>
 			</div>
 			<aside class="sg-preview" aria-label="${copy.previewLabel}">
@@ -169,7 +171,12 @@ function article(copy) {
 					<p>${copy.upsellBody}</p>
 					<a class="va-btn va-btn--violet va-btn--lg" href="${copy.signHref}">${copy.cta}</a>
 				</div>
-				<div class="sg-upsell__visual">${faceScanTile("/img/face-verify.webp", "sg-scan")}</div>
+				<div class="sg-upsell__visual">
+					<div class="vb-face__photo sg-face">
+						<img src="/img/face-signer.webp" alt="" width="779" height="717" />
+						<svg class="vb-oval vb-face__oval sg-ring" viewBox="0 0 100 100" aria-hidden="true"><circle class="vb-oval__track" cx="50" cy="50" r="42"/><circle class="vb-oval__draw" cx="50" cy="50" r="42" pathLength="100"/></svg>
+					</div>
+				</div>
 			</div>
 		</div>
 	</section>
@@ -188,7 +195,9 @@ export function signatureDocument(lang) {
 	const home = lang === "es" ? "/es/" : "/";
 	const options = { logoHref: home, hashBase: home, current: copy.path, playLogo: true, lang };
 	const body = [
-		`<header class="sg-bar">
+		`<main>
+			<div class="sg-top">
+			<header class="sg-bar">
 			<div class="va-container sg-bar__inner">
 				<a class="va-logo va-logo--play" href="${home}" aria-label="HumanAuthn">${logo}</a>
 				<div class="sg-bar__actions">
@@ -202,8 +211,7 @@ export function signatureDocument(lang) {
 					<a class="va-btn va-btn--violet va-btn--sm" href="${copy.signHref}">${copy.navCta}</a>
 				</div>
 			</div>
-		</header>`,
-		`<main>
+			</header>
 			<section class="sg-hero">
 				<div class="va-container sg-hero__inner">
 					<p class="sg-pill"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8 12.2l2.4 2.4L16.2 9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>${copy.eyebrow}</p>
@@ -211,6 +219,7 @@ export function signatureDocument(lang) {
 					<p>${copy.heroLead}</p>
 				</div>
 			</section>
+			</div>
 			${modeSwitch(copy)}
 			${tool(copy)}
 			${article(copy)}
