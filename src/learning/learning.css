@@ -1067,6 +1067,8 @@
 
 [data-page="glossary-term"] .ln-definition {
 	margin-top: 36px;
+	margin-left: calc(220px + 64px);
+	max-width: min(68ch, calc(100% - 220px - 64px));
 }
 
 .ln-feature__copy h2,
@@ -1367,6 +1369,11 @@
 		grid-template-columns: 1fr;
 	}
 
+	[data-page="glossary-term"] .ln-definition {
+		margin-left: 0;
+		max-width: 68ch;
+	}
+
 	.ln-grid {
 		grid-template-columns: 1fr 1fr;
 	}
@@ -1510,6 +1517,23 @@
 	font-weight: 600;
 	letter-spacing: -0.03em;
 	scroll-margin-top: calc(var(--ln-header) + 20px);
+}
+
+/* Glossary term pages only. Article guides keep the shared prose rhythm. */
+[data-page="glossary-term"] .ln-prose h2 {
+	margin: 40px 0 12px;
+}
+
+[data-page="glossary-term"] .ln-prose > section:first-child > h2 {
+	margin-top: 0;
+}
+
+[data-page="glossary-term"] .ln-prose h3 {
+	margin: 28px 0 12px;
+}
+
+[data-page="glossary-term"] .ln-prose p {
+	margin: 0 0 16px;
 }
 
 .ln-prose a.ln-termref,
