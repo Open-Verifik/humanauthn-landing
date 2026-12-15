@@ -165,11 +165,18 @@ function videoId() {
 
 /** Light hero trials for variant A only. Absent or anything else leaves production styling. */
 function applyHero() {
-	const value = new URLSearchParams(window.location.search).get("hero");
+	const params = new URLSearchParams(window.location.search);
+	const value = params.get("hero");
 	if (state.variant === "a" && (value === "1" || value === "2" || value === "3")) {
 		document.documentElement.dataset.hero = value;
 	} else {
 		delete document.documentElement.dataset.hero;
+	}
+	const texture = params.get("texture");
+	if (document.documentElement.dataset.hero === "2" && (texture === "1" || texture === "2" || texture === "3")) {
+		document.documentElement.dataset.texture = texture;
+	} else {
+		delete document.documentElement.dataset.texture;
 	}
 }
 

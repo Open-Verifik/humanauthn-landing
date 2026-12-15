@@ -124,6 +124,35 @@ html[data-variant="a"][data-hero] .va-nav .va-btn--violet {
 	box-shadow: 0 0 0 3px rgba(249, 246, 243, 0.96), 0 8px 18px rgba(76, 29, 149, 0.28);
 }
 
+/* Texture trials for hero 2 only. No texture attribute leaves the bold diagonal as it is. */
+html[data-variant="a"][data-hero="2"][data-texture] .va-hero::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	pointer-events: none;
+}
+
+html[data-variant="a"][data-hero="2"][data-texture="1"] .va-hero::before {
+	opacity: 0.22;
+	background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+	background-size: 140px 140px;
+	mix-blend-mode: multiply;
+}
+
+html[data-variant="a"][data-hero="2"][data-texture="2"] .va-hero::before {
+	background-image: radial-gradient(circle, rgba(19, 10, 61, 0.28) 1.1px, transparent 1.4px);
+	background-size: 16px 16px;
+	-webkit-mask-image: linear-gradient(to top right, #000 8%, transparent 68%);
+	mask-image: linear-gradient(to top right, #000 8%, transparent 68%);
+}
+
+html[data-variant="a"][data-hero="2"][data-texture="3"] .va-hero::before {
+	background-image: repeating-linear-gradient(-28deg, transparent 0 11px, rgba(109, 40, 217, 0.22) 11px 12px);
+	-webkit-mask-image: radial-gradient(90% 80% at 100% 0%, #000 0%, transparent 72%);
+	mask-image: radial-gradient(90% 80% at 100% 0%, #000 0%, transparent 72%);
+}
+
 @media (max-width: 640px) {
 	html[data-variant="a"][data-hero="1"],
 	html[data-variant="a"][data-hero="2"],

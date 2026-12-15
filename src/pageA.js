@@ -296,6 +296,9 @@ function integration(t, links) {
 	</section>`;
 }
 
+const oktaMark = `<svg class="va-table__mark" width="16" height="18" viewBox="0 0 16 18" aria-hidden="true"><path d="M8 1l6.5 2.6v5.2C14.5 13 11.8 16 8 17 4.2 16 1.5 13 1.5 8.8V3.6z" fill="currentColor"/><path d="M5 8.5l2 2 4-4" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const haMark = `<b class="va-hamark">H/</b>`;
+
 export function compare(t) {
 	const c = t.compare;
 	return `
@@ -309,7 +312,7 @@ export function compare(t) {
 			<div class="va-cmp">
 				<div class="va-cmp__scroll">
 					<table class="va-table">
-						<thead><tr>${c.head.map((h, i) => `<th${i === 2 ? ' class="is-ha"' : ""}>${esc(h)}</th>`).join("")}</tr></thead>
+						<thead><tr><th>${esc(c.head[0])}</th><th class="is-brand">${oktaMark} ${esc(c.head[1])}</th><th class="is-ha is-brand">${haMark} ${esc(c.head[2])}</th></tr></thead>
 						<tbody>
 							${c.rows
 								.map(

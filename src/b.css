@@ -1042,8 +1042,9 @@ body:not(.no-scroll) .page-product .vb-mock__fields li:hover .vb-mock__ok {
 	margin-right: 6px;
 }
 
-.vb-table .vb-ha {
-	color: var(--a-ink) !important;
+.vb-table .vb-ha,
+.vb-hamark {
+	color: #6d28d9 !important;
 }
 
 .vb-hamark {
