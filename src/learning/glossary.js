@@ -11,6 +11,8 @@
  * Account Recovery, Proof of Humanity, Proof of Presence, and Proof of Authenticity.
  */
 
+import { glossaryBatch } from "./glossary-batch.js";
+
 export const glossaryEntries = [
 	{
 		id: "openid-connect",
@@ -3206,4 +3208,5 @@ export const glossaryEntries = [
 			{ label: "HumanAuthn product overview", href: "https://humanauthn.com/" },
 		],
 	},
+	...glossaryBatch,
 ];

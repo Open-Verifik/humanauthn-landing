@@ -5,6 +5,7 @@ import { glossaryPartA } from "./glossary-es-a.js";
 import { glossaryPartB } from "./glossary-es-b.js";
 import { glossaryPartC } from "./glossary-es-c.js";
 import { glossaryPartD } from "./glossary-es-d.js";
+import { glossaryBatchEs } from "./glossary-es-batch.js";
 import { rsa2048ArticleEs } from "./rsa-article.es.js";
 
 /**
@@ -12,7 +13,7 @@ import { rsa2048ArticleEs } from "./rsa-article.es.js";
  * Every glossary term is published at /es/aprendizaje/glosario/<slug>/.
  */
 const glossaryEsById = new Map(
-	[...glossaryEntriesEs, ...glossaryPartA, ...glossaryPartB, ...glossaryPartC, ...glossaryPartD].map((term) => [term.id, term]),
+	[...glossaryEntriesEs, ...glossaryPartA, ...glossaryPartB, ...glossaryPartC, ...glossaryPartD, ...glossaryBatchEs].map((term) => [term.id, term]),
 );
 
 function spanishGlossary() {
