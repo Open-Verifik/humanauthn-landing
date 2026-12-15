@@ -761,7 +761,7 @@ function articlePage(bundle, article) {
 					<span>${esc(`${article.minutes} ${ui.readSuffix}`)}</span>
 					<a rel="author" href="${esc(bundle.homeHref)}">${esc(ui.author)}</a>
 				</p>
-				<p class="ln-dek">${esc(article.summary)}</p>
+				<p class="ln-definition">${esc(article.summary)}</p>
 			</div>
 		</header>
 		<div class="va-container ln-entry__grid">

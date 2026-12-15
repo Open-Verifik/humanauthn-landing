@@ -1038,12 +1038,6 @@
 	margin-top: 0;
 }
 
-[data-page="article"] .ln-dek {
-	margin-top: 28px;
-	margin-left: calc(220px + 64px);
-	max-width: min(62ch, calc(100% - 220px - 64px));
-}
-
 /* Glossary heroes only. Article pages share the entry intro. */
 [data-page="glossary-term"] .ln-entry__intro .ln-kicker {
 	margin-bottom: 16px;
@@ -1067,7 +1061,8 @@
 	line-height: 1.6;
 }
 
-[data-page="glossary-term"] .ln-definition {
+[data-page="glossary-term"] .ln-definition,
+[data-page="article"] .ln-definition {
 	margin-top: 36px;
 	margin-left: calc(220px + 64px);
 	max-width: min(68ch, calc(100% - 220px - 64px));
@@ -1102,14 +1097,6 @@
 	font-size: 12px;
 	letter-spacing: 0.06em;
 	text-transform: uppercase;
-}
-
-.ln-dek {
-	max-width: 62ch;
-	margin-top: 18px;
-	color: var(--ln-body);
-	font-size: 20px;
-	line-height: 1.5;
 }
 
 .ln-entry__grid {
@@ -1377,14 +1364,10 @@
 		grid-template-columns: 1fr;
 	}
 
-	[data-page="glossary-term"] .ln-definition {
+	[data-page="glossary-term"] .ln-definition,
+	[data-page="article"] .ln-definition {
 		margin-left: 0;
 		max-width: 68ch;
-	}
-
-	[data-page="article"] .ln-dek {
-		margin-left: 0;
-		max-width: 62ch;
 	}
 
 	.ln-grid {
@@ -1449,7 +1432,8 @@
 		margin-bottom: 12px;
 	}
 
-	[data-page="glossary-term"] .ln-definition {
+	[data-page="glossary-term"] .ln-definition,
+	[data-page="article"] .ln-definition {
 		margin-top: 28px;
 	}
 
