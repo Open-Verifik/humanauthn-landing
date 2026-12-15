@@ -10,9 +10,18 @@ bindLogoCollapse();
 bindLangHover();
 
 const bar = document.querySelector(".sg-bar");
-const markBar = () => bar?.classList.toggle("is-stuck", window.scrollY > 8);
+const topBand = document.querySelector(".sg-top");
+const syncBand = () => {
+	if (!topBand) return;
+	document.documentElement.style.setProperty("--sg-top-h", `${topBand.offsetHeight}px`);
+};
+const markBar = () => {
+	syncBand();
+	bar?.classList.toggle("is-stuck", window.scrollY > 8);
+};
 markBar();
 window.addEventListener("scroll", markBar, { passive: true });
+window.addEventListener("resize", syncBand);
 
 const PATHS = { en: "/signature-generator/", es: "/es/generador-de-firmas/" };
 

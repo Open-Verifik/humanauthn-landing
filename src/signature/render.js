@@ -174,7 +174,7 @@ function article(copy) {
 				<div class="sg-upsell__visual">
 					<div class="vb-face__photo sg-face">
 						<img src="/img/face-signer.webp" alt="" width="779" height="717" />
-						<svg class="vb-oval vb-face__oval sg-ring" viewBox="0 0 100 100" aria-hidden="true"><circle class="vb-oval__track" cx="50" cy="50" r="42"/><circle class="vb-oval__draw" cx="50" cy="50" r="42" pathLength="100"/></svg>
+						<svg class="vb-oval vb-face__oval sg-ring" viewBox="0 0 80 110" aria-hidden="true"><ellipse class="vb-oval__track" cx="40" cy="54" rx="28" ry="46"/><ellipse class="vb-oval__draw" cx="40" cy="54" rx="28" ry="46" pathLength="100"/></svg>
 					</div>
 				</div>
 			</div>
@@ -195,6 +195,7 @@ export function signatureDocument(lang) {
 	const home = lang === "es" ? "/es/" : "/";
 	const options = { logoHref: home, hashBase: home, current: copy.path, playLogo: true, lang };
 	const body = [
+		`<div class="sg-wash" aria-hidden="true"></div>`,
 		`<main>
 			<div class="sg-top">
 			<header class="sg-bar">
