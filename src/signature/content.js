@@ -35,7 +35,7 @@ export const signCopy = {
 		heroTitle: "Generate your digital signature online in seconds",
 		heroLead:
 			"Use HumanAuthn's free signature generator to draw, type, and download your personalized signature. No watermarks, no sign-up required.",
-		navCta: "Try HumanAuthn Signature",
+		navCta: "Try Human Signature",
 		tabsLabel: "Signature method",
 		draw: "Draw",
 		type: "Type",
@@ -123,7 +123,7 @@ export const signCopy = {
 		heroTitle: "Genera tu firma digital en línea en segundos",
 		heroLead:
 			"Usa el generador de firmas gratis de HumanAuthn para dibujar, escribir y descargar tu firma personalizada. Sin marcas de agua y sin registro.",
-		navCta: "Prueba HumanAuthn Signature",
+		navCta: "Prueba la Firma Humana",
 		tabsLabel: "Método de firma",
 		draw: "Dibujar",
 		type: "Escribir",
