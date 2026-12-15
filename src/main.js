@@ -8,7 +8,6 @@ import { esc, renderA } from "./pageA.js";
 import { buildBrief, renderB } from "./pageB.js";
 import "./a.css";
 import "./b.css";
-import "./heroKhaki.css";
 
 const VARIANT_COOKIE = "ha_variant";
 const LANG_KEY = "ha_lang";
@@ -74,7 +73,7 @@ function resolveVariant() {
 	if (localeHomeLang()) {
 		const url = new URL(window.location.href);
 		let changed = false;
-		for (const key of ["variant", "v", "lang"]) {
+		for (const key of ["variant", "v", "lang", "hero", "texture"]) {
 			if (url.searchParams.has(key)) {
 				url.searchParams.delete(key);
 				changed = true;
@@ -103,6 +102,8 @@ function resolveVariant() {
 
 	url.searchParams.delete("v");
 	url.searchParams.delete("variant");
+	url.searchParams.delete("hero");
+	url.searchParams.delete("texture");
 	if (VARIANTS.includes(fromPath)) url.pathname = url.pathname.replace(/\/(a|b)\/*$/i, "/");
 	if (variant === "b") url.searchParams.set("variant", "b");
 	if (url.href !== window.location.href) window.history.replaceState(null, "", url);
@@ -163,23 +164,6 @@ function videoId() {
 	return VIDEOS[state.lang] || VIDEOS.es;
 }
 
-/** Light hero trials for variant A only. Absent or anything else leaves production styling. */
-function applyHero() {
-	const params = new URLSearchParams(window.location.search);
-	const value = params.get("hero");
-	if (state.variant === "a" && (value === "1" || value === "2" || value === "3")) {
-		document.documentElement.dataset.hero = value;
-	} else {
-		delete document.documentElement.dataset.hero;
-	}
-	const texture = params.get("texture");
-	if (document.documentElement.dataset.hero === "2" && (texture === "1" || texture === "2" || texture === "3")) {
-		document.documentElement.dataset.texture = texture;
-	} else {
-		delete document.documentElement.dataset.texture;
-	}
-}
-
 function render() {
 	const t = COPY[state.lang];
 	const links = LINKS[state.lang];
@@ -187,7 +171,6 @@ function render() {
 
 	document.documentElement.lang = state.lang;
 	document.documentElement.dataset.variant = state.variant;
-	applyHero();
 	document.title = meta.title;
 	document.querySelector('meta[name="description"]')?.setAttribute("content", meta.description);
 	document.querySelector('meta[property="og:title"]')?.setAttribute("content", meta.title);
@@ -198,7 +181,7 @@ function render() {
 	document.body.classList.add("va");
 	const page = state.variant === "a" ? renderA(state.lang, links).html : renderB(state.lang, links);
 	document.getElementById("app").innerHTML = page + modal(t);
-	if (document.documentElement.dataset.hero) {
+	if (state.variant === "a") {
 		document.querySelector(".va-nav .mega-nav")?.classList.add("mega-nav--light");
 	}
 	bindFaq();
