@@ -149,9 +149,9 @@ function why(t) {
 	return `
 	<section class="va-why" id="why">
 		<div class="va-container">
-			${eyebrow(t.why.eyebrow)}
-			<h2 class="va-h2 va-h2--light va-why__title">${esc(t.why.title)}</h2>
-			<p class="va-lead va-lead--light">${esc(t.why.intro)}</p>
+			${eyebrow(t.why.eyebrow, "tint")}
+			<h2 class="va-h2 va-why__title">${esc(t.why.title)}</h2>
+			<p class="va-lead">${esc(t.why.intro)}</p>
 			<div class="va-grid3 va-why__cards">
 				${t.why.cards
 					.map(
@@ -174,10 +174,10 @@ function why(t) {
 
 function how(t) {
 	return `
-	<section class="va-section" id="how">
+	<section class="va-section va-how" id="how">
 		<div class="va-container">
 			<div class="va-how__head">
-				${eyebrow(t.how.eyebrow, "tint")}
+				${eyebrow(t.how.eyebrow, "light")}
 				<h2 class="va-h2">${esc(t.how.title)}</h2>
 				<p class="va-how__intro">${esc(t.how.intro)}</p>
 			</div>
@@ -187,7 +187,7 @@ function how(t) {
 						(st, i) => `
 					<article class="va-step">
 						<p class="va-step__label">${esc(st.label)}</p>
-						${flowMarkup(st, "a", i)}
+						${flowMarkup(st, "b", i)}
 						<p>${esc(st.body)}</p>
 					</article>`,
 					)

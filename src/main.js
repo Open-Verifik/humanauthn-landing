@@ -189,7 +189,7 @@ let faceScanTimer = 0;
 function bindFaceScan() {
 	window.clearInterval(faceScanTimer);
 	faceScanTimer = 0;
-	const faces = [...document.querySelectorAll(".vb-scan")];
+	const faces = [...document.querySelectorAll(".vb-scan:not(.vb-scan--loop)")];
 	if (!faces.length) return;
 	const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 	faces.forEach((face) => face.classList.remove("is-scanning"));

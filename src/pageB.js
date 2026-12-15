@@ -1,4 +1,5 @@
 import { COPY_B } from "./copyB.js";
+import { faceOval, facePortrait } from "./faceScan.js";
 import { IA, esc, eyebrow, faq, footer, nav, resources } from "./pageA.js";
 
 /* Landing B: built from the Figma page "humanauthn.com V1.0 (B)" (desktop frame of "Diseño de Home de HumanAuthn").
@@ -72,13 +73,6 @@ function logoTrack() {
 		return `<div class="vb-logos__set"${setHidden ? ` aria-hidden="true"` : ""}>${items}</div>`;
 	});
 	return `<div class="vb-logos__track">${sets.join("")}</div>`;
-}
-
-const faceOval = `<svg class="vb-oval" viewBox="0 0 80 110" aria-hidden="true"><ellipse class="vb-oval__track" cx="40" cy="54" rx="30" ry="46"/><ellipse class="vb-oval__draw" cx="40" cy="54" rx="30" ry="46" pathLength="100"/></svg>`;
-const scanFrame = `<span class="vb-scan__ui" aria-hidden="true"><span class="vb-scan__line"></span>${faceOval}</span>`;
-
-function facePortrait(modifier, src) {
-	return `<span class="vb-hero__avatar ${modifier} vb-scan"><img src="${src}" alt="" width="88" height="88" />${scanFrame}</span>`;
 }
 
 function hero(t) {
