@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="es">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>¿Qué es ChaCha20-Poly1305? Cifrado autenticado | HumanAuthn</title>
+	<meta name="description" content="Aprenda cómo ChaCha20-Poly1305 combina cifrado y autenticación, dónde se usa y por qué el manejo del nonce y el establecimiento de claves siguen siendo indispensables." />
+	<meta name="robots" content="index, follow" />
+	<link rel="canonical" href="https://humanauthn.com/es/aprendizaje/glosario/chacha20-poly1305/" />
+	<link rel="alternate" hreflang="en" href="https://humanauthn.com/learning/glossary/chacha20-poly1305/" />
+	<link rel="alternate" hreflang="es" href="https://humanauthn.com/es/aprendizaje/glosario/chacha20-poly1305/" />
+	<link rel="alternate" hreflang="x-default" href="https://humanauthn.com/learning/glossary/chacha20-poly1305/" />
+	<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+	<meta name="theme-color" content="#ffffff" />
+	<meta property="og:site_name" content="HumanAuthn" />
+	<meta property="og:type" content="website" />
+	<meta property="og:url" content="https://humanauthn.com/es/aprendizaje/glosario/chacha20-poly1305/" />
+	<meta property="og:title" content="¿Qué es ChaCha20-Poly1305? Cifrado autenticado | HumanAuthn" />
+	<meta property="og:description" content="Aprenda cómo ChaCha20-Poly1305 combina cifrado y autenticación, dónde se usa y por qué el manejo del nonce y el establecimiento de claves siguen siendo indispensables." />
+	<meta property="og:image" content="https://humanauthn.com/og/og-humanauthn.png" />
+	<meta property="og:image:width" content="1200" />
+	<meta property="og:image:height" content="630" />
+	<meta property="og:image:type" content="image/png" />
+	<meta property="og:image:alt" content="HumanAuthn: Know it&#39;s your customer, on any device, without storing their face." />
+	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:site" content="@humanauthn" />
+	<meta name="twitter:title" content="¿Qué es ChaCha20-Poly1305? Cifrado autenticado | HumanAuthn" />
+	<meta name="twitter:description" content="Aprenda cómo ChaCha20-Poly1305 combina cifrado y autenticación, dónde se usa y por qué el manejo del nonce y el establecimiento de claves siguen siendo indispensables." />
+	<meta name="twitter:image" content="https://humanauthn.com/og/og-humanauthn.png" />
+	<meta name="twitter:image:alt" content="HumanAuthn: Know it&#39;s your customer, on any device, without storing their face." />
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap" rel="stylesheet" />
+	<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://humanauthn.com/es/"},{"@type":"ListItem","position":2,"name":"Aprendizaje","item":"https://humanauthn.com/es/aprendizaje/"},{"@type":"ListItem","position":3,"name":"Glosario","item":"https://humanauthn.com/es/aprendizaje/glosario/"},{"@type":"ListItem","position":4,"name":"ChaCha20-Poly1305","item":"https://humanauthn.com/es/aprendizaje/glosario/chacha20-poly1305/"}]},{"@type":"DefinedTerm","name":"ChaCha20-Poly1305","description":"ChaCha20-Poly1305 es una construcción de cifrado autenticado que combina el cifrado de flujo ChaCha20 con el autenticador Poly1305 para proteger la confidencialidad y detectar una modificación no autorizada.","url":"https://humanauthn.com/es/aprendizaje/glosario/chacha20-poly1305/","inLanguage":"es","inDefinedTermSet":"https://humanauthn.com/es/aprendizaje/glosario/"}]}</script>
+</head>
+<body class="va page-learning" data-page="glossary-term" data-draft="false">
+	<!-- Generated from src/learning/content.js. -->
+	<a class="ln-skip" href="#main">Saltar al contenido</a>
+	
+	<header class="ln-header mega-host">
+		<div class="va-container ln-header__inner">
+			<a class="va-logo va-logo--play" href="/es/" aria-label="Inicio de HumanAuthn"><span class="va-logo__text">Human<span class="va-logo__lambda">Λ</span>uthn</span></a>
+			<nav class="mega-nav mega-nav--light" aria-label="Principal"><button type="button" class="mega-trigger" id="mega-trigger-products" aria-expanded="false" aria-controls="mega-panel-products" aria-haspopup="true" data-mega-trigger>Productos<span class="mega-chevron" aria-hidden="true">
+		<img class="mega-chevron__right mega-chevron__right--dark" src="/menu/nav-trigger-chevron-16.svg" alt="" width="16" height="16.6667" />
+		<img class="mega-chevron__down mega-chevron__down--dark" src="/menu/nav-trigger-chevron-active-16.svg" alt="" width="16" height="16.6667" />
+		<img class="mega-chevron__right mega-chevron__right--light" src="/menu/nav-trigger-chevron-active-16.svg" alt="" width="16" height="16.6667" />
+		<img class="mega-chevron__down mega-chevron__down--light" src="/menu/nav-trigger-chevron-16.svg" alt="" width="16" height="16.6667" />
+	</span></button><button type="button" class="mega-trigger" id="mega-trigger-solutions" aria-expanded="false" aria-controls="mega-panel-solutions" aria-haspopup="true" data-mega-trigger>Soluciones<span class="mega-chevron" aria-hidden="true">
+		<img class="mega-chevron__right mega-chevron__right--dark" src="/menu/nav-trigger-chevron-16.svg" alt="" width="16" height="16.6667" />
+		<img class="mega-chevron__down mega-chevron__down--dark" src="/menu/nav-trigger-chevron-active-16.svg" alt="" width="16" height="16.6667" />
+		<img class="mega-chevron__right mega-chevron__right--light" src="/menu/nav-trigger-chevron-active-16.svg" alt="" width="16" height="16.6667" />
+		<img class="mega-chevron__down mega-chevron__down--light" src="/menu/nav-trigger-chevron-16.svg" alt="" width="16" height="16.6667" />
+	</span></button><button type="button" class="mega-trigger" id="mega-trigger-resources" aria-expanded="false" aria-controls="mega-panel-resources" aria-haspopup="true" data-mega-trigger>Recursos<span class="mega-chevron" aria-hidden="true">
+		<img class="mega-chevron__right mega-chevron__right--dark" src="/menu/nav-trigger-chevron-16.svg" alt="" width="16" height="16.6667" />
+		<img class="mega-chevron__down mega-chevron__down--dark" src="/menu/nav-trigger-chevron-active-16.svg" alt="" width="16" height="16.6667" />
+		<img class="mega-chevron__right mega-chevron__right--light" src="/menu/nav-trigger-chevron-active-16.svg" alt="" width="16" height="16.6667" />
+		<img class="mega-chevron__down mega-chevron__down--light" src="/menu/nav-trigger-chevron-16.svg" alt="" width="16" height="16.6667" />
+	</span></button><button type="button" class="mega-trigger" id="mega-trigger-company" aria-expanded="false" aria-controls="mega-panel-company" aria-haspopup="true" data-mega-trigger>Compañía<span class="mega-chevron" aria-hidden="true">
+		<img class="mega-chevron__right mega-chevron__right--dark" src="/menu/nav-trigger-chevron-16.svg" alt="" width="16" height="16.6667" />
+		<img class="mega-chevron__down mega-chevron__down--dark" src="/menu/nav-trigger-chevron-active-16.svg" alt="" width="16" height="16.6667" />
+		<img class="mega-chevron__right mega-chevron__right--light" src="/menu/nav-trigger-chevron-active-16.svg" alt="" width="16" height="16.6667" />
+		<img class="mega-chevron__down mega-chevron__down--light" src="/menu/nav-trigger-chevron-16.svg" alt="" width="16" height="16.6667" />
+	</span></button></nav>
+			<div class="ln-header__actions"><a class="ln-lang" href="/learning/glossary/chacha20-poly1305/" hreflang="en" lang="en" aria-label="Leer en inglés">EN</a>
+				<a class="va-btn va-btn--violet va-btn--sm ln-book" href="/es/book-meeting/">Agenda una reunión</a>
+				<button type="button" class="ln-burger" aria-expanded="false" aria-controls="ln-mobile" data-menu data-label-open="Abrir menú" data-label-close="Cerrar menú">
+					<span class="ln-sr">Abrir menú</span>
+					<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+				</button>
+			</div>
+		</div>
+		<div class="mega-slot"><div class="va-container mega-slot__inner"><div class="mega-panel mega-panel--wide" id="mega-panel-products" role="region" aria-labelledby="mega-trigger-products" inert>
+		<div class="mega-panel__card"><div class="mega-cols"><div class="mega-col">
+				<div class="mega-col__head"><img src="/menu/menu-icon-products-identity-access.svg" alt="" width="16" height="16" /><span class="mega-col__label mega-col__label--stack">IDENTIDAD Y ACCESO<br />GESTIÓN</span></div>
+				<div class="mega-col__items"><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><a class="mega-link" href="/es/products/passwordless-login/">Inicio de sesión sin contraseña</a></div><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><a class="mega-link" href="/es/products/passwordless-sso/">Inicio de sesión único (SSO)</a></div><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><a class="mega-link" href="/es/products/face-authentication/">Autenticación facial</a></div><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><a class="mega-link" href="/es/products/digital-id-platform/">Identidad digital</a></div></div>
+			</div><div class="mega-col">
+				<div class="mega-col__head"><img src="/menu/menu-icon-lock-security-usecase.svg" alt="" width="16" height="16" /><span class="mega-col__label">SEGURIDAD</span></div>
+				<div class="mega-col__items"><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><a class="mega-link" href="/es/products/data-encryption/">Cifrado de datos</a></div><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><a class="mega-link" href="/es/products/public-key-infrastructure/">Infraestructura de clave pública (PKI)</a></div></div>
+			</div><div class="mega-col">
+				<div class="mega-col__head"><img src="/menu/menu-icon-products-capabilities.svg" alt="" width="16" height="16" /><span class="mega-col__label">CAPACIDADES</span></div>
+				<div class="mega-col__items"><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><a class="mega-link" href="/es/products/verifiable-credentials/">Credenciales verificables</a></div><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">Prueba de humanidad</span></div></div>
+			</div><div class="mega-feature">
+		<div class="mega-feature__head">
+			<span class="mega-feature__label">DESTACADO</span>
+			<span class="mega-feature__slot" aria-hidden="true"></span>
+		</div>
+		<div class="mega-feature__body">
+			<div class="mega-card">
+				<div class="mega-card__copy">
+					<p class="mega-card__eyebrow">Descubre Human Authn</p>
+					<p class="mega-card__title"><span>Protege cada</span><span>interacción digital.</span></p>
+				</div>
+				<span class="mega-card__btn" aria-disabled="true"><img class="mega-card__glow" src="/menu/menu-featured-button-glow.svg" alt="" width="163" height="45" /><span>Explorar solución</span><img class="mega-card__arrow" src="/menu/menu-featured-button-arrow-16.svg" alt="" width="16" height="16" /></span>
+			</div>
+			<p class="mega-card__caption">Explora identidad, seguridad y autenticación en un solo lugar.</p>
+		</div>
+	</div></div><div class="mega-foot">
+		<p class="mega-foot__note">Identidad · Autenticación · Seguridad de datos</p>
+		<span class="mega-foot__docs" aria-disabled="true"><span class="mega-foot__docs-label">Documentación para desarrolladores </span><span class="mega-foot__arrow" aria-hidden="true">↗</span></span>
+	</div></div>
+	</div><div class="mega-panel mega-panel--wide" id="mega-panel-solutions" role="region" aria-labelledby="mega-trigger-solutions" inert>
+		<div class="mega-panel__card"><div class="mega-cols"><div class="mega-col">
+				<div class="mega-col__head"><img src="/menu/menu-icon-solutions-identity-type.svg" alt="" width="16" height="16" /><span class="mega-col__label">POR TIPO DE IDENTIDAD</span></div>
+				<div class="mega-col__items"><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><a class="mega-link" href="/es/products/customer-iam/">IAM de clientes</a></div><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">IAM de empleados</span></div></div>
+			</div><div class="mega-col">
+				<div class="mega-col__head"><img src="/menu/menu-icon-lock-security-usecase.svg" alt="" width="16" height="16" /><span class="mega-col__label">POR CASO DE USO</span></div>
+				<div class="mega-col__items"><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">eKYC reutilizable</span></div><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">Recuperación de cuenta</span></div><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">Prevención de fraude</span></div></div>
+			</div><div class="mega-col">
+				<div class="mega-col__head"><img src="/menu/menu-icon-solutions-industry.svg" alt="" width="16" height="16" /><span class="mega-col__label">POR INDUSTRIA</span></div>
+				<div class="mega-col__items"><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">Banca</span></div><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">Fintech</span></div><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">Boletería</span></div><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">Comercio electrónico</span></div><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">eGaming y casinos</span></div><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">Cripto y Web3</span></div></div>
+			</div><div class="mega-feature">
+		<div class="mega-feature__head">
+			<span class="mega-feature__label">DESTACADO</span>
+			<span class="mega-feature__slot" aria-hidden="true"></span>
+		</div>
+		<div class="mega-feature__body">
+			<div class="mega-card">
+				<div class="mega-card__copy">
+					<p class="mega-card__eyebrow">Descubre Human Authn</p>
+					<p class="mega-card__title"><span>Protege cada</span><span>interacción digital.</span></p>
+				</div>
+				<a class="mega-card__btn" href="/es/products/digital-id-platform/"><img class="mega-card__glow" src="/menu/menu-featured-button-glow.svg" alt="" width="163" height="45" /><span>Identidad digital</span><img class="mega-card__arrow" src="/menu/menu-featured-button-arrow-16.svg" alt="" width="16" height="16" /></a>
+			</div>
+			<p class="mega-card__caption">Explora identidad, seguridad y autenticación en un solo lugar.</p>
+		</div>
+	</div></div><div class="mega-foot">
+		<p class="mega-foot__note">Identidad · Autenticación · Seguridad de datos</p>
+		<span class="mega-foot__docs" aria-disabled="true"><span class="mega-foot__docs-label">Documentación para desarrolladores </span><span class="mega-foot__arrow" aria-hidden="true">↗</span></span>
+	</div></div>
+	</div><div class="mega-panel mega-panel--narrow" id="mega-panel-resources" role="region" aria-labelledby="mega-trigger-resources" inert>
+		<div class="mega-panel__card"><div class="mega-cols mega-cols--narrow">
+		<div class="mega-col mega-col--links">
+			<div class="mega-col__spacer" aria-hidden="true"></div>
+			<div class="mega-col__items mega-col__items--narrow"><div class="mega-linkwrap mega-linkwrap--narrow"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">Blog</span></div><div class="mega-linkwrap mega-linkwrap--narrow"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">Documentación</span></div><div class="mega-linkwrap mega-linkwrap--narrow"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">Comparación</span></div><div class="mega-linkwrap mega-linkwrap--narrow"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">Casos de estudio</span></div><div class="mega-linkwrap mega-linkwrap--narrow"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">Seguridad</span></div></div>
+		</div>
+		<div class="mega-feature">
+		<div class="mega-feature__head">
+			<span class="mega-feature__label">DESTACADO</span>
+			<span class="mega-feature__slot" aria-hidden="true"></span>
+		</div>
+		<div class="mega-feature__body">
+			<div class="mega-card">
+				<div class="mega-card__copy">
+					<p class="mega-card__eyebrow">Descubre Human Authn</p>
+					<p class="mega-card__title"><span>Protege cada</span><span>interacción digital.</span></p>
+				</div>
+				<span class="mega-card__btn" aria-disabled="true"><img class="mega-card__glow" src="/menu/menu-featured-button-glow.svg" alt="" width="163" height="45" /><span>Explorar solución</span><img class="mega-card__arrow" src="/menu/menu-featured-button-arrow-16.svg" alt="" width="16" height="16" /></span>
+			</div>
+			<p class="mega-card__caption">Explora identidad, seguridad y autenticación en un solo lugar.</p>
+		</div>
+	</div>
+	</div><div class="mega-foot">
+		<p class="mega-foot__note">Identidad · Autenticación · Seguridad de datos</p>
+		<span class="mega-foot__docs" aria-disabled="true"><span class="mega-foot__docs-label">Documentación para desarrolladores </span><span class="mega-foot__arrow" aria-hidden="true">↗</span></span>
+	</div></div>
+	</div><div class="mega-panel mega-panel--narrow" id="mega-panel-company" role="region" aria-labelledby="mega-trigger-company" inert>
+		<div class="mega-panel__card"><div class="mega-cols mega-cols--narrow">
+		<div class="mega-col mega-col--links">
+			<div class="mega-col__spacer" aria-hidden="true"></div>
+			<div class="mega-col__items mega-col__items--narrow"><div class="mega-linkwrap mega-linkwrap--narrow"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">Sobre nosotros</span></div><div class="mega-linkwrap mega-linkwrap--narrow"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">Contacto</span></div><div class="mega-linkwrap mega-linkwrap--narrow"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">Solicitar demo</span></div></div>
+		</div>
+		<div class="mega-feature">
+		<div class="mega-feature__head">
+			<span class="mega-feature__label">DESTACADO</span>
+			<span class="mega-feature__slot" aria-hidden="true"></span>
+		</div>
+		<div class="mega-feature__body">
+			<div class="mega-card">
+				<div class="mega-card__copy">
+					<p class="mega-card__eyebrow">Descubre Human Authn</p>
+					<p class="mega-card__title"><span>Protege cada</span><span>interacción digital.</span></p>
+				</div>
+				<span class="mega-card__btn" aria-disabled="true"><img class="mega-card__glow" src="/menu/menu-featured-button-glow.svg" alt="" width="163" height="45" /><span>Explorar solución</span><img class="mega-card__arrow" src="/menu/menu-featured-button-arrow-16.svg" alt="" width="16" height="16" /></span>
+			</div>
+			<p class="mega-card__caption">Explora identidad, seguridad y autenticación en un solo lugar.</p>
+		</div>
+	</div>
+	</div><div class="mega-foot">
+		<p class="mega-foot__note">Identidad · Autenticación · Seguridad de datos</p>
+		<span class="mega-foot__docs" aria-disabled="true"><span class="mega-foot__docs-label">Documentación para desarrolladores </span><span class="mega-foot__arrow" aria-hidden="true">↗</span></span>
+	</div></div>
+	</div></div></div>
+		<div class="ln-mobile" id="ln-mobile" data-mobile-menu hidden>
+			<div class="mega-acc">
+			<button type="button" class="mega-acc__trigger" aria-expanded="false" aria-controls="mega-acc-products" data-mega-acc>Productos<img class="mega-acc__chev" src="/menu/nav-trigger-chevron-active-16.svg" alt="" width="16" height="16.6667" /></button>
+			<div class="mega-acc__panel" id="mega-acc-products" hidden>
+				<p class="mega-acc__label">IDENTIDAD Y ACCESO GESTIÓN</p><a class="mega-link" href="/es/products/passwordless-login/">Inicio de sesión sin contraseña</a><a class="mega-link" href="/es/products/passwordless-sso/">Inicio de sesión único (SSO)</a><a class="mega-link" href="/es/products/face-authentication/">Autenticación facial</a><a class="mega-link" href="/es/products/digital-id-platform/">Identidad digital</a><p class="mega-acc__label">SEGURIDAD</p><a class="mega-link" href="/es/products/data-encryption/">Cifrado de datos</a><a class="mega-link" href="/es/products/public-key-infrastructure/">Infraestructura de clave pública (PKI)</a><p class="mega-acc__label">CAPACIDADES</p><a class="mega-link" href="/es/products/verifiable-credentials/">Credenciales verificables</a><span class="mega-link" aria-disabled="true">Prueba de humanidad</span>
+				<p class="mega-acc__label">DESTACADO</p>
+				<span class="mega-link" aria-disabled="true">Explorar solución</span>
+				<span class="mega-link" aria-disabled="true">Documentación para desarrolladores</span>
+			</div>
+		</div><div class="mega-acc">
+			<button type="button" class="mega-acc__trigger" aria-expanded="false" aria-controls="mega-acc-solutions" data-mega-acc>Soluciones<img class="mega-acc__chev" src="/menu/nav-trigger-chevron-active-16.svg" alt="" width="16" height="16.6667" /></button>
+			<div class="mega-acc__panel" id="mega-acc-solutions" hidden>
+				<p class="mega-acc__label">POR TIPO DE IDENTIDAD</p><a class="mega-link" href="/es/products/customer-iam/">IAM de clientes</a><span class="mega-link" aria-disabled="true">IAM de empleados</span><p class="mega-acc__label">POR CASO DE USO</p><span class="mega-link" aria-disabled="true">eKYC reutilizable</span><span class="mega-link" aria-disabled="true">Recuperación de cuenta</span><span class="mega-link" aria-disabled="true">Prevención de fraude</span><p class="mega-acc__label">POR INDUSTRIA</p><span class="mega-link" aria-disabled="true">Banca</span><span class="mega-link" aria-disabled="true">Fintech</span><span class="mega-link" aria-disabled="true">Boletería</span><span class="mega-link" aria-disabled="true">Comercio electrónico</span><span class="mega-link" aria-disabled="true">eGaming y casinos</span><span class="mega-link" aria-disabled="true">Cripto y Web3</span>
+				<p class="mega-acc__label">DESTACADO</p>
+				<a class="mega-link" href="/es/products/digital-id-platform/">Identidad digital</a>
+				<span class="mega-link" aria-disabled="true">Documentación para desarrolladores</span>
+			</div>
+		</div><div class="mega-acc">
+			<button type="button" class="mega-acc__trigger" aria-expanded="false" aria-controls="mega-acc-resources" data-mega-acc>Recursos<img class="mega-acc__chev" src="/menu/nav-trigger-chevron-active-16.svg" alt="" width="16" height="16.6667" /></button>
+			<div class="mega-acc__panel" id="mega-acc-resources" hidden>
+				<span class="mega-link" aria-disabled="true">Blog</span><span class="mega-link" aria-disabled="true">Documentación</span><span class="mega-link" aria-disabled="true">Comparación</span><span class="mega-link" aria-disabled="true">Casos de estudio</span><span class="mega-link" aria-disabled="true">Seguridad</span>
+				<p class="mega-acc__label">DESTACADO</p>
+				<span class="mega-link" aria-disabled="true">Explorar solución</span>
+				<span class="mega-link" aria-disabled="true">Documentación para desarrolladores</span>
+			</div>
+		</div><div class="mega-acc">
+			<button type="button" class="mega-acc__trigger" aria-expanded="false" aria-controls="mega-acc-company" data-mega-acc>Compañía<img class="mega-acc__chev" src="/menu/nav-trigger-chevron-active-16.svg" alt="" width="16" height="16.6667" /></button>
+			<div class="mega-acc__panel" id="mega-acc-company" hidden>
+				<span class="mega-link" aria-disabled="true">Sobre nosotros</span><span class="mega-link" aria-disabled="true">Contacto</span><span class="mega-link" aria-disabled="true">Solicitar demo</span>
+				<p class="mega-acc__label">DESTACADO</p>
+				<span class="mega-link" aria-disabled="true">Explorar solución</span>
+				<span class="mega-link" aria-disabled="true">Documentación para desarrolladores</span>
+			</div>
+		</div>
+			<a class="ln-lang" href="/learning/glossary/chacha20-poly1305/" hreflang="en" lang="en" aria-label="Leer en inglés">EN</a>
+			<a class="va-btn va-btn--violet" href="/es/book-meeting/">Agenda una reunión</a>
+		</div>
+	</header>
+	<div class="ln-progress" aria-hidden="true"><span data-progress></span></div>
+	<main id="main">
+		
+		
+	<article class="ln-entry">
+		<header class="ln-entry__head">
+			<div class="va-container ln-entry__intro">
+				
+	<nav class="ln-crumbs" aria-label="Ruta de navegación">
+		<ol>
+			<li><a href="/es/">Inicio</a></li><li><a href="/es/aprendizaje/">Aprendizaje</a></li><li><a href="/es/aprendizaje/glosario/">Glosario</a></li><li aria-current="page">ChaCha20-Poly1305</li>
+		</ol>
+	</nav>
+				<p class="ln-kicker">Criptografía</p>
+				<h1>ChaCha20-Poly1305</h1>
+				<p class="ln-definition">ChaCha20-Poly1305 es una construcción de cifrado autenticado que combina el cifrado de flujo ChaCha20 con el autenticador Poly1305 para proteger la confidencialidad y detectar una modificación no autorizada.</p>
+			</div>
+		</header>
+		<div class="va-container ln-entry__grid">
+			<nav class="ln-toc" aria-label="En esta página">
+				<p class="ln-toc__label">En esta página</p>
+				<button type="button" class="ln-toc__toggle" aria-expanded="true" aria-controls="ln-toc-list">En esta página</button>
+				<ol id="ln-toc-list"><li><a href="#que-es-chacha20-poly1305">¿Qué es ChaCha20-Poly1305?</a></li><li><a href="#como-funciona-chacha20-poly1305">¿Cómo funciona ChaCha20-Poly1305?</a></li><li><a href="#por-que-importa-chacha20-poly1305">¿Por qué importa ChaCha20-Poly1305?</a></li><li><a href="#uso-habitual-y-ejemplos">Uso habitual y ejemplos</a></li><li><a href="#primary-references">Referencias principales</a></li><li><a href="#related-terms">Términos relacionados</a></li></ol>
+			</nav>
+			<div class="ln-prose"><section><h2 id="que-es-chacha20-poly1305">¿Qué es ChaCha20-Poly1305?</h2><p>La construcción combinada proporciona cifrado autenticado con datos asociados, a menudo abreviado como AEAD. Cifra un texto en claro y produce una etiqueta de autenticación. También puede autenticar información seleccionada que permanece sin cifrar, como encabezados del protocolo.</p><p>ChaCha20 aporta el componente de cifrado. Poly1305 aporta un componente de autenticación de mensajes. Su combinación especificada es la construcción de seguridad; usar solo el nombre de uno de los algoritmos no describe todas las reglas necesarias para proteger un mensaje.</p><p>La construcción del IETF definida en el RFC 8439 usa una clave secreta de 256 bits, un nonce de 96 bits y una etiqueta de autenticación de 128 bits. Esas cantidades tienen propósitos distintos. El nonce no es una segunda clave secreta, y la etiqueta no es una firma digital de clave pública.</p><p>ChaCha20-Poly1305 es criptografía simétrica. Los extremos autorizados necesitan la capacidad de la clave secreta compartida pertinente. Otro mecanismo debe establecer o distribuir esa clave y, cuando haga falta, autenticar a los participantes antes de intercambiar datos de aplicación.</p></section><section><h2 id="como-funciona-chacha20-poly1305">¿Cómo funciona ChaCha20-Poly1305?</h2><ol><li>Establecer una clave secreta. El protocolo circundante genera, deriva o distribuye de forma segura la clave necesaria para la conexión o el objeto de datos seleccionado.</li><li>Asignar un nonce. La implementación sigue las reglas de la construcción para impedir la reutilización bajo la misma clave. El nonce puede acompañar al texto cifrado.</li><li>Cifrar el texto en claro. ChaCha20 genera un flujo de clave a partir de la clave, el nonce y los contadores; la construcción combina ese flujo de clave con el mensaje para crear el texto cifrado.</li><li>Autenticar la información protegida. La construcción especificada deriva el material de autenticación de un solo uso y calcula una etiqueta Poly1305 sobre la representación definida de los datos asociados y del texto cifrado.</li><li>Enviar o almacenar el resultado. El destinatario recibe el texto cifrado, el nonce o la información necesaria para reconstruirlo, los datos asociados y la etiqueta de autenticación.</li><li>Validar antes de aceptar el mensaje. El destinatario comprueba la etiqueta y entrega la información recuperada a la aplicación solo conforme a las reglas de autenticación de la construcción.</li></ol><p>Reutilizar un nonce bajo una clave puede exponer relaciones entre textos en claro y debilitar la autenticación. Los sistemas necesitan una estrategia de nonce que funcione entre reinicios, emisores en paralelo y copias de seguridad restauradas. Que los valores parezcan aleatorios no justifica incumplir las condiciones de unicidad exigidas.</p><p>Los datos asociados se autentican, pero siguen siendo legibles. Incluir un identificador de registro o un contexto de protocolo puede ayudar a impedir que un texto cifrado se acepte en el entorno equivocado, siempre que la aplicación defina y verifique esa asociación de forma coherente.</p><p>La etiqueta de autenticación muestra coherencia con la posesión del secreto compartido, conforme a los supuestos de la construcción. No ofrece la misma verificación pública ni la misma separación del firmante que una firma digital. Cualquier participante que posea la clave compartida pertinente puede crear mensajes aceptados.</p><p>Las implementaciones deben respetar los límites de volumen de datos y de contador, comparar los resultados de autenticación de forma adecuada y evitar exponer texto en claro no autenticado como entrada de confianza de la aplicación. Un protocolo o una biblioteca revisados deben aportar estos detalles, en lugar de dejar que cada aplicación invente su propia combinación.</p></section><section><h2 id="por-que-importa-chacha20-poly1305">¿Por qué importa ChaCha20-Poly1305?</h2><p>ChaCha20-Poly1305 ofrece a los protocolos de canal seguro una alternativa al cifrado autenticado basado en AES. Las características de su implementación en software lo hacen útil en procesadores diversos, incluidos entornos sin aceleración especializada de AES.</p><p>La comparación debe hacerse entre construcciones completas. AES-GCM y ChaCha20-Poly1305 proporcionan AEAD conforme a sus respectivos supuestos y reglas de operación. Una comparación simple entre AES y Poly1305 mezcla tipos distintos de componentes.</p><p>Una ruptura específica de RSA no derrota de forma directa a ChaCha20 ni a Poly1305. Sin embargo, recuperar una clave utilizable de tráfico o de datos a través de una capa afectada de establecimiento o de protección de claves puede exponer el contenido protegido sin un ataque separado contra la construcción simétrica.</p><p>Esta distinción importa en TLS. Una conexión puede autenticarse con un esquema de clave pública, establecer las claves con otro mecanismo y cifrar los registros con ChaCha20-Poly1305. Conocer solo el cifrado de registros no establece la exposición completa de la conexión.</p><p>Del mismo modo, una clave simétrica de 256 bits no hace que todo un servicio sea seguro frente a la computación poscuántica. La migración también debe considerar las operaciones de clave pública, la derivación de claves, el almacenamiento, los extremos y las rutas de recuperación que determinan quién puede obtener el secreto.</p></section><section><h2 id="uso-habitual-y-ejemplos">Uso habitual y ejemplos</h2><p>Registros de TLS: un conjunto de cifrado de TLS admitido puede usar ChaCha20-Poly1305 después de que el handshake establezca los secretos de tráfico exigidos. La validación del certificado y la seguridad del handshake siguen siendo necesarias.</p><p>Protocolos de red protegidos: los protocolos pueden especificar ChaCha20-Poly1305 para confidencialidad e integridad, y definir por su cuenta la autenticación, el establecimiento de claves y el manejo de números de secuencia.</p><p>Datos de aplicación cifrados: un formato de aplicación revisado puede usar la construcción para proteger un mensaje y vincular metadatos pertinentes como datos asociados. Debe definir cómo los destinatarios obtienen las claves y reconstruyen los nonces.</p><p>Software para dispositivos móviles y portátiles: quienes desarrollan pueden seleccionar una implementación según las plataformas admitidas, la interoperabilidad, las mediciones de rendimiento y las opciones de algoritmo aprobadas por el protocolo.</p><p>Por ejemplo, un cliente envía una solicitud protegida con un número de registro vinculado como dato asociado. Un atacante que cambie el número de registro autenticado o el texto cifrado debería provocar un fallo de validación, conforme a los supuestos de la construcción. El servidor sigue necesitando comprobaciones de aplicación para impedir la repetición de una solicitud que, por lo demás, sería válida.</p><p>Una revisión de seguridad pregunta, por lo tanto, quién controla la clave, cómo los nonces siguen siendo únicos, qué metadatos se autentican, qué ocurre ante un fallo y dónde queda disponible el texto en claro. Esos detalles operativos determinan si la construcción elegida entrega la protección prevista.</p></section><section><h2 id="primary-references">Referencias principales</h2><ol class="ln-refs"><li id="ref-1"><a href="https://www.rfc-editor.org/rfc/rfc8439" rel="noopener noreferrer">RFC 8439 — ChaCha20 y Poly1305</a></li><li id="ref-2"><a href="https://www.rfc-editor.org/rfc/rfc8446" rel="noopener noreferrer">RFC 8446 — conjuntos de cifrado de TLS</a></li><li id="ref-3"><a href="https://www.rfc-editor.org/rfc/rfc5116" rel="noopener noreferrer">RFC 5116 — interfaz de cifrado autenticado</a></li></ol></section><section><h2 id="related-terms">Términos relacionados</h2><p class="ln-term__related"><a href="/es/aprendizaje/glosario/symmetric-encryption/">Cifrado simétrico</a><span class="ln-dot" aria-hidden="true">·</span><a href="/es/aprendizaje/glosario/aes/">AES</a><span class="ln-dot" aria-hidden="true">·</span><a href="/es/aprendizaje/glosario/tls/">TLS</a><span class="ln-dot" aria-hidden="true">·</span><a href="/es/aprendizaje/glosario/forward-secrecy/">Secreto hacia adelante</a><span class="ln-dot" aria-hidden="true">·</span><span>Firma digital</span><span class="ln-dot" aria-hidden="true">·</span><a href="/es/aprendizaje/glosario/hybrid-key-establishment/">Establecimiento híbrido de claves</a></p></section></div>
+		</div>
+	</article>
+	
+	<section class="ln-cta" aria-labelledby="ln-cta-title">
+		<div class="va-container">
+			<div class="ln-cta__panel">
+				<div>
+					<p class="ln-kicker">Siguiente paso</p>
+					<h2 id="ln-cta-title">Recorre un flujo de verificación real.</h2>
+					<p>Agenda una reunión y revisamos el producto contigo.</p>
+				</div>
+				<a class="va-btn va-btn--violet va-btn--lg" href="/es/book-meeting/">Agenda una reunión <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10.5 8.5L14 12l-3.5 3.5"/></svg></a>
+			</div>
+		</div>
+	</section>
+	</main>
+	
+	<footer class="va-foot">
+		<div class="va-container va-foot__inner">
+			<div class="va-foot__brand">
+				<a class="va-logo va-logo--lg" href="/es/" aria-label="Inicio de HumanAuthn"><span class="va-logo__text">Human<span class="va-logo__lambda">Λ</span>uthn</span></a>
+				<p>Autenticación que comprueba a la persona, no al dispositivo. Hecho por Verifik.</p>
+				<div class="va-foot__social"><a href="https://www.linkedin.com/company/humanauthn/" target="_blank" rel="noopener noreferrer" aria-label="HumanAuthn on LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM3.3 9h3.4v11.5H3.3zM9 9h3.3v1.6c.5-.9 1.7-1.9 3.5-1.9 3.6 0 4.3 2.4 4.3 5.4v6.4h-3.4v-5.7c0-1.4 0-3.1-1.9-3.1s-2.2 1.5-2.2 3v5.8H9z"/></svg></a><a href="https://www.youtube.com/channel/UCVe8WbruOzlGur3UJNiwxPg" target="_blank" rel="noopener noreferrer" aria-label="HumanAuthn on YouTube"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.6 2.6 0 0 0 2.4 7.2 27 27 0 0 0 2 12a27 27 0 0 0 .4 4.8 2.6 2.6 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.6 2.6 0 0 0 1.8-1.8A27 27 0 0 0 22 12a27 27 0 0 0-.4-4.8zM10 15V9l5.2 3z"/></svg></a><a href="https://x.com/humanauthn" target="_blank" rel="noopener noreferrer" aria-label="HumanAuthn on X"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.727-8.835L1.254 2.25H8.08l4.253 5.622L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a></div>
+			</div>
+			<div class="va-foot__cols">
+				<div class="va-foot__col">
+					<h4>Aprendizaje</h4>
+					<a href="/es/aprendizaje/?category=identity">Identidad</a><a href="/es/aprendizaje/?category=cybersecurity">Ciberseguridad</a><a href="/es/aprendizaje/?category=technology">Tecnología</a>
+					<a href="/es/aprendizaje/glosario/">Glosario</a>
+				</div>
+				<div class="va-foot__col">
+					<h4>Producto</h4>
+					<a href="/es/">Inicio</a>
+					<a href="/es/book-meeting/">Agenda una reunión</a>
+					<a href="https://docs.verifik.co/" target="_blank" rel="noopener">Documentación</a>
+					<a href="https://verifik.co/en/" target="_blank" rel="noopener">Sobre Verifik</a>
+					<a href="https://ai.verifik.co/human-authn">Entrar</a>
+				</div>
+			</div>
+		</div>
+		<div class="va-foot__bar">
+			<div class="va-container va-foot__bar-inner">
+				<span>© 2026 HumanAuthn. Todos los derechos reservados.</span>
+				<span>Face ID es una marca de Apple Inc. Okta y Auth0 son marcas de Okta, Inc. HumanAuthn no está afiliado con ninguna de las dos.</span>
+			</div>
+		</div>
+	</footer>
+	<script type="module" src="/src/learning/ui.js"></script>
+</body>
+</html>

@@ -3,7 +3,7 @@
 export const borderArticleEs = {
 	slug: "god-mode-at-the-border",
 	category: "cybersecurity",
-	featured: true,
+	featured: false,
 	date: "2026-12-12",
 	title: "God Mode en la frontera: por qué falló el cifrado, y cómo lo cambian las claves ligadas a la persona",
 	metaTitle: "God Mode en la frontera: por qué falló el cifrado | HumanAuthn",
@@ -48,7 +48,7 @@ export const borderArticleEs = {
 	intro: [
 		"El 10 de diciembre de 2026, en Black Hat Europe en Londres, Eaton Zveare presentó un año de trabajo sobre sistemas de pasaportes, visas e inmigración de Nigeria, Etiopía, Fiyi, Sri Lanka, Zambia y Ghana. Las cifras de esta guía salen de su informe, God Mode at the Border. Zveare afirma que cada vulnerabilidad de ese informe ya está corregida y que no hay una amenaza activa. [[c:1]]",
 		"El Border Management Information System (BMIS) de Nigeria cifraba los registros de viajeros con [[g:aes|AES]]. Zveare no rompió AES. La página del BMIS descifró los registros después de que Zveare evitó el control de acceso desde el navegador. Esta guía sigue el informe y después describe un diseño que deja las claves de descifrado fuera de la aplicación de pasaportes y las libera de un registro a la vez, solo después de una verificación facial en el servidor de un oficial inscrito.",
-		"El diseño de HumanAuthn es un enfoque, no una certificación, y no una afirmación de que un control facial habría cerrado cada hueco en los sistemas de esos seis países. [[u:/learning/cybersecurity/if-rsa-2048-were-broken/|Si se rompiera RSA-2048]], en inglés, trata otra falla: la criptografía misma. En el caso del BMIS el cifrado AES aguantó. Las reglas alrededor de la clave de descifrado, no.",
+		"El diseño de HumanAuthn es un enfoque, no una certificación, y no una afirmación de que un control facial habría cerrado cada hueco en los sistemas de esos seis países. [[u:/es/aprendizaje/cybersecurity/if-rsa-2048-were-broken/|Si se rompiera RSA-2048]] trata otra falla: la criptografía misma. En el caso del BMIS el cifrado AES aguantó. Las reglas alrededor de la clave de descifrado, no.",
 	],
 	sections: [
 		{

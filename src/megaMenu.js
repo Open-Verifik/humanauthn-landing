@@ -27,6 +27,7 @@ const VC = "/products/verifiable-credentials/";
 const CIAM = "/products/customer-iam/";
 const ENCRYPT = "/products/data-encryption/";
 const PKI = "/products/public-key-infrastructure/";
+const ES = "/es";
 
 const COPY = {
 	en: {
@@ -104,14 +105,14 @@ const COPY = {
 					icon: ICON.identity,
 					heading: ["IDENTIDAD Y ACCESO", "GESTIÓN"],
 					items: [
-						["Inicio de sesión sin contraseña", PASSWORDLESS],
-						["Inicio de sesión único (SSO)", SSO],
-						["Autenticación facial", FACE],
-						["Identidad digital", DIGITAL],
+						["Inicio de sesión sin contraseña", `${ES}${PASSWORDLESS}`],
+						["Inicio de sesión único (SSO)", `${ES}${SSO}`],
+						["Autenticación facial", `${ES}${FACE}`],
+						["Identidad digital", `${ES}${DIGITAL}`],
 					],
 				},
-				{ icon: ICON.lock, heading: "SEGURIDAD", items: [["Cifrado de datos", ENCRYPT], ["Infraestructura de clave pública (PKI)", PKI]] },
-				{ icon: ICON.capabilities, heading: "CAPACIDADES", items: [["Credenciales verificables", VC], ["Prueba de humanidad"]] },
+				{ icon: ICON.lock, heading: "SEGURIDAD", items: [["Cifrado de datos", `${ES}${ENCRYPT}`], ["Infraestructura de clave pública (PKI)", `${ES}${PKI}`]] },
+				{ icon: ICON.capabilities, heading: "CAPACIDADES", items: [["Credenciales verificables", `${ES}${VC}`], ["Prueba de humanidad"]] },
 			],
 			button: "explore",
 		},
@@ -119,7 +120,7 @@ const COPY = {
 			id: "solutions",
 			wide: true,
 			columns: [
-				{ icon: ICON.identityType, heading: "POR TIPO DE IDENTIDAD", items: [["IAM de clientes", CIAM], ["IAM de empleados"]] },
+				{ icon: ICON.identityType, heading: "POR TIPO DE IDENTIDAD", items: [["IAM de clientes", `${ES}${CIAM}`], ["IAM de empleados"]] },
 				{ icon: ICON.lock, heading: "POR CASO DE USO", items: [["eKYC reutilizable"], ["Recuperación de cuenta"], ["Prevención de fraude"]] },
 				{
 					icon: ICON.industry,
@@ -128,7 +129,7 @@ const COPY = {
 				},
 			],
 			button: "digitalId",
-			buttonHref: DIGITAL,
+			buttonHref: `${ES}${DIGITAL}`,
 		},
 		resources: {
 			id: "resources",

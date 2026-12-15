@@ -24,7 +24,23 @@
 		{ "source": "/products/data-encryption", "destination": "/products/data-encryption/index.html" },
 		{ "source": "/products/data-encryption/", "destination": "/products/data-encryption/index.html" },
 		{ "source": "/products/public-key-infrastructure", "destination": "/products/public-key-infrastructure/index.html" },
-		{ "source": "/products/public-key-infrastructure/", "destination": "/products/public-key-infrastructure/index.html" }
+		{ "source": "/products/public-key-infrastructure/", "destination": "/products/public-key-infrastructure/index.html" },
+		{ "source": "/es/products/passwordless-login", "destination": "/es/products/passwordless-login/index.html" },
+		{ "source": "/es/products/passwordless-login/", "destination": "/es/products/passwordless-login/index.html" },
+		{ "source": "/es/products/passwordless-sso", "destination": "/es/products/passwordless-sso/index.html" },
+		{ "source": "/es/products/passwordless-sso/", "destination": "/es/products/passwordless-sso/index.html" },
+		{ "source": "/es/products/face-authentication", "destination": "/es/products/face-authentication/index.html" },
+		{ "source": "/es/products/face-authentication/", "destination": "/es/products/face-authentication/index.html" },
+		{ "source": "/es/products/digital-id-platform", "destination": "/es/products/digital-id-platform/index.html" },
+		{ "source": "/es/products/digital-id-platform/", "destination": "/es/products/digital-id-platform/index.html" },
+		{ "source": "/es/products/verifiable-credentials", "destination": "/es/products/verifiable-credentials/index.html" },
+		{ "source": "/es/products/verifiable-credentials/", "destination": "/es/products/verifiable-credentials/index.html" },
+		{ "source": "/es/products/customer-iam", "destination": "/es/products/customer-iam/index.html" },
+		{ "source": "/es/products/customer-iam/", "destination": "/es/products/customer-iam/index.html" },
+		{ "source": "/es/products/data-encryption", "destination": "/es/products/data-encryption/index.html" },
+		{ "source": "/es/products/data-encryption/", "destination": "/es/products/data-encryption/index.html" },
+		{ "source": "/es/products/public-key-infrastructure", "destination": "/es/products/public-key-infrastructure/index.html" },
+		{ "source": "/es/products/public-key-infrastructure/", "destination": "/es/products/public-key-infrastructure/index.html" }
 	],
 	"headers": [
 		{

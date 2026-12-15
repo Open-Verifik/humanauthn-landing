@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="es">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>¿Qué es AES? AES-128 y AES-256 | HumanAuthn</title>
+	<meta name="description" content="Aprenda cómo AES protege los datos, qué significan AES-128 y AES-256, y por qué los modos de cifrado y la protección de la clave son esenciales." />
+	<meta name="robots" content="index, follow" />
+	<link rel="canonical" href="https://humanauthn.com/es/aprendizaje/glosario/aes/" />
+	<link rel="alternate" hreflang="en" href="https://humanauthn.com/learning/glossary/aes/" />
+	<link rel="alternate" hreflang="es" href="https://humanauthn.com/es/aprendizaje/glosario/aes/" />
+	<link rel="alternate" hreflang="x-default" href="https://humanauthn.com/learning/glossary/aes/" />
+	<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+	<meta name="theme-color" content="#ffffff" />
+	<meta property="og:site_name" content="HumanAuthn" />
+	<meta property="og:type" content="website" />
+	<meta property="og:url" content="https://humanauthn.com/es/aprendizaje/glosario/aes/" />
+	<meta property="og:title" content="¿Qué es AES? AES-128 y AES-256 | HumanAuthn" />
+	<meta property="og:description" content="Aprenda cómo AES protege los datos, qué significan AES-128 y AES-256, y por qué los modos de cifrado y la protección de la clave son esenciales." />
+	<meta property="og:image" content="https://humanauthn.com/og/og-humanauthn.png" />
+	<meta property="og:image:width" content="1200" />
+	<meta property="og:image:height" content="630" />
+	<meta property="og:image:type" content="image/png" />
+	<meta property="og:image:alt" content="HumanAuthn: Know it&#39;s your customer, on any device, without storing their face." />
+	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:site" content="@humanauthn" />
+	<meta name="twitter:title" content="¿Qué es AES? AES-128 y AES-256 | HumanAuthn" />
+	<meta name="twitter:description" content="Aprenda cómo AES protege los datos, qué significan AES-128 y AES-256, y por qué los modos de cifrado y la protección de la clave son esenciales." />
+	<meta name="twitter:image" content="https://humanauthn.com/og/og-humanauthn.png" />
+	<meta name="twitter:image:alt" content="HumanAuthn: Know it&#39;s your customer, on any device, without storing their face." />
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap" rel="stylesheet" />
+	<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://humanauthn.com/es/"},{"@type":"ListItem","position":2,"name":"Aprendizaje","item":"https://humanauthn.com/es/aprendizaje/"},{"@type":"ListItem","position":3,"name":"Glosario","item":"https://humanauthn.com/es/aprendizaje/glosario/"},{"@type":"ListItem","position":4,"name":"AES","item":"https://humanauthn.com/es/aprendizaje/glosario/aes/"}]},{"@type":"DefinedTerm","name":"AES","description":"AES (Advanced Encryption Standard) es un cifrado simétrico por bloques estandarizado, con un tamaño de bloque de 128 bits y longitudes de clave admitidas de 128, 192 o 256 bits.","url":"https://humanauthn.com/es/aprendizaje/glosario/aes/","inLanguage":"es","inDefinedTermSet":"https://humanauthn.com/es/aprendizaje/glosario/","alternateName":["AES","Advanced Encryption Standard (AES)"]}]}</script>
+</head>
+<body class="va page-learning" data-page="glossary-term" data-draft="false">
+	<!-- Generated from src/learning/content.js. -->
+	<a class="ln-skip" href="#main">Saltar al contenido</a>
+	
+	<header class="ln-header mega-host">
+		<div class="va-container ln-header__inner">
+			<a class="va-logo va-logo--play" href="/es/" aria-label="Inicio de HumanAuthn"><span class="va-logo__text">Human<span class="va-logo__lambda">Λ</span>uthn</span></a>
+			<nav class="mega-nav mega-nav--light" aria-label="Principal"><button type="button" class="mega-trigger" id="mega-trigger-products" aria-expanded="false" aria-controls="mega-panel-products" aria-haspopup="true" data-mega-trigger>Productos<span class="mega-chevron" aria-hidden="true">
+		<img class="mega-chevron__right mega-chevron__right--dark" src="/menu/nav-trigger-chevron-16.svg" alt="" width="16" height="16.6667" />
+		<img class="mega-chevron__down mega-chevron__down--dark" src="/menu/nav-trigger-chevron-active-16.svg" alt="" width="16" height="16.6667" />
+		<img class="mega-chevron__right mega-chevron__right--light" src="/menu/nav-trigger-chevron-active-16.svg" alt="" width="16" height="16.6667" />
+		<img class="mega-chevron__down mega-chevron__down--light" src="/menu/nav-trigger-chevron-16.svg" alt="" width="16" height="16.6667" />
+	</span></button><button type="button" class="mega-trigger" id="mega-trigger-solutions" aria-expanded="false" aria-controls="mega-panel-solutions" aria-haspopup="true" data-mega-trigger>Soluciones<span class="mega-chevron" aria-hidden="true">
+		<img class="mega-chevron__right mega-chevron__right--dark" src="/menu/nav-trigger-chevron-16.svg" alt="" width="16" height="16.6667" />
+		<img class="mega-chevron__down mega-chevron__down--dark" src="/menu/nav-trigger-chevron-active-16.svg" alt="" width="16" height="16.6667" />
+		<img class="mega-chevron__right mega-chevron__right--light" src="/menu/nav-trigger-chevron-active-16.svg" alt="" width="16" height="16.6667" />
+		<img class="mega-chevron__down mega-chevron__down--light" src="/menu/nav-trigger-chevron-16.svg" alt="" width="16" height="16.6667" />
+	</span></button><button type="button" class="mega-trigger" id="mega-trigger-resources" aria-expanded="false" aria-controls="mega-panel-resources" aria-haspopup="true" data-mega-trigger>Recursos<span class="mega-chevron" aria-hidden="true">
+		<img class="mega-chevron__right mega-chevron__right--dark" src="/menu/nav-trigger-chevron-16.svg" alt="" width="16" height="16.6667" />
+		<img class="mega-chevron__down mega-chevron__down--dark" src="/menu/nav-trigger-chevron-active-16.svg" alt="" width="16" height="16.6667" />
+		<img class="mega-chevron__right mega-chevron__right--light" src="/menu/nav-trigger-chevron-active-16.svg" alt="" width="16" height="16.6667" />
+		<img class="mega-chevron__down mega-chevron__down--light" src="/menu/nav-trigger-chevron-16.svg" alt="" width="16" height="16.6667" />
+	</span></button><button type="button" class="mega-trigger" id="mega-trigger-company" aria-expanded="false" aria-controls="mega-panel-company" aria-haspopup="true" data-mega-trigger>Compañía<span class="mega-chevron" aria-hidden="true">
+		<img class="mega-chevron__right mega-chevron__right--dark" src="/menu/nav-trigger-chevron-16.svg" alt="" width="16" height="16.6667" />
+		<img class="mega-chevron__down mega-chevron__down--dark" src="/menu/nav-trigger-chevron-active-16.svg" alt="" width="16" height="16.6667" />
+		<img class="mega-chevron__right mega-chevron__right--light" src="/menu/nav-trigger-chevron-active-16.svg" alt="" width="16" height="16.6667" />
+		<img class="mega-chevron__down mega-chevron__down--light" src="/menu/nav-trigger-chevron-16.svg" alt="" width="16" height="16.6667" />
+	</span></button></nav>
+			<div class="ln-header__actions"><a class="ln-lang" href="/learning/glossary/aes/" hreflang="en" lang="en" aria-label="Leer en inglés">EN</a>
+				<a class="va-btn va-btn--violet va-btn--sm ln-book" href="/es/book-meeting/">Agenda una reunión</a>
+				<button type="button" class="ln-burger" aria-expanded="false" aria-controls="ln-mobile" data-menu data-label-open="Abrir menú" data-label-close="Cerrar menú">
+					<span class="ln-sr">Abrir menú</span>
+					<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+				</button>
+			</div>
+		</div>
+		<div class="mega-slot"><div class="va-container mega-slot__inner"><div class="mega-panel mega-panel--wide" id="mega-panel-products" role="region" aria-labelledby="mega-trigger-products" inert>
+		<div class="mega-panel__card"><div class="mega-cols"><div class="mega-col">
+				<div class="mega-col__head"><img src="/menu/menu-icon-products-identity-access.svg" alt="" width="16" height="16" /><span class="mega-col__label mega-col__label--stack">IDENTIDAD Y ACCESO<br />GESTIÓN</span></div>
+				<div class="mega-col__items"><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><a class="mega-link" href="/es/products/passwordless-login/">Inicio de sesión sin contraseña</a></div><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><a class="mega-link" href="/es/products/passwordless-sso/">Inicio de sesión único (SSO)</a></div><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><a class="mega-link" href="/es/products/face-authentication/">Autenticación facial</a></div><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><a class="mega-link" href="/es/products/digital-id-platform/">Identidad digital</a></div></div>
+			</div><div class="mega-col">
+				<div class="mega-col__head"><img src="/menu/menu-icon-lock-security-usecase.svg" alt="" width="16" height="16" /><span class="mega-col__label">SEGURIDAD</span></div>
+				<div class="mega-col__items"><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><a class="mega-link" href="/es/products/data-encryption/">Cifrado de datos</a></div><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><a class="mega-link" href="/es/products/public-key-infrastructure/">Infraestructura de clave pública (PKI)</a></div></div>
+			</div><div class="mega-col">
+				<div class="mega-col__head"><img src="/menu/menu-icon-products-capabilities.svg" alt="" width="16" height="16" /><span class="mega-col__label">CAPACIDADES</span></div>
+				<div class="mega-col__items"><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><a class="mega-link" href="/es/products/verifiable-credentials/">Credenciales verificables</a></div><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">Prueba de humanidad</span></div></div>
+			</div><div class="mega-feature">
+		<div class="mega-feature__head">
+			<span class="mega-feature__label">DESTACADO</span>
+			<span class="mega-feature__slot" aria-hidden="true"></span>
+		</div>
+		<div class="mega-feature__body">
+			<div class="mega-card">
+				<div class="mega-card__copy">
+					<p class="mega-card__eyebrow">Descubre Human Authn</p>
+					<p class="mega-card__title"><span>Protege cada</span><span>interacción digital.</span></p>
+				</div>
+				<span class="mega-card__btn" aria-disabled="true"><img class="mega-card__glow" src="/menu/menu-featured-button-glow.svg" alt="" width="163" height="45" /><span>Explorar solución</span><img class="mega-card__arrow" src="/menu/menu-featured-button-arrow-16.svg" alt="" width="16" height="16" /></span>
+			</div>
+			<p class="mega-card__caption">Explora identidad, seguridad y autenticación en un solo lugar.</p>
+		</div>
+	</div></div><div class="mega-foot">
+		<p class="mega-foot__note">Identidad · Autenticación · Seguridad de datos</p>
+		<span class="mega-foot__docs" aria-disabled="true"><span class="mega-foot__docs-label">Documentación para desarrolladores </span><span class="mega-foot__arrow" aria-hidden="true">↗</span></span>
+	</div></div>
+	</div><div class="mega-panel mega-panel--wide" id="mega-panel-solutions" role="region" aria-labelledby="mega-trigger-solutions" inert>
+		<div class="mega-panel__card"><div class="mega-cols"><div class="mega-col">
+				<div class="mega-col__head"><img src="/menu/menu-icon-solutions-identity-type.svg" alt="" width="16" height="16" /><span class="mega-col__label">POR TIPO DE IDENTIDAD</span></div>
+				<div class="mega-col__items"><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><a class="mega-link" href="/es/products/customer-iam/">IAM de clientes</a></div><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">IAM de empleados</span></div></div>
+			</div><div class="mega-col">
+				<div class="mega-col__head"><img src="/menu/menu-icon-lock-security-usecase.svg" alt="" width="16" height="16" /><span class="mega-col__label">POR CASO DE USO</span></div>
+				<div class="mega-col__items"><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">eKYC reutilizable</span></div><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">Recuperación de cuenta</span></div><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">Prevención de fraude</span></div></div>
+			</div><div class="mega-col">
+				<div class="mega-col__head"><img src="/menu/menu-icon-solutions-industry.svg" alt="" width="16" height="16" /><span class="mega-col__label">POR INDUSTRIA</span></div>
+				<div class="mega-col__items"><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">Banca</span></div><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">Fintech</span></div><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">Boletería</span></div><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">Comercio electrónico</span></div><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">eGaming y casinos</span></div><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">Cripto y Web3</span></div></div>
+			</div><div class="mega-feature">
+		<div class="mega-feature__head">
+			<span class="mega-feature__label">DESTACADO</span>
+			<span class="mega-feature__slot" aria-hidden="true"></span>
+		</div>
+		<div class="mega-feature__body">
+			<div class="mega-card">
+				<div class="mega-card__copy">
+					<p class="mega-card__eyebrow">Descubre Human Authn</p>
+					<p class="mega-card__title"><span>Protege cada</span><span>interacción digital.</span></p>
+				</div>
+				<a class="mega-card__btn" href="/es/products/digital-id-platform/"><img class="mega-card__glow" src="/menu/menu-featured-button-glow.svg" alt="" width="163" height="45" /><span>Identidad digital</span><img class="mega-card__arrow" src="/menu/menu-featured-button-arrow-16.svg" alt="" width="16" height="16" /></a>
+			</div>
+			<p class="mega-card__caption">Explora identidad, seguridad y autenticación en un solo lugar.</p>
+		</div>
+	</div></div><div class="mega-foot">
+		<p class="mega-foot__note">Identidad · Autenticación · Seguridad de datos</p>
+		<span class="mega-foot__docs" aria-disabled="true"><span class="mega-foot__docs-label">Documentación para desarrolladores </span><span class="mega-foot__arrow" aria-hidden="true">↗</span></span>
+	</div></div>
+	</div><div class="mega-panel mega-panel--narrow" id="mega-panel-resources" role="region" aria-labelledby="mega-trigger-resources" inert>
+		<div class="mega-panel__card"><div class="mega-cols mega-cols--narrow">
+		<div class="mega-col mega-col--links">
+			<div class="mega-col__spacer" aria-hidden="true"></div>
+			<div class="mega-col__items mega-col__items--narrow"><div class="mega-linkwrap mega-linkwrap--narrow"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">Blog</span></div><div class="mega-linkwrap mega-linkwrap--narrow"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">Documentación</span></div><div class="mega-linkwrap mega-linkwrap--narrow"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">Comparación</span></div><div class="mega-linkwrap mega-linkwrap--narrow"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">Casos de estudio</span></div><div class="mega-linkwrap mega-linkwrap--narrow"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">Seguridad</span></div></div>
+		</div>
+		<div class="mega-feature">
+		<div class="mega-feature__head">
+			<span class="mega-feature__label">DESTACADO</span>
+			<span class="mega-feature__slot" aria-hidden="true"></span>
+		</div>
+		<div class="mega-feature__body">
+			<div class="mega-card">
+				<div class="mega-card__copy">
+					<p class="mega-card__eyebrow">Descubre Human Authn</p>
+					<p class="mega-card__title"><span>Protege cada</span><span>interacción digital.</span></p>
+				</div>
+				<span class="mega-card__btn" aria-disabled="true"><img class="mega-card__glow" src="/menu/menu-featured-button-glow.svg" alt="" width="163" height="45" /><span>Explorar solución</span><img class="mega-card__arrow" src="/menu/menu-featured-button-arrow-16.svg" alt="" width="16" height="16" /></span>
+			</div>
+			<p class="mega-card__caption">Explora identidad, seguridad y autenticación en un solo lugar.</p>
+		</div>
+	</div>
+	</div><div class="mega-foot">
+		<p class="mega-foot__note">Identidad · Autenticación · Seguridad de datos</p>
+		<span class="mega-foot__docs" aria-disabled="true"><span class="mega-foot__docs-label">Documentación para desarrolladores </span><span class="mega-foot__arrow" aria-hidden="true">↗</span></span>
+	</div></div>
+	</div><div class="mega-panel mega-panel--narrow" id="mega-panel-company" role="region" aria-labelledby="mega-trigger-company" inert>
+		<div class="mega-panel__card"><div class="mega-cols mega-cols--narrow">
+		<div class="mega-col mega-col--links">
+			<div class="mega-col__spacer" aria-hidden="true"></div>
+			<div class="mega-col__items mega-col__items--narrow"><div class="mega-linkwrap mega-linkwrap--narrow"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">Sobre nosotros</span></div><div class="mega-linkwrap mega-linkwrap--narrow"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">Contacto</span></div><div class="mega-linkwrap mega-linkwrap--narrow"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">Solicitar demo</span></div></div>
+		</div>
+		<div class="mega-feature">
+		<div class="mega-feature__head">
+			<span class="mega-feature__label">DESTACADO</span>
+			<span class="mega-feature__slot" aria-hidden="true"></span>
+		</div>
+		<div class="mega-feature__body">
+			<div class="mega-card">
+				<div class="mega-card__copy">
+					<p class="mega-card__eyebrow">Descubre Human Authn</p>
+					<p class="mega-card__title"><span>Protege cada</span><span>interacción digital.</span></p>
+				</div>
+				<span class="mega-card__btn" aria-disabled="true"><img class="mega-card__glow" src="/menu/menu-featured-button-glow.svg" alt="" width="163" height="45" /><span>Explorar solución</span><img class="mega-card__arrow" src="/menu/menu-featured-button-arrow-16.svg" alt="" width="16" height="16" /></span>
+			</div>
+			<p class="mega-card__caption">Explora identidad, seguridad y autenticación en un solo lugar.</p>
+		</div>
+	</div>
+	</div><div class="mega-foot">
+		<p class="mega-foot__note">Identidad · Autenticación · Seguridad de datos</p>
+		<span class="mega-foot__docs" aria-disabled="true"><span class="mega-foot__docs-label">Documentación para desarrolladores </span><span class="mega-foot__arrow" aria-hidden="true">↗</span></span>
+	</div></div>
+	</div></div></div>
+		<div class="ln-mobile" id="ln-mobile" data-mobile-menu hidden>
+			<div class="mega-acc">
+			<button type="button" class="mega-acc__trigger" aria-expanded="false" aria-controls="mega-acc-products" data-mega-acc>Productos<img class="mega-acc__chev" src="/menu/nav-trigger-chevron-active-16.svg" alt="" width="16" height="16.6667" /></button>
+			<div class="mega-acc__panel" id="mega-acc-products" hidden>
+				<p class="mega-acc__label">IDENTIDAD Y ACCESO GESTIÓN</p><a class="mega-link" href="/es/products/passwordless-login/">Inicio de sesión sin contraseña</a><a class="mega-link" href="/es/products/passwordless-sso/">Inicio de sesión único (SSO)</a><a class="mega-link" href="/es/products/face-authentication/">Autenticación facial</a><a class="mega-link" href="/es/products/digital-id-platform/">Identidad digital</a><p class="mega-acc__label">SEGURIDAD</p><a class="mega-link" href="/es/products/data-encryption/">Cifrado de datos</a><a class="mega-link" href="/es/products/public-key-infrastructure/">Infraestructura de clave pública (PKI)</a><p class="mega-acc__label">CAPACIDADES</p><a class="mega-link" href="/es/products/verifiable-credentials/">Credenciales verificables</a><span class="mega-link" aria-disabled="true">Prueba de humanidad</span>
+				<p class="mega-acc__label">DESTACADO</p>
+				<span class="mega-link" aria-disabled="true">Explorar solución</span>
+				<span class="mega-link" aria-disabled="true">Documentación para desarrolladores</span>
+			</div>
+		</div><div class="mega-acc">
+			<button type="button" class="mega-acc__trigger" aria-expanded="false" aria-controls="mega-acc-solutions" data-mega-acc>Soluciones<img class="mega-acc__chev" src="/menu/nav-trigger-chevron-active-16.svg" alt="" width="16" height="16.6667" /></button>
+			<div class="mega-acc__panel" id="mega-acc-solutions" hidden>
+				<p class="mega-acc__label">POR TIPO DE IDENTIDAD</p><a class="mega-link" href="/es/products/customer-iam/">IAM de clientes</a><span class="mega-link" aria-disabled="true">IAM de empleados</span><p class="mega-acc__label">POR CASO DE USO</p><span class="mega-link" aria-disabled="true">eKYC reutilizable</span><span class="mega-link" aria-disabled="true">Recuperación de cuenta</span><span class="mega-link" aria-disabled="true">Prevención de fraude</span><p class="mega-acc__label">POR INDUSTRIA</p><span class="mega-link" aria-disabled="true">Banca</span><span class="mega-link" aria-disabled="true">Fintech</span><span class="mega-link" aria-disabled="true">Boletería</span><span class="mega-link" aria-disabled="true">Comercio electrónico</span><span class="mega-link" aria-disabled="true">eGaming y casinos</span><span class="mega-link" aria-disabled="true">Cripto y Web3</span>
+				<p class="mega-acc__label">DESTACADO</p>
+				<a class="mega-link" href="/es/products/digital-id-platform/">Identidad digital</a>
+				<span class="mega-link" aria-disabled="true">Documentación para desarrolladores</span>
+			</div>
+		</div><div class="mega-acc">
+			<button type="button" class="mega-acc__trigger" aria-expanded="false" aria-controls="mega-acc-resources" data-mega-acc>Recursos<img class="mega-acc__chev" src="/menu/nav-trigger-chevron-active-16.svg" alt="" width="16" height="16.6667" /></button>
+			<div class="mega-acc__panel" id="mega-acc-resources" hidden>
+				<span class="mega-link" aria-disabled="true">Blog</span><span class="mega-link" aria-disabled="true">Documentación</span><span class="mega-link" aria-disabled="true">Comparación</span><span class="mega-link" aria-disabled="true">Casos de estudio</span><span class="mega-link" aria-disabled="true">Seguridad</span>
+				<p class="mega-acc__label">DESTACADO</p>
+				<span class="mega-link" aria-disabled="true">Explorar solución</span>
+				<span class="mega-link" aria-disabled="true">Documentación para desarrolladores</span>
+			</div>
+		</div><div class="mega-acc">
+			<button type="button" class="mega-acc__trigger" aria-expanded="false" aria-controls="mega-acc-company" data-mega-acc>Compañía<img class="mega-acc__chev" src="/menu/nav-trigger-chevron-active-16.svg" alt="" width="16" height="16.6667" /></button>
+			<div class="mega-acc__panel" id="mega-acc-company" hidden>
+				<span class="mega-link" aria-disabled="true">Sobre nosotros</span><span class="mega-link" aria-disabled="true">Contacto</span><span class="mega-link" aria-disabled="true">Solicitar demo</span>
+				<p class="mega-acc__label">DESTACADO</p>
+				<span class="mega-link" aria-disabled="true">Explorar solución</span>
+				<span class="mega-link" aria-disabled="true">Documentación para desarrolladores</span>
+			</div>
+		</div>
+			<a class="ln-lang" href="/learning/glossary/aes/" hreflang="en" lang="en" aria-label="Leer en inglés">EN</a>
+			<a class="va-btn va-btn--violet" href="/es/book-meeting/">Agenda una reunión</a>
+		</div>
+	</header>
+	<div class="ln-progress" aria-hidden="true"><span data-progress></span></div>
+	<main id="main">
+		
+		
+	<article class="ln-entry">
+		<header class="ln-entry__head">
+			<div class="va-container ln-entry__intro">
+				
+	<nav class="ln-crumbs" aria-label="Ruta de navegación">
+		<ol>
+			<li><a href="/es/">Inicio</a></li><li><a href="/es/aprendizaje/">Aprendizaje</a></li><li><a href="/es/aprendizaje/glosario/">Glosario</a></li><li aria-current="page">AES</li>
+		</ol>
+	</nav>
+				<p class="ln-kicker">Criptografía y seguridad</p>
+				<h1>AES</h1>
+				<p class="ln-definition">AES (Advanced Encryption Standard) es un cifrado simétrico por bloques estandarizado, con un tamaño de bloque de 128 bits y longitudes de clave admitidas de 128, 192 o 256 bits.</p>
+			</div>
+		</header>
+		<div class="va-container ln-entry__grid">
+			<nav class="ln-toc" aria-label="En esta página">
+				<p class="ln-toc__label">En esta página</p>
+				<button type="button" class="ln-toc__toggle" aria-expanded="true" aria-controls="ln-toc-list">En esta página</button>
+				<ol id="ln-toc-list"><li><a href="#que-es-aes">¿Qué es AES?</a></li><li><a href="#como-funciona-aes">¿Cómo funciona AES?</a></li><li><a href="#por-que-importa-aes">¿Por qué importa AES?</a></li><li><a href="#uso-habitual-y-ejemplos">Uso habitual y ejemplos</a></li><li><a href="#primary-references">Referencias principales</a></li><li><a href="#related-terms">Términos relacionados</a></li></ol>
+			</nav>
+			<div class="ln-prose"><section><h2 id="que-es-aes">¿Qué es AES?</h2><p>AES está especificado en el FIPS 197 y se basa en miembros seleccionados de la familia de cifrados Rijndael. Transforma bloques de datos de tamaño fijo bajo una clave secreta. Esa misma capacidad de clave secreta permite que un sistema autorizado recupere el texto en claro mediante la operación de descifrado correspondiente.</p><p>Los números de AES-128, AES-192 y AES-256 describen la longitud de la clave. No describen tamaños de bloque distintos: las tres variantes de AES usan bloques de 128 bits. Una clave AES de 256 bits no significa, por lo tanto, que AES procese los datos en bloques de 256 bits.</p><p>AES es un componente básico, no un protocolo de aplicación completo. Para proteger un archivo, una base de datos o un flujo, una implementación lo usa dentro de un modo o de una construcción que define cómo se manejan varios bloques y otros parámetros.</p><p>AES-GCM es un ejemplo de construcción de cifrado autenticado que usa AES. Protege la confidencialidad y produce una etiqueta de autenticación que ayuda a detectar una modificación no autorizada. Otros modos de AES tienen propiedades distintas y pueden exigir una protección de integridad separada.</p></section><section><h2 id="como-funciona-aes">¿Cómo funciona AES?</h2><ol><li>Obtener una clave secreta adecuada. Un sistema genera o deriva material de clave según los requisitos de su diseño general.</li><li>Seleccionar un modo adecuado al caso de uso. Los mensajes de red, los archivos almacenados y los sectores de almacenamiento no tienen requisitos idénticos.</li><li>Aplicar las transformaciones de AES. Internamente, AES usa operaciones repetidas de sustitución, reordenamiento, mezcla y clave de ronda para transformar un bloque bajo la clave seleccionada.</li><li>Aplicar las reglas del modo a los datos. El modo determina cómo se usan los bloques, los contadores, los nonces y cualquier etiqueta de autenticación.</li><li>Validar y descifrar. El destinatario sigue las reglas de integridad y de descifrado de la construcción antes de aceptar la información recuperada.</li><li>Proteger la clave y los límites pertinentes. Los permisos, el manejo del nonce, los límites de volumen de datos y los controles del ciclo de vida siguen formando parte del funcionamiento correcto.</li></ol><p>AES-128 y AES-256 aportan márgenes clásicos idealizados distintos de búsqueda de la clave. Sus nombres no deben compararse de forma directa con RSA-2048: la longitud del módulo RSA y la longitud de la clave secreta de AES describen construcciones matemáticas distintas, con modelos de ataque distintos.</p><p>Elegir AES-256 no corrige un proceso inseguro de derivación a partir de una contraseña, una clave de cifrado filtrada ni un modo mal implementado. La protección efectiva proviene de la construcción completa y de la forma en que se opera.</p><p>Los requisitos del nonce merecen atención particular. En un modo como GCM, repetir un nonce bajo la misma clave puede debilitar la seguridad. Una implementación debe seguir las reglas especificadas, en lugar de tratar el nonce como información decorativa arbitraria.</p></section><section><h2 id="por-que-importa-aes">¿Por qué importa AES?</h2><p>AES es un mecanismo habitual para el cifrado de grandes volúmenes de datos porque las operaciones simétricas son eficientes y cuentan con un amplio soporte de software y de hardware. Puede proteger grandes volúmenes de datos sin exigir una operación de clave pública en cada bloque.</p><p>Su función ayuda a explicar por qué un avance específico de RSA no vulneraría de forma directa todas las bases de datos o bóvedas cifradas. AES y RSA se apoyan en estructuras distintas. Sin embargo, un sistema puede exponer datos protegidos con AES si un mecanismo RSA afectado revela la clave AES necesaria.</p><p>La distinción es igual de importante para la seguridad del transporte. Una conexión TLS puede usar un mecanismo para autenticar el servidor, otro para establecer secretos y un cifrado autenticado basado en AES para el tráfico de la aplicación. La presencia de RSA en una capa no significa que realice las tres tareas.</p><p>AES-256 suele considerarse cuando se requiere un margen de seguridad simétrico mayor. Esa elección debe evaluarse junto con la interoperabilidad, el rendimiento, el establecimiento de claves y el periodo de confidencialidad de la información.</p><p>La computación cuántica cambia el análisis de los mecanismos simétricos y de clave pública de formas distintas. La planificación poscuántica debe conservar un margen simétrico adecuado y, al mismo tiempo, reemplazar las dependencias de clave pública vulnerables. Una etiqueta AES, por sí sola, no es evidencia suficiente de que un servicio completo sea seguro frente a la criptografía poscuántica.</p><p>También importa el lugar del descifrado. El cifrado en reposo puede proteger un medio copiado y, al mismo tiempo, dejar que una aplicación en ejecución lea los datos. El cifrado de extremo a extremo exige una arquitectura más amplia que determine qué extremos poseen la capacidad de descifrado.</p></section><section><h2 id="uso-habitual-y-ejemplos">Uso habitual y ejemplos</h2><p>Tráfico HTTPS: los conjuntos de cifrado TLS compatibles usan AES-GCM para proteger los registros de la aplicación después de que la negociación establece las claves pertinentes. El navegador y el servidor siguen necesitando las comprobaciones adecuadas de autenticación y de protocolo.</p><p>Archivos cifrados y objetos en la nube: una aplicación usa AES dentro de una construcción definida para proteger el contenido con una clave de datos. Un mecanismo distinto puede controlar quién puede obtener esa clave.</p><p>Bases de datos y copias de respaldo: un servicio puede cifrar registros almacenados o volúmenes completos de almacenamiento. Que un administrador, una aplicación comprometida o un proveedor de almacenamiento pueda acceder al texto en claro depende de la ubicación y del control de las claves.</p><p>Administradores de contraseñas: los datos de una bóveda pueden protegerse con AES, mientras el uso compartido, el acceso a la cuenta o la recuperación usan otros mecanismos criptográficos. Una evaluación de seguridad debe identificar el propósito de cada mecanismo, en lugar de reducir el producto al nombre de un algoritmo.</p><p>Por ejemplo, un bufete almacena un archivo con AES-256 y protege la clave del archivo para varios destinatarios. Si el mecanismo de recuperación de claves de un destinatario se ve comprometido, el atacante puede obtener la clave AES. El archivo puede descifrarse entonces con normalidad; el resultado no establece un fallo criptoanalítico de AES-256.</p><p>En el caso contrario, un archivo cifrado copiado permanece protegido bajo sus supuestos cuando el atacante no tiene la clave exigida ni un ataque práctico contra la construcción completa. Una protección correcta de la clave y un uso correcto del modo hacen que esa distinción sea significativa.</p></section><section><h2 id="primary-references">Referencias principales</h2><ol class="ln-refs"><li id="ref-1">NIST FIPS 197 — especificación de AES</li><li id="ref-2">NIST SP 800-38D — GCM</li><li id="ref-3">NIST SP 800-57 — fortaleza de seguridad</li><li id="ref-4"><a href="https://www.rfc-editor.org/rfc/rfc8446" rel="noopener noreferrer">RFC 8446 — TLS 1.3</a></li></ol></section><section><h2 id="related-terms">Términos relacionados</h2><p class="ln-term__related"><a href="/es/aprendizaje/glosario/symmetric-encryption/">Cifrado simétrico</a><span class="ln-dot" aria-hidden="true">·</span><a href="/es/aprendizaje/glosario/rsa-encryption/">Cifrado RSA</a><span class="ln-dot" aria-hidden="true">·</span><a href="/es/aprendizaje/glosario/tls/">TLS</a><span class="ln-dot" aria-hidden="true">·</span><a href="/es/aprendizaje/glosario/cryptanalysis/">Criptoanálisis</a><span class="ln-dot" aria-hidden="true">·</span><a href="/es/aprendizaje/glosario/forward-secrecy/">Secreto hacia adelante</a><span class="ln-dot" aria-hidden="true">·</span><a href="/es/aprendizaje/glosario/post-quantum-cryptography/">Criptografía poscuántica</a><span class="ln-dot" aria-hidden="true">·</span><a href="/es/aprendizaje/glosario/chacha20-poly1305/">ChaCha20-Poly1305</a></p></section></div>
+		</div>
+	</article>
+	
+	<section class="ln-cta" aria-labelledby="ln-cta-title">
+		<div class="va-container">
+			<div class="ln-cta__panel">
+				<div>
+					<p class="ln-kicker">Siguiente paso</p>
+					<h2 id="ln-cta-title">Recorre un flujo de verificación real.</h2>
+					<p>Agenda una reunión y revisamos el producto contigo.</p>
+				</div>
+				<a class="va-btn va-btn--violet va-btn--lg" href="/es/book-meeting/">Agenda una reunión <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10.5 8.5L14 12l-3.5 3.5"/></svg></a>
+			</div>
+		</div>
+	</section>
+	</main>
+	
+	<footer class="va-foot">
+		<div class="va-container va-foot__inner">
+			<div class="va-foot__brand">
+				<a class="va-logo va-logo--lg" href="/es/" aria-label="Inicio de HumanAuthn"><span class="va-logo__text">Human<span class="va-logo__lambda">Λ</span>uthn</span></a>
+				<p>Autenticación que comprueba a la persona, no al dispositivo. Hecho por Verifik.</p>
+				<div class="va-foot__social"><a href="https://www.linkedin.com/company/humanauthn/" target="_blank" rel="noopener noreferrer" aria-label="HumanAuthn on LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM3.3 9h3.4v11.5H3.3zM9 9h3.3v1.6c.5-.9 1.7-1.9 3.5-1.9 3.6 0 4.3 2.4 4.3 5.4v6.4h-3.4v-5.7c0-1.4 0-3.1-1.9-3.1s-2.2 1.5-2.2 3v5.8H9z"/></svg></a><a href="https://www.youtube.com/channel/UCVe8WbruOzlGur3UJNiwxPg" target="_blank" rel="noopener noreferrer" aria-label="HumanAuthn on YouTube"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.6 2.6 0 0 0 2.4 7.2 27 27 0 0 0 2 12a27 27 0 0 0 .4 4.8 2.6 2.6 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.6 2.6 0 0 0 1.8-1.8A27 27 0 0 0 22 12a27 27 0 0 0-.4-4.8zM10 15V9l5.2 3z"/></svg></a><a href="https://x.com/humanauthn" target="_blank" rel="noopener noreferrer" aria-label="HumanAuthn on X"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.727-8.835L1.254 2.25H8.08l4.253 5.622L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a></div>
+			</div>
+			<div class="va-foot__cols">
+				<div class="va-foot__col">
+					<h4>Aprendizaje</h4>
+					<a href="/es/aprendizaje/?category=identity">Identidad</a><a href="/es/aprendizaje/?category=cybersecurity">Ciberseguridad</a><a href="/es/aprendizaje/?category=technology">Tecnología</a>
+					<a href="/es/aprendizaje/glosario/">Glosario</a>
+				</div>
+				<div class="va-foot__col">
+					<h4>Producto</h4>
+					<a href="/es/">Inicio</a>
+					<a href="/es/book-meeting/">Agenda una reunión</a>
+					<a href="https://docs.verifik.co/" target="_blank" rel="noopener">Documentación</a>
+					<a href="https://verifik.co/en/" target="_blank" rel="noopener">Sobre Verifik</a>
+					<a href="https://ai.verifik.co/human-authn">Entrar</a>
+				</div>
+			</div>
+		</div>
+		<div class="va-foot__bar">
+			<div class="va-container va-foot__bar-inner">
+				<span>© 2026 HumanAuthn. Todos los derechos reservados.</span>
+				<span>Face ID es una marca de Apple Inc. Okta y Auth0 son marcas de Okta, Inc. HumanAuthn no está afiliado con ninguna de las dos.</span>
+			</div>
+		</div>
+	</footer>
+	<script type="module" src="/src/learning/ui.js"></script>
+</body>
+</html>

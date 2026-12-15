@@ -672,7 +672,7 @@ function richText(bundle, value) {
 		out += esc(text.slice(last, match.index));
 		if (match[1]) {
 			const term = bundle.glossary.find((item) => item.id === match[1]);
-			const href = term?.href || `${glossaryRoot(bundle)}/glossary/${match[1]}/`;
+			const href = term?.href || `${glossaryIndexPath(bundle)}${match[1]}/`;
 			out += `<a class="ln-termref" href="${esc(href)}">${esc(match[2])}</a>`;
 		}
 		else if (match[3]) {
@@ -698,7 +698,7 @@ function renderBlock(bundle, block, ids) {
 		return `<h3 id="${esc(id)}">${richText(bundle, block.h3)}</h3>`;
 	}
 	if (block.ul) return `<ul>${block.ul.map((item) => `<li>${richText(bundle, item)}</li>`).join("")}</ul>`;
-	if (block.figure) return articleFigure(block.figure);
+	if (block.figure) return articleFigure(block.figure, bundle.htmlLang);
 	throw new Error("Unknown article block");
 }
 

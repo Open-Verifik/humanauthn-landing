@@ -325,6 +325,7 @@ export function passwordlessDocument() {
 	<meta name="description" content="${esc(DESCRIPTION)}" />
 	<link rel="canonical" href="${PAGE}" />
 	<link rel="alternate" hreflang="en" href="${PAGE}" />
+	<link rel="alternate" hreflang="es" href="https://humanauthn.com/es/products/passwordless-login/" />
 	<link rel="alternate" hreflang="x-default" href="${PAGE}" />
 	<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 	<meta name="theme-color" content="#0b0a24" />

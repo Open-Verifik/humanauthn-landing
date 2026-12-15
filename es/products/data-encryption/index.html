@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="es">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Solución de cifrado de datos personales | HumanAuthn</title>
+	<meta name="description" content="Cifra los datos personales para su titular. Los registros se abren solo tras una verificación facial 1:1 en vivo, así que los datos robados siguen ilegibles. Sin rostro almacenado. Solicita una demo." />
+	<link rel="canonical" href="https://humanauthn.com/es/products/data-encryption/" />
+	<link rel="alternate" hreflang="en" href="https://humanauthn.com/products/data-encryption/" />
+	<link rel="alternate" hreflang="es" href="https://humanauthn.com/es/products/data-encryption/" />
+	<link rel="alternate" hreflang="x-default" href="https://humanauthn.com/products/data-encryption/" />
+	<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+	<meta name="theme-color" content="#0b0a24" />
+	<meta property="og:type" content="website" />
+	<meta property="og:site_name" content="HumanAuthn" />
+	<meta property="og:url" content="https://humanauthn.com/es/products/data-encryption/" />
+	<meta property="og:title" content="Solución de cifrado de datos personales | HumanAuthn" />
+	<meta property="og:description" content="Cifra los datos personales para su titular. Los registros se abren solo tras una verificación facial 1:1 en vivo, así que los datos robados siguen ilegibles. Sin rostro almacenado. Solicita una demo." />
+	<meta property="og:image" content="https://humanauthn.com/og/og-humanauthn.png" />
+	<meta property="og:image:width" content="1200" />
+	<meta property="og:image:height" content="630" />
+	<meta property="og:image:type" content="image/png" />
+	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:site" content="@humanauthn" />
+	<meta name="twitter:title" content="Solución de cifrado de datos personales | HumanAuthn" />
+	<meta name="twitter:description" content="Cifra los datos personales para su titular. Los registros se abren solo tras una verificación facial 1:1 en vivo, así que los datos robados siguen ilegibles. Sin rostro almacenado. Solicita una demo." />
+	<meta name="twitter:image" content="https://humanauthn.com/og/og-humanauthn.png" />
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap" rel="stylesheet" />
+	<link rel="stylesheet" href="/src/products/passwordless.css" />
+	<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"Solución de cifrado de datos personales | HumanAuthn","description":"Cifra los datos personales para su titular. Los registros se abren solo tras una verificación facial 1:1 en vivo, así que los datos robados siguen ilegibles. Sin rostro almacenado. Solicita una demo.","url":"https://humanauthn.com/es/products/data-encryption/","inLanguage":"es","isPartOf":{"@type":"WebSite","name":"HumanAuthn","url":"https://humanauthn.com/"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Qué es el cifrado de datos personales?","acceptedAnswer":{"@type":"Answer","text":"Bloquea nombres, números de identificación y datos de contacto para que solo las personas correctas puedan leerlos. Con HumanAuthn, los datos se cifran para su titular y se abren solo después de verificar el rostro en vivo de esa persona."}},{"@type":"Question","name":"¿Dónde se guarda la clave de cifrado?","acceptedAnswer":{"@type":"Answer","text":"No se guarda como una clave lista para usar. HumanAuthn la reconstruye a partir del rostro en vivo del cliente y de datos aleatorios almacenados, y luego descarta la muestra facial."}},{"@type":"Question","name":"¿Qué pasa si vulneran nuestra base de datos?","acceptedAnswer":{"@type":"Answer","text":"Los campos cifrados siguen ilegibles, porque abrirlos requiere el rostro en vivo del titular."}},{"@type":"Question","name":"¿HumanAuthn almacena los rostros de los clientes?","acceptedAnswer":{"@type":"Answer","text":"No. No se conservan imágenes ni plantillas faciales. El token no se puede volver a convertir en un rostro, y se puede reemitir en cualquier momento."}},{"@type":"Question","name":"¿HumanAuthn nos hace cumplir el GDPR?","acceptedAnswer":{"@type":"Answer","text":"HumanAuthn apoya la privacidad desde el diseño y las solicitudes de portabilidad de datos. El cumplimiento completo del GDPR también depende de cómo tu organización recopila y trata los datos personales."}}]}]}</script>
+</head>
+<body class="va page-product">
+	
+	<header class="va-nav mega-host" id="top">
+		<div class="va-container va-nav__inner">
+			<a class="va-logo va-logo--play" href="/es/" aria-label="HumanAuthn"><span class="va-logo__text">Human<span class="va-logo__lambda">Λ</span>uthn</span></a>
+			<nav class="mega-nav" aria-label="Principal"><button type="button" class="mega-trigger" id="mega-trigger-products" aria-expanded="false" aria-controls="mega-panel-products" aria-haspopup="true" data-mega-trigger>Productos<span class="mega-chevron" aria-hidden="true">
+		<img class="mega-chevron__right mega-chevron__right--dark" src="/menu/nav-trigger-chevron-16.svg" alt="" width="16" height="16.6667" />
+		<img class="mega-chevron__down mega-chevron__down--dark" src="/menu/nav-trigger-chevron-active-16.svg" alt="" width="16" height="16.6667" />
+		<img class="mega-chevron__right mega-chevron__right--light" src="/menu/nav-trigger-chevron-active-16.svg" alt="" width="16" height="16.6667" />
+		<img class="mega-chevron__down mega-chevron__down--light" src="/menu/nav-trigger-chevron-16.svg" alt="" width="16" height="16.6667" />
+	</span></button><button type="button" class="mega-trigger" id="mega-trigger-solutions" aria-expanded="false" aria-controls="mega-panel-solutions" aria-haspopup="true" data-mega-trigger>Soluciones<span class="mega-chevron" aria-hidden="true">
+		<img class="mega-chevron__right mega-chevron__right--dark" src="/menu/nav-trigger-chevron-16.svg" alt="" width="16" height="16.6667" />
+		<img class="mega-chevron__down mega-chevron__down--dark" src="/menu/nav-trigger-chevron-active-16.svg" alt="" width="16" height="16.6667" />
+		<img class="mega-chevron__right mega-chevron__right--light" src="/menu/nav-trigger-chevron-active-16.svg" alt="" width="16" height="16.6667" />
+		<img class="mega-chevron__down mega-chevron__down--light" src="/menu/nav-trigger-chevron-16.svg" alt="" width="16" height="16.6667" />
+	</span></button><button type="button" class="mega-trigger" id="mega-trigger-resources" aria-expanded="false" aria-controls="mega-panel-resources" aria-haspopup="true" data-mega-trigger>Recursos<span class="mega-chevron" aria-hidden="true">
+		<img class="mega-chevron__right mega-chevron__right--dark" src="/menu/nav-trigger-chevron-16.svg" alt="" width="16" height="16.6667" />
+		<img class="mega-chevron__down mega-chevron__down--dark" src="/menu/nav-trigger-chevron-active-16.svg" alt="" width="16" height="16.6667" />
+		<img class="mega-chevron__right mega-chevron__right--light" src="/menu/nav-trigger-chevron-active-16.svg" alt="" width="16" height="16.6667" />
+		<img class="mega-chevron__down mega-chevron__down--light" src="/menu/nav-trigger-chevron-16.svg" alt="" width="16" height="16.6667" />
+	</span></button><button type="button" class="mega-trigger" id="mega-trigger-company" aria-expanded="false" aria-controls="mega-panel-company" aria-haspopup="true" data-mega-trigger>Compañía<span class="mega-chevron" aria-hidden="true">
+		<img class="mega-chevron__right mega-chevron__right--dark" src="/menu/nav-trigger-chevron-16.svg" alt="" width="16" height="16.6667" />
+		<img class="mega-chevron__down mega-chevron__down--dark" src="/menu/nav-trigger-chevron-active-16.svg" alt="" width="16" height="16.6667" />
+		<img class="mega-chevron__right mega-chevron__right--light" src="/menu/nav-trigger-chevron-active-16.svg" alt="" width="16" height="16.6667" />
+		<img class="mega-chevron__down mega-chevron__down--light" src="/menu/nav-trigger-chevron-16.svg" alt="" width="16" height="16.6667" />
+	</span></button></nav>
+			<div class="va-nav__actions">
+				<div class="va-lang">
+					<button type="button" class="va-lang__btn" aria-label="Idioma" aria-expanded="false" data-dropdown><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span class="va-lang__code">ES</span></button>
+					<div class="va-nav__menu va-nav__menu--right">
+						<button type="button" data-lang="es" class="is-active">Español</button>
+						<button type="button" data-lang="en" class="">English</button>
+					</div>
+				</div>
+				<a class="va-btn va-btn--outline va-btn--sm va-hide-sm" href="https://ai.verifik.co/human-authn" data-track="login">Ingresar</a>
+				<a class="va-btn va-btn--violet va-btn--sm va-hide-xs" href="https://ai.verifik.co/human-authn" data-track="free_trial_nav">Prueba gratis <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10.5 8.5L14 12l-3.5 3.5"/></svg></a>
+				<button type="button" class="va-nav__burger" aria-label="Menú" aria-expanded="false" data-menu><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+			</div>
+		</div>
+		<div class="mega-slot"><div class="va-container mega-slot__inner"><div class="mega-panel mega-panel--wide" id="mega-panel-products" role="region" aria-labelledby="mega-trigger-products" inert>
+		<div class="mega-panel__card"><div class="mega-cols"><div class="mega-col">
+				<div class="mega-col__head"><img src="/menu/menu-icon-products-identity-access.svg" alt="" width="16" height="16" /><span class="mega-col__label mega-col__label--stack">IDENTIDAD Y ACCESO<br />GESTIÓN</span></div>
+				<div class="mega-col__items"><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><a class="mega-link" href="/es/products/passwordless-login/">Inicio de sesión sin contraseña</a></div><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><a class="mega-link" href="/es/products/passwordless-sso/">Inicio de sesión único (SSO)</a></div><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><a class="mega-link" href="/es/products/face-authentication/">Autenticación facial</a></div><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><a class="mega-link" href="/es/products/digital-id-platform/">Identidad digital</a></div></div>
+			</div><div class="mega-col">
+				<div class="mega-col__head"><img src="/menu/menu-icon-lock-security-usecase.svg" alt="" width="16" height="16" /><span class="mega-col__label">SEGURIDAD</span></div>
+				<div class="mega-col__items"><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><a class="mega-link" href="/es/products/data-encryption/" aria-current="page">Cifrado de datos</a></div><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><a class="mega-link" href="/es/products/public-key-infrastructure/">Infraestructura de clave pública (PKI)</a></div></div>
+			</div><div class="mega-col">
+				<div class="mega-col__head"><img src="/menu/menu-icon-products-capabilities.svg" alt="" width="16" height="16" /><span class="mega-col__label">CAPACIDADES</span></div>
+				<div class="mega-col__items"><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><a class="mega-link" href="/es/products/verifiable-credentials/">Credenciales verificables</a></div><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">Prueba de humanidad</span></div></div>
+			</div><div class="mega-feature">
+		<div class="mega-feature__head">
+			<span class="mega-feature__label">DESTACADO</span>
+			<span class="mega-feature__slot" aria-hidden="true"></span>
+		</div>
+		<div class="mega-feature__body">
+			<div class="mega-card">
+				<div class="mega-card__copy">
+					<p class="mega-card__eyebrow">Descubre Human Authn</p>
+					<p class="mega-card__title"><span>Protege cada</span><span>interacción digital.</span></p>
+				</div>
+				<span class="mega-card__btn" aria-disabled="true"><img class="mega-card__glow" src="/menu/menu-featured-button-glow.svg" alt="" width="163" height="45" /><span>Explorar solución</span><img class="mega-card__arrow" src="/menu/menu-featured-button-arrow-16.svg" alt="" width="16" height="16" /></span>
+			</div>
+			<p class="mega-card__caption">Explora identidad, seguridad y autenticación en un solo lugar.</p>
+		</div>
+	</div></div><div class="mega-foot">
+		<p class="mega-foot__note">Identidad · Autenticación · Seguridad de datos</p>
+		<span class="mega-foot__docs" aria-disabled="true"><span class="mega-foot__docs-label">Documentación para desarrolladores </span><span class="mega-foot__arrow" aria-hidden="true">↗</span></span>
+	</div></div>
+	</div><div class="mega-panel mega-panel--wide" id="mega-panel-solutions" role="region" aria-labelledby="mega-trigger-solutions" inert>
+		<div class="mega-panel__card"><div class="mega-cols"><div class="mega-col">
+				<div class="mega-col__head"><img src="/menu/menu-icon-solutions-identity-type.svg" alt="" width="16" height="16" /><span class="mega-col__label">POR TIPO DE IDENTIDAD</span></div>
+				<div class="mega-col__items"><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><a class="mega-link" href="/es/products/customer-iam/">IAM de clientes</a></div><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">IAM de empleados</span></div></div>
+			</div><div class="mega-col">
+				<div class="mega-col__head"><img src="/menu/menu-icon-lock-security-usecase.svg" alt="" width="16" height="16" /><span class="mega-col__label">POR CASO DE USO</span></div>
+				<div class="mega-col__items"><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">eKYC reutilizable</span></div><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">Recuperación de cuenta</span></div><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">Prevención de fraude</span></div></div>
+			</div><div class="mega-col">
+				<div class="mega-col__head"><img src="/menu/menu-icon-solutions-industry.svg" alt="" width="16" height="16" /><span class="mega-col__label">POR INDUSTRIA</span></div>
+				<div class="mega-col__items"><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">Banca</span></div><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">Fintech</span></div><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">Boletería</span></div><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">Comercio electrónico</span></div><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">eGaming y casinos</span></div><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">Cripto y Web3</span></div></div>
+			</div><div class="mega-feature">
+		<div class="mega-feature__head">
+			<span class="mega-feature__label">DESTACADO</span>
+			<span class="mega-feature__slot" aria-hidden="true"></span>
+		</div>
+		<div class="mega-feature__body">
+			<div class="mega-card">
+				<div class="mega-card__copy">
+					<p class="mega-card__eyebrow">Descubre Human Authn</p>
+					<p class="mega-card__title"><span>Protege cada</span><span>interacción digital.</span></p>
+				</div>
+				<a class="mega-card__btn" href="/es/products/digital-id-platform/"><img class="mega-card__glow" src="/menu/menu-featured-button-glow.svg" alt="" width="163" height="45" /><span>Identidad digital</span><img class="mega-card__arrow" src="/menu/menu-featured-button-arrow-16.svg" alt="" width="16" height="16" /></a>
+			</div>
+			<p class="mega-card__caption">Explora identidad, seguridad y autenticación en un solo lugar.</p>
+		</div>
+	</div></div><div class="mega-foot">
+		<p class="mega-foot__note">Identidad · Autenticación · Seguridad de datos</p>
+		<span class="mega-foot__docs" aria-disabled="true"><span class="mega-foot__docs-label">Documentación para desarrolladores </span><span class="mega-foot__arrow" aria-hidden="true">↗</span></span>
+	</div></div>
+	</div><div class="mega-panel mega-panel--narrow" id="mega-panel-resources" role="region" aria-labelledby="mega-trigger-resources" inert>
+		<div class="mega-panel__card"><div class="mega-cols mega-cols--narrow">
+		<div class="mega-col mega-col--links">
+			<div class="mega-col__spacer" aria-hidden="true"></div>
+			<div class="mega-col__items mega-col__items--narrow"><div class="mega-linkwrap mega-linkwrap--narrow"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">Blog</span></div><div class="mega-linkwrap mega-linkwrap--narrow"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">Documentación</span></div><div class="mega-linkwrap mega-linkwrap--narrow"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">Comparación</span></div><div class="mega-linkwrap mega-linkwrap--narrow"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">Casos de estudio</span></div><div class="mega-linkwrap mega-linkwrap--narrow"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">Seguridad</span></div></div>
+		</div>
+		<div class="mega-feature">
+		<div class="mega-feature__head">
+			<span class="mega-feature__label">DESTACADO</span>
+			<span class="mega-feature__slot" aria-hidden="true"></span>
+		</div>
+		<div class="mega-feature__body">
+			<div class="mega-card">
+				<div class="mega-card__copy">
+					<p class="mega-card__eyebrow">Descubre Human Authn</p>
+					<p class="mega-card__title"><span>Protege cada</span><span>interacción digital.</span></p>
+				</div>
+				<span class="mega-card__btn" aria-disabled="true"><img class="mega-card__glow" src="/menu/menu-featured-button-glow.svg" alt="" width="163" height="45" /><span>Explorar solución</span><img class="mega-card__arrow" src="/menu/menu-featured-button-arrow-16.svg" alt="" width="16" height="16" /></span>
+			</div>
+			<p class="mega-card__caption">Explora identidad, seguridad y autenticación en un solo lugar.</p>
+		</div>
+	</div>
+	</div><div class="mega-foot">
+		<p class="mega-foot__note">Identidad · Autenticación · Seguridad de datos</p>
+		<span class="mega-foot__docs" aria-disabled="true"><span class="mega-foot__docs-label">Documentación para desarrolladores </span><span class="mega-foot__arrow" aria-hidden="true">↗</span></span>
+	</div></div>
+	</div><div class="mega-panel mega-panel--narrow" id="mega-panel-company" role="region" aria-labelledby="mega-trigger-company" inert>
+		<div class="mega-panel__card"><div class="mega-cols mega-cols--narrow">
+		<div class="mega-col mega-col--links">
+			<div class="mega-col__spacer" aria-hidden="true"></div>
+			<div class="mega-col__items mega-col__items--narrow"><div class="mega-linkwrap mega-linkwrap--narrow"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">Sobre nosotros</span></div><div class="mega-linkwrap mega-linkwrap--narrow"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">Contacto</span></div><div class="mega-linkwrap mega-linkwrap--narrow"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">Solicitar demo</span></div></div>
+		</div>
+		<div class="mega-feature">
+		<div class="mega-feature__head">
+			<span class="mega-feature__label">DESTACADO</span>
+			<span class="mega-feature__slot" aria-hidden="true"></span>
+		</div>
+		<div class="mega-feature__body">
+			<div class="mega-card">
+				<div class="mega-card__copy">
+					<p class="mega-card__eyebrow">Descubre Human Authn</p>
+					<p class="mega-card__title"><span>Protege cada</span><span>interacción digital.</span></p>
+				</div>
+				<span class="mega-card__btn" aria-disabled="true"><img class="mega-card__glow" src="/menu/menu-featured-button-glow.svg" alt="" width="163" height="45" /><span>Explorar solución</span><img class="mega-card__arrow" src="/menu/menu-featured-button-arrow-16.svg" alt="" width="16" height="16" /></span>
+			</div>
+			<p class="mega-card__caption">Explora identidad, seguridad y autenticación en un solo lugar.</p>
+		</div>
+	</div>
+	</div><div class="mega-foot">
+		<p class="mega-foot__note">Identidad · Autenticación · Seguridad de datos</p>
+		<span class="mega-foot__docs" aria-disabled="true"><span class="mega-foot__docs-label">Documentación para desarrolladores </span><span class="mega-foot__arrow" aria-hidden="true">↗</span></span>
+	</div></div>
+	</div></div></div>
+		<div class="va-nav__mobile" data-mobile-menu hidden>
+			<div class="mega-acc">
+			<button type="button" class="mega-acc__trigger" aria-expanded="false" aria-controls="mega-acc-products" data-mega-acc>Productos<img class="mega-acc__chev" src="/menu/nav-trigger-chevron-active-16.svg" alt="" width="16" height="16.6667" /></button>
+			<div class="mega-acc__panel" id="mega-acc-products" hidden>
+				<p class="mega-acc__label">IDENTIDAD Y ACCESO GESTIÓN</p><a class="mega-link" href="/es/products/passwordless-login/">Inicio de sesión sin contraseña</a><a class="mega-link" href="/es/products/passwordless-sso/">Inicio de sesión único (SSO)</a><a class="mega-link" href="/es/products/face-authentication/">Autenticación facial</a><a class="mega-link" href="/es/products/digital-id-platform/">Identidad digital</a><p class="mega-acc__label">SEGURIDAD</p><a class="mega-link" href="/es/products/data-encryption/" aria-current="page">Cifrado de datos</a><a class="mega-link" href="/es/products/public-key-infrastructure/">Infraestructura de clave pública (PKI)</a><p class="mega-acc__label">CAPACIDADES</p><a class="mega-link" href="/es/products/verifiable-credentials/">Credenciales verificables</a><span class="mega-link" aria-disabled="true">Prueba de humanidad</span>
+				<p class="mega-acc__label">DESTACADO</p>
+				<span class="mega-link" aria-disabled="true">Explorar solución</span>
+				<span class="mega-link" aria-disabled="true">Documentación para desarrolladores</span>
+			</div>
+		</div><div class="mega-acc">
+			<button type="button" class="mega-acc__trigger" aria-expanded="false" aria-controls="mega-acc-solutions" data-mega-acc>Soluciones<img class="mega-acc__chev" src="/menu/nav-trigger-chevron-active-16.svg" alt="" width="16" height="16.6667" /></button>
+			<div class="mega-acc__panel" id="mega-acc-solutions" hidden>
+				<p class="mega-acc__label">POR TIPO DE IDENTIDAD</p><a class="mega-link" href="/es/products/customer-iam/">IAM de clientes</a><span class="mega-link" aria-disabled="true">IAM de empleados</span><p class="mega-acc__label">POR CASO DE USO</p><span class="mega-link" aria-disabled="true">eKYC reutilizable</span><span class="mega-link" aria-disabled="true">Recuperación de cuenta</span><span class="mega-link" aria-disabled="true">Prevención de fraude</span><p class="mega-acc__label">POR INDUSTRIA</p><span class="mega-link" aria-disabled="true">Banca</span><span class="mega-link" aria-disabled="true">Fintech</span><span class="mega-link" aria-disabled="true">Boletería</span><span class="mega-link" aria-disabled="true">Comercio electrónico</span><span class="mega-link" aria-disabled="true">eGaming y casinos</span><span class="mega-link" aria-disabled="true">Cripto y Web3</span>
+				<p class="mega-acc__label">DESTACADO</p>
+				<a class="mega-link" href="/es/products/digital-id-platform/">Identidad digital</a>
+				<span class="mega-link" aria-disabled="true">Documentación para desarrolladores</span>
+			</div>
+		</div><div class="mega-acc">
+			<button type="button" class="mega-acc__trigger" aria-expanded="false" aria-controls="mega-acc-resources" data-mega-acc>Recursos<img class="mega-acc__chev" src="/menu/nav-trigger-chevron-active-16.svg" alt="" width="16" height="16.6667" /></button>
+			<div class="mega-acc__panel" id="mega-acc-resources" hidden>
+				<span class="mega-link" aria-disabled="true">Blog</span><span class="mega-link" aria-disabled="true">Documentación</span><span class="mega-link" aria-disabled="true">Comparación</span><span class="mega-link" aria-disabled="true">Casos de estudio</span><span class="mega-link" aria-disabled="true">Seguridad</span>
+				<p class="mega-acc__label">DESTACADO</p>
+				<span class="mega-link" aria-disabled="true">Explorar solución</span>
+				<span class="mega-link" aria-disabled="true">Documentación para desarrolladores</span>
+			</div>
+		</div><div class="mega-acc">
+			<button type="button" class="mega-acc__trigger" aria-expanded="false" aria-controls="mega-acc-company" data-mega-acc>Compañía<img class="mega-acc__chev" src="/menu/nav-trigger-chevron-active-16.svg" alt="" width="16" height="16.6667" /></button>
+			<div class="mega-acc__panel" id="mega-acc-company" hidden>
+				<span class="mega-link" aria-disabled="true">Sobre nosotros</span><span class="mega-link" aria-disabled="true">Contacto</span><span class="mega-link" aria-disabled="true">Solicitar demo</span>
+				<p class="mega-acc__label">DESTACADO</p>
+				<span class="mega-link" aria-disabled="true">Explorar solución</span>
+				<span class="mega-link" aria-disabled="true">Documentación para desarrolladores</span>
+			</div>
+		</div>
+			<div class="va-nav__mobile-ctas">
+				<a class="va-btn va-btn--outline" href="https://ai.verifik.co/human-authn" data-track="login">Ingresar</a>
+				<a class="va-btn va-btn--violet" href="https://ai.verifik.co/human-authn" data-track="free_trial_nav">Prueba gratis</a>
+			</div>
+		</div>
+	</header><main class="vb"><section class="vb-hero">
+		<div class="va-container vb-hero__inner">
+			<h1 class="vb-hero__title">Solución de cifrado de datos personales que solo se abre para su titular</h1>
+			<p class="va-hero__sub">Agrega HumanAuthn a tu aplicación y cifra los nombres, números de identificación y datos de contacto de tus clientes para la persona a la que pertenecen. Los registros se abren solo después de una <a href="/es/products/face-authentication/">verificación facial en vivo</a>, con cifrado resistente a la computación cuántica integrado.</p>
+			<div class="va-ctas">
+				<a class="va-btn va-btn--violet va-btn--lg" href="/es/book-meeting/">Solicitar una demo <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10.5 8.5L14 12l-3.5 3.5"/></svg></a>
+				<a class="va-btn va-btn--glass va-btn--lg" href="#steps">Mira cómo funciona <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10.5 8.5L14 12l-3.5 3.5"/></svg></a>
+			</div>
+		</div>
+	</section><section class="va-section">
+		<div class="va-container vb-two pp-split">
+			<div>
+				<h2 class="va-h2">Los datos cifrados son tan seguros como la clave</h2>
+				<p class="vb-body">La mayoría de los sistemas cifra los datos personales y luego guarda las claves cerca de ellos. Una sola filtración puede exponer ambos.</p>
+				
+			</div>
+			<div class="vb-panel pp-points">
+			<div class="vb-row" tabindex="0">
+				<span class="vb-row__icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3.5L6.5 20.5M14 3.5l-1 8M3.5 8.5h13M3 15h7"/><rect x="13" y="14" width="8" height="6.5" rx="1.5"/><path d="M15 14v-1.5a2 2 0 0 1 4 0V14"/></svg></span>
+				<div><strong>Las claves quedan junto a los datos</strong><span>Quienes entran a tus servidores a menudo también llegan a las claves.</span></div>
+			</div>
+			<div class="vb-row" tabindex="0">
+				<span class="vb-row__icon"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M5 20.5c0-3.6 3.1-6 7-6s7 2.4 7 6c-1.8.8-4.3 1.2-7 1.2s-5.2-.4-7-1.2z"/></svg></span>
+				<div><strong>Demasiadas personas pueden leerlos</strong><span>Administradores, proveedores y herramientas de soporte pueden abrir registros que no necesitan.</span></div>
+			</div>
+			<div class="vb-row" tabindex="0">
+				<span class="vb-row__icon"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M9 8h6M9 12h6M9 16h3.5"/></svg></span>
+				<div><strong>El KYC se repite</strong><span>Los clientes envían los mismos documentos a cada servicio nuevo.</span></div>
+			</div></div>
+		</div>
+	</section><section class="va-section" id="steps">
+		<div class="va-container">
+			<h2 class="va-h2">Cómo funciona el cifrado de datos personales sin almacenar el rostro</h2>
+			<p class="vb-body">El rostro en vivo del cliente reconstruye la clave. Sin ese rostro, el registro permanece cerrado.</p>
+			<div class="va-grid3 vb-trio">
+				
+						<article class="vb-trio__card">
+							<div class="vb-trio__stage"><div class="vb-mock"><div class="vb-mock__head"><span class="vb-mock__brand"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM18.5 15l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/></svg>Registrar</span><span class="vb-mock__dot"></span></div><div class="vb-mock__person"><img src="/img/avatar-man.webp" alt="" width="44" height="44" /><div><i></i><i></i><i></i></div></div><p class="vb-mock__status"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.3l2.7 2.7L16 9.6"/></svg>Token protegido</p></div></div>
+							<span class="vb-tag">01</span>
+							<h3>Registrar</h3>
+							<p>Un rostro en vivo se combina con datos aleatorios en un token protegido. El rostro se descarta.</p>
+						</article>
+						<article class="vb-trio__card">
+							<div class="vb-trio__stage"><div class="vb-mock"><div class="vb-mock__head"><span class="vb-mock__brand"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM18.5 15l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/></svg>Cifrar</span><span class="vb-mock__dot"></span></div><ul class="vb-mock__fields"><li><span class="vb-mock__ok"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Nombres</li><li><span class="vb-mock__ok"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Números de identificación</li></ul><p class="vb-mock__status"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.3l2.7 2.7L16 9.6"/></svg>Guardado en tu base de datos</p></div></div>
+							<span class="vb-tag">02</span>
+							<h3>Cifrar</h3>
+							<p>Los datos personales se cifran para ese cliente y se guardan en tu base de datos.</p>
+						</article>
+						<article class="vb-trio__card">
+							<div class="vb-trio__stage"><div class="vb-mock vb-mock--welcome"><img src="/img/avatar-welcome.webp" alt="" width="52" height="52" /><strong>Abrir</strong><span>Coincidencia facial 1:1</span><span>Prueba de vida</span><p class="vb-mock__status"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.3l2.7 2.7L16 9.6"/></svg>Abre el registro</p></div></div>
+							<span class="vb-tag">03</span>
+							<h3>Abrir</h3>
+							<p>Una <a href="/es/products/face-authentication/">coincidencia facial 1:1</a> con prueba de vida reconstruye la clave y abre el registro para el cliente correcto.</p>
+						</article>
+			</div>
+			<div class="vb-mt"><a class="va-btn va-btn--outline-dark" href="#steps">Mira cómo funciona <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10.5 8.5L14 12l-3.5 3.5"/></svg></a></div>
+		</div>
+	</section><section class="va-section">
+		<div class="va-container vb-two">
+			<div>
+				<h2 class="va-h2">Por qué HumanAuthn es distinto</h2>
+				<p class="vb-body">HumanAuthn convierte un rostro en vivo en una clave criptográfica. Proteges los datos y nunca conservas un rostro.</p>
+				
+			</div>
+			<div class="vb-panel pp-checks">
+				
+						<div class="vb-row" tabindex="0">
+							<span class="vb-row__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.3l2.7 2.7L16 9.6"/></svg></span>
+							<div><span>Una nueva implementación de fuzzy extractors, para que nunca se almacene una plantilla facial</span></div>
+						</div>
+						<div class="vb-row" tabindex="0">
+							<span class="vb-row__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.3l2.7 2.7L16 9.6"/></svg></span>
+							<div><span>Sin imágenes faciales y sin una base de datos biométrica que pueda filtrarse</span></div>
+						</div>
+						<div class="vb-row" tabindex="0">
+							<span class="vb-row__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.3l2.7 2.7L16 9.6"/></svg></span>
+							<div><span>Verificaciones 1:1 contra una sola persona registrada, nunca una búsqueda de rostros</span></div>
+						</div>
+						<div class="vb-row" tabindex="0">
+							<span class="vb-row__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.3l2.7 2.7L16 9.6"/></svg></span>
+							<div><span>Tokens revocables y no vinculables que se pueden reemitir en cualquier momento</span></div>
+						</div>
+			</div>
+		</div>
+	</section><section class="va-section va-section--tight" id="platform">
+		<div class="va-container vb-two pp-split">
+			<div>
+				<h2 class="va-h2">Software de cifrado de datos hecho para registros de clientes</h2>
+				<p class="vb-body">Protege los datos personales que ya tienes.</p>
+				
+			</div>
+			<div class="vb-panel pp-points">
+			<div class="vb-row" tabindex="0">
+				<span class="vb-row__icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3.5L6.5 20.5M14 3.5l-1 8M3.5 8.5h13M3 15h7"/><rect x="13" y="14" width="8" height="6.5" rx="1.5"/><path d="M15 14v-1.5a2 2 0 0 1 4 0V14"/></svg></span>
+				<div><strong>Los registros robados siguen ilegibles</strong><span>Sin el rostro en vivo del titular, los campos cifrados no le sirven a un atacante.</span></div>
+			</div>
+			<div class="vb-row" tabindex="0">
+				<span class="vb-row__icon"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M9 8h6M9 12h6M9 16h3.5"/></svg></span>
+				<div><strong>eKYC reutilizable</strong><span>Verifica a un cliente una vez y reutiliza esos datos en lugar de repetir el KYC.</span></div>
+			</div>
+			<div class="vb-row" tabindex="0">
+				<span class="vb-row__icon"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M5 20.5c0-3.6 3.1-6 7-6s7 2.4 7 6c-1.8.8-4.3 1.2-7 1.2s-5.2-.4-7-1.2z"/></svg></span>
+				<div><strong>Portabilidad de datos</strong><span>Autentica a los clientes que piden exportar o transferir sus datos, y apoya las solicitudes del Artículo 20 del GDPR.</span></div>
+			</div>
+			<div class="vb-row" tabindex="0">
+				<span class="vb-row__icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg></span>
+				<div><strong>Cualquier dispositivo con cámara</strong><span>Los clientes abren sus datos en un teléfono, una tableta o una laptop.</span></div>
+			</div>
+			<div class="vb-row" tabindex="0">
+				<span class="vb-row__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M3.5 9h17M7 6.8h.01M9.5 6.8h.01"/></svg></span>
+				<div><strong>API y SDK</strong><span>Una API REST y un SDK de Node.js para integrarlo en tu plataforma.</span></div>
+			</div></div>
+		</div>
+	</section><section class="vb-final">
+		<div class="va-container va-center">
+			<h2 class="vb-final__title">¿Todo listo para cifrar los datos del cliente para su titular?</h2>
+			<p>Mira cómo HumanAuthn encaja en tu base de datos y en los flujos de tus clientes.</p>
+			<a class="va-btn va-btn--violet va-btn--lg" href="/es/book-meeting/">Agenda una demo en vivo <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10.5 8.5L14 12l-3.5 3.5"/></svg></a>
+		</div>
+	</section><section class="va-section pp-gaps">
+		<div class="va-container">
+			<div class="va-center">
+				<h2 class="va-h2 va-h2--center">Cifrado de datos con protección resistente a la computación cuántica integrada</h2>
+				<p class="va-lead va-lead--center">Los atacantes roban datos cifrados hoy para abrirlos cuando las computadoras cuánticas estén listas. Los datos personales conservan valor durante años, así que su protección tiene que durar.</p>
+			</div>
+			<div class="va-grid3 pp-gaps__grid pp-gaps__grid--2">
+				
+						<article class="pp-gap">
+							<div class="pp-gap__top">
+								<span class="pp-gap__chip">✕ LA BRECHA</span>
+								<h3 class="pp-gap__struck">Cosechar ahora, descifrar después</h3>
+								<p>Los registros robados hoy pueden abrirse con las computadoras cuánticas del futuro.</p>
+							</div>
+							<span class="pp-gap__arrow" aria-hidden="true"><svg class="pp-gap__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 9.5L12 15l5.5-5.5"/></svg></span>
+							<div class="pp-gap__bottom">
+								<span class="pp-gap__chip pp-gap__chip--ha">✓ CON H/</span>
+								<h3>Cifrado resistente a lo cuántico</h3>
+								<p>HumanAuthn protege cada registro con un cifrado diseñado para resistir ataques cuánticos.</p>
+							</div>
+						</article>
+						<article class="pp-gap">
+							<div class="pp-gap__top">
+								<span class="pp-gap__chip">✕ LA BRECHA</span>
+								<h3 class="pp-gap__struck">Claves guardadas junto a los datos</h3>
+								<p>Una sola filtración puede exponer los registros y las claves al mismo tiempo.</p>
+							</div>
+							<span class="pp-gap__arrow" aria-hidden="true"><svg class="pp-gap__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 9.5L12 15l5.5-5.5"/></svg></span>
+							<div class="pp-gap__bottom">
+								<span class="pp-gap__chip pp-gap__chip--ha">✓ CON H/</span>
+								<h3>Claves reconstruidas desde un rostro en vivo</h3>
+								<p>No hay una plantilla facial que robar, y los tokens se pueden reemitir en cualquier momento.</p>
+							</div>
+						</article>
+			</div>
+			<div class="va-center vb-mt"><a class="va-btn va-btn--violet" href="/es/book-meeting/">Hablemos de seguridad cuántica <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10.5 8.5L14 12l-3.5 3.5"/></svg></a></div>
+		</div>
+	</section><section class="vb-products" id="industries">
+		<div class="va-container">
+			<div class="va-center">
+				<h2 class="va-h2 va-h2--light vb-products__title">Cifrado de datos personales para industrias que guardan registros sensibles</h2>
+				<p class="va-lead va-lead--light va-lead--center">Usa HumanAuthn donde tus clientes te confían sus datos personales.</p>
+			</div>
+			<div class="va-grid2 vb-products__grid">
+				
+						<article class="vb-product">
+							<span class="pp-industry-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10 12 5l8 5"/><path d="M6 10v7M10 10v7M14 10v7M18 10v7"/><path d="M4 17h16M3 20h18"/></svg></span>
+							<h3>Banca y fintech</h3>
+							<p>Mantén los números de identificación y los datos de KYC cerrados hasta verificar al titular de la cuenta.</p>
+						</article>
+						<article class="vb-product">
+							<span class="pp-industry-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/></svg></span>
+							<h3>Salud</h3>
+							<p>Protege los registros de pacientes para que solo el paciente correcto pueda abrirlos.</p>
+						</article>
+						<article class="vb-product">
+							<span class="pp-industry-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V9l8-5 8 5v11"/><path d="M9 20v-6h6v6"/><path d="M4 20h16"/></svg></span>
+							<h3>Gobierno</h3>
+							<p>Mantén los datos de la ciudadanía detrás del propio rostro de cada persona.</p>
+						</article>
+						<article class="vb-product">
+							<span class="pp-industry-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 17.5h9.2a3.6 3.6 0 0 0 .3-7.2 5 5 0 0 0-9.6 1.4 2.9 2.9 0 0 0 .1 5.8z"/></svg></span>
+							<h3>SaaS y servicios en línea</h3>
+							<p>Protege los perfiles de clientes y los datos de contacto ante filtraciones.</p>
+						</article>
+			</div>
+			<div class="va-center vb-mt"><a class="va-btn va-btn--violet va-btn--lg" href="/es/book-meeting/">Hablemos de tu caso de uso <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10.5 8.5L14 12l-3.5 3.5"/></svg></a></div>
+		</div>
+	</section><section class="va-section">
+		<div class="va-container">
+			<div class="vb-panel pp-proof">
+				<h2 class="va-h2">Ya protege datos personales en producción</h2>
+				<p class="vb-body"><a href="https://privateoffice.so/" target="_blank" rel="noopener">PrivateOffice.so</a> protege los datos personales de sus usuarios con el cifrado de HumanAuthn.</p>
+				
+			</div>
+		</div>
+	</section><section class="va-section va-section--tight" id="faq">
+		<div class="va-container">
+			<h2 class="va-h2">Preguntas frecuentes</h2>
+			<div class="va-faq">
+				
+						<details class="va-faq__item" open>
+							<summary aria-expanded="true"><span class="va-faq__n">01.</span><span class="va-faq__q">¿Qué es el cifrado de datos personales?</span><span class="va-faq__i va-faq__i--open"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 12h12"/></svg></span><span class="va-faq__i va-faq__i--closed"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg></span></summary>
+							<p>Bloquea nombres, números de identificación y datos de contacto para que solo las personas correctas puedan leerlos. Con HumanAuthn, los datos se cifran para su titular y se abren solo después de verificar el rostro en vivo de esa persona.</p>
+						</details>
+						<details class="va-faq__item">
+							<summary aria-expanded="false"><span class="va-faq__n">02.</span><span class="va-faq__q">¿Dónde se guarda la clave de cifrado?</span><span class="va-faq__i va-faq__i--open"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 12h12"/></svg></span><span class="va-faq__i va-faq__i--closed"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg></span></summary>
+							<p>No se guarda como una clave lista para usar. HumanAuthn la reconstruye a partir del rostro en vivo del cliente y de datos aleatorios almacenados, y luego descarta la muestra facial.</p>
+						</details>
+						<details class="va-faq__item">
+							<summary aria-expanded="false"><span class="va-faq__n">03.</span><span class="va-faq__q">¿Qué pasa si vulneran nuestra base de datos?</span><span class="va-faq__i va-faq__i--open"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 12h12"/></svg></span><span class="va-faq__i va-faq__i--closed"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg></span></summary>
+							<p>Los campos cifrados siguen ilegibles, porque abrirlos requiere el rostro en vivo del titular.</p>
+						</details>
+						<details class="va-faq__item">
+							<summary aria-expanded="false"><span class="va-faq__n">04.</span><span class="va-faq__q">¿HumanAuthn almacena los rostros de los clientes?</span><span class="va-faq__i va-faq__i--open"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 12h12"/></svg></span><span class="va-faq__i va-faq__i--closed"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg></span></summary>
+							<p>No. No se conservan imágenes ni plantillas faciales. El token no se puede volver a convertir en un rostro, y se puede reemitir en cualquier momento.</p>
+						</details>
+						<details class="va-faq__item">
+							<summary aria-expanded="false"><span class="va-faq__n">05.</span><span class="va-faq__q">¿HumanAuthn nos hace cumplir el GDPR?</span><span class="va-faq__i va-faq__i--open"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 12h12"/></svg></span><span class="va-faq__i va-faq__i--closed"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg></span></summary>
+							<p>HumanAuthn apoya la privacidad desde el diseño y las solicitudes de portabilidad de datos. El cumplimiento completo del GDPR también depende de cómo tu organización recopila y trata los datos personales.</p>
+						</details>
+			</div>
+		</div>
+	</section><section class="vb-final">
+		<div class="va-container va-center">
+			<h2 class="vb-final__title">Cifra los datos para su titular. No conserves rostros.</h2>
+			<p>Mira el cifrado de datos de HumanAuthn en tus propios registros de clientes.</p>
+			<a class="va-btn va-btn--violet va-btn--lg" href="/es/book-meeting/">Solicitar una demo <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10.5 8.5L14 12l-3.5 3.5"/></svg></a>
+		</div>
+	</section></main>
+	<footer class="va-foot">
+		<div class="va-container va-foot__inner">
+			<div class="va-foot__brand">
+				<a class="va-logo va-logo--lg" href="/es/"><span class="va-logo__text">Human<span class="va-logo__lambda">Λ</span>uthn</span></a>
+				<p>Autenticación que verifica a la persona, no el dispositivo. Creado por Verifik.</p>
+				<div class="va-foot__social"><a href="https://www.linkedin.com/company/humanauthn/" target="_blank" rel="noopener noreferrer" aria-label="HumanAuthn on LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM3.3 9h3.4v11.5H3.3zM9 9h3.3v1.6c.5-.9 1.7-1.9 3.5-1.9 3.6 0 4.3 2.4 4.3 5.4v6.4h-3.4v-5.7c0-1.4 0-3.1-1.9-3.1s-2.2 1.5-2.2 3v5.8H9z"/></svg></a><a href="https://www.youtube.com/channel/UCVe8WbruOzlGur3UJNiwxPg" target="_blank" rel="noopener noreferrer" aria-label="HumanAuthn on YouTube"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.6 2.6 0 0 0 2.4 7.2 27 27 0 0 0 2 12a27 27 0 0 0 .4 4.8 2.6 2.6 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.6 2.6 0 0 0 1.8-1.8A27 27 0 0 0 22 12a27 27 0 0 0-.4-4.8zM10 15V9l5.2 3z"/></svg></a><a href="https://x.com/humanauthn" target="_blank" rel="noopener noreferrer" aria-label="HumanAuthn on X"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.727-8.835L1.254 2.25H8.08l4.253 5.622L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a></div>
+			</div>
+			<div class="va-foot__cols">
+		<div class="va-foot__col">
+			<h4>Productos</h4>
+			<p class="va-foot__group">Gestión de identidad y acceso</p><a href="/es/#solutions">Inicio de sesión único (SSO)</a><a href="/es/#solutions">Emisión de identidades</a><a href="/es/#solutions">Credencial verificable</a><a href="/es/#solutions">Identidad autosoberana</a><p class="va-foot__group">Seguridad</p><a href="/es/#solutions">Cifrado de datos</a><a href="/es/#solutions">Portabilidad de datos</a><a href="/es/#solutions">Infraestructura de llave pública (PKI)</a><p class="va-foot__group">Capacidades</p><a href="/es/#solutions">Reconocimiento facial</a><a href="/es/#solutions">Autenticación biométrica</a><a href="/es/#solutions">Minimización de datos</a>
+		</div>
+		<div class="va-foot__col">
+			<h4>Soluciones</h4>
+			<p class="va-foot__group">Por tipo de identidad</p><a href="/es/#solutions">IAM de clientes</a><a href="/es/#solutions">IAM de empleados</a><a href="/es/#solutions">Identidad digital eID</a><p class="va-foot__group">Por seguridad</p><a href="/es/#solutions">Cifrado</a><a href="/es/#solutions">Seguridad de datos personales</a><a href="/es/#solutions">Autorización</a><a href="/es/#solutions">Firma digital</a><p class="va-foot__group">Por industria</p><a href="/es/#solutions">Banca</a><a href="/es/#solutions">Fintech</a><a href="/es/#solutions">Ticketing</a><a href="/es/#solutions">Cripto</a><a href="/es/#solutions">Gaming y casinos</a><a href="/es/#solutions">Ciberseguridad</a><a href="/es/#solutions">E-commerce</a>
+		</div>
+		<div class="va-foot__col">
+			<h4>Recursos</h4>
+			<a href="https://docs.verifik.co/verifik-es/intro/" target="_blank" rel="noopener">Documentación</a><a href="/es/#resources">Artículos</a><a href="/es/aprendizaje/">Aprendizaje</a><a href="/es/#faq">Preguntas frecuentes</a><a href="https://ai.verifik.co/human-authn/plans" target="_blank" rel="noopener">Precios</a>
+		</div>
+		<div class="va-foot__col">
+			<h4>Compañía</h4>
+			<a href="https://verifik.co/acerca-de-verifik/" target="_blank" rel="noopener">Sobre Verifik</a><a href="https://verifik.co/agendar-sesion/" target="_blank" rel="noopener">Contacto</a><a href="https://ai.verifik.co/human-authn" target="_blank" rel="noopener">Ingresar</a>
+		</div></div>
+		</div>
+		<div class="va-foot__bar">
+			<div class="va-container va-foot__bar-inner"><span>© 2026 HumanAuthn. Todos los derechos reservados.</span><span>Face ID es una marca registrada de Apple Inc. Okta y Auth0 son marcas registradas de Okta, Inc. HumanAuthn no está afiliado con ninguna de las dos.</span></div>
+		</div>
+	</footer>
+	<script type="module" src="/src/products/passwordless.js"></script>
+</body>
+</html>

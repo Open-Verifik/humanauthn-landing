@@ -16,25 +16,128 @@ const PRIORITY_ROWS = [
 	["Legal, professional services, and research organizations", "M", "P", "P", "M"],
 ];
 
-function cell(level, column) {
-	const name = level === "P" ? "Primary" : "Material";
+const COPY = {
+	en: {
+		columns: PRIORITY_COLUMNS,
+		rows: PRIORITY_ROWS,
+		primary: "Primary",
+		material: "Material",
+		industry: "Industry",
+		kicker: "Review priorities",
+		title: "Where would an RSA-2048 break matter most?",
+		sub: "Potential consequences when affected keys sit on a relevant security path",
+		legendPrimary: "Primary: central review priority",
+		legendMaterial: "Material: significant but secondary",
+		matrixNote:
+			"Illustrative review priorities if affected RSA-2048 keys sit on relevant security paths. Primary and material concerns describe editorial emphasis, not measured prevalence, likelihood, or a universal ranking of industries.",
+		rolesAlt:
+			"An RSA-specific break follows the affected key's role. Exposure still requires the relevant ciphertext or a usable forgery path. Independent primitives and earlier ephemeral sessions are not defeated solely by recovering an RSA authentication key.",
+		rolesKicker: "Key roles",
+		rolesTitle: "Follow the affected RSA key to its role",
+		rolesSub: "Different roles create different routes to compromise",
+		recovered: "Affected RSA-2048 private key recovered",
+		roleLabel: "ROLE",
+		impactLabel: "IMPACT",
+		preLabel: "PRECONDITION",
+		decrypt: {
+			role: "RSA decryption role",
+			impact: ["Recover the protected secret or wrapped data key", "Then read stored data or legacy RSA-transport sessions"],
+			pre: ["Requires captured ciphertext and its protocol context"],
+		},
+		sign: {
+			role: "RSA signing role",
+			impact: [
+				"Forge a signature accepted under that signing key",
+				"Impersonate an accepted signer: a website, SSO issuer,",
+				"API client, or software publisher.",
+			],
+			reach: "Reach: server key, identity provider, then CA or publisher.",
+			pre: ["Requires a delivery path and", "continued verifier acceptance"],
+		},
+		separate: "Separate mechanisms require their own analysis",
+		totpTitle: "TOTP and hash functions",
+		totp: ["No direct break of the", "underlying primitive"],
+		eccTitle: "ECC credentials",
+		ecc: ["No direct key recovery from", "an RSA-only break", "(still exposed to a future quantum attack)"],
+		ephemeralTitle: "Earlier ephemeral sessions",
+		ephemeral: ["RSA authentication-key recovery", "alone is insufficient"],
+		footer1: "An RSA break does not break AES or ChaCha20-Poly1305, but data they protect",
+		footer2: "is readable if a surrounding layer exposes the key.",
+	},
+	es: {
+		columns: ["Fraude financiero", "Información confidencial", "Identidad y confianza del software", "Continuidad operativa"],
+		rows: [
+			["Banca, banca abierta y pagos", "P", "P", "P", "P"],
+			["Comercio y servicios de pago", "P", "M", "P", "M"],
+			["Nube, SaaS e identidad empresarial", "M", "P", "P", "P"],
+			["Software, fabricantes y servicios gestionados", "M", "M", "P", "P"],
+			["Salud y ciencias de la vida", "M", "P", "P", "P"],
+			["Gobierno, defensa y servicios públicos", "M", "P", "P", "P"],
+			["Infraestructura crítica, telecom e industria", "M", "M", "P", "P"],
+			["Servicios legales, profesionales e investigación", "M", "P", "P", "M"],
+		],
+		primary: "Principal",
+		material: "Material",
+		industry: "Sector",
+		kicker: "Prioridades de revisión",
+		title: "¿Dónde importaría más una ruptura de RSA-2048?",
+		sub: "Consecuencias posibles si las claves afectadas están en una ruta de seguridad relevante",
+		legendPrimary: "Principal: prioridad central de revisión",
+		legendMaterial: "Material: importante, pero secundaria",
+		matrixNote:
+			"Prioridades ilustrativas si las claves RSA-2048 afectadas están en rutas de seguridad relevantes. Principal y material describen el énfasis editorial, no una prevalencia medida, una probabilidad ni un ranking universal de industrias.",
+		rolesAlt:
+			"Una ruptura específica de RSA sigue el rol de la clave afectada. La exposición sigue exigiendo el texto cifrado relevante o una vía usable de falsificación. Los primitivos independientes y las sesiones efímeras anteriores no caen solo por recuperar una clave RSA de autenticación.",
+		rolesKicker: "Roles de la clave",
+		rolesTitle: "Siga la clave RSA afectada hasta su rol",
+		rolesSub: "Cada rol abre una ruta distinta de compromiso",
+		recovered: "Clave privada RSA-2048 afectada, recuperada",
+		roleLabel: "ROL",
+		impactLabel: "IMPACTO",
+		preLabel: "REQUISITO",
+		decrypt: {
+			role: "Rol de descifrado RSA",
+			impact: ["Recuperar el secreto o la clave de datos", "y leer datos o sesiones RSA antiguas"],
+			pre: ["Exige el texto cifrado y su contexto"],
+		},
+		sign: {
+			role: "Rol de firma RSA",
+			impact: ["Falsificar una firma aceptada con esa clave", "Suplantar un sitio, un emisor de SSO,", "un cliente de API o un publicador."],
+			reach: "Alcance: servidor, IdP, luego CA o editor.",
+			pre: ["Exige una vía de entrega y", "que el verificador la siga aceptando"],
+		},
+		separate: "Otros mecanismos exigen su propio análisis",
+		totpTitle: "TOTP y funciones hash",
+		totp: ["Sin ruptura directa del", "primitivo subyacente"],
+		eccTitle: "Credenciales ECC",
+		ecc: ["Sin recuperar la clave con", "una ruptura solo de RSA", "(sigue el riesgo cuántico futuro)"],
+		ephemeralTitle: "Sesiones efímeras previas",
+		ephemeral: ["Recuperar la clave RSA de", "autenticación no basta"],
+		footer1: "Una ruptura de RSA no rompe AES ni ChaCha20-Poly1305,",
+		footer2: "pero los datos se leen si otra capa expone la clave.",
+	},
+};
+
+function cell(level, column, copy) {
+	const name = level === "P" ? copy.primary : copy.material;
 	const key = level === "P" ? "primary" : "material";
 	if (!LEVELS.includes(key)) throw new Error(`Bad matrix level ${level}`);
 	return `<td data-level="${key}" data-col="${column}"><span class="ln-dotmark" aria-hidden="true"></span>${name}</td>`;
 }
 
-function priorityMatrix() {
-	const head = ["Industry", ...PRIORITY_COLUMNS].map((label) => `<th scope="col">${label}</th>`).join("");
-	const rows = PRIORITY_ROWS.map(([label, ...levels]) => {
-		const cells = levels.map((level, index) => cell(level, PRIORITY_COLUMNS[index])).join("");
+function priorityMatrix(lang = "en") {
+	const copy = COPY[lang] || COPY.en;
+	const head = [copy.industry, ...copy.columns].map((label) => `<th scope="col">${label}</th>`).join("");
+	const rows = copy.rows.map(([label, ...levels]) => {
+		const cells = levels.map((level, index) => cell(level, copy.columns[index], copy)).join("");
 		return `<tr><th scope="row">${label}</th>${cells}</tr>`;
 	}).join("");
 	return `
 <figure class="ln-fig" id="where-rsa-break-matters">
 	<figcaption class="ln-fig__cap">
-		<span class="ln-fig__kicker">Review priorities</span>
-		<span class="ln-fig__title">Where would an RSA-2048 break matter most?</span>
-		<span class="ln-fig__sub">Potential consequences when affected keys sit on a relevant security path</span>
+		<span class="ln-fig__kicker">${copy.kicker}</span>
+		<span class="ln-fig__title">${copy.title}</span>
+		<span class="ln-fig__sub">${copy.sub}</span>
 	</figcaption>
 	<div class="ln-matrixwrap">
 		<table class="ln-matrix">
@@ -43,35 +146,33 @@ function priorityMatrix() {
 		</table>
 	</div>
 	<ul class="ln-legend">
-		<li><span class="ln-dotmark ln-dotmark--primary" aria-hidden="true"></span> Primary: central review priority</li>
-		<li><span class="ln-dotmark ln-dotmark--material" aria-hidden="true"></span> Material: significant but secondary</li>
+		<li><span class="ln-dotmark ln-dotmark--primary" aria-hidden="true"></span> ${copy.legendPrimary}</li>
+		<li><span class="ln-dotmark ln-dotmark--material" aria-hidden="true"></span> ${copy.legendMaterial}</li>
 	</ul>
-	<p class="ln-fig__note">Illustrative review priorities if affected RSA-2048 keys sit on relevant security paths. Primary and material concerns describe editorial emphasis, not measured prevalence, likelihood, or a universal ranking of industries.</p>
+	<p class="ln-fig__note">${copy.matrixNote}</p>
 </figure>`;
 }
 
-const ROLES_ALT =
-	"An RSA-specific break follows the affected key's role. Exposure still requires the relevant ciphertext or a usable forgery path. Independent primitives and earlier ephemeral sessions are not defeated solely by recovering an RSA authentication key.";
-
-function rolesDiagram() {
+function rolesDiagram(lang = "en") {
+	const copy = COPY[lang] || COPY.en;
 	return `
 <figure class="ln-fig" id="follow-the-rsa-key">
 	<figcaption class="ln-fig__cap">
-		<span class="ln-fig__kicker">Key roles</span>
-		<span class="ln-fig__title">Follow the affected RSA key to its role</span>
-		<span class="ln-fig__sub">Different roles create different routes to compromise</span>
+		<span class="ln-fig__kicker">${copy.rolesKicker}</span>
+		<span class="ln-fig__title">${copy.rolesTitle}</span>
+		<span class="ln-fig__sub">${copy.rolesSub}</span>
 	</figcaption>
 	<div class="ln-diagram">
 		<svg viewBox="0 0 1200 1020" role="img" aria-labelledby="d2-title d2-desc">
-			<title id="d2-title">Follow the affected RSA key to its role</title>
-			<desc id="d2-desc">${ROLES_ALT}</desc>
+			<title id="d2-title">${copy.rolesTitle}</title>
+			<desc id="d2-desc">${copy.rolesAlt}</desc>
 			<defs>
 				<filter id="ln-card-shadow" x="-20%" y="-20%" width="140%" height="150%">
 					<feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#24105a" flood-opacity="0.06"/>
 				</filter>
 			</defs>
 			<rect x="220" y="16" width="760" height="64" rx="14" fill="#0d0b4a"/>
-			<text x="600" y="55" text-anchor="middle" fill="#ffffff" font-family="Sora, Inter, sans-serif" font-size="22" font-weight="600">Affected RSA-2048 private key recovered</text>
+			<text x="600" y="55" text-anchor="middle" fill="#ffffff" font-family="Sora, Inter, sans-serif" font-size="22" font-weight="600">${copy.recovered}</text>
 			<path d="M600 80 V114 H304 V140 M600 114 H900 V140" fill="none" stroke="#0d0b4a" stroke-opacity="0.6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
 			<path d="M298 134 L304 146 L310 134 M894 134 L900 146 L906 134" fill="none" stroke="#0d0b4a" stroke-opacity="0.6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
 
@@ -79,66 +180,53 @@ function rolesDiagram() {
 				<rect x="24" y="148" width="556" height="500" rx="16" fill="#ffffff" stroke="#6a2cf5" stroke-opacity="0.28" stroke-width="1"/>
 			</g>
 			<rect x="40" y="172" width="4" height="452" rx="2" fill="#6a2cf5"/>
-			${columnNodes(52, "#6a2cf5", {
-				role: "RSA decryption role",
-				impact: ["Recover the protected secret or wrapped data key", "Then read stored data or legacy RSA-transport sessions"],
-				pre: ["Requires captured ciphertext and its protocol context"],
-			})}
+			${columnNodes(52, "#6a2cf5", copy.decrypt, copy)}
 
 			<g filter="url(#ln-card-shadow)">
 				<rect x="620" y="148" width="556" height="500" rx="16" fill="#ffffff" stroke="#b98cf0" stroke-opacity="0.9" stroke-width="1"/>
 			</g>
 			<rect x="636" y="172" width="4" height="452" rx="2" fill="#b98cf0"/>
-			${columnNodes(648, "#7a45b8", {
-				role: "RSA signing role",
-				impact: [
-					"Forge a signature accepted under that signing key",
-					"Impersonate an accepted signer: a website, SSO issuer,",
-					"API client, or software publisher.",
-				],
-				reach: "Reach: server key, identity provider, then CA or publisher.",
-				pre: ["Requires a delivery path and", "continued verifier acceptance"],
-			})}
+			${columnNodes(648, "#7a45b8", copy.sign, copy)}
 
-			<text x="28" y="694" fill="#0d0b4a" font-family="Sora, Inter, sans-serif" font-size="20" font-weight="600">Separate mechanisms require their own analysis</text>
-			${tile(28, 724, clockIcon(48, 746), "TOTP and hash functions", ["No direct break of the", "underlying primitive"])}
-			${tile(416, 724, curveIcon(436, 746), "ECC credentials", ["No direct key recovery from", "an RSA-only break", "(still exposed to a future quantum attack)"])}
-			${tile(804, 724, keyIcon(824, 746), "Earlier ephemeral sessions", ["RSA authentication-key recovery", "alone is insufficient"])}
+			<text x="28" y="694" fill="#0d0b4a" font-family="Sora, Inter, sans-serif" font-size="20" font-weight="600">${copy.separate}</text>
+			${tile(28, 724, clockIcon(48, 746), copy.totpTitle, copy.totp)}
+			${tile(416, 724, curveIcon(436, 746), copy.eccTitle, copy.ecc)}
+			${tile(804, 724, keyIcon(824, 746), copy.ephemeralTitle, copy.ephemeral)}
 
 			<rect x="28" y="900" width="1144" height="88" rx="18" fill="#efeaff"/>
-			<text x="52" y="936" fill="#0d0b4a" font-family="Inter, sans-serif" font-size="16" font-weight="500">An RSA break does not break AES or ChaCha20-Poly1305, but data they protect</text>
-			<text x="52" y="962" fill="#0d0b4a" font-family="Inter, sans-serif" font-size="16" font-weight="500">is readable if a surrounding layer exposes the key.</text>
+			<text x="52" y="936" fill="#0d0b4a" font-family="Inter, sans-serif" font-size="16" font-weight="500">${copy.footer1}</text>
+			<text x="52" y="962" fill="#0d0b4a" font-family="Inter, sans-serif" font-size="16" font-weight="500">${copy.footer2}</text>
 		</svg>
 	</div>
-	<p class="ln-fig__note">${ROLES_ALT}</p>
+	<p class="ln-fig__note">${copy.rolesAlt}</p>
 </figure>`;
 }
 
-function columnNodes(x, accent, copy) {
-	const impactLines = copy.impact
+function columnNodes(x, accent, role, labels) {
+	const impactLines = role.impact
 		.map((line, index) => `<text x="${x + 20}" y="${352 + index * 26}" fill="#2c2952" font-family="Inter, sans-serif" font-size="16" font-weight="500">${line}</text>`)
 		.join("");
-	const reach = copy.reach
-		? `<text x="${x + 20}" y="438" fill="#45426a" font-family="Inter, sans-serif" font-size="14" font-weight="500">${copy.reach}</text>`
+	const reach = role.reach
+		? `<text x="${x + 20}" y="438" fill="#45426a" font-family="Inter, sans-serif" font-size="14" font-weight="500">${role.reach}</text>`
 		: "";
-	const preLines = copy.pre
+	const preLines = role.pre
 		.map((line, index) => `<text x="${x + 20}" y="${568 + index * 26}" fill="#2c2952" font-family="Inter, sans-serif" font-size="16" font-weight="500">${line}</text>`)
 		.join("");
 	const mid = x + 252;
 	return `
 			<rect x="${x}" y="168" width="504" height="92" rx="12" fill="#f6f4fc"/>
-			<text x="${x + 20}" y="198" fill="${accent}" font-family="Sora, Inter, sans-serif" font-size="12" font-weight="600" letter-spacing="1.4">ROLE</text>
-			<text x="${x + 20}" y="230" fill="#0d0b4a" font-family="Sora, Inter, sans-serif" font-size="20" font-weight="600">${copy.role}</text>
+			<text x="${x + 20}" y="198" fill="${accent}" font-family="Sora, Inter, sans-serif" font-size="12" font-weight="600" letter-spacing="1.4">${labels.roleLabel}</text>
+			<text x="${x + 20}" y="230" fill="#0d0b4a" font-family="Sora, Inter, sans-serif" font-size="20" font-weight="600">${role.role}</text>
 			<path d="M${mid} 268 V288" fill="none" stroke="#0d0b4a" stroke-opacity="0.6" stroke-width="1.8" stroke-linecap="round"/>
 			<path d="M${mid - 6} 282 L${mid} 292 L${mid + 6} 282" fill="none" stroke="#0d0b4a" stroke-opacity="0.6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
 			<rect x="${x}" y="292" width="504" height="176" rx="12" fill="#f6f4fc"/>
-			<text x="${x + 20}" y="322" fill="${accent}" font-family="Sora, Inter, sans-serif" font-size="12" font-weight="600" letter-spacing="1.4">IMPACT</text>
+			<text x="${x + 20}" y="322" fill="${accent}" font-family="Sora, Inter, sans-serif" font-size="12" font-weight="600" letter-spacing="1.4">${labels.impactLabel}</text>
 			${impactLines}
 			${reach}
 			<path d="M${mid} 476 V496" fill="none" stroke="#0d0b4a" stroke-opacity="0.6" stroke-width="1.8" stroke-linecap="round"/>
 			<path d="M${mid - 6} 490 L${mid} 500 L${mid + 6} 490" fill="none" stroke="#0d0b4a" stroke-opacity="0.6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
 			<rect x="${x}" y="500" width="504" height="124" rx="12" fill="#f6f4fc"/>
-			<text x="${x + 20}" y="530" fill="${accent}" font-family="Sora, Inter, sans-serif" font-size="12" font-weight="600" letter-spacing="1.4">PRECONDITION</text>
+			<text x="${x + 20}" y="530" fill="${accent}" font-family="Sora, Inter, sans-serif" font-size="12" font-weight="600" letter-spacing="1.4">${labels.preLabel}</text>
 			${preLines}`;
 }
 
@@ -174,8 +262,8 @@ const FIGURES = {
 	"key-roles": rolesDiagram,
 };
 
-export function articleFigure(id) {
+export function articleFigure(id, lang = "en") {
 	const render = FIGURES[id];
 	if (!render) throw new Error(`Unknown article figure: ${id}`);
-	return render();
+	return render(lang === "es" ? "es" : "en");
 }
