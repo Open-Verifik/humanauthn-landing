@@ -1,6 +1,8 @@
+import { bindLangHover } from "../langMenu.js";
 import { bindMegaMenu } from "../megaMenu.js";
 
 bindMegaMenu();
+bindLangHover();
 
 function closeDropdowns(except) {
 	document.querySelectorAll("[data-dropdown][aria-expanded='true']").forEach((button) => {

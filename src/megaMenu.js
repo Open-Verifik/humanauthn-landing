@@ -294,6 +294,10 @@ function triggers() {
 	return [...document.querySelectorAll(".mega-nav [data-mega-trigger]")];
 }
 
+export function closeMegaMenus() {
+	hideMenus();
+}
+
 function hideMenus() {
 	openId = "";
 	for (const trigger of triggers()) trigger.setAttribute("aria-expanded", "false");
