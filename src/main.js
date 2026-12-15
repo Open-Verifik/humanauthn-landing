@@ -8,6 +8,7 @@ import { esc, renderA } from "./pageA.js";
 import { buildBrief, renderB } from "./pageB.js";
 import "./a.css";
 import "./b.css";
+import "./heroKhaki.css";
 
 const VARIANT_COOKIE = "ha_variant";
 const LANG_KEY = "ha_lang";
@@ -162,6 +163,16 @@ function videoId() {
 	return VIDEOS[state.lang] || VIDEOS.es;
 }
 
+/** Light hero trials for variant A only. Absent or anything else leaves production styling. */
+function applyHero() {
+	const value = new URLSearchParams(window.location.search).get("hero");
+	if (state.variant === "a" && (value === "1" || value === "2" || value === "3")) {
+		document.documentElement.dataset.hero = value;
+	} else {
+		delete document.documentElement.dataset.hero;
+	}
+}
+
 function render() {
 	const t = COPY[state.lang];
 	const links = LINKS[state.lang];
@@ -169,6 +180,7 @@ function render() {
 
 	document.documentElement.lang = state.lang;
 	document.documentElement.dataset.variant = state.variant;
+	applyHero();
 	document.title = meta.title;
 	document.querySelector('meta[name="description"]')?.setAttribute("content", meta.description);
 	document.querySelector('meta[property="og:title"]')?.setAttribute("content", meta.title);
@@ -179,6 +191,9 @@ function render() {
 	document.body.classList.add("va");
 	const page = state.variant === "a" ? renderA(state.lang, links).html : renderB(state.lang, links);
 	document.getElementById("app").innerHTML = page + modal(t);
+	if (document.documentElement.dataset.hero) {
+		document.querySelector(".va-nav .mega-nav")?.classList.add("mega-nav--light");
+	}
 	bindFaq();
 	bindFaceScan();
 	bindLogoCollapse();
