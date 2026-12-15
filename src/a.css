@@ -557,6 +557,24 @@
 	overflow: hidden;
 }
 
+/* Lift the proof band off the hero so the panel reads as its own section. */
+.va-hero::after {
+	content: "";
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	z-index: 0;
+	height: 48%;
+	pointer-events: none;
+	background: linear-gradient(180deg, transparent 0%, rgba(92, 58, 196, 0.28) 42%, rgba(124, 78, 220, 0.42) 100%);
+}
+
+.va-hero .va-container {
+	position: relative;
+	z-index: 1;
+}
+
 .va-hero__inner {
 	text-align: center;
 }
@@ -613,9 +631,12 @@
 	grid-template-columns: 1fr 1fr;
 	margin-top: 86px;
 	border-radius: 18px;
-	background: rgba(255, 255, 255, 0.04);
-	border: 1px solid var(--a-glass-line);
-	backdrop-filter: blur(8px);
+	background:
+		radial-gradient(80% 140% at 0% 0%, rgba(236, 160, 255, 0.28), transparent 52%),
+		radial-gradient(70% 120% at 100% 100%, rgba(124, 58, 237, 0.32), transparent 58%),
+		linear-gradient(180deg, #3d2c9e 0%, #5436c4 100%);
+	border: 1px solid rgba(221, 214, 254, 0.38);
+	box-shadow: 0 22px 50px rgba(8, 4, 40, 0.28);
 	text-align: left;
 }
 
@@ -624,7 +645,7 @@
 }
 
 .va-trust__col + .va-trust__col {
-	border-left: 1px solid var(--a-glass-line);
+	border-left: 1px solid rgba(221, 214, 254, 0.24);
 }
 
 .va-trust__title {
@@ -646,8 +667,8 @@
 	gap: 16px;
 	padding: 18px 20px;
 	border-radius: 10px;
-	background: rgba(255, 255, 255, 0.05);
-	border: 1px solid var(--a-glass-line);
+	background: rgba(255, 255, 255, 0.1);
+	border: 1px solid rgba(221, 214, 254, 0.22);
 }
 
 /* Same icon-plus-word lockup as the variant B logo strip, set under the Zelf card.
@@ -757,8 +778,9 @@
 	width: 38px;
 	height: 38px;
 	border-radius: 9px;
-	background: rgba(255, 255, 255, 0.07);
-	color: rgba(255, 255, 255, 0.8);
+	background: rgba(255, 255, 255, 0.14);
+	color: #fff;
+	box-shadow: 0 0 16px rgba(196, 181, 253, 0.28);
 }
 
 .va-stack strong {
@@ -835,17 +857,36 @@
 	background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(120, 70, 255, 0.08));
 }
 
+.va-gcard__top {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 12px;
+	min-height: 132px;
+}
+
 .va-gcard__num {
 	font: 500 54px/1 var(--font-display);
 	background: linear-gradient(180deg, #f4b8ff, #d39bff);
 	-webkit-background-clip: text;
 	background-clip: text;
 	color: transparent;
-	margin-bottom: auto;
+}
+
+.va-gcard__art {
+	flex: none;
+	width: 148px;
+	height: 112px;
+}
+
+.va-whyart {
+	display: block;
+	width: 100%;
+	height: 100%;
 }
 
 .va-gcard h3 {
-	margin-top: 60px !important;
+	margin-top: 22px !important;
 	font-size: 19px;
 	font-weight: 600;
 }
@@ -858,7 +899,7 @@
 }
 
 .va-gcard .va-gcard__note {
-	margin-top: 18px !important;
+	margin-top: auto !important;
 	padding-top: 16px;
 	border-top: 1px solid rgba(255, 255, 255, 0.12);
 	color: rgba(255, 255, 255, 0.92);
@@ -866,8 +907,20 @@
 
 /* ---------- how ---------- */
 
+.va-how__head {
+	max-width: 680px;
+}
+
+.va-how__intro {
+	margin-top: 18px !important;
+	max-width: 62ch;
+	font-size: 16px;
+	line-height: 1.55;
+	color: var(--a-text);
+}
+
 .va-steps {
-	margin-top: 80px;
+	margin-top: 48px;
 }
 
 .va-step {
@@ -915,6 +968,362 @@
 	background: var(--a-violet);
 	border-color: var(--a-violet);
 	color: #fff;
+}
+
+/* How-it-works motion. Palette, stroke and glow follow the Variant B hero. */
+
+.ha-motion {
+	margin: 16px 0 26px;
+}
+
+.ha-flow {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 5px;
+}
+
+.ha-chip {
+	padding: 7px 8px;
+	border-radius: 8px;
+	background: #fff;
+	border: 1px solid #ececf2;
+	font-size: 12px;
+	color: var(--a-ink);
+	white-space: nowrap;
+}
+
+.ha-chip--navy {
+	background: var(--a-navy);
+	border-color: var(--a-navy);
+	color: #fff;
+}
+
+.ha-chip--violet {
+	background: var(--a-violet);
+	border-color: var(--a-violet);
+	color: #fff;
+}
+
+.ha-chip--hero {
+	font-size: 14px;
+	padding: 12px 16px;
+	border-radius: 12px;
+	box-shadow: 0 0 18px rgba(124, 58, 237, 0.45);
+}
+
+.ha-link {
+	position: relative;
+	flex: none;
+	width: 18px;
+	height: 14px;
+}
+
+.ha-link__track {
+	position: absolute;
+	left: 0;
+	right: 5px;
+	top: 6px;
+	height: 2px;
+	border-radius: 2px;
+	background: linear-gradient(90deg, rgba(196, 181, 253, 0.25), #c4b5fd);
+}
+
+.ha-link__track::after {
+	content: "";
+	position: absolute;
+	right: -4px;
+	top: -3px;
+	border: 4px solid transparent;
+	border-left: 5px solid #c4b5fd;
+	border-right: 0;
+}
+
+.ha-link__dot {
+	position: absolute;
+	top: 2px;
+	left: 0;
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: #fff;
+	box-shadow: 0 0 10px 2px rgba(167, 139, 250, 0.95);
+	opacity: 0;
+}
+
+.ha-flow--a .ha-chip {
+	animation: ha-chip-on var(--cycle) ease-in-out infinite;
+	animation-delay: calc(var(--i) * var(--cycle) / var(--n));
+}
+
+.ha-flow--a .ha-link__dot {
+	animation: ha-dot var(--cycle) linear infinite;
+	animation-delay: calc((var(--i) + 0.38) * var(--cycle) / var(--n));
+}
+
+@keyframes ha-chip-on {
+	0%,
+	100% {
+		box-shadow: 0 0 0 rgba(124, 58, 237, 0);
+	}
+	8%,
+	30% {
+		box-shadow:
+			0 0 0 3px rgba(196, 181, 253, 0.45),
+			0 0 16px rgba(124, 58, 237, 0.55);
+	}
+}
+
+@keyframes ha-dot {
+	0%,
+	72%,
+	100% {
+		opacity: 0;
+		transform: translateX(0);
+	}
+	10% {
+		opacity: 1;
+	}
+	30% {
+		opacity: 1;
+		transform: translateX(16px);
+	}
+	40% {
+		opacity: 0;
+		transform: translateX(16px);
+	}
+}
+
+.ha-stage {
+	position: relative;
+	height: 148px;
+}
+
+.ha-beat {
+	position: absolute;
+	inset: 0;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 10px;
+	opacity: 0;
+	animation: ha-beat var(--cycle) ease-in-out infinite;
+	animation-delay: calc(var(--i) * var(--cycle) / var(--n));
+}
+
+.ha-beat__label {
+	font: 600 13px/1.3 var(--font-display);
+	color: var(--a-ink);
+}
+
+@keyframes ha-beat {
+	0% {
+		opacity: 0;
+		transform: scale(0.94);
+	}
+	8%,
+	26% {
+		opacity: 1;
+		transform: none;
+	}
+	36%,
+	100% {
+		opacity: 0;
+		transform: scale(1.04);
+	}
+}
+
+.ha-scan,
+.ha-sparks,
+.ha-key {
+	width: 88px;
+	height: 88px;
+}
+
+.ha-scan__track,
+.ha-scan__draw,
+.ha-scan__live,
+.ha-key,
+.ha-sparks path {
+	fill: none;
+	stroke-linecap: round;
+}
+
+.ha-scan__track {
+	stroke: rgba(124, 58, 237, 0.28);
+	stroke-width: 2.2;
+}
+
+.ha-scan__draw {
+	stroke: #7c3aed;
+	stroke-width: 2.6;
+	stroke-dasharray: 100;
+	stroke-dashoffset: 100;
+	filter: drop-shadow(0 0 6px rgba(167, 139, 250, 0.9));
+	animation: ha-oval 2.2s linear infinite;
+}
+
+.ha-scan__line {
+	stroke: #fff;
+	stroke-width: 2.4;
+	stroke-linecap: round;
+	filter: drop-shadow(0 0 6px rgba(167, 139, 250, 0.95));
+	animation: ha-scanline 2.2s linear infinite;
+}
+
+.ha-scan__live {
+	stroke: #22a560;
+	stroke-width: 2.4;
+}
+
+.ha-key circle,
+.ha-key path,
+.ha-sparks path {
+	stroke: #0a0a3c;
+	stroke-width: 2.2;
+}
+
+.ha-key circle:first-child {
+	fill: rgba(124, 58, 237, 0.08);
+}
+
+.ha-sparks__a {
+	fill: #7c3aed;
+}
+
+.ha-sparks__b {
+	fill: #e9a3ff;
+	filter: drop-shadow(0 0 6px rgba(233, 163, 255, 0.8));
+}
+
+@keyframes ha-oval {
+	0% {
+		stroke-dashoffset: 100;
+	}
+	70%,
+	100% {
+		stroke-dashoffset: 0;
+	}
+}
+
+@keyframes ha-scanline {
+	0% {
+		transform: translateY(-22px);
+		opacity: 0;
+	}
+	15% {
+		opacity: 1;
+	}
+	70% {
+		transform: translateY(22px);
+		opacity: 1;
+	}
+	100% {
+		opacity: 0;
+	}
+}
+
+.ha-deck {
+	position: relative;
+	height: 132px;
+}
+
+.ha-deck__card {
+	position: absolute;
+	left: 50%;
+	top: 22px;
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	width: min(210px, 88%);
+	padding: 16px 16px 18px;
+	border-radius: 14px;
+	border: 1px solid #ececf3;
+	background: #fff;
+	box-shadow: 0 12px 28px rgba(30, 20, 90, 0.1);
+	opacity: 0;
+	animation: ha-deck var(--cycle) ease-in-out infinite;
+	animation-delay: calc(var(--i) * var(--cycle) / var(--n));
+}
+
+.ha-deck__card span {
+	font: 600 11px/1 var(--font-display);
+	letter-spacing: 0.08em;
+	color: var(--a-violet);
+}
+
+.ha-deck__card strong {
+	font: 600 15px/1.3 var(--font-display);
+	color: var(--a-ink);
+}
+
+.ha-deck__card--navy {
+	background: var(--a-navy);
+	border-color: var(--a-navy);
+}
+
+.ha-deck__card--violet {
+	background: var(--a-violet);
+	border-color: var(--a-violet);
+	box-shadow: 0 12px 28px rgba(106, 44, 245, 0.35);
+}
+
+.ha-deck__card--navy span,
+.ha-deck__card--violet span,
+.ha-deck__card--navy strong,
+.ha-deck__card--violet strong {
+	color: #fff;
+}
+
+@keyframes ha-deck {
+	0% {
+		opacity: 0;
+		transform: translateX(-50%) translateY(14px) scale(0.96);
+	}
+	12%,
+	30% {
+		opacity: 1;
+		transform: translateX(-50%) translateY(0) scale(1);
+	}
+	42%,
+	100% {
+		opacity: 0;
+		transform: translateX(-50%) translateY(-18px) scale(0.98);
+	}
+}
+
+.ha-static {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+
+.ha-static-wrap .ha-flow {
+	margin-top: 8px;
+}
+
+.ha-motion__still {
+	display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.ha-motion__play {
+		display: none;
+	}
+
+	.ha-motion__still {
+		display: flex;
+	}
+
+	.ha-scan__draw,
+	.ha-scan__line,
+	.ha-flow--a .ha-chip,
+	.ha-flow--a .ha-link__dot,
+	.ha-beat,
+	.ha-deck__card {
+		animation: none;
+	}
 }
 
 .va-step > p:last-child {
@@ -1724,7 +2133,12 @@
 	}
 
 	.va-gcard h3 {
-		margin-top: 36px !important;
+		margin-top: 18px !important;
+	}
+
+	.va-gcard__art {
+		width: 132px;
+		height: 100px;
 	}
 
 	.va-sol h3 {
@@ -1821,5 +2235,75 @@
 
 	.va-ctas .va-btn {
 		width: 100%;
+	}
+}
+
+/* Preview page for the how-it-works options. Not linked from the site. */
+
+.ha-proposals {
+	background: #fff;
+}
+
+.ha-proposals__main {
+	padding: 56px 0 80px;
+}
+
+.ha-proposals__kicker {
+	font: 600 12px/1 var(--font-display);
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: var(--a-violet);
+}
+
+.ha-proposals h1 {
+	max-width: 16ch;
+	margin: 12px 0 0 !important;
+	font-size: clamp(36px, 5vw, 56px);
+	line-height: 1.05;
+	letter-spacing: -0.03em;
+}
+
+.ha-proposals__lead {
+	max-width: 62ch;
+	margin-top: 16px !important;
+	color: var(--a-text);
+	font-size: 16px;
+	line-height: 1.55;
+}
+
+.ha-proposals__links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 16px 22px;
+	margin-top: 18px !important;
+}
+
+.ha-proposals__links a {
+	color: var(--a-violet);
+	font-weight: 600;
+}
+
+.ha-proposals__step {
+	margin-top: 56px;
+}
+
+.ha-proposals__step h2 {
+	margin: 0 0 18px !important;
+	font-size: 22px;
+}
+
+.ha-proposals__grid {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 18px;
+}
+
+.ha-proposals .va-step > p:last-child {
+	margin-top: 8px !important;
+}
+
+@media (max-width: 800px) {
+	.ha-proposals__grid {
+		grid-template-columns: 1fr;
 	}
 }

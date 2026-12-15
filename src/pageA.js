@@ -1,5 +1,7 @@
 import { COPY_A, SOLUTION_KEYS } from "./copyA.js";
+import { flowMarkup } from "./howMotion.js";
 import { megaMobile, megaPanels, megaTriggers } from "./megaMenu.js";
+import { whyArt } from "./whyArt.js";
 
 /* Landing A: built from the Figma frame "humanauthn.com V1.0 (A)". Styles live in a.css under .va. */
 
@@ -155,7 +157,10 @@ function why(t) {
 					.map(
 						(c, i) => `
 					<article class="va-gcard">
-						<span class="va-gcard__num">0${i + 1}</span>
+						<div class="va-gcard__top">
+							<span class="va-gcard__num">0${i + 1}</span>
+							<div class="va-gcard__art">${whyArt(i)}</div>
+						</div>
 						<h3>${esc(c.title)}</h3>
 						<p>${esc(c.body)}</p>
 						<p class="va-gcard__note">${esc(c.note)}</p>
@@ -171,20 +176,18 @@ function how(t) {
 	return `
 	<section class="va-section" id="how">
 		<div class="va-container">
-			<div class="va-split">
-				<div>${eyebrow(t.how.eyebrow, "tint")}<h2 class="va-h2 va-h2--narrow">${esc(t.how.title)}</h2></div>
-				<p class="va-side">${esc(t.how.intro)}</p>
+			<div class="va-how__head">
+				${eyebrow(t.how.eyebrow, "tint")}
+				<h2 class="va-h2">${esc(t.how.title)}</h2>
+				<p class="va-how__intro">${esc(t.how.intro)}</p>
 			</div>
 			<div class="va-grid3 va-steps">
 				${t.how.steps
 					.map(
-						(st) => `
+						(st, i) => `
 					<article class="va-step">
 						<p class="va-step__label">${esc(st.label)}</p>
-						<div class="va-flow">
-							${st.chips.map((c) => `<span class="va-chip">${esc(c)}</span><span class="va-flow__op">→</span>`).join("")}
-							<span class="va-chip va-chip--${st.accent ? "violet" : "navy"}">${esc(st.result)}</span>
-						</div>
+						${flowMarkup(st, "a", i)}
 						<p>${esc(st.body)}</p>
 					</article>`,
 					)

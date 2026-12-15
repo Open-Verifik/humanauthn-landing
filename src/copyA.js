@@ -103,9 +103,9 @@ export const COPY_A = {
 		},
 		how: {
 			eyebrow: "How it works",
-			title: "The person is the root of trust",
+			title: "Human rooted trust",
 			intro:
-				"Passwords made a secret the root of trust. Passkeys made it the device. HumanAuthn makes it the person. A new implementation of fuzzy extractors rebuilds a cryptographic key from a live face, so no face template is ever stored.",
+				"Passwords made a secret the root of trust. Passkeys made it a device. HumanAuthn makes it the human. Our implementation of fuzzy extractors rebuilds a cryptographic key from a live face, so no face template is ever stored.",
 			steps: [
 				{
 					label: "01 · Enroll",
@@ -459,9 +459,9 @@ export const COPY_A = {
 		},
 		how: {
 			eyebrow: "Cómo funciona",
-			title: "La persona es la raíz de confianza",
+			title: "Confianza basada en el humano",
 			intro:
-				"Las contraseñas hicieron de un secreto la raíz de confianza. Las passkeys, del dispositivo. HumanAuthn la pone en la persona. Una nueva implementación de extractores difusos (fuzzy extractors) reconstruye una llave criptográfica a partir de un rostro en vivo, así que nunca se guarda una plantilla facial.",
+				"Las contraseñas hicieron de un secreto la raíz de confianza. Las passkeys la pusieron en un dispositivo. HumanAuthn la pone en el humano. Nuestra implementación de extractores difusos reconstruye una llave criptográfica a partir de un rostro en vivo, así que nunca se guarda una plantilla facial.",
 			steps: [
 				{
 					label: "01 · Registro",

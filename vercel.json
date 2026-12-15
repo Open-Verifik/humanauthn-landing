@@ -42,6 +42,14 @@
 		{
 			"source": "/es/meeting-confirmed/",
 			"headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+		},
+		{
+			"source": "/proposals/how-it-works",
+			"headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+		},
+		{
+			"source": "/proposals/how-it-works/",
+			"headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
 		}
 	],
 	"redirects": [
