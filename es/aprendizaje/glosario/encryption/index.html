@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="es">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>¿Qué es el cifrado? Protección de datos | HumanAuthn</title>
+	<meta name="description" content="Aprenda qué es el cifrado, cómo las claves protegen los datos y en qué se diferencia el cifrado de las funciones hash, de las firmas digitales y de la verificación de identidad." />
+	<meta name="robots" content="index, follow" />
+	<link rel="canonical" href="https://humanauthn.com/es/aprendizaje/glosario/encryption/" />
+	<link rel="alternate" hreflang="en" href="https://humanauthn.com/learning/glossary/encryption/" />
+	<link rel="alternate" hreflang="es" href="https://humanauthn.com/es/aprendizaje/glosario/encryption/" />
+	<link rel="alternate" hreflang="x-default" href="https://humanauthn.com/learning/glossary/encryption/" />
+	<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+	<meta name="theme-color" content="#ffffff" />
+	<meta property="og:site_name" content="HumanAuthn" />
+	<meta property="og:type" content="website" />
+	<meta property="og:url" content="https://humanauthn.com/es/aprendizaje/glosario/encryption/" />
+	<meta property="og:title" content="¿Qué es el cifrado? Protección de datos | HumanAuthn" />
+	<meta property="og:description" content="Aprenda qué es el cifrado, cómo las claves protegen los datos y en qué se diferencia el cifrado de las funciones hash, de las firmas digitales y de la verificación de identidad." />
+	<meta property="og:image" content="https://humanauthn.com/og/og-humanauthn.png" />
+	<meta property="og:image:width" content="1200" />
+	<meta property="og:image:height" content="630" />
+	<meta property="og:image:type" content="image/png" />
+	<meta property="og:image:alt" content="HumanAuthn: Know it&#39;s your customer, on any device, without storing their face." />
+	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:site" content="@humanauthn" />
+	<meta name="twitter:title" content="¿Qué es el cifrado? Protección de datos | HumanAuthn" />
+	<meta name="twitter:description" content="Aprenda qué es el cifrado, cómo las claves protegen los datos y en qué se diferencia el cifrado de las funciones hash, de las firmas digitales y de la verificación de identidad." />
+	<meta name="twitter:image" content="https://humanauthn.com/og/og-humanauthn.png" />
+	<meta name="twitter:image:alt" content="HumanAuthn: Know it&#39;s your customer, on any device, without storing their face." />
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap" rel="stylesheet" />
+	<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://humanauthn.com/es/"},{"@type":"ListItem","position":2,"name":"Aprendizaje","item":"https://humanauthn.com/es/aprendizaje/"},{"@type":"ListItem","position":3,"name":"Glosario","item":"https://humanauthn.com/es/aprendizaje/glosario/"},{"@type":"ListItem","position":4,"name":"Cifrado","item":"https://humanauthn.com/es/aprendizaje/glosario/encryption/"}]},{"@type":"DefinedTerm","name":"Cifrado","description":"El cifrado es un proceso criptográfico que transforma datos legibles, llamados texto en claro, en texto cifrado que puede recuperarse con la clave de descifrado adecuada.","url":"https://humanauthn.com/es/aprendizaje/glosario/encryption/","inLanguage":"es","inDefinedTermSet":"https://humanauthn.com/es/aprendizaje/glosario/","alternateName":["Encryption"]}]}</script>
+</head>
+<body class="va page-learning" data-page="glossary-term" data-draft="false">
+	<!-- Generated from src/learning/content.js. -->
+	<a class="ln-skip" href="#main">Saltar al contenido</a>
+	
+	<header class="ln-header mega-host">
+		<div class="va-container ln-header__inner">
+			<a class="va-logo va-logo--play" href="/es/" aria-label="Inicio de HumanAuthn"><span class="va-logo__text">Human<span class="va-logo__lambda">Λ</span>uthn</span></a>
+			<nav class="mega-nav mega-nav--light" aria-label="Principal"><button type="button" class="mega-trigger" id="mega-trigger-products" aria-expanded="false" aria-controls="mega-panel-products" aria-haspopup="true" data-mega-trigger>Productos<span class="mega-chevron" aria-hidden="true">
+		<img class="mega-chevron__right mega-chevron__right--dark" src="/menu/nav-trigger-chevron-16.svg" alt="" width="16" height="16.6667" />
+		<img class="mega-chevron__down mega-chevron__down--dark" src="/menu/nav-trigger-chevron-active-16.svg" alt="" width="16" height="16.6667" />
+		<img class="mega-chevron__right mega-chevron__right--light" src="/menu/nav-trigger-chevron-active-16.svg" alt="" width="16" height="16.6667" />
+		<img class="mega-chevron__down mega-chevron__down--light" src="/menu/nav-trigger-chevron-16.svg" alt="" width="16" height="16.6667" />
+	</span></button><button type="button" class="mega-trigger" id="mega-trigger-solutions" aria-expanded="false" aria-controls="mega-panel-solutions" aria-haspopup="true" data-mega-trigger>Soluciones<span class="mega-chevron" aria-hidden="true">
+		<img class="mega-chevron__right mega-chevron__right--dark" src="/menu/nav-trigger-chevron-16.svg" alt="" width="16" height="16.6667" />
+		<img class="mega-chevron__down mega-chevron__down--dark" src="/menu/nav-trigger-chevron-active-16.svg" alt="" width="16" height="16.6667" />
+		<img class="mega-chevron__right mega-chevron__right--light" src="/menu/nav-trigger-chevron-active-16.svg" alt="" width="16" height="16.6667" />
+		<img class="mega-chevron__down mega-chevron__down--light" src="/menu/nav-trigger-chevron-16.svg" alt="" width="16" height="16.6667" />
+	</span></button><button type="button" class="mega-trigger" id="mega-trigger-resources" aria-expanded="false" aria-controls="mega-panel-resources" aria-haspopup="true" data-mega-trigger>Recursos<span class="mega-chevron" aria-hidden="true">
+		<img class="mega-chevron__right mega-chevron__right--dark" src="/menu/nav-trigger-chevron-16.svg" alt="" width="16" height="16.6667" />
+		<img class="mega-chevron__down mega-chevron__down--dark" src="/menu/nav-trigger-chevron-active-16.svg" alt="" width="16" height="16.6667" />
+		<img class="mega-chevron__right mega-chevron__right--light" src="/menu/nav-trigger-chevron-active-16.svg" alt="" width="16" height="16.6667" />
+		<img class="mega-chevron__down mega-chevron__down--light" src="/menu/nav-trigger-chevron-16.svg" alt="" width="16" height="16.6667" />
+	</span></button><button type="button" class="mega-trigger" id="mega-trigger-company" aria-expanded="false" aria-controls="mega-panel-company" aria-haspopup="true" data-mega-trigger>Compañía<span class="mega-chevron" aria-hidden="true">
+		<img class="mega-chevron__right mega-chevron__right--dark" src="/menu/nav-trigger-chevron-16.svg" alt="" width="16" height="16.6667" />
+		<img class="mega-chevron__down mega-chevron__down--dark" src="/menu/nav-trigger-chevron-active-16.svg" alt="" width="16" height="16.6667" />
+		<img class="mega-chevron__right mega-chevron__right--light" src="/menu/nav-trigger-chevron-active-16.svg" alt="" width="16" height="16.6667" />
+		<img class="mega-chevron__down mega-chevron__down--light" src="/menu/nav-trigger-chevron-16.svg" alt="" width="16" height="16.6667" />
+	</span></button></nav>
+			<div class="ln-header__actions"><div class="va-lang">
+		<button type="button" class="va-lang__btn" aria-label="Idioma" aria-expanded="false" aria-haspopup="true" data-dropdown><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span class="va-lang__code">ES</span></button>
+		<div class="va-nav__menu va-nav__menu--right">
+			<button type="button" data-lang="es" class="is-active" hreflang="es" lang="es">Español</button>
+			<button type="button" data-lang="en" data-lang-href="/learning/glossary/encryption/" hreflang="en" lang="en">English</button>
+		</div>
+	</div>
+				<a class="va-btn va-btn--violet va-btn--sm ln-book" href="/es/book-meeting/">Agenda una reunión</a>
+				<button type="button" class="ln-burger" aria-expanded="false" aria-controls="ln-mobile" data-menu data-label-open="Abrir menú" data-label-close="Cerrar menú">
+					<span class="ln-sr">Abrir menú</span>
+					<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+				</button>
+			</div>
+		</div>
+		<div class="mega-slot"><div class="va-container mega-slot__inner"><div class="mega-panel mega-panel--wide" id="mega-panel-products" role="region" aria-labelledby="mega-trigger-products" inert>
+		<div class="mega-panel__card"><div class="mega-cols"><div class="mega-col">
+				<div class="mega-col__head"><img src="/menu/menu-icon-products-identity-access.svg" alt="" width="16" height="16" /><span class="mega-col__label mega-col__label--stack">IDENTIDAD Y ACCESO<br />GESTIÓN</span></div>
+				<div class="mega-col__items"><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><a class="mega-link" href="/es/products/passwordless-login/">Inicio de sesión sin contraseña</a></div><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><a class="mega-link" href="/es/products/passwordless-sso/">Inicio de sesión único (SSO)</a></div><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><a class="mega-link" href="/es/products/face-authentication/">Autenticación facial</a></div><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><a class="mega-link" href="/es/products/digital-id-platform/">Identidad digital</a></div></div>
+			</div><div class="mega-col">
+				<div class="mega-col__head"><img src="/menu/menu-icon-lock-security-usecase.svg" alt="" width="16" height="16" /><span class="mega-col__label">SEGURIDAD</span></div>
+				<div class="mega-col__items"><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><a class="mega-link" href="/es/products/data-encryption/">Cifrado de datos</a></div><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><a class="mega-link" href="/es/products/public-key-infrastructure/">Infraestructura de clave pública (PKI)</a></div></div>
+			</div><div class="mega-col">
+				<div class="mega-col__head"><img src="/menu/menu-icon-products-capabilities.svg" alt="" width="16" height="16" /><span class="mega-col__label">CAPACIDADES</span></div>
+				<div class="mega-col__items"><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><a class="mega-link" href="/es/products/verifiable-credentials/">Credenciales verificables</a></div><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">Prueba de humanidad</span></div></div>
+			</div><div class="mega-feature">
+		<div class="mega-feature__head">
+			<span class="mega-feature__label">DESTACADO</span>
+			<span class="mega-feature__slot" aria-hidden="true"></span>
+		</div>
+		<div class="mega-feature__body">
+			<div class="mega-card">
+				<div class="mega-card__copy">
+					<p class="mega-card__eyebrow">Descubre Human Authn</p>
+					<p class="mega-card__title"><span>Protege cada</span><span>interacción digital.</span></p>
+				</div>
+				<span class="mega-card__btn" aria-disabled="true"><img class="mega-card__glow" src="/menu/menu-featured-button-glow.svg" alt="" width="163" height="45" /><span>Explorar solución</span><img class="mega-card__arrow" src="/menu/menu-featured-button-arrow-16.svg" alt="" width="16" height="16" /></span>
+			</div>
+			<p class="mega-card__caption">Explora identidad, seguridad y autenticación en un solo lugar.</p>
+		</div>
+	</div></div><div class="mega-foot">
+		<p class="mega-foot__note">Identidad · Autenticación · Seguridad de datos</p>
+		<span class="mega-foot__docs" aria-disabled="true"><span class="mega-foot__docs-label">Documentación para desarrolladores </span><span class="mega-foot__arrow" aria-hidden="true">↗</span></span>
+	</div></div>
+	</div><div class="mega-panel mega-panel--wide" id="mega-panel-solutions" role="region" aria-labelledby="mega-trigger-solutions" inert>
+		<div class="mega-panel__card"><div class="mega-cols"><div class="mega-col">
+				<div class="mega-col__head"><img src="/menu/menu-icon-solutions-identity-type.svg" alt="" width="16" height="16" /><span class="mega-col__label">POR TIPO DE IDENTIDAD</span></div>
+				<div class="mega-col__items"><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><a class="mega-link" href="/es/products/customer-iam/">IAM de clientes</a></div><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">IAM de empleados</span></div></div>
+			</div><div class="mega-col">
+				<div class="mega-col__head"><img src="/menu/menu-icon-lock-security-usecase.svg" alt="" width="16" height="16" /><span class="mega-col__label">POR CASO DE USO</span></div>
+				<div class="mega-col__items"><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">eKYC reutilizable</span></div><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">Recuperación de cuenta</span></div><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">Prevención de fraude</span></div></div>
+			</div><div class="mega-col">
+				<div class="mega-col__head"><img src="/menu/menu-icon-solutions-industry.svg" alt="" width="16" height="16" /><span class="mega-col__label">POR INDUSTRIA</span></div>
+				<div class="mega-col__items"><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">Banca</span></div><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">Fintech</span></div><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">Boletería</span></div><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">Comercio electrónico</span></div><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">eGaming y casinos</span></div><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">Cripto y Web3</span></div></div>
+			</div><div class="mega-feature">
+		<div class="mega-feature__head">
+			<span class="mega-feature__label">DESTACADO</span>
+			<span class="mega-feature__slot" aria-hidden="true"></span>
+		</div>
+		<div class="mega-feature__body">
+			<div class="mega-card">
+				<div class="mega-card__copy">
+					<p class="mega-card__eyebrow">Descubre Human Authn</p>
+					<p class="mega-card__title"><span>Protege cada</span><span>interacción digital.</span></p>
+				</div>
+				<a class="mega-card__btn" href="/es/products/digital-id-platform/"><img class="mega-card__glow" src="/menu/menu-featured-button-glow.svg" alt="" width="163" height="45" /><span>Identidad digital</span><img class="mega-card__arrow" src="/menu/menu-featured-button-arrow-16.svg" alt="" width="16" height="16" /></a>
+			</div>
+			<p class="mega-card__caption">Explora identidad, seguridad y autenticación en un solo lugar.</p>
+		</div>
+	</div></div><div class="mega-foot">
+		<p class="mega-foot__note">Identidad · Autenticación · Seguridad de datos</p>
+		<span class="mega-foot__docs" aria-disabled="true"><span class="mega-foot__docs-label">Documentación para desarrolladores </span><span class="mega-foot__arrow" aria-hidden="true">↗</span></span>
+	</div></div>
+	</div><div class="mega-panel mega-panel--narrow" id="mega-panel-resources" role="region" aria-labelledby="mega-trigger-resources" inert>
+		<div class="mega-panel__card"><div class="mega-cols mega-cols--narrow">
+		<div class="mega-col mega-col--links">
+			<div class="mega-col__spacer" aria-hidden="true"></div>
+			<div class="mega-col__items mega-col__items--narrow"><div class="mega-linkwrap mega-linkwrap--narrow"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">Blog</span></div><div class="mega-linkwrap mega-linkwrap--narrow"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><a class="mega-link" href="/es/aprendizaje/">Centro de aprendizaje</a></div><div class="mega-linkwrap mega-linkwrap--narrow"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">Documentación</span></div><div class="mega-linkwrap mega-linkwrap--narrow"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">Comparación</span></div><div class="mega-linkwrap mega-linkwrap--narrow"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">Casos de estudio</span></div><div class="mega-linkwrap mega-linkwrap--narrow"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">Seguridad</span></div></div>
+		</div>
+		<div class="mega-feature">
+		<div class="mega-feature__head">
+			<span class="mega-feature__label">DESTACADO</span>
+			<span class="mega-feature__slot" aria-hidden="true"></span>
+		</div>
+		<div class="mega-feature__body">
+			<div class="mega-card">
+				<div class="mega-card__copy">
+					<p class="mega-card__eyebrow">Descubre Human Authn</p>
+					<p class="mega-card__title"><span>Protege cada</span><span>interacción digital.</span></p>
+				</div>
+				<span class="mega-card__btn" aria-disabled="true"><img class="mega-card__glow" src="/menu/menu-featured-button-glow.svg" alt="" width="163" height="45" /><span>Explorar solución</span><img class="mega-card__arrow" src="/menu/menu-featured-button-arrow-16.svg" alt="" width="16" height="16" /></span>
+			</div>
+			<p class="mega-card__caption">Explora identidad, seguridad y autenticación en un solo lugar.</p>
+		</div>
+	</div>
+	</div><div class="mega-foot">
+		<p class="mega-foot__note">Identidad · Autenticación · Seguridad de datos</p>
+		<span class="mega-foot__docs" aria-disabled="true"><span class="mega-foot__docs-label">Documentación para desarrolladores </span><span class="mega-foot__arrow" aria-hidden="true">↗</span></span>
+	</div></div>
+	</div><div class="mega-panel mega-panel--narrow" id="mega-panel-company" role="region" aria-labelledby="mega-trigger-company" inert>
+		<div class="mega-panel__card"><div class="mega-cols mega-cols--narrow">
+		<div class="mega-col mega-col--links">
+			<div class="mega-col__spacer" aria-hidden="true"></div>
+			<div class="mega-col__items mega-col__items--narrow"><div class="mega-linkwrap mega-linkwrap--narrow"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">Sobre nosotros</span></div><div class="mega-linkwrap mega-linkwrap--narrow"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">Contacto</span></div><div class="mega-linkwrap mega-linkwrap--narrow"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">Solicitar demo</span></div></div>
+		</div>
+		<div class="mega-feature">
+		<div class="mega-feature__head">
+			<span class="mega-feature__label">DESTACADO</span>
+			<span class="mega-feature__slot" aria-hidden="true"></span>
+		</div>
+		<div class="mega-feature__body">
+			<div class="mega-card">
+				<div class="mega-card__copy">
+					<p class="mega-card__eyebrow">Descubre Human Authn</p>
+					<p class="mega-card__title"><span>Protege cada</span><span>interacción digital.</span></p>
+				</div>
+				<span class="mega-card__btn" aria-disabled="true"><img class="mega-card__glow" src="/menu/menu-featured-button-glow.svg" alt="" width="163" height="45" /><span>Explorar solución</span><img class="mega-card__arrow" src="/menu/menu-featured-button-arrow-16.svg" alt="" width="16" height="16" /></span>
+			</div>
+			<p class="mega-card__caption">Explora identidad, seguridad y autenticación en un solo lugar.</p>
+		</div>
+	</div>
+	</div><div class="mega-foot">
+		<p class="mega-foot__note">Identidad · Autenticación · Seguridad de datos</p>
+		<span class="mega-foot__docs" aria-disabled="true"><span class="mega-foot__docs-label">Documentación para desarrolladores </span><span class="mega-foot__arrow" aria-hidden="true">↗</span></span>
+	</div></div>
+	</div></div></div>
+		<div class="ln-mobile" id="ln-mobile" data-mobile-menu hidden>
+			<div class="mega-acc">
+			<button type="button" class="mega-acc__trigger" aria-expanded="false" aria-controls="mega-acc-products" data-mega-acc>Productos<img class="mega-acc__chev" src="/menu/nav-trigger-chevron-active-16.svg" alt="" width="16" height="16.6667" /></button>
+			<div class="mega-acc__panel" id="mega-acc-products" hidden>
+				<p class="mega-acc__label">IDENTIDAD Y ACCESO GESTIÓN</p><a class="mega-link" href="/es/products/passwordless-login/">Inicio de sesión sin contraseña</a><a class="mega-link" href="/es/products/passwordless-sso/">Inicio de sesión único (SSO)</a><a class="mega-link" href="/es/products/face-authentication/">Autenticación facial</a><a class="mega-link" href="/es/products/digital-id-platform/">Identidad digital</a><p class="mega-acc__label">SEGURIDAD</p><a class="mega-link" href="/es/products/data-encryption/">Cifrado de datos</a><a class="mega-link" href="/es/products/public-key-infrastructure/">Infraestructura de clave pública (PKI)</a><p class="mega-acc__label">CAPACIDADES</p><a class="mega-link" href="/es/products/verifiable-credentials/">Credenciales verificables</a><span class="mega-link" aria-disabled="true">Prueba de humanidad</span>
+				<p class="mega-acc__label">DESTACADO</p>
+				<span class="mega-link" aria-disabled="true">Explorar solución</span>
+				<span class="mega-link" aria-disabled="true">Documentación para desarrolladores</span>
+			</div>
+		</div><div class="mega-acc">
+			<button type="button" class="mega-acc__trigger" aria-expanded="false" aria-controls="mega-acc-solutions" data-mega-acc>Soluciones<img class="mega-acc__chev" src="/menu/nav-trigger-chevron-active-16.svg" alt="" width="16" height="16.6667" /></button>
+			<div class="mega-acc__panel" id="mega-acc-solutions" hidden>
+				<p class="mega-acc__label">POR TIPO DE IDENTIDAD</p><a class="mega-link" href="/es/products/customer-iam/">IAM de clientes</a><span class="mega-link" aria-disabled="true">IAM de empleados</span><p class="mega-acc__label">POR CASO DE USO</p><span class="mega-link" aria-disabled="true">eKYC reutilizable</span><span class="mega-link" aria-disabled="true">Recuperación de cuenta</span><span class="mega-link" aria-disabled="true">Prevención de fraude</span><p class="mega-acc__label">POR INDUSTRIA</p><span class="mega-link" aria-disabled="true">Banca</span><span class="mega-link" aria-disabled="true">Fintech</span><span class="mega-link" aria-disabled="true">Boletería</span><span class="mega-link" aria-disabled="true">Comercio electrónico</span><span class="mega-link" aria-disabled="true">eGaming y casinos</span><span class="mega-link" aria-disabled="true">Cripto y Web3</span>
+				<p class="mega-acc__label">DESTACADO</p>
+				<a class="mega-link" href="/es/products/digital-id-platform/">Identidad digital</a>
+				<span class="mega-link" aria-disabled="true">Documentación para desarrolladores</span>
+			</div>
+		</div><div class="mega-acc">
+			<button type="button" class="mega-acc__trigger" aria-expanded="false" aria-controls="mega-acc-resources" data-mega-acc>Recursos<img class="mega-acc__chev" src="/menu/nav-trigger-chevron-active-16.svg" alt="" width="16" height="16.6667" /></button>
+			<div class="mega-acc__panel" id="mega-acc-resources" hidden>
+				<span class="mega-link" aria-disabled="true">Blog</span><a class="mega-link" href="/es/aprendizaje/">Centro de aprendizaje</a><span class="mega-link" aria-disabled="true">Documentación</span><span class="mega-link" aria-disabled="true">Comparación</span><span class="mega-link" aria-disabled="true">Casos de estudio</span><span class="mega-link" aria-disabled="true">Seguridad</span>
+				<p class="mega-acc__label">DESTACADO</p>
+				<span class="mega-link" aria-disabled="true">Explorar solución</span>
+				<span class="mega-link" aria-disabled="true">Documentación para desarrolladores</span>
+			</div>
+		</div><div class="mega-acc">
+			<button type="button" class="mega-acc__trigger" aria-expanded="false" aria-controls="mega-acc-company" data-mega-acc>Compañía<img class="mega-acc__chev" src="/menu/nav-trigger-chevron-active-16.svg" alt="" width="16" height="16.6667" /></button>
+			<div class="mega-acc__panel" id="mega-acc-company" hidden>
+				<span class="mega-link" aria-disabled="true">Sobre nosotros</span><span class="mega-link" aria-disabled="true">Contacto</span><span class="mega-link" aria-disabled="true">Solicitar demo</span>
+				<p class="mega-acc__label">DESTACADO</p>
+				<span class="mega-link" aria-disabled="true">Explorar solución</span>
+				<span class="mega-link" aria-disabled="true">Documentación para desarrolladores</span>
+			</div>
+		</div>
+			<div class="va-lang">
+		<button type="button" class="va-lang__btn" aria-label="Idioma" aria-expanded="false" aria-haspopup="true" data-dropdown><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span class="va-lang__code">ES</span></button>
+		<div class="va-nav__menu va-nav__menu--right">
+			<button type="button" data-lang="es" class="is-active" hreflang="es" lang="es">Español</button>
+			<button type="button" data-lang="en" data-lang-href="/learning/glossary/encryption/" hreflang="en" lang="en">English</button>
+		</div>
+	</div>
+			<a class="va-btn va-btn--violet" href="/es/book-meeting/">Agenda una reunión</a>
+		</div>
+	</header>
+	<div class="ln-progress" aria-hidden="true"><span data-progress></span></div>
+	<main id="main">
+		
+		
+	<article class="ln-entry">
+		<header class="ln-entry__head">
+			<div class="va-container ln-entry__intro">
+				
+	<nav class="ln-crumbs" aria-label="Ruta de navegación">
+		<ol>
+			<li><a href="/es/">Inicio</a></li><li><a href="/es/aprendizaje/">Aprendizaje</a></li><li><a href="/es/aprendizaje/glosario/">Glosario</a></li><li aria-current="page">Cifrado</li>
+		</ol>
+	</nav>
+				<p class="ln-kicker">Criptografía</p>
+				<h1>Cifrado</h1>
+				<p class="ln-definition">El cifrado es un proceso criptográfico que transforma datos legibles, llamados texto en claro, en texto cifrado que puede recuperarse con la clave de descifrado adecuada.</p>
+			</div>
+		</header>
+		<div class="va-container ln-entry__grid">
+			<nav class="ln-toc" aria-label="En esta página">
+				<p class="ln-toc__label">En esta página</p>
+				<button type="button" class="ln-toc__toggle" aria-expanded="true" aria-controls="ln-toc-list">En esta página</button>
+				<ol id="ln-toc-list"><li><a href="#que-es-el-cifrado">¿Qué es el cifrado?</a></li><li><a href="#como-funciona-el-cifrado">¿Cómo funciona el cifrado?</a></li><li><a href="#por-que-importa-el-cifrado">¿Por qué importa el cifrado?</a></li><li><a href="#un-ejemplo-practico">Un ejemplo práctico</a></li><li><a href="#el-cifrado-y-otras-operaciones-criptograficas">El cifrado y otras operaciones criptográficas</a></li><li><a href="#consideraciones-de-implementacion">Consideraciones de implementación</a></li><li><a href="#relacion-con-humanauthn">Relación con HumanAuthn</a></li><li><a href="#primary-references">Referencias principales</a></li><li><a href="#related-terms">Términos relacionados</a></li></ol>
+			</nav>
+			<div class="ln-prose"><section><h2 id="que-es-el-cifrado">¿Qué es el cifrado?</h2><p>El cifrado transforma información legible en texto cifrado, de modo que su significado queda oculto para quien no tiene la capacidad de descifrado adecuada. La entrada legible se llama texto en claro. Un algoritmo criptográfico usa una clave y, cuando hace falta, parámetros adicionales para producir la salida protegida.</p><p>La misma idea se aplica en varios contextos. Un dispositivo puede cifrar archivos en el almacenamiento, una aplicación puede cifrar campos elegidos de una base de datos y un protocolo de red puede cifrar mensajes en tránsito. Cada arreglo protege un límite distinto y tiene sus propios requisitos de gestión de claves.</p><p>El cifrado atiende sobre todo la confidencialidad. Según la construcción, hacen falta otros mecanismos criptográficos para detectar una modificación no autorizada y para autenticar a las partes que se comunican. Los esquemas modernos de cifrado autenticado unen la confidencialidad con una comprobación de integridad de los mensajes protegidos.</p><p>Conviene definir la amenaza que se atiende. El cifrado de disco, frente a quien copia el almacenamiento con el dispositivo apagado, protege de un modo distinto que los controles frente a un administrador o frente a un atacante que ya controla un dispositivo desbloqueado.</p></section><section><h2 id="como-funciona-el-cifrado">¿Cómo funciona el cifrado?</h2><ol><li>Identificar la información y los destinatarios autorizados. Decidir dónde ocurren el cifrado y el descifrado.</li><li>Seleccionar una implementación criptográfica mantenida y obtener material de claves seguro. Evitar algoritmos inventados y claves predecibles.</li><li>Cifrar el texto en claro con el nonce, el valor de inicialización o los datos asociados que el esquema exige.</li><li>Almacenar o transmitir el texto cifrado y los parámetros necesarios que no son secretos. Proteger la clave por separado.</li><li>Comprobar la protección de integridad y recuperar el texto en claro solo ante una solicitud autorizada.</li><li>Gestionar la distribución, el acceso, la rotación y el retiro de las claves, y cualquier respaldo exigido.</li></ol><p>El cifrado simétrico usa una clave secreta compartida. Algoritmos como AES se usan de forma amplia, dentro de construcciones adecuadas, para proteger datos. La criptografía asimétrica usa un par de clave pública y clave privada, y puede respaldar el cifrado, las firmas o el establecimiento de claves, según el esquema.</p><p>Muchos sistemas combinan los dos enfoques. Un protocolo puede usar criptografía asimétrica para autenticar un extremo o para establecer secretos compartidos, y después usar un cifrado simétrico eficiente para los datos de la aplicación. TLS 1.3 es un ejemplo de protocolo que coordina estas operaciones distintas.</p></section><section><h2 id="por-que-importa-el-cifrado">¿Por qué importa el cifrado?</h2><p>El cifrado puede reducir lo que un atacante aprende del tráfico interceptado o de un almacenamiento copiado. Es especialmente útil cuando la información cruza sistemas que no necesitan, todos, acceder a su contenido. También permite diseños en los que el almacenamiento y el permiso para descifrar se gestionan por separado.</p><p>El texto cifrado y las claves forman parte del mismo problema de seguridad. Si un atacante obtiene una clave de descifrado utilizable, puede acceder a la información protegida. Si controla un extremo después del descifrado, puede leer allí el texto en claro.</p><p>La organización debe decidir, por lo tanto, qué compromisos atiende su diseño de cifrado. Etiquetas como almacenamiento cifrado o transporte cifrado describen protecciones concretas. No establecen que todo componente que maneja la información sea incapaz de leerla.</p></section><section><h2 id="un-ejemplo-practico">Un ejemplo práctico</h2><p>Un navegador envía un documento a un servicio web por HTTPS. TLS protege la conexión frente a la interceptación y la modificación que correspondan en la red. El servicio web termina esa conexión y procesa el documento como texto en claro dentro de su aplicación.</p><p>El servicio cifra después el documento para almacenarlo. Esa segunda protección puede ayudar si se copia el almacenamiento subyacente, pero el servicio puede seguir teniendo la clave de descifrado. El cifrado en tránsito y el cifrado en almacenamiento resuelven partes distintas del problema.</p><p>En un diseño de cifrado de extremo a extremo, los extremos previstos controlan la capacidad de descifrado, y no se pretende que los intermediarios reciban el texto en claro. Que un servicio cumpla esa descripción depende de su arquitectura completa, incluida la distribución de claves y la recuperación.</p></section><section><h2 id="el-cifrado-y-otras-operaciones-criptograficas">El cifrado y otras operaciones criptográficas</h2><p>Una función hash produce un resumen de una entrada. Sirve para fines como comprobar la coherencia de los datos, y no crea un texto cifrado que después se descifra. Guardar contraseñas exige mecanismos de hash de contraseñas o de derivación de claves diseñados para ese fin. No basta con un esquema de cifrado reversible.</p><p>Una firma digital permite a quien verifica comprobar la integridad y el origen de la información firmada, bajo la clave y los supuestos de confianza que correspondan. La información firmada puede seguir siendo legible. Firmar no debe describirse como cifrar un documento con una clave privada.</p><p>La codificación cambia la representación, por ejemplo al pasar bytes a texto Base64. No aporta confidencialidad. Un valor codificado puede leerlo quien conozca la representación.</p><p>La derivación de claves crea material de claves a partir de otras entradas, según una construcción definida. Reconstruir una clave y cifrar datos con ella son operaciones separadas.</p></section><section><h2 id="consideraciones-de-implementacion">Consideraciones de implementación</h2><p>El uso correcto exige bibliotecas criptográficas mantenidas y el cumplimiento de los requisitos del esquema elegido. El manejo del nonce, la verificación de integridad y la separación de claves forman parte de ese uso. Elegir un algoritmo conocido no compensa una implementación incorrecta.</p><p>Conviene reducir la exposición del texto en claro y restringir el acceso a las claves. Un servicio de gestión de claves, o un recurso respaldado por hardware, puede ayudar a mantener esos límites, pero su eficacia depende de los permisos y del modelo de amenazas. Las claves no deben quedar en el código fuente ni en los registros de actividad.</p><p>Las claves perdidas y las claves comprometidas se tratan por separado. Una clave perdida puede hacer irrecuperables los datos legítimos. Una clave comprometida puede exigir reemplazar credenciales y volver a proteger el texto cifrado existente, según el diseño. Los mecanismos de recuperación se evalúan como parte de la arquitectura de seguridad.</p><p>La retención y la eliminación siguen importando. El cifrado no justifica una recopilación innecesaria, y borrar una copia de la clave no demuestra que todas las copias de los datos sean irrecuperables.</p></section><section><h2 id="relacion-con-humanauthn">Relación con HumanAuthn</h2><p>HumanAuthn describe un enfoque que evita almacenar imágenes faciales o plantillas biométricas. Eso es distinto de guardar una plantilla biométrica cifrada. Una aplicación que integra la tecnología debe, aun así, proteger la otra información que recopila o conserva.</p><p>Cuando un despliegue usa la verificación humana para permitir la regeneración de una clave, o una operación criptográfica, el método de verificación, el ciclo de vida de la clave y el esquema de cifrado se explican por separado. Poder verificar a una persona no establece, por sí solo, quién puede descifrar cada registro del sistema más amplio.</p></section><section><h2 id="primary-references">Referencias principales</h2><ol class="ln-refs"><li id="ref-1">Glosario de cifrado del NIST</li><li id="ref-2">NIST FIPS 197 — AES</li><li id="ref-3"><a href="https://www.rfc-editor.org/rfc/rfc8446" rel="noopener noreferrer">RFC 8446 — TLS 1.3</a></li><li id="ref-4">OWASP — almacenamiento criptográfico</li><li id="ref-5">Descripción general de HumanAuthn</li></ol></section><section><h2 id="related-terms">Términos relacionados</h2><p class="ln-term__related"><span>Clave criptográfica</span><span class="ln-dot" aria-hidden="true">·</span><span>Criptografía de clave pública</span><span class="ln-dot" aria-hidden="true">·</span><span>Firma digital</span><span class="ln-dot" aria-hidden="true">·</span><a href="/es/aprendizaje/glosario/tls/">TLS</a></p></section></div>
+		</div>
+	</article>
+	
+	<section class="ln-cta" aria-labelledby="ln-cta-title">
+		<div class="va-container">
+			<div class="ln-cta__panel">
+				<div>
+					<p class="ln-kicker">Siguiente paso</p>
+					<h2 id="ln-cta-title">Recorre un flujo de verificación real.</h2>
+					<p>Agenda una reunión y revisamos el producto contigo.</p>
+				</div>
+				<a class="va-btn va-btn--violet va-btn--lg" href="/es/book-meeting/">Agenda una reunión <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10.5 8.5L14 12l-3.5 3.5"/></svg></a>
+			</div>
+		</div>
+	</section>
+	</main>
+	
+	<footer class="va-foot" id="footer">
+		<div class="va-container va-foot__inner">
+			<div class="va-foot__brand">
+				<a class="va-logo va-logo--lg" href="/es/" aria-label="Inicio de HumanAuthn"><span class="va-logo__text">Human<span class="va-logo__lambda">Λ</span>uthn</span></a>
+				<p>Autenticación que comprueba a la persona, no al dispositivo. Hecho por Verifik.</p>
+				<div class="va-foot__social"><a href="https://www.linkedin.com/company/humanauthn/" target="_blank" rel="noopener noreferrer" aria-label="HumanAuthn en LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM3.3 9h3.4v11.5H3.3zM9 9h3.3v1.6c.5-.9 1.7-1.9 3.5-1.9 3.6 0 4.3 2.4 4.3 5.4v6.4h-3.4v-5.7c0-1.4 0-3.1-1.9-3.1s-2.2 1.5-2.2 3v5.8H9z"/></svg></a><a href="https://www.youtube.com/channel/UCVe8WbruOzlGur3UJNiwxPg" target="_blank" rel="noopener noreferrer" aria-label="HumanAuthn en YouTube"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.6 2.6 0 0 0 2.4 7.2 27 27 0 0 0 2 12a27 27 0 0 0 .4 4.8 2.6 2.6 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.6 2.6 0 0 0 1.8-1.8A27 27 0 0 0 22 12a27 27 0 0 0-.4-4.8zM10 15V9l5.2 3z"/></svg></a><a href="https://x.com/humanauthn" target="_blank" rel="noopener noreferrer" aria-label="HumanAuthn en X"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.727-8.835L1.254 2.25H8.08l4.253 5.622L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a></div>
+			</div>
+			<div class="va-foot__cols">
+				<div class="va-foot__col">
+					<h4>Aprendizaje</h4>
+					<a href="/es/aprendizaje/?category=identity">Identidad</a><a href="/es/aprendizaje/?category=cybersecurity">Ciberseguridad</a><a href="/es/aprendizaje/?category=technology">Tecnología</a>
+					<a href="/es/aprendizaje/glosario/">Glosario</a>
+				</div>
+				<div class="va-foot__col">
+					<h4>Producto</h4>
+					<a href="/es/">Inicio</a>
+					<a href="/es/book-meeting/">Agenda una reunión</a>
+					<a href="https://docs.verifik.co/" target="_blank" rel="noopener">Documentación</a>
+					<a href="https://verifik.co/en/" target="_blank" rel="noopener">Sobre Verifik</a>
+					<a href="https://ai.verifik.co/human-authn">Entrar</a>
+					<h4 class="va-foot__follow">Herramientas gratuitas</h4>
+					<a href="https://sign.humanauthn.com/" target="_blank" rel="noopener">Firma de documentos</a>
+					<span class="va-foot__text">Generador de firmas</span>
+				</div>
+			</div>
+		</div>
+		<div class="va-foot__bar">
+			<div class="va-container va-foot__bar-inner">
+				<span>© 2026 HumanAuthn. Todos los derechos reservados.</span>
+				<span>Face ID es una marca de Apple Inc. Okta y Auth0 son marcas de Okta, Inc. HumanAuthn no está afiliado con ninguna de las dos.</span>
+			</div>
+		</div>
+	</footer>
+	<script type="module" src="/src/learning/ui.js"></script>
+</body>
+</html>

@@ -111,6 +111,9 @@ export const learningEn = {
 		footerDocs: "Developer docs",
 		footerAbout: "About Verifik",
 		footerLogin: "Log in",
+		footerTools: "Free Tools",
+		footerSign: "Document Signing",
+		footerSignature: "Signature Generator",
 		footerLegal:
 			"Face ID is a trademark of Apple Inc. Okta and Auth0 are trademarks of Okta, Inc. HumanAuthn is not affiliated with either company.",
 		metaHubTitle: "Learning | HumanAuthn",

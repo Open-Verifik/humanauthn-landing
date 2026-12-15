@@ -81,7 +81,7 @@ export function hero({ title, lead, leadHtml, primary, secondary }) {
 	</section>`;
 }
 
-export function gaps({ title, lead, items, two = false, cta }) {
+export function gaps({ title, lead, items, two = false, cta, gap = "✕ THE GAP", withHa = "✓ WITH H/" }) {
 	return `<section class="va-section pp-gaps">
 		<div class="va-container">
 			<div class="va-center">
@@ -94,13 +94,13 @@ export function gaps({ title, lead, items, two = false, cta }) {
 						([bad, badBody, good, goodBody]) => `
 						<article class="pp-gap">
 							<div class="pp-gap__top">
-								<span class="pp-gap__chip">✕ THE GAP</span>
+								<span class="pp-gap__chip">${esc(gap)}</span>
 								<h3 class="pp-gap__struck">${esc(bad)}</h3>
 								<p>${badBody}</p>
 							</div>
 							<span class="pp-gap__arrow" aria-hidden="true">${arrow}</span>
 							<div class="pp-gap__bottom">
-								<span class="pp-gap__chip pp-gap__chip--ha">✓ WITH H/</span>
+								<span class="pp-gap__chip pp-gap__chip--ha">${esc(withHa)}</span>
 								<h3>${esc(good)}</h3>
 								<p>${goodBody}</p>
 							</div>
@@ -247,10 +247,10 @@ export function proof({ title, lead, leadHtml, cta }) {
 	</section>`;
 }
 
-export function faq(items) {
+export function faq(items, heading = "FAQ") {
 	return `<section class="va-section va-section--tight" id="faq">
 		<div class="va-container">
-			<h2 class="va-h2">${esc("FAQ")}</h2>
+			<h2 class="va-h2">${esc(heading)}</h2>
 			<div class="va-faq">
 				${items
 					.map((item, i) => {
@@ -277,7 +277,16 @@ export function finalBand({ title, lead, cta }) {
 	</section>`;
 }
 
-function jsonLd(page) {
+function productLocales(page) {
+	const origin = "https://humanauthn.com";
+	const enPath = page.path.startsWith("/es/products/") ? page.path.slice(3) : page.path;
+	return {
+		en: `${origin}${enPath}`,
+		es: `${origin}/es${enPath}`,
+	};
+}
+
+function jsonLd(page, locale) {
 	const data = {
 		"@context": "https://schema.org",
 		"@graph": [
@@ -286,7 +295,7 @@ function jsonLd(page) {
 				name: page.title,
 				description: page.description,
 				url: page.url,
-				inLanguage: "en",
+				inLanguage: locale,
 				isPartOf: { "@type": "WebSite", name: "HumanAuthn", url: "https://humanauthn.com/" },
 			},
 			{
@@ -303,24 +312,28 @@ function jsonLd(page) {
 }
 
 export function productDocument(page) {
-	const t = COPY_B.en;
-	const links = LINKS.en;
-	const options = { logoHref: "/", hashBase: "/", current: page.path, playLogo: true };
+	const locale = page.locale === "es" ? "es" : "en";
+	const t = COPY_B[locale];
+	const links = LINKS[locale];
+	const home = locale === "es" ? "/es/" : "/";
+	const pair = productLocales(page);
+	const options = { logoHref: home, hashBase: home, current: page.path, playLogo: true, lang: locale };
 	const body = [
-		nav(t, "en", links, { label: t.nav.cta, href: links.trial, track: "free_trial_nav" }, options),
+		nav(t, locale, links, { label: t.nav.cta, href: links.trial, track: "free_trial_nav" }, options),
 		`<main class="vb">${page.main}</main>`,
 		footer(t, links, options),
 	].join("");
 	return `<!doctype html>
-<html lang="en">
+<html lang="${locale}">
 <head>
 	<meta charset="UTF-8" />
 	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 	<title>${esc(page.title)}</title>
 	<meta name="description" content="${esc(page.description)}" />
 	<link rel="canonical" href="${page.url}" />
-	<link rel="alternate" hreflang="en" href="${page.url}" />
-	<link rel="alternate" hreflang="x-default" href="${page.url}" />
+	<link rel="alternate" hreflang="en" href="${pair.en}" />
+	<link rel="alternate" hreflang="es" href="${pair.es}" />
+	<link rel="alternate" hreflang="x-default" href="${pair.en}" />
 	<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 	<meta name="theme-color" content="#0b0a24" />
 	<meta property="og:type" content="website" />
@@ -341,7 +354,7 @@ export function productDocument(page) {
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap" rel="stylesheet" />
 	<link rel="stylesheet" href="/src/products/passwordless.css" />
-	<script type="application/ld+json">${jsonLd(page)}</script>
+	<script type="application/ld+json">${jsonLd(page, locale)}</script>
 </head>
 <body class="va page-product">
 	${body}

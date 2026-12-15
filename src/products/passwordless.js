@@ -1,6 +1,8 @@
+import { bindLangHover } from "../langMenu.js";
 import { bindMegaMenu } from "../megaMenu.js";
 
 bindMegaMenu();
+bindLangHover();
 
 function closeDropdowns(except) {
 	document.querySelectorAll("[data-dropdown][aria-expanded='true']").forEach((button) => {
@@ -21,7 +23,15 @@ document.addEventListener("click", (event) => {
 
 	const lang = event.target.closest("[data-lang]");
 	if (lang) {
-		window.location.assign(lang.dataset.lang === "es" ? "/es/" : "/en/");
+		const path = window.location.pathname.replace(/\/index\.html$/, "");
+		const normalized = path.endsWith("/") ? path : `${path}/`;
+		const target = lang.dataset.lang === "es" ? "es" : "en";
+		if (normalized.startsWith("/products/") || normalized.startsWith("/es/products/")) {
+			const slug = normalized.replace(/^\/es/, "");
+			window.location.assign(target === "es" ? `/es${slug}` : slug);
+			return;
+		}
+		window.location.assign(target === "es" ? "/es/" : "/en/");
 		return;
 	}
 

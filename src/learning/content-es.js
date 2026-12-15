@@ -1,18 +1,31 @@
 import { borderArticleEs } from "./border-article.es.js";
 import { glossaryEntries } from "./glossary.js";
 import { glossaryEntriesEs } from "./glossary-es.js";
+import { glossaryPartA } from "./glossary-es-a.js";
+import { glossaryPartB } from "./glossary-es-b.js";
+import { glossaryPartC } from "./glossary-es-c.js";
+import { glossaryPartD } from "./glossary-es-d.js";
+import { rsa2048ArticleEs } from "./rsa-article.es.js";
 
 /**
  * Spanish learning bundle. Article slugs and glossary ids stay in English.
- * Identity terms, passkey, and WebAuthn are published at /es/aprendizaje/glosario/<slug>/.
- * Other glossary links still point at /learning/glossary/.
+ * Every glossary term is published at /es/aprendizaje/glosario/<slug>/.
  */
-const glossaryEsById = new Map(glossaryEntriesEs.map((term) => [term.id, term]));
+const glossaryEsById = new Map(
+	[...glossaryEntriesEs, ...glossaryPartA, ...glossaryPartB, ...glossaryPartC, ...glossaryPartD].map((term) => [term.id, term]),
+);
 
 function spanishGlossary() {
 	return glossaryEntries.map((term) => {
 		const translated = glossaryEsById.get(term.id);
-		if (translated) return translated;
+		if (translated) {
+			const aliases = [...(translated.aliases || [])];
+			const english = term.term.trim();
+			if (english.toLowerCase() !== translated.term.trim().toLowerCase() && !aliases.some((alias) => alias.trim().toLowerCase() === english.toLowerCase())) {
+				aliases.push(english);
+			}
+			return { ...translated, aliases };
+		}
 		const aliases = [...(term.aliases || [])];
 		if (term.id === "public-key-infrastructure") aliases.push("Infraestructura de clave pública");
 		return { ...term, aliases, href: `/learning/glossary/${term.id}/`, publish: false };
@@ -52,7 +65,7 @@ export const learningEs = {
 		kicker: "Centro de aprendizaje",
 		heroTitle: "Un lenguaje más claro para la identidad.",
 		heroLead:
-			"Los términos de identidad y acceso, passkey y WebAuthn están en español. El resto del glosario y la guía sobre RSA-2048 siguen en inglés. Esta guía explica la divulgación de diciembre de 2026 sobre sistemas fronterizos, y por qué cifrar los registros no bastó.",
+			"Glosario y guías en español sobre identidad, passkeys, criptografía y la divulgación fronteriza de 2026: por qué cifrar los registros no bastó.",
 		searchLabel: "Buscar guías",
 		searchPlaceholder: "Buscar guías",
 		filterLabel: "Filtrar por categoría",
@@ -67,9 +80,9 @@ export const learningEs = {
 		glossaryKicker: "Glosario",
 		glossaryTitle: "Glosario",
 		glossaryLead:
-			"Definiciones en español de autenticación, autorización, verificación de identidad, recuperación de cuenta, pruebas de humanidad, presencia y autenticidad, passkey y WebAuthn. Los demás términos siguen en inglés.",
+			"Definiciones en español de identidad, acceso, passkeys, protocolos y criptografía, incluidos WebAuthn, SSO, PKI y cifrado poscuántico.",
 		glossaryTeaser:
-			"Los términos de identidad y acceso, passkey y WebAuthn están en español. El resto del glosario, sobre protocolos, certificación y criptografía, sigue en inglés.",
+			"El glosario completo está en español: identidad y acceso, passkeys, protocolos, certificación y criptografía.",
 		glossarySubtitle: "Estándares de identidad y criptografía",
 		relatedTerms: "Términos relacionados",
 		referencesTitle: "Referencias principales",
@@ -77,7 +90,7 @@ export const learningEs = {
 		glossaryFeatureKicker: "Glosario",
 		glossaryFeatureTitle: "Estándares de identidad y criptografía",
 		glossaryFeatureBody:
-			"Definiciones de los protocolos, certificaciones y términos criptográficos que los equipos usan al evaluar HumanAuthn. Los términos de identidad y acceso, passkey y WebAuthn están en español; el resto del glosario, en inglés.",
+			"Definiciones en español de los protocolos, certificaciones y términos criptográficos que los equipos usan al evaluar HumanAuthn.",
 		glossaryCount: "{n} términos",
 		comingSoon: "Artículos en preparación",
 		comingSoonStatus: "Pronto",
@@ -108,14 +121,17 @@ export const learningEs = {
 		footerDocs: "Documentación",
 		footerAbout: "Sobre Verifik",
 		footerLogin: "Entrar",
+		footerTools: "Herramientas gratuitas",
+		footerSign: "Firma de documentos",
+		footerSignature: "Generador de firmas",
 		footerLegal:
 			"Face ID es una marca de Apple Inc. Okta y Auth0 son marcas de Okta, Inc. HumanAuthn no está afiliado con ninguna de las dos.",
 		metaHubTitle: "Aprendizaje | HumanAuthn",
 		metaHubDescription:
-			"Guía en español sobre la divulgación fronteriza de 2026 y por qué el cifrado no bastó. Parte del glosario de identidad, passkey y WebAuthn está en español.",
+			"Centro de aprendizaje de HumanAuthn en español: guías de identidad y ciberseguridad, y un glosario de passkeys, SSO, PKI y criptografía.",
 		metaGlossaryTitle: "Glosario | HumanAuthn",
 		metaGlossaryDescription:
-			"Definiciones en español de autenticación, autorización, verificación de identidad, passkey y WebAuthn. El resto del glosario sigue en inglés.",
+			"Glosario en español de autenticación, autorización, passkeys, WebAuthn, SSO, PKI y criptografía poscuántica.",
 		metaTitleSuffix: "Aprendizaje HumanAuthn",
 	},
 	categories: [
@@ -135,6 +151,6 @@ export const learningEs = {
 			blurb: "Protocolos y roles que conectan una aplicación con un proveedor de identidad.",
 		},
 	],
-	articles: [borderArticleEs],
+	articles: [rsa2048ArticleEs, borderArticleEs],
 	glossary: spanishGlossary(),
 };

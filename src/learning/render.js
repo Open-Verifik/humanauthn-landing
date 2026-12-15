@@ -12,9 +12,9 @@ import { learningEn } from "./content.js";
 import { articleFigure } from "./figures.js";
 
 const SOCIAL = [
-	["linkedin", "https://www.linkedin.com/company/humanauthn/", "HumanAuthn on LinkedIn"],
-	["youtube", "https://www.youtube.com/channel/UCVe8WbruOzlGur3UJNiwxPg", "HumanAuthn on YouTube"],
-	["x", "https://x.com/humanauthn", "HumanAuthn on X"],
+	["linkedin", "https://www.linkedin.com/company/humanauthn/", { en: "HumanAuthn on LinkedIn", es: "HumanAuthn en LinkedIn" }],
+	["youtube", "https://www.youtube.com/channel/UCVe8WbruOzlGur3UJNiwxPg", { en: "HumanAuthn on YouTube", es: "HumanAuthn en YouTube" }],
+	["x", "https://x.com/humanauthn", { en: "HumanAuthn on X", es: "HumanAuthn en X" }],
 ];
 
 const OG_IMAGE = "https://humanauthn.com/og/og-humanauthn.png";
@@ -369,12 +369,12 @@ function footer(bundle) {
 		.map((category) => `<a href="${esc(categoryHref(category))}">${esc(category.label)}</a>`)
 		.join("");
 	return `
-	<footer class="va-foot">
+	<footer class="va-foot" id="footer">
 		<div class="va-container va-foot__inner">
 			<div class="va-foot__brand">
 				<a class="va-logo va-logo--lg" href="${esc(bundle.homeHref)}" aria-label="${esc(ui.homeLabel)}">${logo}</a>
 				<p>${esc(ui.footerBrand)}</p>
-				<div class="va-foot__social">${SOCIAL.map(([key, url, name]) => `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(name)}">${IA[key]}</a>`).join("")}</div>
+				<div class="va-foot__social">${SOCIAL.map(([key, url, name]) => `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(name[bundle.htmlLang] || name.en)}">${IA[key]}</a>`).join("")}</div>
 			</div>
 			<div class="va-foot__cols">
 				<div class="va-foot__col">
@@ -389,6 +389,9 @@ function footer(bundle) {
 					<a href="${esc(bundle.docsHref)}" target="_blank" rel="noopener">${esc(ui.footerDocs)}</a>
 					<a href="${esc(bundle.aboutHref)}" target="_blank" rel="noopener">${esc(ui.footerAbout)}</a>
 					<a href="${esc(bundle.loginHref)}">${esc(ui.footerLogin)}</a>
+					<h4 class="va-foot__follow">${esc(ui.footerTools)}</h4>
+					<a href="https://sign.humanauthn.com/" target="_blank" rel="noopener">${esc(ui.footerSign)}</a>
+					<span class="va-foot__text">${esc(ui.footerSignature)}</span>
 				</div>
 			</div>
 		</div>
@@ -694,7 +697,7 @@ function richText(bundle, value) {
 		out += esc(text.slice(last, match.index));
 		if (match[1]) {
 			const term = bundle.glossary.find((item) => item.id === match[1]);
-			const href = term?.href || `${glossaryRoot(bundle)}/glossary/${match[1]}/`;
+			const href = term?.href || `${glossaryIndexPath(bundle)}${match[1]}/`;
 			out += `<a class="ln-termref" href="${esc(href)}">${esc(match[2])}</a>`;
 		}
 		else if (match[3]) {
@@ -720,7 +723,7 @@ function renderBlock(bundle, block, ids) {
 		return `<h3 id="${esc(id)}">${richText(bundle, block.h3)}</h3>`;
 	}
 	if (block.ul) return `<ul>${block.ul.map((item) => `<li>${richText(bundle, item)}</li>`).join("")}</ul>`;
-	if (block.figure) return articleFigure(block.figure);
+	if (block.figure) return articleFigure(block.figure, bundle.htmlLang);
 	throw new Error("Unknown article block");
 }
 

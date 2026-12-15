@@ -95,7 +95,7 @@ function hero(t) {
 			</div>
 		</div>
 		${facePortrait("vb-hero__avatar--br", "/img/hero-avatar-br.webp")}
-		<div class="va-container vb-logos" aria-label="Customers">${logoTrack()}</div>
+		<div class="va-container vb-logos" aria-label="${esc(h.logosLabel)}">${logoTrack()}</div>
 	</section>`;
 }
 
@@ -465,6 +465,6 @@ export function renderB(lang, links) {
 	return [
 		nav(t, lang, links, { label: t.nav.cta, href: links.trial, track: "free_trial_nav" }, { playLogo: true }),
 		`<main class="vb">${hero(t)}${trio(t, lang)}${faceId(t, lang)}${products(t, links)}${custody(t)}${records(t)}${standards(t, links)}${compareB(t)}${security(t, links)}${resources(t, lang, true)}${faq(t)}${plan(t)}${finalB(t)}</main>`,
-		footer(t, links),
+		footer(t, links, { lang }),
 	].join("");
 }

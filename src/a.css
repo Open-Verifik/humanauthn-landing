@@ -1576,6 +1576,15 @@
 	color: rgba(255, 255, 255, 0.6);
 }
 
+.va-used__label {
+	color: #c4b5fd;
+	font-weight: 600;
+	text-decoration: underline;
+	text-decoration-color: #a78bfa;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 3px;
+}
+
 .va-used__chip {
 	padding: 10px 16px;
 	border-radius: 8px;
@@ -2299,6 +2308,10 @@
 	font: 500 15px/1 var(--font-display);
 }
 
+.va-foot__col h4.va-foot__follow {
+	margin-top: 18px;
+}
+
 .va-foot__col h4::before {
 	content: "";
 	width: 9px;
@@ -2313,7 +2326,8 @@
 	color: rgba(255, 255, 255, 0.45);
 }
 
-.va-foot__col a {
+.va-foot__col a,
+.va-foot__text {
 	color: rgba(255, 255, 255, 0.92);
 	font-size: 13px;
 	text-decoration: none;

@@ -196,6 +196,7 @@ export const COPY_A = {
 				},
 			},
 			usedIn: "Used in",
+			zelfAlt: "Zelf logo",
 			industries: ["Banking", "Fintech", "Government", "Healthcare", "Education", "Crypto and Web3", "Gaming", "E-commerce", "Ticketing"],
 		},
 		integration: {
@@ -353,7 +354,25 @@ export const COPY_A = {
 						["By industry", ["Banking", "Fintech", "Ticketing", "Crypto", "Gaming & Casinos", "Cybersecurity", "E-commerce"]],
 					],
 				},
-				{ title: "Resources", links: [["Developer docs", "@docs"], ["Articles", "#resources"], ["Learning", "/learning/"], ["FAQ", "#faq"], ["Pricing", "@pricing"]] },
+{
+					title: "Resources",
+					links: [
+						["Developer docs", "@docs"],
+						["Articles", "#resources"],
+						["Learning Center", "/learning/"],
+						["FAQ", "#faq"],
+						["Pricing", "@pricing"],
+					],
+					more: [
+						{
+							title: "Free Tools",
+							links: [
+								["Document Signing", "https://sign.humanauthn.com/"],
+								["Signature Generator", ""],
+							],
+						},
+					],
+				},
 				{ title: "Company", links: [["About Verifik", "@about"], ["Contact", "@contact"], ["Log in", "@login"]] },
 			],
 			rights: "All rights reserved.",
@@ -389,7 +408,7 @@ export const COPY_A = {
 					links: [
 						["Documentación", "@docs"],
 						["Artículos", "#resources"],
-						["Aprendizaje", "/learning/"],
+						["Aprendizaje", "/es/aprendizaje/"],
 						["Preguntas frecuentes", "#faq"],
 					],
 				},
@@ -555,7 +574,8 @@ export const COPY_A = {
 				},
 			},
 			usedIn: "Se usa en",
-			industries: ["Banca", "Fintech", "Gobierno", "Salud", "Educación", "Cripto y Web3", "Gaming", "E-commerce", "Ticketing"],
+			zelfAlt: "Logotipo de Zelf",
+			industries: ["Banca", "Fintech", "Gobierno", "Salud", "Educación", "Cripto y Web3", "Juegos", "Comercio electrónico", "Boletería"],
 		},
 		integration: {
 			eyebrow: "Integración",
@@ -709,10 +729,28 @@ export const COPY_A = {
 					groups: [
 						["Por tipo de identidad", ["IAM de clientes", "IAM de empleados", "Identidad digital eID"]],
 						["Por seguridad", ["Cifrado", "Seguridad de datos personales", "Autorización", "Firma digital"]],
-						["Por industria", ["Banca", "Fintech", "Ticketing", "Cripto", "Gaming y casinos", "Ciberseguridad", "E-commerce"]],
+						["Por industria", ["Banca", "Fintech", "Boletería", "Cripto", "Juegos y casinos", "Ciberseguridad", "Comercio electrónico"]],
 					],
 				},
-				{ title: "Recursos", links: [["Documentación", "@docs"], ["Artículos", "#resources"], ["Aprendizaje", "/learning/"], ["Preguntas frecuentes", "#faq"], ["Precios", "@pricing"]] },
+{
+					title: "Recursos",
+					links: [
+						["Documentación", "@docs"],
+						["Artículos", "#resources"],
+						["Centro de aprendizaje", "/es/aprendizaje/"],
+						["Preguntas frecuentes", "#faq"],
+						["Precios", "@pricing"],
+					],
+					more: [
+						{
+							title: "Herramientas gratuitas",
+							links: [
+								["Firma de documentos", "https://sign.humanauthn.com/"],
+								["Generador de firmas", ""],
+							],
+						},
+					],
+				},
 				{ title: "Compañía", links: [["Sobre Verifik", "@about"], ["Contacto", "@contact"], ["Ingresar", "@login"]] },
 			],
 			rights: "Todos los derechos reservados.",

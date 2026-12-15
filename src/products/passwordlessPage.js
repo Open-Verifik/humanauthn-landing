@@ -160,7 +160,7 @@ function jsonLd() {
 function pageBody() {
 	const t = COPY_B.en;
 	const links = LINKS.en;
-	const options = { logoHref: "/", hashBase: "/", current: "/products/passwordless-login/", playLogo: true };
+	const options = { logoHref: "/", hashBase: "/", current: "/products/passwordless-login/", playLogo: true, lang: "en" };
 	return [
 		nav(t, "en", links, { label: t.nav.cta, href: links.trial, track: "free_trial_nav" }, options),
 		`<main class="vb">
@@ -325,6 +325,7 @@ export function passwordlessDocument() {
 	<meta name="description" content="${esc(DESCRIPTION)}" />
 	<link rel="canonical" href="${PAGE}" />
 	<link rel="alternate" hreflang="en" href="${PAGE}" />
+	<link rel="alternate" hreflang="es" href="https://humanauthn.com/es/products/passwordless-login/" />
 	<link rel="alternate" hreflang="x-default" href="${PAGE}" />
 	<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 	<meta name="theme-color" content="#0b0a24" />

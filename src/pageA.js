@@ -9,9 +9,9 @@ import { whyArt } from "./whyArt.js";
 
 const BLOG = { en: "https://verifik.co/blog/", es: "https://verifik.co/blog/" };
 const SOCIAL = [
-	["linkedin", "https://www.linkedin.com/company/humanauthn/", "HumanAuthn on LinkedIn"],
-	["youtube", "https://www.youtube.com/channel/UCVe8WbruOzlGur3UJNiwxPg", "HumanAuthn on YouTube"],
-	["x", "https://x.com/humanauthn", "HumanAuthn on X"],
+	["linkedin", "https://www.linkedin.com/company/humanauthn/", { en: "HumanAuthn on LinkedIn", es: "HumanAuthn en LinkedIn" }],
+	["youtube", "https://www.youtube.com/channel/UCVe8WbruOzlGur3UJNiwxPg", { en: "HumanAuthn on YouTube", es: "HumanAuthn en YouTube" }],
+	["x", "https://x.com/humanauthn", { en: "HumanAuthn on X", es: "HumanAuthn en X" }],
 ];
 
 const s = (body, size = 20, sw = 1.7) =>
@@ -55,7 +55,7 @@ const href = (target, links, hashBase = "") => {
 	const url = target.startsWith("@") ? links[target.slice(1)] || "#" : target;
 	return hashBase && url.startsWith("#") ? `${hashBase}${url}` : url;
 };
-const ext = (target) => (target.startsWith("@") ? ' target="_blank" rel="noopener"' : "");
+const ext = (target) => (target.startsWith("@") || /^https?:/.test(target) ? ' target="_blank" rel="noopener"' : "");
 
 export const logo = `<span class="va-logo__text">Human<span class="va-logo__lambda">Λ</span>uthn</span>`;
 
@@ -115,7 +115,7 @@ function hero(t, links) {
 					<h2 class="va-trust__title">${esc(tr.title)}</h2>
 					<div class="va-trust__cases">
 						<div class="va-trust__case">
-							<img class="va-trust__logo" src="/logos/zelf.webp" srcset="/logos/zelf.webp 1x, /logos/zelf@2x.webp 2x" alt="Zelf logo" width="44" height="44" />
+							<img class="va-trust__logo" src="/logos/zelf.webp" srcset="/logos/zelf.webp 1x, /logos/zelf@2x.webp 2x" alt="${esc(tr.zelfAlt)}" width="44" height="44" />
 							<div><strong>${esc(tr.caseName)}</strong><p>${esc(tr.caseBody)}</p></div>
 						</div>
 						<div class="va-trust__case va-trust__case--po">
@@ -257,7 +257,7 @@ function solutions(t, lang) {
 				}).join("")}
 			</div>
 			<div class="va-used">
-				<span>${esc(so.usedIn)}</span>
+				<span class="va-used__label">${esc(so.usedIn)}</span>
 				${so.industries.map((x) => `<span class="va-used__chip" tabindex="0">${esc(x)}</span>`).join("")}
 			</div>
 		</div>
@@ -417,6 +417,14 @@ export function footer(t, links, options = {}) {
 	const year = new Date().getFullYear();
 	const hashBase = options.hashBase || "";
 	const logoHref = options.logoHref || "#top";
+	const footLinks = (items) =>
+		items
+			.map(([label, target]) =>
+				target
+					? `<a href="${esc(href(target, links, hashBase))}"${ext(target)}>${esc(label)}</a>`
+					: `<span class="va-foot__text">${esc(label)}</span>`,
+			)
+			.join("");
 	const col = (c) => `
 		<div class="va-foot__col">
 			<h4>${esc(c.title)}</h4>
@@ -428,16 +436,17 @@ export function footer(t, links, options = {}) {
 									`<p class="va-foot__group">${esc(g)}</p>${items.map((x) => `<a href="${hashBase ? `${hashBase}#solutions` : "#solutions"}">${esc(x)}</a>`).join("")}`,
 							)
 							.join("")
-					: c.links.map(([label, target]) => `<a href="${href(target, links, hashBase)}"${ext(target)}>${esc(label)}</a>`).join("")
+					: footLinks(c.links)
 			}
+			${(c.more || []).map((section) => `<h4 class="va-foot__follow">${esc(section.title)}</h4>${footLinks(section.links)}`).join("")}
 		</div>`;
 	return `
-	<footer class="va-foot">
+	<footer class="va-foot" id="footer">
 		<div class="va-container va-foot__inner">
 			<div class="va-foot__brand">
 				<a class="va-logo va-logo--lg" href="${esc(logoHref)}">${logo}</a>
 				<p>${esc(t.footer.brand)}</p>
-				<div class="va-foot__social">${SOCIAL.map(([k, url, name]) => `<a href="${url}" target="_blank" rel="noopener noreferrer" aria-label="${name}">${IA[k]}</a>`).join("")}</div>
+				<div class="va-foot__social">${SOCIAL.map(([k, url, name]) => `<a href="${url}" target="_blank" rel="noopener noreferrer" aria-label="${esc(name[options.lang === "es" ? "es" : "en"])}">${IA[k]}</a>`).join("")}</div>
 			</div>
 			<div class="va-foot__cols">${t.footer.cols.map(col).join("")}</div>
 		</div>
@@ -450,7 +459,7 @@ export function footer(t, links, options = {}) {
 export function renderA(lang, links) {
 	const t = COPY_A[lang];
 	return {
-		html: [nav(t, lang, links), `<main>${hero(t, links)}${why(t)}${how(t)}${versus(t)}${solutions(t, lang)}${integration(t, links)}${compare(t)}${resources(t, lang)}${faq(t)}${finalCta(t, links)}</main>`, footer(t, links)].join(""),
+		html: [nav(t, lang, links), `<main>${hero(t, links)}${why(t)}${how(t)}${versus(t)}${solutions(t, lang)}${integration(t, links)}${compare(t)}${resources(t, lang)}${faq(t)}${finalCta(t, links)}</main>`, footer(t, links, { lang })].join(""),
 		modal: t.modal,
 	};
 }
