@@ -131,7 +131,7 @@
 .ln-header__actions {
 	display: flex;
 	align-items: center;
-	gap: 8px;
+	gap: 24px;
 }
 
 .ln-header .va-lang__btn,
