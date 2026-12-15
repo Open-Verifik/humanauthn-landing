@@ -302,14 +302,36 @@ function arrow() {
 	return `<span class="ln-arrow" aria-hidden="true">${IA.arrowR}</span>`;
 }
 
+function langPath(alternates, code, fallback) {
+	const match = (alternates || []).find((item) => item.lang === code);
+	if (!match?.href) return fallback;
+	try {
+		return new URL(match.href).pathname;
+	} catch {
+		return fallback;
+	}
+}
+
 function langSwitch(bundle, alternates) {
-	if (!alternates || alternates.length < 2) return "";
-	const other = alternates.find((item) => item.lang !== bundle.htmlLang);
-	if (!other) return "";
-	const label = other.lang === "es" ? "ES" : "EN";
-	const name = other.lang === "es" ? bundle.ui.readInSpanish : bundle.ui.readInEnglish;
-	const path = new URL(other.href).pathname;
-	return `<a class="ln-lang" href="${esc(path)}" hreflang="${esc(other.lang)}" lang="${esc(other.lang)}" aria-label="${esc(name)}">${label}</a>`;
+	const lang = bundle.htmlLang === "es" ? "es" : "en";
+	const targets = {
+		en: langPath(alternates, "en", "/learning/"),
+		es: langPath(alternates, "es", "/es/aprendizaje/"),
+	};
+	const option = (code, label) => {
+		const current = code === lang;
+		const href = current ? "" : ` data-lang-href="${esc(targets[code])}"`;
+		const currentClass = current ? ` class="is-active"` : "";
+		return `<button type="button" data-lang="${code}"${href}${currentClass} hreflang="${code}" lang="${code}">${label}</button>`;
+	};
+	const name = lang === "es" ? "Idioma" : "Language";
+	return `<div class="va-lang">
+		<button type="button" class="va-lang__btn" aria-label="${esc(name)}" aria-expanded="false" aria-haspopup="true" data-dropdown>${IA.globe}<span class="va-lang__code">${lang.toUpperCase()}</span></button>
+		<div class="va-nav__menu va-nav__menu--right">
+			${option("es", "Español")}
+			${option("en", "English")}
+		</div>
+	</div>`;
 }
 
 function header(bundle, _path, alternates) {

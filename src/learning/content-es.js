@@ -49,7 +49,7 @@ export const learningEs = {
 		breadcrumbLabel: "Ruta de navegación",
 		crumbHome: "Inicio",
 		crumbLearning: "Aprendizaje",
-		kicker: "Aprendizaje HumanAuthn",
+		kicker: "Centro de aprendizaje",
 		heroTitle: "Un lenguaje más claro para la identidad.",
 		heroLead:
 			"Los términos de identidad y acceso, passkey y WebAuthn están en español. El resto del glosario y la guía sobre RSA-2048 siguen en inglés. Esta guía explica la divulgación de diciembre de 2026 sobre sistemas fronterizos, y por qué cifrar los registros no bastó.",
