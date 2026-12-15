@@ -173,7 +173,16 @@ export function signatureDocument(lang) {
 		`<header class="sg-bar">
 			<div class="va-container sg-bar__inner">
 				<a class="va-logo va-logo--play" href="${home}" aria-label="HumanAuthn">${logo}</a>
-				<a class="va-btn va-btn--violet va-btn--sm" href="${copy.signHref}">${copy.navCta}</a>
+				<div class="sg-bar__actions">
+					<div class="va-lang">
+						<button type="button" class="va-lang__btn" aria-label="${lang === "es" ? "Idioma" : "Language"}" aria-expanded="false" aria-haspopup="true" data-dropdown>${IA.globe}<span class="va-lang__code">${lang.toUpperCase()}</span></button>
+						<div class="va-nav__menu va-nav__menu--right">
+							<button type="button" data-lang="es" class="${lang === "es" ? "is-active" : ""}">Español</button>
+							<button type="button" data-lang="en" class="${lang === "en" ? "is-active" : ""}">English</button>
+						</div>
+					</div>
+					<a class="va-btn va-btn--violet va-btn--sm" href="${copy.signHref}">${copy.navCta}</a>
+				</div>
 			</div>
 		</header>`,
 		`<main>

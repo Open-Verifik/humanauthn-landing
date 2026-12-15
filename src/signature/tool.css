@@ -10,14 +10,24 @@
 	backdrop-filter: blur(12px);
 }
 
-.sg-bar__inner {
+.sg-bar__inner,
+.sg-bar__actions {
 	display: flex;
 	align-items: center;
+}
+
+.sg-bar__inner {
 	justify-content: space-between;
 	height: 72px;
 }
 
-.page-sign .sg-bar .va-logo {
+.sg-bar__actions {
+	gap: 12px;
+}
+
+.page-sign .sg-bar .va-logo,
+.page-sign .sg-bar .va-lang__btn,
+.page-sign .sg-bar .va-lang__code {
 	color: #16143a;
 }
 
