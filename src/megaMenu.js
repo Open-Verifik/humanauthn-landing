@@ -77,7 +77,7 @@ const COPY = {
 		resources: {
 			id: "resources",
 			wide: false,
-			items: [["Blog"], ["Documentation"], ["Comparison"], ["Case Studies"], ["Security"]],
+			items: [["Blog"], ["Learning Center", "/learning/"], ["Documentation"], ["Comparison"], ["Case Studies"], ["Security"]],
 			button: "explore",
 		},
 		company: {
@@ -134,7 +134,7 @@ const COPY = {
 		resources: {
 			id: "resources",
 			wide: false,
-			items: [["Blog"], ["Documentación"], ["Comparación"], ["Casos de estudio"], ["Seguridad"]],
+			items: [["Blog"], ["Centro de aprendizaje", "/es/aprendizaje/"], ["Documentación"], ["Comparación"], ["Casos de estudio"], ["Seguridad"]],
 			button: "explore",
 		},
 		company: {

@@ -317,7 +317,7 @@ export function productDocument(page) {
 	const links = LINKS[locale];
 	const home = locale === "es" ? "/es/" : "/";
 	const pair = productLocales(page);
-	const options = { logoHref: home, hashBase: home, current: page.path, playLogo: true };
+	const options = { logoHref: home, hashBase: home, current: page.path, playLogo: true, lang: locale };
 	const body = [
 		nav(t, locale, links, { label: t.nav.cta, href: links.trial, track: "free_trial_nav" }, options),
 		`<main class="vb">${page.main}</main>`,

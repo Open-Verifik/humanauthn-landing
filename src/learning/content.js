@@ -53,7 +53,7 @@ export const learningEn = {
 		breadcrumbLabel: "Breadcrumb",
 		crumbHome: "Home",
 		crumbLearning: "Learning",
-		kicker: "HumanAuthn Learning",
+		kicker: "Learning Center",
 		heroTitle: "A clearer language for identity.",
 		heroLead:
 			"The glossary is published: identity protocols, certification, cryptography, and authentication. The featured guide explains what an RSA-2048 break would change. Another guide looks at a December 2026 border-system disclosure, and why encryption did not stop it.",
@@ -111,6 +111,9 @@ export const learningEn = {
 		footerDocs: "Developer docs",
 		footerAbout: "About Verifik",
 		footerLogin: "Log in",
+		footerTools: "Free Tools",
+		footerSign: "Document Signing",
+		footerSignature: "Signature Generator",
 		footerLegal:
 			"Face ID is a trademark of Apple Inc. Okta and Auth0 are trademarks of Okta, Inc. HumanAuthn is not affiliated with either company.",
 		metaHubTitle: "Learning | HumanAuthn",

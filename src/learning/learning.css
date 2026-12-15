@@ -1026,10 +1026,6 @@
 	margin-top: 0;
 }
 
-[data-page="article"] .ln-dek {
-	margin-top: 28px;
-}
-
 /* Glossary heroes only. Article pages share the entry intro. */
 [data-page="glossary-term"] .ln-entry__intro .ln-kicker {
 	margin-bottom: 16px;
@@ -1053,8 +1049,11 @@
 	line-height: 1.6;
 }
 
-[data-page="glossary-term"] .ln-definition {
+[data-page="glossary-term"] .ln-definition,
+[data-page="article"] .ln-definition {
 	margin-top: 36px;
+	margin-left: calc(220px + 64px);
+	max-width: min(68ch, calc(100% - 220px - 64px));
 }
 
 .ln-feature__copy h2,
@@ -1088,14 +1087,6 @@
 	text-transform: uppercase;
 }
 
-.ln-dek {
-	max-width: 62ch;
-	margin-top: 18px;
-	color: var(--ln-body);
-	font-size: 20px;
-	line-height: 1.5;
-}
-
 .ln-entry__grid {
 	display: grid;
 	grid-template-columns: 220px minmax(0, 1fr);
@@ -1112,11 +1103,17 @@
 
 .ln-toc__label,
 .ln-toc__toggle {
-	margin: 0 0 12px;
+	margin: 0;
 	color: var(--ln-muted);
 	font: 600 12px/1 var(--font-display);
 	letter-spacing: 0.14em;
 	text-transform: uppercase;
+}
+
+/* Beats the later `.va p { margin: 0 }` rule from the homepage stylesheet. */
+.page-learning .ln-toc__label,
+.page-learning .ln-toc__toggle {
+	margin: 0 0 20px;
 }
 
 .ln-toc__toggle {
@@ -1135,7 +1132,7 @@
 	margin: 0;
 	padding: 0;
 	display: grid;
-	gap: 2px;
+	gap: 8px;
 	max-height: calc(100vh - var(--ln-header) - 72px);
 	overflow-y: auto;
 	overscroll-behavior: contain;
@@ -1332,8 +1329,8 @@
 /* ---------- footer tweaks ---------- */
 
 .page-learning .va-foot__cols {
-	grid-template-columns: 1fr 1fr;
-	max-width: 520px;
+	grid-template-columns: 1fr 1fr 1fr;
+	max-width: 760px;
 }
 
 .page-learning .va-foot .va-logo {
@@ -1353,6 +1350,12 @@
 	.ln-glossary-teaser,
 	.ln-entry__grid {
 		grid-template-columns: 1fr;
+	}
+
+	[data-page="glossary-term"] .ln-definition,
+	[data-page="article"] .ln-definition {
+		margin-left: 0;
+		max-width: 68ch;
 	}
 
 	.ln-grid {
@@ -1417,7 +1420,8 @@
 		margin-bottom: 12px;
 	}
 
-	[data-page="glossary-term"] .ln-definition {
+	[data-page="glossary-term"] .ln-definition,
+	[data-page="article"] .ln-definition {
 		margin-top: 28px;
 	}
 
@@ -1445,6 +1449,11 @@
 
 	.ln-watermark {
 		display: none;
+	}
+
+	.page-learning .va-foot__cols {
+		grid-template-columns: 1fr;
+		max-width: none;
 	}
 
 	.page-learning .va-foot__bar-inner {
@@ -1498,6 +1507,35 @@
 	font-weight: 600;
 	letter-spacing: -0.03em;
 	scroll-margin-top: calc(var(--ln-header) + 20px);
+}
+
+/* Beats the later `.va h2/h3/p { margin: 0 }` rules. The first section heading stays flush when it opens the column, so it lines up with the table of contents. */
+[data-page="glossary-term"] .ln-prose h2,
+[data-page="article"] .ln-prose h2 {
+	margin: 40px 0 12px;
+}
+
+[data-page="glossary-term"] .ln-prose > section:first-child > h2,
+[data-page="article"] .ln-prose > section:first-child > h2 {
+	margin-top: 0;
+}
+
+[data-page="article"] .ln-prose .ln-takeaways h2 {
+	margin: 0 0 18px;
+}
+
+[data-page="glossary-term"] .ln-prose h3,
+[data-page="article"] .ln-prose h3 {
+	margin: 28px 0 12px;
+}
+
+[data-page="glossary-term"] .ln-prose p,
+[data-page="article"] .ln-prose p {
+	margin: 0 0 16px;
+}
+
+[data-page="article"] .ln-prose .ln-callout p {
+	margin: 0;
 }
 
 .ln-prose a.ln-termref,

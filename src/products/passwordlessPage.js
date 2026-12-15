@@ -160,7 +160,7 @@ function jsonLd() {
 function pageBody() {
 	const t = COPY_B.en;
 	const links = LINKS.en;
-	const options = { logoHref: "/", hashBase: "/", current: "/products/passwordless-login/", playLogo: true };
+	const options = { logoHref: "/", hashBase: "/", current: "/products/passwordless-login/", playLogo: true, lang: "en" };
 	return [
 		nav(t, "en", links, { label: t.nav.cta, href: links.trial, track: "free_trial_nav" }, options),
 		`<main class="vb">

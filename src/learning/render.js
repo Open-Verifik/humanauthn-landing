@@ -12,9 +12,9 @@ import { learningEn } from "./content.js";
 import { articleFigure } from "./figures.js";
 
 const SOCIAL = [
-	["linkedin", "https://www.linkedin.com/company/humanauthn/", "HumanAuthn on LinkedIn"],
-	["youtube", "https://www.youtube.com/channel/UCVe8WbruOzlGur3UJNiwxPg", "HumanAuthn on YouTube"],
-	["x", "https://x.com/humanauthn", "HumanAuthn on X"],
+	["linkedin", "https://www.linkedin.com/company/humanauthn/", { en: "HumanAuthn on LinkedIn", es: "HumanAuthn en LinkedIn" }],
+	["youtube", "https://www.youtube.com/channel/UCVe8WbruOzlGur3UJNiwxPg", { en: "HumanAuthn on YouTube", es: "HumanAuthn en YouTube" }],
+	["x", "https://x.com/humanauthn", { en: "HumanAuthn on X", es: "HumanAuthn en X" }],
 ];
 
 const OG_IMAGE = "https://humanauthn.com/og/og-humanauthn.png";
@@ -374,7 +374,7 @@ function footer(bundle) {
 			<div class="va-foot__brand">
 				<a class="va-logo va-logo--lg" href="${esc(bundle.homeHref)}" aria-label="${esc(ui.homeLabel)}">${logo}</a>
 				<p>${esc(ui.footerBrand)}</p>
-				<div class="va-foot__social">${SOCIAL.map(([key, url, name]) => `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(name)}">${IA[key]}</a>`).join("")}</div>
+				<div class="va-foot__social">${SOCIAL.map(([key, url, name]) => `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(name[bundle.htmlLang] || name.en)}">${IA[key]}</a>`).join("")}</div>
 			</div>
 			<div class="va-foot__cols">
 				<div class="va-foot__col">
@@ -389,6 +389,11 @@ function footer(bundle) {
 					<a href="${esc(bundle.docsHref)}" target="_blank" rel="noopener">${esc(ui.footerDocs)}</a>
 					<a href="${esc(bundle.aboutHref)}" target="_blank" rel="noopener">${esc(ui.footerAbout)}</a>
 					<a href="${esc(bundle.loginHref)}">${esc(ui.footerLogin)}</a>
+				</div>
+				<div class="va-foot__col">
+					<h4>${esc(ui.footerTools)}</h4>
+					<a href="https://sign.humanauthn.com/" target="_blank" rel="noopener">${esc(ui.footerSign)}</a>
+					<span class="va-foot__text">${esc(ui.footerSignature)}</span>
 				</div>
 			</div>
 		</div>
@@ -783,7 +788,7 @@ function articlePage(bundle, article) {
 					<span>${esc(`${article.minutes} ${ui.readSuffix}`)}</span>
 					<a rel="author" href="${esc(bundle.homeHref)}">${esc(ui.author)}</a>
 				</p>
-				<p class="ln-dek">${esc(article.summary)}</p>
+				<p class="ln-definition">${esc(article.summary)}</p>
 			</div>
 		</header>
 		<div class="va-container ln-entry__grid">

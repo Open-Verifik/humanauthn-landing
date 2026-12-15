@@ -1,13 +1,17 @@
 import { COPY_A, SOLUTION_KEYS } from "./copyA.js";
+import { flowMarkup } from "./howMotion.js";
+import { integrationStage } from "./integrationArt.js";
+import { homeSolution } from "./solutionMotion.js";
 import { megaMobile, megaPanels, megaTriggers } from "./megaMenu.js";
+import { whyArt } from "./whyArt.js";
 
 /* Landing A: built from the Figma frame "humanauthn.com V1.0 (A)". Styles live in a.css under .va. */
 
 const BLOG = { en: "https://verifik.co/blog/", es: "https://verifik.co/blog/" };
 const SOCIAL = [
-	["linkedin", "https://www.linkedin.com/company/humanauthn/", "HumanAuthn on LinkedIn"],
-	["youtube", "https://www.youtube.com/channel/UCVe8WbruOzlGur3UJNiwxPg", "HumanAuthn on YouTube"],
-	["x", "https://x.com/humanauthn", "HumanAuthn on X"],
+	["linkedin", "https://www.linkedin.com/company/humanauthn/", { en: "HumanAuthn on LinkedIn", es: "HumanAuthn en LinkedIn" }],
+	["youtube", "https://www.youtube.com/channel/UCVe8WbruOzlGur3UJNiwxPg", { en: "HumanAuthn on YouTube", es: "HumanAuthn en YouTube" }],
+	["x", "https://x.com/humanauthn", { en: "HumanAuthn on X", es: "HumanAuthn en X" }],
 ];
 
 const s = (body, size = 20, sw = 1.7) =>
@@ -51,7 +55,7 @@ const href = (target, links, hashBase = "") => {
 	const url = target.startsWith("@") ? links[target.slice(1)] || "#" : target;
 	return hashBase && url.startsWith("#") ? `${hashBase}${url}` : url;
 };
-const ext = (target) => (target.startsWith("@") ? ' target="_blank" rel="noopener"' : "");
+const ext = (target) => (target.startsWith("@") || /^https?:/.test(target) ? ' target="_blank" rel="noopener"' : "");
 
 export const logo = `<span class="va-logo__text">Human<span class="va-logo__lambda">Λ</span>uthn</span>`;
 
@@ -111,7 +115,7 @@ function hero(t, links) {
 					<h2 class="va-trust__title">${esc(tr.title)}</h2>
 					<div class="va-trust__cases">
 						<div class="va-trust__case">
-							<img class="va-trust__logo" src="/logos/zelf.webp" srcset="/logos/zelf.webp 1x, /logos/zelf@2x.webp 2x" alt="Zelf logo" width="44" height="44" />
+							<img class="va-trust__logo" src="/logos/zelf.webp" srcset="/logos/zelf.webp 1x, /logos/zelf@2x.webp 2x" alt="${esc(tr.zelfAlt)}" width="44" height="44" />
 							<div><strong>${esc(tr.caseName)}</strong><p>${esc(tr.caseBody)}</p></div>
 						</div>
 						<div class="va-trust__case va-trust__case--po">
@@ -147,15 +151,18 @@ function why(t) {
 	return `
 	<section class="va-why" id="why">
 		<div class="va-container">
-			${eyebrow(t.why.eyebrow)}
-			<h2 class="va-h2 va-h2--light va-why__title">${esc(t.why.title)}</h2>
-			<p class="va-lead va-lead--light">${esc(t.why.intro)}</p>
+			${eyebrow(t.why.eyebrow, "tint")}
+			<h2 class="va-h2 va-why__title">${esc(t.why.title)}</h2>
+			<p class="va-lead">${esc(t.why.intro)}</p>
 			<div class="va-grid3 va-why__cards">
 				${t.why.cards
 					.map(
 						(c, i) => `
 					<article class="va-gcard">
-						<span class="va-gcard__num">0${i + 1}</span>
+						<div class="va-gcard__top">
+							<span class="va-gcard__num">0${i + 1}</span>
+							<div class="va-gcard__art">${whyArt(i)}</div>
+						</div>
 						<h3>${esc(c.title)}</h3>
 						<p>${esc(c.body)}</p>
 						<p class="va-gcard__note">${esc(c.note)}</p>
@@ -169,22 +176,20 @@ function why(t) {
 
 function how(t) {
 	return `
-	<section class="va-section" id="how">
+	<section class="va-section va-how" id="how">
 		<div class="va-container">
-			<div class="va-split">
-				<div>${eyebrow(t.how.eyebrow, "tint")}<h2 class="va-h2 va-h2--narrow">${esc(t.how.title)}</h2></div>
-				<p class="va-side">${esc(t.how.intro)}</p>
+			<div class="va-how__head">
+				${eyebrow(t.how.eyebrow, "light")}
+				<h2 class="va-h2">${esc(t.how.title)}</h2>
+				<p class="va-how__intro">${esc(t.how.intro)}</p>
 			</div>
 			<div class="va-grid3 va-steps">
 				${t.how.steps
 					.map(
-						(st) => `
+						(st, i) => `
 					<article class="va-step">
 						<p class="va-step__label">${esc(st.label)}</p>
-						<div class="va-flow">
-							${st.chips.map((c) => `<span class="va-chip">${esc(c)}</span><span class="va-flow__op">→</span>`).join("")}
-							<span class="va-chip va-chip--${st.accent ? "violet" : "navy"}">${esc(st.result)}</span>
-						</div>
+						${flowMarkup(st, "b", i)}
 						<p>${esc(st.body)}</p>
 					</article>`,
 					)
@@ -228,9 +233,8 @@ function versus(t) {
 	</section>`;
 }
 
-function solutions(t) {
+function solutions(t, lang) {
 	const so = t.solutions;
-	const icons = { digitalId: IA.idCard, ciam: IA.faceCursor, data: IA.hashLock };
 	return `
 	<section class="va-solutions" id="solutions">
 		<div class="va-container">
@@ -244,7 +248,7 @@ function solutions(t) {
 					const c = so.cards[k];
 					return `
 					<article class="va-sol">
-						<div class="va-sol__top"><span class="va-sol__icon">${icons[k]}</span><span class="va-sol__tag">${esc(c.tag)}</span></div>
+						<div class="va-sol__top"><div class="va-sol__stage">${homeSolution(k, lang)}</div><span class="va-sol__tag">${esc(c.tag)}</span></div>
 						<h3>${esc(c.title)}</h3>
 						<p>${esc(c.body)}</p>
 						<ul>${c.bullets.map((b) => `<li>${esc(b)}</li>`).join("")}</ul>
@@ -253,8 +257,8 @@ function solutions(t) {
 				}).join("")}
 			</div>
 			<div class="va-used">
-				<span>${esc(so.usedIn)}</span>
-				${so.industries.map((x) => `<span class="va-used__chip">${esc(x)}</span>`).join("")}
+				<span class="va-used__label">${esc(so.usedIn)}</span>
+				${so.industries.map((x) => `<span class="va-used__chip" tabindex="0">${esc(x)}</span>`).join("")}
 			</div>
 		</div>
 	</section>`;
@@ -277,9 +281,9 @@ function integration(t, links) {
 				<div class="va-grid3 va-int-cards">
 					${it.steps
 						.map(
-							(st) => `
+							(st, i) => `
 						<article class="va-int">
-							<span class="va-int__icon">${IA[st.icon]}</span>
+							${integrationStage(i)}
 							<span class="va-int__tag">${esc(st.tag)}</span>
 							<h3>${esc(st.title)}</h3>
 							<p>${esc(st.body)}</p>
@@ -424,7 +428,13 @@ export function footer(t, links, options = {}) {
 									`<p class="va-foot__group">${esc(g)}</p>${items.map((x) => `<a href="${hashBase ? `${hashBase}#solutions` : "#solutions"}">${esc(x)}</a>`).join("")}`,
 							)
 							.join("")
-					: c.links.map(([label, target]) => `<a href="${href(target, links, hashBase)}"${ext(target)}>${esc(label)}</a>`).join("")
+					: c.links
+							.map(([label, target]) =>
+								target
+									? `<a href="${esc(href(target, links, hashBase))}"${ext(target)}>${esc(label)}</a>`
+									: `<span class="va-foot__text">${esc(label)}</span>`,
+							)
+							.join("")
 			}
 		</div>`;
 	return `
@@ -433,7 +443,7 @@ export function footer(t, links, options = {}) {
 			<div class="va-foot__brand">
 				<a class="va-logo va-logo--lg" href="${esc(logoHref)}">${logo}</a>
 				<p>${esc(t.footer.brand)}</p>
-				<div class="va-foot__social">${SOCIAL.map(([k, url, name]) => `<a href="${url}" target="_blank" rel="noopener noreferrer" aria-label="${name}">${IA[k]}</a>`).join("")}</div>
+				<div class="va-foot__social">${SOCIAL.map(([k, url, name]) => `<a href="${url}" target="_blank" rel="noopener noreferrer" aria-label="${esc(name[options.lang === "es" ? "es" : "en"])}">${IA[k]}</a>`).join("")}</div>
 			</div>
 			<div class="va-foot__cols">${t.footer.cols.map(col).join("")}</div>
 		</div>
@@ -446,7 +456,7 @@ export function footer(t, links, options = {}) {
 export function renderA(lang, links) {
 	const t = COPY_A[lang];
 	return {
-		html: [nav(t, lang, links), `<main>${hero(t, links)}${why(t)}${how(t)}${versus(t)}${solutions(t)}${integration(t, links)}${compare(t)}${resources(t, lang)}${faq(t)}${finalCta(t, links)}</main>`, footer(t, links)].join(""),
+		html: [nav(t, lang, links), `<main>${hero(t, links)}${why(t)}${how(t)}${versus(t)}${solutions(t, lang)}${integration(t, links)}${compare(t)}${resources(t, lang)}${faq(t)}${finalCta(t, links)}</main>`, footer(t, links, { lang })].join(""),
 		modal: t.modal,
 	};
 }

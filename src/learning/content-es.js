@@ -62,7 +62,7 @@ export const learningEs = {
 		breadcrumbLabel: "Ruta de navegación",
 		crumbHome: "Inicio",
 		crumbLearning: "Aprendizaje",
-		kicker: "Aprendizaje HumanAuthn",
+		kicker: "Centro de aprendizaje",
 		heroTitle: "Un lenguaje más claro para la identidad.",
 		heroLead:
 			"Glosario y guías en español sobre identidad, passkeys, criptografía y la divulgación fronteriza de 2026: por qué cifrar los registros no bastó.",
@@ -121,6 +121,9 @@ export const learningEs = {
 		footerDocs: "Documentación",
 		footerAbout: "Sobre Verifik",
 		footerLogin: "Entrar",
+		footerTools: "Herramientas gratuitas",
+		footerSign: "Firma de documentos",
+		footerSignature: "Generador de firmas",
 		footerLegal:
 			"Face ID es una marca de Apple Inc. Okta y Auth0 son marcas de Okta, Inc. HumanAuthn no está afiliado con ninguna de las dos.",
 		metaHubTitle: "Aprendizaje | HumanAuthn",

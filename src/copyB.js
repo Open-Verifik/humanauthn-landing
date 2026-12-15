@@ -17,6 +17,7 @@ export const COPY_B = {
 				"Secure your customer journeys with portable digital IDs, facial verification, and passwordless authentication. HumanAuthn helps connect access credentials to the enrolled person, while your business stays in control of access decisions.",
 			ctaVideo: "See how it works",
 			ctaDemo: "Book a Demo",
+			logosLabel: "Customers",
 		},
 		trio: {
 			eyebrow: "Experience HumanAuthn",
@@ -234,6 +235,7 @@ export const COPY_B = {
 				"Protege los recorridos de tus clientes con identidades digitales portables, verificación facial y autenticación sin contraseña. HumanAuthn conecta las credenciales de acceso con la persona registrada, mientras tu negocio mantiene el control de las decisiones de acceso.",
 			ctaVideo: "Mira cómo funciona",
 			ctaDemo: "Agenda una demo",
+			logosLabel: "Clientes",
 		},
 		trio: {
 			eyebrow: "Conoce HumanAuthn",

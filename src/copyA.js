@@ -103,9 +103,9 @@ export const COPY_A = {
 		},
 		how: {
 			eyebrow: "How it works",
-			title: "The person is the root of trust",
+			title: "Human rooted trust",
 			intro:
-				"Passwords made a secret the root of trust. Passkeys made it the device. HumanAuthn makes it the person. A new implementation of fuzzy extractors rebuilds a cryptographic key from a live face, so no face template is ever stored.",
+				"Passwords made a secret the root of trust. Passkeys made it a device. HumanAuthn makes it the human. Our implementation of fuzzy extractors rebuilds a cryptographic key from a live face, so no face template is ever stored.",
 			steps: [
 				{
 					label: "01 · Enroll",
@@ -196,6 +196,7 @@ export const COPY_A = {
 				},
 			},
 			usedIn: "Used in",
+			zelfAlt: "Zelf logo",
 			industries: ["Banking", "Fintech", "Government", "Healthcare", "Education", "Crypto and Web3", "Gaming", "E-commerce", "Ticketing"],
 		},
 		integration: {
@@ -355,6 +356,13 @@ export const COPY_A = {
 				},
 				{ title: "Resources", links: [["Developer docs", "@docs"], ["Articles", "#resources"], ["Learning", "/learning/"], ["FAQ", "#faq"], ["Pricing", "@pricing"]] },
 				{ title: "Company", links: [["About Verifik", "@about"], ["Contact", "@contact"], ["Log in", "@login"]] },
+				{
+					title: "Free Tools",
+					links: [
+						["Document Signing", "https://sign.humanauthn.com/"],
+						["Signature Generator", ""],
+					],
+				},
 			],
 			rights: "All rights reserved.",
 			legal: "Face ID is a trademark of Apple Inc. Okta and Auth0 are trademarks of Okta, Inc. HumanAuthn is not affiliated with either company.",
@@ -459,9 +467,9 @@ export const COPY_A = {
 		},
 		how: {
 			eyebrow: "Cómo funciona",
-			title: "La persona es la raíz de confianza",
+			title: "Confianza basada en el humano",
 			intro:
-				"Las contraseñas hicieron de un secreto la raíz de confianza. Las passkeys, del dispositivo. HumanAuthn la pone en la persona. Una nueva implementación de extractores difusos (fuzzy extractors) reconstruye una llave criptográfica a partir de un rostro en vivo, así que nunca se guarda una plantilla facial.",
+				"Las contraseñas hicieron de un secreto la raíz de confianza. Las passkeys la pusieron en un dispositivo. HumanAuthn la pone en el humano. Nuestra implementación de extractores difusos reconstruye una llave criptográfica a partir de un rostro en vivo, así que nunca se guarda una plantilla facial.",
 			steps: [
 				{
 					label: "01 · Registro",
@@ -555,7 +563,8 @@ export const COPY_A = {
 				},
 			},
 			usedIn: "Se usa en",
-			industries: ["Banca", "Fintech", "Gobierno", "Salud", "Educación", "Cripto y Web3", "Gaming", "E-commerce", "Ticketing"],
+			zelfAlt: "Logotipo de Zelf",
+			industries: ["Banca", "Fintech", "Gobierno", "Salud", "Educación", "Cripto y Web3", "Juegos", "Comercio electrónico", "Boletería"],
 		},
 		integration: {
 			eyebrow: "Integración",
@@ -709,11 +718,18 @@ export const COPY_A = {
 					groups: [
 						["Por tipo de identidad", ["IAM de clientes", "IAM de empleados", "Identidad digital eID"]],
 						["Por seguridad", ["Cifrado", "Seguridad de datos personales", "Autorización", "Firma digital"]],
-						["Por industria", ["Banca", "Fintech", "Ticketing", "Cripto", "Gaming y casinos", "Ciberseguridad", "E-commerce"]],
+						["Por industria", ["Banca", "Fintech", "Boletería", "Cripto", "Juegos y casinos", "Ciberseguridad", "Comercio electrónico"]],
 					],
 				},
 				{ title: "Recursos", links: [["Documentación", "@docs"], ["Artículos", "#resources"], ["Aprendizaje", "/es/aprendizaje/"], ["Preguntas frecuentes", "#faq"], ["Precios", "@pricing"]] },
 				{ title: "Compañía", links: [["Sobre Verifik", "@about"], ["Contacto", "@contact"], ["Ingresar", "@login"]] },
+				{
+					title: "Herramientas gratuitas",
+					links: [
+						["Firma de documentos", "https://sign.humanauthn.com/"],
+						["Generador de firmas", ""],
+					],
+				},
 			],
 			rights: "Todos los derechos reservados.",
 			legal: "Face ID es una marca registrada de Apple Inc. Okta y Auth0 son marcas registradas de Okta, Inc. HumanAuthn no está afiliado con ninguna de las dos.",
