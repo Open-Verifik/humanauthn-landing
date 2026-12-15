@@ -1,6 +1,7 @@
 import { COPY_A, SOLUTION_KEYS } from "./copyA.js";
 import { flowMarkup } from "./howMotion.js";
 import { integrationStage } from "./integrationArt.js";
+import { homeSolution } from "./solutionMotion.js";
 import { megaMobile, megaPanels, megaTriggers } from "./megaMenu.js";
 import { whyArt } from "./whyArt.js";
 
@@ -232,9 +233,8 @@ function versus(t) {
 	</section>`;
 }
 
-function solutions(t) {
+function solutions(t, lang) {
 	const so = t.solutions;
-	const icons = { digitalId: IA.idCard, ciam: IA.faceCursor, data: IA.hashLock };
 	return `
 	<section class="va-solutions" id="solutions">
 		<div class="va-container">
@@ -248,7 +248,7 @@ function solutions(t) {
 					const c = so.cards[k];
 					return `
 					<article class="va-sol">
-						<div class="va-sol__top"><span class="va-sol__icon">${icons[k]}</span><span class="va-sol__tag">${esc(c.tag)}</span></div>
+						<div class="va-sol__top"><div class="va-sol__stage">${homeSolution(k, lang)}</div><span class="va-sol__tag">${esc(c.tag)}</span></div>
 						<h3>${esc(c.title)}</h3>
 						<p>${esc(c.body)}</p>
 						<ul>${c.bullets.map((b) => `<li>${esc(b)}</li>`).join("")}</ul>
@@ -450,7 +450,7 @@ export function footer(t, links, options = {}) {
 export function renderA(lang, links) {
 	const t = COPY_A[lang];
 	return {
-		html: [nav(t, lang, links), `<main>${hero(t, links)}${why(t)}${how(t)}${versus(t)}${solutions(t)}${integration(t, links)}${compare(t)}${resources(t, lang)}${faq(t)}${finalCta(t, links)}</main>`, footer(t, links)].join(""),
+		html: [nav(t, lang, links), `<main>${hero(t, links)}${why(t)}${how(t)}${versus(t)}${solutions(t, lang)}${integration(t, links)}${compare(t)}${resources(t, lang)}${faq(t)}${finalCta(t, links)}</main>`, footer(t, links)].join(""),
 		modal: t.modal,
 	};
 }

@@ -3,7 +3,7 @@ import "./a.css";
 import "./b.css";
 import { COPY_A } from "./copyA.js";
 import { FLOW_OPTIONS, flowMarkup, staticMarkup } from "./howMotion.js";
-import { SOLUTION_GROUPS, solutionMarkup } from "./solutionMotion.js";
+import { SOLUTION_FINALS, homeSolution } from "./solutionMotion.js";
 
 const params = new URLSearchParams(window.location.search);
 const lang = params.get("lang") === "es" ? "es" : "en";
@@ -16,7 +16,7 @@ const copy = {
 		other: "Ver en español",
 		otherHref: "/proposals/how-it-works/?lang=es",
 		solutionsTitle: "Solution cards",
-		solutionsLead: "Not on the homepage yet. Each loop plays on the same dark purple as the Digital ID, Customer IAM, and Data protection cards.",
+		solutionsLead: "The three loops now on the homepage solution cards. This page comes off before the pull request.",
 	},
 	es: {
 		kicker: "Solo vista previa",
@@ -26,7 +26,7 @@ const copy = {
 		other: "View in English",
 		otherHref: "/proposals/how-it-works/",
 		solutionsTitle: "Tarjetas de soluciones",
-		solutionsLead: "Todavía no están en la página de inicio. Cada bucle usa el mismo violeta oscuro de las tarjetas de identidad digital, IAM de clientes y protección de datos.",
+		solutionsLead: "Los tres bucles que ya están en las tarjetas de soluciones de la página de inicio.",
 	},
 }[lang];
 
@@ -60,21 +60,15 @@ document.getElementById("app").innerHTML = `
 			<section class="ha-proposals__step" id="solutions">
 				<h2>${copy.solutionsTitle}</h2>
 				<p class="ha-proposals__lead">${copy.solutionsLead}</p>
-				${SOLUTION_GROUPS.map((group) => {
-					const cards = group.options
-						.map(
-							(option) => `<article class="va-step">
-							<p class="va-step__label">${option.title[lang]}</p>
-							${solutionMarkup(group.id, option.id)}
-							<p>${option.body[lang]}</p>
+				<div class="ha-proposals__grid">
+					${SOLUTION_FINALS.map(
+						(card) => `<article class="va-step">
+							<p class="va-step__label">${card.title[lang]}</p>
+							<div class="va-solprop">${homeSolution(card.id, lang)}</div>
+							<p>${card.body[lang]}</p>
 						</article>`,
-						)
-						.join("");
-					return `<section class="ha-proposals__step">
-						<h3>${group.title[lang]}</h3>
-						<div class="ha-proposals__grid">${cards}</div>
-					</section>`;
-				}).join("")}
+					).join("")}
+				</div>
 			</section>
 		</div>
 	</main>`;
