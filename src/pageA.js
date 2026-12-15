@@ -312,7 +312,7 @@ export function compare(t) {
 			<div class="va-cmp">
 				<div class="va-cmp__scroll">
 					<table class="va-table">
-						<thead><tr><th>${esc(c.head[0])}</th><th class="is-brand">${oktaMark} ${esc(c.head[1])}</th><th class="is-ha is-brand">${haMark} ${esc(c.head[2])}</th></tr></thead>
+						<thead><tr><th>${esc(c.head[0])}</th><th>${oktaMark} ${esc(c.head[1])}</th><th class="is-ha is-brand">${haMark} ${esc(c.head[2])}</th></tr></thead>
 						<tbody>
 							${c.rows
 								.map(
