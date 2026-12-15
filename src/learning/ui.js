@@ -19,8 +19,37 @@ function setMenu(open) {
 
 menuButton?.addEventListener("click", () => setMenu(menu.hidden));
 
+function closeLangMenus(except) {
+	document.querySelectorAll("[data-dropdown][aria-expanded='true']").forEach((button) => {
+		if (button !== except) button.setAttribute("aria-expanded", "false");
+	});
+}
+
+document.addEventListener("click", (event) => {
+	const choice = event.target.closest("[data-lang]");
+	if (choice) {
+		closeLangMenus();
+		const href = choice.dataset.langHref;
+		if (href) window.location.assign(href);
+		return;
+	}
+
+	const dropdown = event.target.closest("[data-dropdown]");
+	if (dropdown) {
+		const open = dropdown.getAttribute("aria-expanded") === "true";
+		closeLangMenus(dropdown);
+		dropdown.setAttribute("aria-expanded", String(!open));
+		return;
+	}
+
+	if (!event.target.closest(".va-nav__menu")) closeLangMenus();
+});
+
 document.addEventListener("keydown", (event) => {
-	if (event.key === "Escape") setMenu(false);
+	if (event.key === "Escape") {
+		closeLangMenus();
+		setMenu(false);
+	}
 });
 
 menu?.addEventListener("click", (event) => {
