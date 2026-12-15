@@ -1126,11 +1126,17 @@
 
 .ln-toc__label,
 .ln-toc__toggle {
-	margin: 0 0 12px;
+	margin: 0;
 	color: var(--ln-muted);
 	font: 600 12px/1 var(--font-display);
 	letter-spacing: 0.14em;
 	text-transform: uppercase;
+}
+
+/* Beats the later `.va p { margin: 0 }` rule from the homepage stylesheet. */
+.page-learning .ln-toc__label,
+.page-learning .ln-toc__toggle {
+	margin: 0 0 20px;
 }
 
 .ln-toc__toggle {
@@ -1149,7 +1155,7 @@
 	margin: 0;
 	padding: 0;
 	display: grid;
-	gap: 2px;
+	gap: 8px;
 	max-height: calc(100vh - var(--ln-header) - 72px);
 	overflow-y: auto;
 	overscroll-behavior: contain;
