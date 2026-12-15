@@ -25,7 +25,6 @@ if (!canvas) throw new Error("Signature canvas missing");
 
 const ctx = canvas.getContext("2d");
 const preview = document.getElementById("sg-preview-draw");
-const previewCtx = preview.getContext("2d");
 const previewType = document.getElementById("sg-preview-type");
 const nameInput = document.getElementById("sg-name");
 const typeface = document.getElementById("sg-typeface");
@@ -163,9 +162,24 @@ function boundsOf(strokes) {
 	return { x: minX, y: minY, w: Math.max(8, maxX - minX), h: Math.max(8, maxY - minY) };
 }
 
+function strokeMarkup(stroke) {
+	const commands = trace(stroke.points, stroke.radius, stroke.tool === "pencil");
+	const d = commands
+		.map((command) => (command[0] === "Q" ? `Q ${command[1]} ${command[2]} ${command[3]} ${command[4]}` : `${command[0]} ${command[1]} ${command[2]}`))
+		.join(" ");
+	const width = stroke.tool === "pencil" ? Math.max(0.8, stroke.weight * 0.62) : stroke.weight;
+	if (stroke.points.length < 2) {
+		const point = stroke.points[0];
+		return `<circle cx="${point.x}" cy="${point.y}" r="${width / 2}" fill="${stroke.color}" opacity="${stroke.tool === "pencil" ? "0.82" : "1"}"/>`;
+	}
+	return `<path d="${d}" fill="none" stroke="${stroke.color}" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round" opacity="${stroke.tool === "pencil" ? "0.82" : "1"}"/>`;
+}
+
 function paintPreview() {
 	const scale = state.size / 100;
-	previewCtx.clearRect(0, 0, preview.width, preview.height);
+	const ready = signatureReady();
+	document.getElementById("sg-download").disabled = !ready;
+	if (!ready) closeDownload();
 	if (state.mode !== "draw") {
 		preview.hidden = true;
 		previewType.hidden = false;
@@ -173,21 +187,24 @@ function paintPreview() {
 		const text = nameInput.value.trim();
 		previewType.textContent = text;
 		previewType.style.fontFamily = font.family;
-		previewType.style.fontSize = `${Math.round(28 * scale)}px`;
+		previewType.style.fontSize = `${Math.round(32 * scale)}px`;
 		previewType.style.color = state.color;
 		return;
 	}
 	preview.hidden = false;
 	previewType.hidden = true;
-	const box = boundsOf(state.strokes);
-	if (!box) return;
-	const fit = Math.min(preview.width / box.w, preview.height / box.h) * scale * 0.86;
-	previewCtx.save();
-	previewCtx.translate(preview.width / 2, preview.height / 2);
-	previewCtx.scale(fit, fit);
-	previewCtx.translate(-(box.x + box.w / 2), -(box.y + box.h / 2));
-	for (const stroke of state.strokes) renderStroke(previewCtx, stroke);
-	previewCtx.restore();
+	const live = state.drawing ? [...state.strokes, state.drawing] : state.strokes;
+	const box = boundsOf(live);
+	if (!box) {
+		preview.innerHTML = "";
+		return;
+	}
+	const pad = 10;
+	preview.innerHTML = `<svg viewBox="${box.x - pad} ${box.y - pad} ${box.w + pad * 2} ${box.h + pad * 2}" preserveAspectRatio="xMidYMid meet" role="img">${live.map(strokeMarkup).join("")}</svg>`;
+}
+
+function signatureReady() {
+	return state.mode === "draw" ? state.strokes.length > 0 || Boolean(state.drawing) : Boolean(nameInput.value.trim());
 }
 
 function syncTypeface() {
@@ -456,19 +473,6 @@ document.addEventListener("click", (event) => {
 	if (!event.target.closest(".sg-font")) closeFonts();
 });
 
-document.getElementById("sg-undo").addEventListener("click", () => {
-	if (state.mode === "draw") {
-		const previous = state.history.pop();
-		if (!previous) return;
-		state.strokes = previous;
-		paint();
-		return;
-	}
-	state.names.pop();
-	nameInput.value = state.names.at(-1) || "";
-	syncTypeface();
-});
-
 document.getElementById("sg-clear").addEventListener("click", () => {
 	if (state.mode === "draw") {
 		if (!state.strokes.length) return;
@@ -483,18 +487,72 @@ document.getElementById("sg-clear").addEventListener("click", () => {
 	syncTypeface();
 });
 
-document.getElementById("sg-png").addEventListener("click", () => {
-	const image = state.mode === "draw" ? exportDrawCanvas() : exportTypeCanvas();
-	if (!image) return;
-	image.toBlob((blob) => {
-		if (blob) download("signature.png", blob);
-	}, "image/png");
-});
+const downloadBtn = document.getElementById("sg-download");
+const downloadMenu = document.getElementById("sg-download-menu");
 
-document.getElementById("sg-svg").addEventListener("click", () => {
+function closeDownload() {
+	downloadMenu.hidden = true;
+	downloadBtn.setAttribute("aria-expanded", "false");
+}
+
+function openDownload() {
+	if (downloadBtn.disabled) return;
+	closeFonts();
+	downloadMenu.hidden = false;
+	downloadBtn.setAttribute("aria-expanded", "true");
+	downloadMenu.querySelector("[role='menuitem']")?.focus();
+}
+
+function saveFormat(format) {
+	closeDownload();
+	if (format === "png") {
+		const image = state.mode === "draw" ? exportDrawCanvas() : exportTypeCanvas();
+		if (!image) return;
+		image.toBlob((blob) => {
+			if (blob) download("signature.png", blob);
+		}, "image/png");
+		return;
+	}
 	const markup = state.mode === "draw" ? svgForDraw() : svgForType();
 	if (!markup) return;
 	download("signature.svg", new Blob([markup], { type: "image/svg+xml" }));
+}
+
+downloadBtn.addEventListener("click", () => {
+	if (downloadMenu.hidden) openDownload();
+	else closeDownload();
+});
+
+downloadBtn.addEventListener("keydown", (event) => {
+	if (event.key !== "ArrowDown") return;
+	event.preventDefault();
+	openDownload();
+});
+
+downloadMenu.addEventListener("click", (event) => {
+	const item = event.target.closest("[data-format]");
+	if (item) saveFormat(item.dataset.format);
+});
+
+downloadMenu.addEventListener("keydown", (event) => {
+	const items = [...downloadMenu.querySelectorAll("[role='menuitem']")];
+	const index = items.indexOf(document.activeElement);
+	if (event.key === "Escape") {
+		closeDownload();
+		downloadBtn.focus();
+	} else if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+		event.preventDefault();
+		const next = items[(index + (event.key === "ArrowDown" ? 1 : -1) + items.length) % items.length];
+		next.focus();
+	} else if (event.key === "Enter" || event.key === " ") {
+		event.preventDefault();
+		const item = document.activeElement?.closest?.("[data-format]");
+		if (item) saveFormat(item.dataset.format);
+	}
+});
+
+document.addEventListener("click", (event) => {
+	if (!event.target.closest(".sg-download")) closeDownload();
 });
 
 document.querySelectorAll(".va-faq__item").forEach((item) => {

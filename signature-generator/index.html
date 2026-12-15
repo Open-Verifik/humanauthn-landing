@@ -60,7 +60,7 @@
 					</div>
 				</div>
 				<a class="va-btn va-btn--outline va-btn--sm va-hide-sm" href="https://ai.verifik.co/human-authn" data-track="login">Log in</a>
-				<a class="va-btn va-btn--violet va-btn--sm va-hide-xs" href="https://ai.verifik.co/human-authn" data-track="free_trial_nav">Free trial <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10.5 8.5L14 12l-3.5 3.5"/></svg></a>
+				<a class="va-btn va-btn--violet va-btn--sm va-hide-xs" href="https://sign.humanauthn.com/" data-track="humanauthn_sign">Try HumanAuthn Sign <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10.5 8.5L14 12l-3.5 3.5"/></svg></a>
 				<button type="button" class="va-nav__burger" aria-label="Menu" aria-expanded="false" data-menu><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 			</div>
 		</div>
@@ -211,14 +211,15 @@
 		</div>
 			<div class="va-nav__mobile-ctas">
 				<a class="va-btn va-btn--outline" href="https://ai.verifik.co/human-authn" data-track="login">Log in</a>
-				<a class="va-btn va-btn--violet" href="https://ai.verifik.co/human-authn" data-track="free_trial_nav">Free trial</a>
+				<a class="va-btn va-btn--violet" href="https://sign.humanauthn.com/" data-track="humanauthn_sign">Try HumanAuthn Sign</a>
 			</div>
 		</div>
 	</header><main>
 			<section class="sg-hero">
 				<div class="va-container sg-hero__inner">
-					<h1>Make a signature in a minute.</h1>
-					<p>Draw it with a mouse, finger, or pen, or type your name and pick a handwriting style. Download a transparent image. The file stays on your device.</p>
+					<p class="sg-pill"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8 12.2l2.4 2.4L16.2 9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>100% Free, No Account Required</p>
+					<h1>Generate your digital signature online in seconds</h1>
+					<p>Use HumanAuthn's free signature generator to draw, type, and download your personalized signature. No watermarks, no sign-up required.</p>
 				</div>
 			</section>
 			
@@ -249,39 +250,48 @@
 					</div>
 				</div>
 				<div class="sg-controls">
-					<div class="sg-sliders" data-draw-only>
-						<label>Stroke weight
+					<div class="sg-sliders">
+						<label data-draw-only>Stroke weight
 							<span class="sg-slider"><input id="sg-weight" type="range" min="1" max="12" step="1" value="3" /><input id="sg-weight-num" type="number" min="1" max="12" step="1" value="3" inputmode="numeric" aria-label="Stroke weight" /></span>
 						</label>
-						<label>Corner radius
+						<label data-draw-only>Corner radius
 							<span class="sg-slider"><input id="sg-radius" type="range" min="0" max="10" step="1" value="4" /><input id="sg-radius-num" type="number" min="0" max="10" step="1" value="4" inputmode="numeric" aria-label="Corner radius" /></span>
 						</label>
+						<label class="sg-size">Size
+							<span class="sg-slider"><input id="sg-size" type="range" min="60" max="160" step="1" value="100" /><input id="sg-size-num" type="number" min="60" max="160" step="1" value="100" inputmode="numeric" aria-label="Size" /></span>
+						</label>
 					</div>
-					<label class="sg-size">Size
-						<span class="sg-slider"><input id="sg-size" type="range" min="60" max="160" step="1" value="100" /><input id="sg-size-num" type="number" min="60" max="160" step="1" value="100" inputmode="numeric" aria-label="Size" /></span>
-					</label>
-					<div class="sg-tools" role="group" aria-label="Drawing tool" data-draw-only>
-						<button type="button" class="sg-tool is-active" data-tool="pen" aria-pressed="true">Pen<span>Smooth ink</span></button>
-						<button type="button" class="sg-tool" data-tool="pencil" aria-pressed="false">Pencil<span>Thinner, slightly rough line</span></button>
-					</div>
-					<div class="sg-colors" role="group" aria-label="Ink color">
-						
+					<div class="sg-toolbar">
+						<div class="sg-toolbar__left">
+							<div class="sg-tools" role="group" aria-label="Drawing tool" data-draw-only>
+								<button type="button" class="sg-tool is-active" data-tool="pen" aria-pressed="true" aria-label="Pen. Smooth ink"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4z"/></svg></button>
+								<button type="button" class="sg-tool" data-tool="pencil" aria-pressed="false" aria-label="Pencil. Thinner, slightly rough line"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l3.2-.8L19 7.4 16.6 5 4.8 16.8z"/><path d="M14.8 6.8l2.4 2.4"/></svg></button>
+							</div>
+							<div class="sg-colors" role="group" aria-label="Ink color">
+								
 			<button type="button" class="sg-swatch is-active" data-color="#0d0b4a" style="--swatch:#0d0b4a" aria-pressed="true" aria-label="Navy"></button>
 			<button type="button" class="sg-swatch" data-color="#111111" style="--swatch:#111111" aria-pressed="false" aria-label="Black"></button>
 			<button type="button" class="sg-swatch" data-color="#1d4ed8" style="--swatch:#1d4ed8" aria-pressed="false" aria-label="Blue"></button>
-						<label class="sg-custom">Custom color<input id="sg-custom" type="color" value="#0d0b4a" /></label>
-					</div>
-					<div class="sg-actions">
-						<button type="button" class="sg-textbtn" id="sg-undo">Undo</button>
-						<button type="button" class="sg-textbtn" id="sg-clear">Clear</button>
-						<button type="button" class="va-btn va-btn--violet" id="sg-png">Download PNG</button>
-						<button type="button" class="va-btn va-btn--outline-dark" id="sg-svg">Download SVG</button>
+								<label class="sg-plus">Custom color<input id="sg-custom" type="color" value="#0d0b4a" /><span aria-hidden="true">+</span></label>
+							</div>
+						</div>
+						<div class="sg-actions">
+							<button type="button" class="sg-textbtn" id="sg-clear">Clear</button>
+							<div class="sg-download">
+								<button type="button" class="va-btn va-btn--violet sg-download__btn" id="sg-download" aria-haspopup="menu" aria-expanded="false" aria-controls="sg-download-menu" disabled>Download</button>
+								<ul class="sg-download__menu" id="sg-download-menu" role="menu" hidden>
+									<li role="menuitem" tabindex="-1" data-format="png">PNG</li>
+									<li role="menuitem" tabindex="-1" data-format="svg">SVG</li>
+								</ul>
+							</div>
+						</div>
 					</div>
 					<p class="sg-private">Nothing you draw or type is uploaded or stored.</p>
 					<div class="sg-after" id="sg-after" hidden>
-						<h2>An image can be copied.</h2>
-						<p>Anyone with this file can paste it onto another document. HumanAuthn Sign ties the act of signing to the signer’s face, so the signature and the person stay connected.</p>
-						<a class="va-btn va-btn--violet" href="https://sign.humanauthn.com/">Sign with your face, free</a>
+						<p class="sg-kicker">Beyond Signatures</p>
+						<h2>Signatures can be stolen, a facial signature can't.</h2>
+						<p>An image signature can be stolen. HumanAuthn Sign asks for the signer's face at the moment of signing, so the record is tied to a person, not only to a file that anyone can duplicate.</p>
+						<a class="va-btn va-btn--violet" href="https://sign.humanauthn.com/">Explore HumanAuthn Signature</a>
 					</div>
 				</div>
 			</div>
@@ -293,7 +303,7 @@
 					<p class="sg-doc__title">Acknowledgement</p>
 					<span class="sg-doc__line"></span><span class="sg-doc__line"></span><span class="sg-doc__line"></span><span class="sg-doc__line"></span>
 					<div class="sg-doc__sign">
-						<canvas id="sg-preview-draw" class="sg-doc__mark" width="280" height="90" hidden></canvas>
+						<div id="sg-preview-draw" class="sg-doc__mark" hidden></div>
 						<p id="sg-preview-type" class="sg-doc__typed" hidden></p>
 						<span>Signature</span>
 					</div>
@@ -304,41 +314,34 @@
 			
 	<section class="sg-upsell">
 		<div class="va-container sg-upsell__inner">
-			<p class="sg-kicker">Beyond an image</p>
-			<h2>A picture of a signature is not the same as a signature you can trust.</h2>
-			<p>A PNG is easy to copy, crop, and reuse. HumanAuthn Sign asks for the signer’s face at the moment of signing, so the record is tied to a person, not only to a file that anyone can duplicate.</p>
-			<a class="va-btn va-btn--violet va-btn--lg" href="https://sign.humanauthn.com/">Sign with your face, free</a>
+			<p class="sg-kicker">Beyond Signatures</p>
+			<h2>Signatures can be stolen, a facial signature can't.</h2>
+			<p>An image signature can be stolen. HumanAuthn Sign asks for the signer's face at the moment of signing, so the record is tied to a person, not only to a file that anyone can duplicate.</p>
+			<a class="va-btn va-btn--violet va-btn--lg" href="https://sign.humanauthn.com/">Explore HumanAuthn Signature</a>
 		</div>
 	</section>
-	<section class="sg-how">
+	<section class="va-section va-section--tight sg-faq" id="faq">
 		<div class="va-container">
-			<p class="sg-kicker">How it works</p>
-			<h2>Three steps, all on this page.</h2>
-			<ol class="sg-steps"><li><span>01</span><h3>Choose draw or type</h3><p>Sketch the mark yourself, or type your name and choose a handwriting style.</p></li><li><span>02</span><h3>Adjust the ink</h3><p>Change the weight, the smoothness, the size, and the color until it looks like yours.</p></li><li><span>03</span><h3>Download</h3><p>Save a transparent PNG or an SVG. The file never leaves your browser.</p></li></ol>
-		</div>
-	</section>
-	<section class="sg-faq" id="faq">
-		<div class="va-container">
-			<h2>Questions about electronic signatures</h2>
+			<h2 class="va-h2">Questions about electronic signatures</h2>
 			<div class="va-faq">
 			<details class="va-faq__item" open>
-				<summary><span class="va-faq__q">What is an electronic signature?</span></summary>
+				<summary aria-expanded="true"><span class="va-faq__n">01.</span><span class="va-faq__q">What is an electronic signature?</span><span class="va-faq__i va-faq__i--open"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 12h12"/></svg></span><span class="va-faq__i va-faq__i--closed"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg></span></summary>
 				<p>An electronic signature is a way to show that a person agrees to a document without wet ink. It can be a typed name, a drawn mark, a cryptographic signature, or a biometric check. This page creates an image of a signature. It does not, by itself, identify who made it.</p>
 			</details>
 			<details class="va-faq__item">
-				<summary><span class="va-faq__q">Is a downloaded signature image legally binding?</span></summary>
+				<summary aria-expanded="false"><span class="va-faq__n">02.</span><span class="va-faq__q">Is a downloaded signature image legally binding?</span><span class="va-faq__i va-faq__i--open"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 12h12"/></svg></span><span class="va-faq__i va-faq__i--closed"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg></span></summary>
 				<p>Laws such as the ESIGN Act and eIDAS can recognize electronic signatures, but a PNG alone is weak evidence. It does not prove who created it, when, or whether the file was altered later. A process that records identity, intent, and integrity is much stronger than an image that anyone can copy.</p>
 			</details>
 			<details class="va-faq__item">
-				<summary><span class="va-faq__q">How is an image signature different from a biometric signature?</span></summary>
+				<summary aria-expanded="false"><span class="va-faq__n">03.</span><span class="va-faq__q">How is an image signature different from a biometric signature?</span><span class="va-faq__i va-faq__i--open"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 12h12"/></svg></span><span class="va-faq__i va-faq__i--closed"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg></span></summary>
 				<p>An image is a picture. Anyone who has the file can place it on another document. A biometric signature with HumanAuthn Sign checks the signer’s face at signing time and keeps that check with the record, so the signature is tied to a person rather than to a reusable picture.</p>
 			</details>
 			<details class="va-faq__item">
-				<summary><span class="va-faq__q">Do you store my signature?</span></summary>
+				<summary aria-expanded="false"><span class="va-faq__n">04.</span><span class="va-faq__q">Do you store my signature?</span><span class="va-faq__i va-faq__i--open"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 12h12"/></svg></span><span class="va-faq__i va-faq__i--closed"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg></span></summary>
 				<p>No. Drawing, typing, preview, and download all happen in your browser. HumanAuthn does not receive the strokes, the name, or the file.</p>
 			</details>
 			<details class="va-faq__item">
-				<summary><span class="va-faq__q">Can I use the image in a document?</span></summary>
+				<summary aria-expanded="false"><span class="va-faq__n">05.</span><span class="va-faq__q">Can I use the image in a document?</span><span class="va-faq__i va-faq__i--open"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 12h12"/></svg></span><span class="va-faq__i va-faq__i--closed"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg></span></summary>
 				<p>Yes. The PNG has a transparent background, so you can place it on a signature line. Treat it as a visual mark. If you need to know that a specific person signed, use HumanAuthn Sign.</p>
 			</details></div>
 		</div>

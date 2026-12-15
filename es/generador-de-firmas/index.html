@@ -60,7 +60,7 @@
 					</div>
 				</div>
 				<a class="va-btn va-btn--outline va-btn--sm va-hide-sm" href="https://ai.verifik.co/human-authn" data-track="login">Ingresar</a>
-				<a class="va-btn va-btn--violet va-btn--sm va-hide-xs" href="https://ai.verifik.co/human-authn" data-track="free_trial_nav">Prueba gratis <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10.5 8.5L14 12l-3.5 3.5"/></svg></a>
+				<a class="va-btn va-btn--violet va-btn--sm va-hide-xs" href="https://sign.humanauthn.com/" data-track="humanauthn_sign">Prueba HumanAuthn Sign <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10.5 8.5L14 12l-3.5 3.5"/></svg></a>
 				<button type="button" class="va-nav__burger" aria-label="Menú" aria-expanded="false" data-menu><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 			</div>
 		</div>
@@ -211,14 +211,15 @@
 		</div>
 			<div class="va-nav__mobile-ctas">
 				<a class="va-btn va-btn--outline" href="https://ai.verifik.co/human-authn" data-track="login">Ingresar</a>
-				<a class="va-btn va-btn--violet" href="https://ai.verifik.co/human-authn" data-track="free_trial_nav">Prueba gratis</a>
+				<a class="va-btn va-btn--violet" href="https://sign.humanauthn.com/" data-track="humanauthn_sign">Prueba HumanAuthn Sign</a>
 			</div>
 		</div>
 	</header><main>
 			<section class="sg-hero">
 				<div class="va-container sg-hero__inner">
-					<h1>Crea una firma en un minuto.</h1>
-					<p>Dibújala con el mouse, el dedo o un lápiz, o escribe tu nombre y elige un estilo manuscrito. Descarga una imagen transparente. El archivo se queda en tu dispositivo.</p>
+					<p class="sg-pill"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8 12.2l2.4 2.4L16.2 9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>100% gratis, sin crear una cuenta</p>
+					<h1>Genera tu firma digital en línea en segundos</h1>
+					<p>Usa el generador de firmas gratis de HumanAuthn para dibujar, escribir y descargar tu firma personalizada. Sin marcas de agua y sin registro.</p>
 				</div>
 			</section>
 			
@@ -249,39 +250,48 @@
 					</div>
 				</div>
 				<div class="sg-controls">
-					<div class="sg-sliders" data-draw-only>
-						<label>Grosor del trazo
+					<div class="sg-sliders">
+						<label data-draw-only>Grosor del trazo
 							<span class="sg-slider"><input id="sg-weight" type="range" min="1" max="12" step="1" value="3" /><input id="sg-weight-num" type="number" min="1" max="12" step="1" value="3" inputmode="numeric" aria-label="Grosor del trazo" /></span>
 						</label>
-						<label>Radio de las esquinas
+						<label data-draw-only>Radio de las esquinas
 							<span class="sg-slider"><input id="sg-radius" type="range" min="0" max="10" step="1" value="4" /><input id="sg-radius-num" type="number" min="0" max="10" step="1" value="4" inputmode="numeric" aria-label="Radio de las esquinas" /></span>
 						</label>
+						<label class="sg-size">Tamaño
+							<span class="sg-slider"><input id="sg-size" type="range" min="60" max="160" step="1" value="100" /><input id="sg-size-num" type="number" min="60" max="160" step="1" value="100" inputmode="numeric" aria-label="Tamaño" /></span>
+						</label>
 					</div>
-					<label class="sg-size">Tamaño
-						<span class="sg-slider"><input id="sg-size" type="range" min="60" max="160" step="1" value="100" /><input id="sg-size-num" type="number" min="60" max="160" step="1" value="100" inputmode="numeric" aria-label="Tamaño" /></span>
-					</label>
-					<div class="sg-tools" role="group" aria-label="Herramienta de dibujo" data-draw-only>
-						<button type="button" class="sg-tool is-active" data-tool="pen" aria-pressed="true">Pluma<span>Tinta suave</span></button>
-						<button type="button" class="sg-tool" data-tool="pencil" aria-pressed="false">Lápiz<span>Línea más fina y un poco irregular</span></button>
-					</div>
-					<div class="sg-colors" role="group" aria-label="Color de la tinta">
-						
+					<div class="sg-toolbar">
+						<div class="sg-toolbar__left">
+							<div class="sg-tools" role="group" aria-label="Herramienta de dibujo" data-draw-only>
+								<button type="button" class="sg-tool is-active" data-tool="pen" aria-pressed="true" aria-label="Pluma. Tinta suave"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4z"/></svg></button>
+								<button type="button" class="sg-tool" data-tool="pencil" aria-pressed="false" aria-label="Lápiz. Línea más fina y un poco irregular"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l3.2-.8L19 7.4 16.6 5 4.8 16.8z"/><path d="M14.8 6.8l2.4 2.4"/></svg></button>
+							</div>
+							<div class="sg-colors" role="group" aria-label="Color de la tinta">
+								
 			<button type="button" class="sg-swatch is-active" data-color="#0d0b4a" style="--swatch:#0d0b4a" aria-pressed="true" aria-label="Azul marino"></button>
 			<button type="button" class="sg-swatch" data-color="#111111" style="--swatch:#111111" aria-pressed="false" aria-label="Negro"></button>
 			<button type="button" class="sg-swatch" data-color="#1d4ed8" style="--swatch:#1d4ed8" aria-pressed="false" aria-label="Azul"></button>
-						<label class="sg-custom">Color personalizado<input id="sg-custom" type="color" value="#0d0b4a" /></label>
-					</div>
-					<div class="sg-actions">
-						<button type="button" class="sg-textbtn" id="sg-undo">Deshacer</button>
-						<button type="button" class="sg-textbtn" id="sg-clear">Borrar</button>
-						<button type="button" class="va-btn va-btn--violet" id="sg-png">Descargar PNG</button>
-						<button type="button" class="va-btn va-btn--outline-dark" id="sg-svg">Descargar SVG</button>
+								<label class="sg-plus">Color personalizado<input id="sg-custom" type="color" value="#0d0b4a" /><span aria-hidden="true">+</span></label>
+							</div>
+						</div>
+						<div class="sg-actions">
+							<button type="button" class="sg-textbtn" id="sg-clear">Borrar</button>
+							<div class="sg-download">
+								<button type="button" class="va-btn va-btn--violet sg-download__btn" id="sg-download" aria-haspopup="menu" aria-expanded="false" aria-controls="sg-download-menu" disabled>Descargar</button>
+								<ul class="sg-download__menu" id="sg-download-menu" role="menu" hidden>
+									<li role="menuitem" tabindex="-1" data-format="png">PNG</li>
+									<li role="menuitem" tabindex="-1" data-format="svg">SVG</li>
+								</ul>
+							</div>
+						</div>
 					</div>
 					<p class="sg-private">Nada de lo que dibujas o escribes se sube ni se guarda.</p>
 					<div class="sg-after" id="sg-after" hidden>
-						<h2>Una imagen se puede copiar.</h2>
-						<p>Quien tenga este archivo puede pegarlo en otro documento. HumanAuthn Sign vincula el acto de firmar con el rostro de quien firma, para que la firma y la persona sigan unidas.</p>
-						<a class="va-btn va-btn--violet" href="https://sign.humanauthn.com/">Firma con tu rostro, gratis</a>
+						<p class="sg-kicker">Más allá de las firmas</p>
+						<h2>Las firmas se pueden robar; una firma facial, no.</h2>
+						<p>Una firma en imagen se puede robar. HumanAuthn Sign pide el rostro de quien firma en el momento de firmar, así que el registro queda ligado a una persona y no solo a un archivo que cualquiera puede duplicar.</p>
+						<a class="va-btn va-btn--violet" href="https://sign.humanauthn.com/">Explora HumanAuthn Signature</a>
 					</div>
 				</div>
 			</div>
@@ -293,7 +303,7 @@
 					<p class="sg-doc__title">Constancia</p>
 					<span class="sg-doc__line"></span><span class="sg-doc__line"></span><span class="sg-doc__line"></span><span class="sg-doc__line"></span>
 					<div class="sg-doc__sign">
-						<canvas id="sg-preview-draw" class="sg-doc__mark" width="280" height="90" hidden></canvas>
+						<div id="sg-preview-draw" class="sg-doc__mark" hidden></div>
 						<p id="sg-preview-type" class="sg-doc__typed" hidden></p>
 						<span>Firma</span>
 					</div>
@@ -304,41 +314,34 @@
 			
 	<section class="sg-upsell">
 		<div class="va-container sg-upsell__inner">
-			<p class="sg-kicker">Más que una imagen</p>
-			<h2>La foto de una firma no es lo mismo que una firma en la que se puede confiar.</h2>
-			<p>Un PNG es fácil de copiar, recortar y reutilizar. HumanAuthn Sign pide el rostro de quien firma en ese momento y conserva esa verificación con el registro, así que la firma queda ligada a una persona y no solo a un archivo que cualquiera puede duplicar.</p>
-			<a class="va-btn va-btn--violet va-btn--lg" href="https://sign.humanauthn.com/">Firma con tu rostro, gratis</a>
+			<p class="sg-kicker">Más allá de las firmas</p>
+			<h2>Las firmas se pueden robar; una firma facial, no.</h2>
+			<p>Una firma en imagen se puede robar. HumanAuthn Sign pide el rostro de quien firma en el momento de firmar, así que el registro queda ligado a una persona y no solo a un archivo que cualquiera puede duplicar.</p>
+			<a class="va-btn va-btn--violet va-btn--lg" href="https://sign.humanauthn.com/">Explora HumanAuthn Signature</a>
 		</div>
 	</section>
-	<section class="sg-how">
+	<section class="va-section va-section--tight sg-faq" id="faq">
 		<div class="va-container">
-			<p class="sg-kicker">Cómo funciona</p>
-			<h2>Tres pasos, todos en esta página.</h2>
-			<ol class="sg-steps"><li><span>01</span><h3>Elige dibujar o escribir</h3><p>Traza la firma tú mismo, o escribe tu nombre y elige un estilo manuscrito.</p></li><li><span>02</span><h3>Ajusta la tinta</h3><p>Cambia el grosor, la suavidad, el tamaño y el color hasta que se parezca a la tuya.</p></li><li><span>03</span><h3>Descarga</h3><p>Guarda un PNG transparente o un SVG. El archivo no sale de tu navegador.</p></li></ol>
-		</div>
-	</section>
-	<section class="sg-faq" id="faq">
-		<div class="va-container">
-			<h2>Preguntas sobre firmas electrónicas</h2>
+			<h2 class="va-h2">Preguntas sobre firmas electrónicas</h2>
 			<div class="va-faq">
 			<details class="va-faq__item" open>
-				<summary><span class="va-faq__q">¿Qué es una firma electrónica?</span></summary>
+				<summary aria-expanded="true"><span class="va-faq__n">01.</span><span class="va-faq__q">¿Qué es una firma electrónica?</span><span class="va-faq__i va-faq__i--open"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 12h12"/></svg></span><span class="va-faq__i va-faq__i--closed"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg></span></summary>
 				<p>Una firma electrónica es una forma de mostrar que una persona acepta un documento sin tinta. Puede ser un nombre escrito, un trazo, una firma criptográfica o una verificación biométrica. Esta página crea la imagen de una firma. Por sí sola no identifica a quien la hizo.</p>
 			</details>
 			<details class="va-faq__item">
-				<summary><span class="va-faq__q">¿Una imagen de firma descargada es legalmente vinculante?</span></summary>
+				<summary aria-expanded="false"><span class="va-faq__n">02.</span><span class="va-faq__q">¿Una imagen de firma descargada es legalmente vinculante?</span><span class="va-faq__i va-faq__i--open"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 12h12"/></svg></span><span class="va-faq__i va-faq__i--closed"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg></span></summary>
 				<p>Normas como la ESIGN Act y eIDAS pueden reconocer firmas electrónicas, pero un PNG solo es una evidencia débil. No prueba quién lo creó, cuándo, ni si el archivo se alteró después. Un proceso que registra identidad, intención e integridad es mucho más sólido que una imagen que cualquiera puede copiar.</p>
 			</details>
 			<details class="va-faq__item">
-				<summary><span class="va-faq__q">¿En qué se diferencia una firma de imagen de una firma biométrica?</span></summary>
+				<summary aria-expanded="false"><span class="va-faq__n">03.</span><span class="va-faq__q">¿En qué se diferencia una firma de imagen de una firma biométrica?</span><span class="va-faq__i va-faq__i--open"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 12h12"/></svg></span><span class="va-faq__i va-faq__i--closed"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg></span></summary>
 				<p>Una imagen es un dibujo. Quien tenga el archivo puede colocarlo en otro documento. Una firma biométrica con HumanAuthn Sign verifica el rostro de quien firma en ese momento y conserva esa verificación con el registro, así que la firma queda ligada a una persona y no a una imagen reutilizable.</p>
 			</details>
 			<details class="va-faq__item">
-				<summary><span class="va-faq__q">¿Guardan mi firma?</span></summary>
+				<summary aria-expanded="false"><span class="va-faq__n">04.</span><span class="va-faq__q">¿Guardan mi firma?</span><span class="va-faq__i va-faq__i--open"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 12h12"/></svg></span><span class="va-faq__i va-faq__i--closed"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg></span></summary>
 				<p>No. Dibujar, escribir, la vista previa y la descarga ocurren en tu navegador. HumanAuthn no recibe los trazos, el nombre ni el archivo.</p>
 			</details>
 			<details class="va-faq__item">
-				<summary><span class="va-faq__q">¿Puedo usar la imagen en un documento?</span></summary>
+				<summary aria-expanded="false"><span class="va-faq__n">05.</span><span class="va-faq__q">¿Puedo usar la imagen en un documento?</span><span class="va-faq__i va-faq__i--open"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 12h12"/></svg></span><span class="va-faq__i va-faq__i--closed"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg></span></summary>
 				<p>Sí. El PNG tiene fondo transparente, así que puedes colocarlo en una línea de firma. Trátalo como una marca visual. Si necesitas saber que firmó una persona concreta, usa HumanAuthn Sign.</p>
 			</details></div>
 		</div>

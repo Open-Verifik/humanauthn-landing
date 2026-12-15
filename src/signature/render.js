@@ -1,6 +1,6 @@
 import { COPY_A } from "../copyA.js";
 import { LINKS } from "../i18n.js";
-import { footer, nav } from "../pageA.js";
+import { IA, footer, nav } from "../pageA.js";
 import { SIGN_FONTS, signCopy } from "./content.js";
 
 const FONT_HREF =
@@ -75,33 +75,42 @@ function tool(copy) {
 					</div>
 				</div>
 				<div class="sg-controls">
-					<div class="sg-sliders" data-draw-only>
-						<label>${copy.weight}
+					<div class="sg-sliders">
+						<label data-draw-only>${copy.weight}
 							<span class="sg-slider"><input id="sg-weight" type="range" min="1" max="12" step="1" value="3" /><input id="sg-weight-num" type="number" min="1" max="12" step="1" value="3" inputmode="numeric" aria-label="${copy.weight}" /></span>
 						</label>
-						<label>${copy.radius}
+						<label data-draw-only>${copy.radius}
 							<span class="sg-slider"><input id="sg-radius" type="range" min="0" max="10" step="1" value="4" /><input id="sg-radius-num" type="number" min="0" max="10" step="1" value="4" inputmode="numeric" aria-label="${copy.radius}" /></span>
 						</label>
+						<label class="sg-size">${copy.size}
+							<span class="sg-slider"><input id="sg-size" type="range" min="60" max="160" step="1" value="100" /><input id="sg-size-num" type="number" min="60" max="160" step="1" value="100" inputmode="numeric" aria-label="${copy.size}" /></span>
+						</label>
 					</div>
-					<label class="sg-size">${copy.size}
-						<span class="sg-slider"><input id="sg-size" type="range" min="60" max="160" step="1" value="100" /><input id="sg-size-num" type="number" min="60" max="160" step="1" value="100" inputmode="numeric" aria-label="${copy.size}" /></span>
-					</label>
-					<div class="sg-tools" role="group" aria-label="${copy.toolsLabel}" data-draw-only>
-						<button type="button" class="sg-tool is-active" data-tool="pen" aria-pressed="true">${copy.pen}<span>${copy.penHelp}</span></button>
-						<button type="button" class="sg-tool" data-tool="pencil" aria-pressed="false">${copy.pencil}<span>${copy.pencilHelp}</span></button>
-					</div>
-					<div class="sg-colors" role="group" aria-label="${copy.colorsLabel}">
-						${colors}
-						<label class="sg-custom">${copy.customColor}<input id="sg-custom" type="color" value="#0d0b4a" /></label>
-					</div>
-					<div class="sg-actions">
-						<button type="button" class="sg-textbtn" id="sg-undo">${copy.undo}</button>
-						<button type="button" class="sg-textbtn" id="sg-clear">${copy.clear}</button>
-						<button type="button" class="va-btn va-btn--violet" id="sg-png">${copy.png}</button>
-						<button type="button" class="va-btn va-btn--outline-dark" id="sg-svg">${copy.svg}</button>
+					<div class="sg-toolbar">
+						<div class="sg-toolbar__left">
+							<div class="sg-tools" role="group" aria-label="${copy.toolsLabel}" data-draw-only>
+								<button type="button" class="sg-tool is-active" data-tool="pen" aria-pressed="true" aria-label="${copy.pen}. ${copy.penHelp}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4z"/></svg></button>
+								<button type="button" class="sg-tool" data-tool="pencil" aria-pressed="false" aria-label="${copy.pencil}. ${copy.pencilHelp}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l3.2-.8L19 7.4 16.6 5 4.8 16.8z"/><path d="M14.8 6.8l2.4 2.4"/></svg></button>
+							</div>
+							<div class="sg-colors" role="group" aria-label="${copy.colorsLabel}">
+								${colors}
+								<label class="sg-plus">${copy.customColor}<input id="sg-custom" type="color" value="#0d0b4a" /><span aria-hidden="true">+</span></label>
+							</div>
+						</div>
+						<div class="sg-actions">
+							<button type="button" class="sg-textbtn" id="sg-clear">${copy.clear}</button>
+							<div class="sg-download">
+								<button type="button" class="va-btn va-btn--violet sg-download__btn" id="sg-download" aria-haspopup="menu" aria-expanded="false" aria-controls="sg-download-menu" disabled>${copy.download}</button>
+								<ul class="sg-download__menu" id="sg-download-menu" role="menu" hidden>
+									<li role="menuitem" tabindex="-1" data-format="png">${copy.png}</li>
+									<li role="menuitem" tabindex="-1" data-format="svg">${copy.svg}</li>
+								</ul>
+							</div>
+						</div>
 					</div>
 					<p class="sg-private">${copy.private}</p>
 					<div class="sg-after" id="sg-after" hidden>
+						<p class="sg-kicker">${copy.upsellKicker}</p>
 						<h2>${copy.afterTitle}</h2>
 						<p>${copy.afterBody}</p>
 						<a class="va-btn va-btn--violet" href="${copy.signHref}">${copy.cta}</a>
@@ -116,7 +125,7 @@ function tool(copy) {
 					<p class="sg-doc__title">${copy.docTitle}</p>
 					${lines}
 					<div class="sg-doc__sign">
-						<canvas id="sg-preview-draw" class="sg-doc__mark" width="280" height="90" hidden></canvas>
+						<div id="sg-preview-draw" class="sg-doc__mark" hidden></div>
 						<p id="sg-preview-type" class="sg-doc__typed" hidden></p>
 						<span>${copy.signLine}</span>
 					</div>
@@ -127,17 +136,15 @@ function tool(copy) {
 }
 
 function article(copy) {
-	const steps = copy.steps
-		.map(([title, body], index) => `<li><span>0${index + 1}</span><h3>${title}</h3><p>${body}</p></li>`)
-		.join("");
 	const faq = copy.faq
-		.map(
-			(item, index) => `
-			<details class="va-faq__item"${index === 0 ? " open" : ""}>
-				<summary><span class="va-faq__q">${item.q}</span></summary>
+		.map((item, index) => {
+			const open = index === 0;
+			return `
+			<details class="va-faq__item"${open ? " open" : ""}>
+				<summary aria-expanded="${open ? "true" : "false"}"><span class="va-faq__n">${String(index + 1).padStart(2, "0")}.</span><span class="va-faq__q">${item.q}</span><span class="va-faq__i va-faq__i--open">${IA.minus}</span><span class="va-faq__i va-faq__i--closed">${IA.plus}</span></summary>
 				<p>${item.a}</p>
-			</details>`,
-		)
+			</details>`;
+		})
 		.join("");
 	return `
 	<section class="sg-upsell">
@@ -148,16 +155,9 @@ function article(copy) {
 			<a class="va-btn va-btn--violet va-btn--lg" href="${copy.signHref}">${copy.cta}</a>
 		</div>
 	</section>
-	<section class="sg-how">
+	<section class="va-section va-section--tight sg-faq" id="faq">
 		<div class="va-container">
-			<p class="sg-kicker">${copy.howKicker}</p>
-			<h2>${copy.howTitle}</h2>
-			<ol class="sg-steps">${steps}</ol>
-		</div>
-	</section>
-	<section class="sg-faq" id="faq">
-		<div class="va-container">
-			<h2>${copy.faqTitle}</h2>
+			<h2 class="va-h2">${copy.faqTitle}</h2>
 			<div class="va-faq">${faq}</div>
 		</div>
 	</section>`;
@@ -170,10 +170,11 @@ export function signatureDocument(lang) {
 	const home = lang === "es" ? "/es/" : "/";
 	const options = { logoHref: home, hashBase: home, current: copy.path, playLogo: true, lang };
 	const body = [
-		nav(t, lang, links, { label: lang === "es" ? "Prueba gratis" : "Free trial", href: links.trial, track: "free_trial_nav" }, options),
+		nav(t, lang, links, { label: copy.navCta, href: copy.signHref, track: "humanauthn_sign" }, options),
 		`<main>
 			<section class="sg-hero">
 				<div class="va-container sg-hero__inner">
+					<p class="sg-pill"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8 12.2l2.4 2.4L16.2 9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>${copy.eyebrow}</p>
 					<h1>${copy.heroTitle}</h1>
 					<p>${copy.heroLead}</p>
 				</div>
