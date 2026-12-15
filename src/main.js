@@ -204,6 +204,24 @@ function render() {
 	bindFaq();
 	bindFaceScan();
 	bindLogoCollapse();
+	bindStickyNav();
+}
+
+let navScrollBound = false;
+
+function bindStickyNav() {
+	const mark = () => {
+		const nav = document.querySelector(".va-nav");
+		if (!nav || document.body.classList.contains("page-product")) return;
+		const hero = document.querySelector(".va-hero, .vb-hero");
+		const past = hero ? hero.offsetTop + hero.offsetHeight - nav.offsetHeight : 72;
+		nav.classList.toggle("is-stuck", window.scrollY > past);
+	};
+	mark();
+	if (navScrollBound) return;
+	navScrollBound = true;
+	window.addEventListener("scroll", mark, { passive: true });
+	window.addEventListener("resize", mark);
 }
 
 let faceScanTimer = 0;

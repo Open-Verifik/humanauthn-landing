@@ -390,6 +390,47 @@
 	z-index: 30;
 }
 
+/* Homepage only. Product pages keep the absolute bar. The header is fixed
+   because absolute scrolls away with the page; there is no hide-on-scroll script. */
+body.va:not(.page-product) .va-nav {
+	position: fixed;
+	z-index: 40;
+}
+
+body.va:not(.page-product) .va-nav.is-stuck {
+	background: rgba(249, 246, 243, 0.94);
+	backdrop-filter: blur(16px);
+	box-shadow: 0 1px 0 rgba(19, 10, 61, 0.08);
+}
+
+body.va:not(.page-product) .va-nav.is-stuck .va-logo,
+body.va:not(.page-product) .va-nav.is-stuck .va-nav__burger,
+body.va:not(.page-product) .va-nav.is-stuck .mega-trigger,
+body.va:not(.page-product) .va-nav.is-stuck .va-lang__btn,
+body.va:not(.page-product) .va-nav.is-stuck .va-lang__code {
+	color: #130a3d;
+}
+
+body.va:not(.page-product) .va-nav.is-stuck .va-lang__code {
+	opacity: 1;
+}
+
+body.va:not(.page-product) .va-nav.is-stuck .mega-nav,
+body.va:not(.page-product) .va-nav.is-stuck .va-nav__links {
+	background: #fff;
+	border-color: rgba(19, 10, 61, 0.1);
+}
+
+body.va:not(.page-product) .va-nav.is-stuck .va-btn--outline {
+	background: transparent;
+	border-color: #130a3d;
+	color: #130a3d;
+}
+
+body.va:not(.page-product) .va-nav.is-stuck .va-lang__btn {
+	background: transparent;
+}
+
 .va-nav__inner {
 	display: flex;
 	align-items: center;
