@@ -55,9 +55,86 @@
 	content: "";
 	position: absolute;
 	inset: 0;
+	z-index: 0;
 	background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px);
 	background-size: 6px 6px;
 	pointer-events: none;
+}
+
+/* Variant B only: white frame, header on the band, hero as a rounded inset card. */
+html[data-variant="b"] body.va:not(.page-product) .va-nav,
+html[data-variant="b"] body.va:not(.page-product) .va-nav.is-stuck {
+	background: #fff;
+	backdrop-filter: none;
+	box-shadow: none;
+}
+
+html[data-variant="b"] .va-nav .va-logo,
+html[data-variant="b"] .va-nav .va-nav__burger,
+html[data-variant="b"] .va-nav .va-lang__btn,
+html[data-variant="b"] .va-nav .va-lang__code {
+	color: #130a3d;
+}
+
+html[data-variant="b"] .va-nav .va-lang__code {
+	opacity: 1;
+}
+
+html[data-variant="b"] .va-nav .mega-nav {
+	background: #fff;
+	border: 1px solid rgba(19, 10, 61, 0.08);
+	backdrop-filter: none;
+}
+
+html[data-variant="b"] .va-nav .mega-nav--light .mega-trigger:hover,
+html[data-variant="b"] .va-nav .mega-nav--light .mega-trigger[aria-expanded="true"] {
+	background: rgba(19, 10, 61, 0.06);
+	color: #130a3d;
+}
+
+html[data-variant="b"] .va-nav .va-btn--outline {
+	background: #fff;
+	border-color: #130a3d;
+	color: #130a3d;
+}
+
+html[data-variant="b"] .vb-hero {
+	margin: 112px 14px 20px;
+	padding-top: 120px;
+	border-radius: 18px;
+}
+
+html[data-variant="b"] .vb-hero::after {
+	content: "";
+	position: absolute;
+	z-index: 0;
+	left: 50%;
+	bottom: -8%;
+	width: 78%;
+	height: 46%;
+	transform: translateX(-50%);
+	background: radial-gradient(ellipse at center, rgba(255, 246, 252, 0.92) 0%, rgba(232, 210, 255, 0.55) 26%, rgba(167, 139, 250, 0.18) 52%, transparent 72%);
+	pointer-events: none;
+}
+
+html[data-variant="b"] .vb-hero__inner,
+html[data-variant="b"] .vb-hero .vb-logos,
+html[data-variant="b"] .vb-hero__avatar {
+	z-index: 1;
+}
+
+@media (max-width: 960px) {
+	html[data-variant="b"] .vb-hero {
+		padding-top: 88px;
+	}
+}
+
+@media (max-width: 640px) {
+	html[data-variant="b"] .vb-hero {
+		margin: 80px 8px 12px;
+		padding-top: 96px;
+		border-radius: 16px;
+	}
 }
 
 .vb-hero__inner {
@@ -272,13 +349,8 @@
 	height: 22px;
 }
 
-.vb-logo--po {
-	gap: 0.41em;
-	letter-spacing: -0.045em;
-}
-
-.vb-logo--po img {
-	height: 1.48em;
+.vb-logo--tomlin img {
+	height: 26px;
 }
 
 .vb-logo__suffix {
