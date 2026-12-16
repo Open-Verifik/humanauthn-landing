@@ -33,6 +33,22 @@ export const IA = {
 	openid: s('<circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17M3.5 12h17"/>', 18),
 	passkey: s('<circle cx="8" cy="12" r="3.5"/><path d="M11.5 12H20M17 12v3M20 12v2"/>', 18),
 	credential: s('<circle cx="12" cy="10" r="5.5"/><path d="M9.5 10l1.8 1.8 3.2-3.3M9 15l-1.5 5.5L12 18.5l4.5 2L15 15"/>', 18),
+	stackSaml: s(
+		'<path d="M12 3.2 19 6v5c0 4.1-3 7-7 8.5-4-1.5-7-4.4-7-8.5V6l7-2.8z"/><circle cx="9.4" cy="12.1" r="1.9"/><path d="M11.2 12.1H16.6M14.4 12.1v2"/>',
+		24,
+		1.8,
+	),
+	stackOidc: s(
+		'<circle cx="12" cy="12" r="8.2"/><circle cx="12" cy="10" r="2.15"/><path d="M8.2 16.4c.8-1.9 2.1-2.8 3.8-2.8s3 .9 3.8 2.8"/>',
+		24,
+		1.8,
+	),
+	stackPasskey: s('<circle cx="8" cy="12" r="3.35"/><path d="M11.2 12H20.2M16.3 12v2.5M19.2 12v1.7"/>', 24, 1.8),
+	stackVc: s(
+		'<circle cx="12" cy="10.2" r="5.5"/><path d="M9.4 10.3 11.2 12.1 14.8 8.6"/><path d="M8.8 15.1 7.5 19.6 12 17.7 16.5 19.6 15.2 15.1"/>',
+		24,
+		1.8,
+	),
 	phone: s('<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.5 18.5h3"/>', 20),
 	faceScan: s('<path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M9 9.5v1M15 9.5v1M12 9.5v3.5h-1M9.5 16c1.5 1 3.5 1 5 0"/>', 22),
 	idCard: s('<rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="8.5" cy="11" r="2"/><path d="M5.8 16c.6-1.4 1.6-2 2.7-2s2.1.6 2.7 2M14 10h4M14 13h3M10 5V3.5h4V5"/>', 24),
@@ -139,7 +155,7 @@ function hero(t, links) {
 					</div>
 					<p class="va-trust__built"><span class="va-trust__tick">${IA.check}</span>${esc(tr.builtBy)}</p>
 				</div>
-				<div class="va-trust__col">
+				<div class="va-trust__col va-trust__col--stack">
 					<h2 class="va-trust__title">${esc(tr.stackTitle)}</h2>
 					<ul class="va-stack">
 						${tr.stack
