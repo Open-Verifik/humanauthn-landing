@@ -44,14 +44,30 @@ const COPY = {
 	},
 };
 
+function highway() {
+	const count = 104;
+	let bars = "";
+	for (let i = 0; i < count; i++) {
+		const n = Math.sin(i * 127.1 + 3.1) * 43758.5453;
+		const noise = n - Math.floor(n);
+		const level = Math.max(
+			0.34,
+			Math.min(1, 0.28 + noise * 0.7 + 0.2 * Math.sin(i * 0.62) + 0.14 * Math.sin(i * 0.21 + 0.7)),
+		);
+		bars += `<span style="--h:${level.toFixed(3)}"></span>`;
+	}
+	return `<div class="wc-highway" aria-hidden="true"><div class="wc-hwy">${bars}${bars}</div></div>`;
+}
+
 export function whyChoose(lang) {
 	const t = COPY[lang] || COPY.en;
 	const lanes = t.attacks
 		.map((item, i) => {
 			const lane = i % 4;
 			const slot = Math.floor(i / 4);
+			const shift = lane >= 2 ? "132px" : "0px";
 			return `
-			<div class="wc-lane" style="--i:${i};--lane:${lane};--slot:${slot}">
+			<div class="wc-lane" style="--i:${i};--lane:${lane};--slot:${slot};--shift:${shift}">
 				<article class="wc-card">
 					<div class="wc-card__top">
 						<strong>${esc(item.title)}</strong>
@@ -76,10 +92,11 @@ export function whyChoose(lang) {
 			<p class="wc-sub">${esc(t.sub)}</p>
 			<p class="wc-sr">${esc(t.sr)}</p>
 			<div class="wc-board">
-				<div class="wc-chaos" aria-hidden="true">${lanes}</div>
+				<div class="wc-chaos" aria-hidden="true">${highway()}${lanes}</div>
 				<div class="wc-gate" aria-hidden="true"></div>
 				<div class="wc-clean">
 					<h3>${esc(t.clean)}</h3>
+					<div class="wc-rule" aria-hidden="true"></div>
 					<div class="wc-humans">${humans}</div>
 				</div>
 			</div>
