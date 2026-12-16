@@ -7,7 +7,7 @@
  * coming-soon state for each category.
  */
 import { megaMobile, megaPanels, megaTriggers } from "../megaMenu.js";
-import { attackPill, esc, logo, IA } from "../pageA.js";
+import { esc, logo, IA } from "../pageA.js";
 import { learningEn } from "./content.js";
 import { articleFigure } from "./figures.js";
 
@@ -344,7 +344,7 @@ function header(bundle, _path, alternates) {
 		<div class="va-container ln-header__inner">
 			<a class="va-logo va-logo--play" href="${esc(bundle.homeHref)}" aria-label="${esc(ui.homeLabel)}">${logo}</a>
 			<nav class="mega-nav mega-nav--light" aria-label="${menuLabel}">${megaTriggers(menuLang)}</nav>
-			<div class="ln-header__actions">${attackPill(menuLang)}${lang}
+			<div class="ln-header__actions">${lang}
 				<a class="va-btn va-btn--violet va-btn--sm ln-book" href="${esc(bundle.bookHref)}">${esc(ui.navBook)}</a>
 				<button type="button" class="ln-burger" aria-expanded="false" aria-controls="ln-mobile" data-menu data-label-open="${esc(ui.menu)}" data-label-close="${esc(ui.closeMenu)}">
 					<span class="ln-sr">${esc(ui.menu)}</span>
@@ -355,7 +355,6 @@ function header(bundle, _path, alternates) {
 		<div class="mega-slot"><div class="va-container mega-slot__inner">${megaPanels(menuLang)}</div></div>
 		<div class="ln-mobile" id="ln-mobile" data-mobile-menu hidden>
 			${megaMobile(menuLang)}${lang ? `\n\t\t\t${lang}` : ""}
-			${attackPill(menuLang)}
 			<a class="va-btn va-btn--violet" href="${esc(bundle.bookHref)}">${esc(ui.navBook)}</a>
 		</div>
 	</header>`;
