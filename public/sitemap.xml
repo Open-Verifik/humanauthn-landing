@@ -62,6 +62,24 @@
 		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/learning/glossary/authorization/"/>
 	</url>
 	<url>
+		<loc>https://humanauthn.com/es/aprendizaje/glosario/biometric-root-of-trust/</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/learning/glossary/biometric-root-of-trust/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/aprendizaje/glosario/biometric-root-of-trust/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/learning/glossary/biometric-root-of-trust/"/>
+	</url>
+	<url>
+		<loc>https://humanauthn.com/es/aprendizaje/glosario/biometric-template/</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/learning/glossary/biometric-template/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/aprendizaje/glosario/biometric-template/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/learning/glossary/biometric-template/"/>
+	</url>
+	<url>
+		<loc>https://humanauthn.com/es/aprendizaje/glosario/biometric-tokenization/</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/learning/glossary/biometric-tokenization/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/aprendizaje/glosario/biometric-tokenization/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/learning/glossary/biometric-tokenization/"/>
+	</url>
+	<url>
 		<loc>https://humanauthn.com/es/aprendizaje/glosario/biometrics-and-trust/</loc>
 		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/learning/glossary/biometrics-and-trust/"/>
 		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/aprendizaje/glosario/biometrics-and-trust/"/>
@@ -104,6 +122,18 @@
 		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/learning/glossary/cryptographic-foundations/"/>
 	</url>
 	<url>
+		<loc>https://humanauthn.com/es/aprendizaje/glosario/customer-identity-and-access-management/</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/learning/glossary/customer-identity-and-access-management/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/aprendizaje/glosario/customer-identity-and-access-management/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/learning/glossary/customer-identity-and-access-management/"/>
+	</url>
+	<url>
+		<loc>https://humanauthn.com/es/aprendizaje/glosario/decentralized-identifier/</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/learning/glossary/decentralized-identifier/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/aprendizaje/glosario/decentralized-identifier/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/learning/glossary/decentralized-identifier/"/>
+	</url>
+	<url>
 		<loc>https://humanauthn.com/es/aprendizaje/glosario/diffie-hellman-key-exchange/</loc>
 		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/learning/glossary/diffie-hellman-key-exchange/"/>
 		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/aprendizaje/glosario/diffie-hellman-key-exchange/"/>
@@ -114,6 +144,12 @@
 		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/learning/glossary/digital-identity/"/>
 		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/aprendizaje/glosario/digital-identity/"/>
 		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/learning/glossary/digital-identity/"/>
+	</url>
+	<url>
+		<loc>https://humanauthn.com/es/aprendizaje/glosario/digital-signature/</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/learning/glossary/digital-signature/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/aprendizaje/glosario/digital-signature/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/learning/glossary/digital-signature/"/>
 	</url>
 	<url>
 		<loc>https://humanauthn.com/es/aprendizaje/glosario/dpop/</loc>
@@ -140,6 +176,12 @@
 		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/learning/glossary/eddsa/"/>
 	</url>
 	<url>
+		<loc>https://humanauthn.com/es/aprendizaje/glosario/electronic-identity/</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/learning/glossary/electronic-identity/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/aprendizaje/glosario/electronic-identity/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/learning/glossary/electronic-identity/"/>
+	</url>
+	<url>
 		<loc>https://humanauthn.com/es/aprendizaje/glosario/elliptic-curve-cryptography/</loc>
 		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/learning/glossary/elliptic-curve-cryptography/"/>
 		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/aprendizaje/glosario/elliptic-curve-cryptography/"/>
@@ -164,10 +206,22 @@
 		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/learning/glossary/forward-secrecy/"/>
 	</url>
 	<url>
+		<loc>https://humanauthn.com/es/aprendizaje/glosario/hardware-root-of-trust/</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/learning/glossary/hardware-root-of-trust/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/aprendizaje/glosario/hardware-root-of-trust/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/learning/glossary/hardware-root-of-trust/"/>
+	</url>
+	<url>
 		<loc>https://humanauthn.com/es/aprendizaje/glosario/harvest-now-decrypt-later/</loc>
 		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/learning/glossary/harvest-now-decrypt-later/"/>
 		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/aprendizaje/glosario/harvest-now-decrypt-later/"/>
 		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/learning/glossary/harvest-now-decrypt-later/"/>
+	</url>
+	<url>
+		<loc>https://humanauthn.com/es/aprendizaje/glosario/hash-function/</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/learning/glossary/hash-function/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/aprendizaje/glosario/hash-function/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/learning/glossary/hash-function/"/>
 	</url>
 	<url>
 		<loc>https://humanauthn.com/es/aprendizaje/glosario/hybrid-key-establishment/</loc>
@@ -194,10 +248,22 @@
 		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/learning/glossary/integer-factorization/"/>
 	</url>
 	<url>
+		<loc>https://humanauthn.com/es/aprendizaje/glosario/key-derivation-function/</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/learning/glossary/key-derivation-function/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/aprendizaje/glosario/key-derivation-function/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/learning/glossary/key-derivation-function/"/>
+	</url>
+	<url>
 		<loc>https://humanauthn.com/es/aprendizaje/glosario/key-encapsulation-mechanism/</loc>
 		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/learning/glossary/key-encapsulation-mechanism/"/>
 		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/aprendizaje/glosario/key-encapsulation-mechanism/"/>
 		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/learning/glossary/key-encapsulation-mechanism/"/>
+	</url>
+	<url>
+		<loc>https://humanauthn.com/es/aprendizaje/glosario/liveness-detection/</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/learning/glossary/liveness-detection/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/aprendizaje/glosario/liveness-detection/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/learning/glossary/liveness-detection/"/>
 	</url>
 	<url>
 		<loc>https://humanauthn.com/es/aprendizaje/glosario/ml-dsa/</loc>
@@ -248,6 +314,18 @@
 		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/learning/glossary/post-quantum-cryptography/"/>
 	</url>
 	<url>
+		<loc>https://humanauthn.com/es/aprendizaje/glosario/presentation-attack-detection/</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/learning/glossary/presentation-attack-detection/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/aprendizaje/glosario/presentation-attack-detection/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/learning/glossary/presentation-attack-detection/"/>
+	</url>
+	<url>
+		<loc>https://humanauthn.com/es/aprendizaje/glosario/private-key/</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/learning/glossary/private-key/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/aprendizaje/glosario/private-key/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/learning/glossary/private-key/"/>
+	</url>
+	<url>
 		<loc>https://humanauthn.com/es/aprendizaje/glosario/proof-of-authenticity/</loc>
 		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/learning/glossary/proof-of-authenticity/"/>
 		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/aprendizaje/glosario/proof-of-authenticity/"/>
@@ -264,6 +342,18 @@
 		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/learning/glossary/proof-of-presence/"/>
 		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/aprendizaje/glosario/proof-of-presence/"/>
 		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/learning/glossary/proof-of-presence/"/>
+	</url>
+	<url>
+		<loc>https://humanauthn.com/es/aprendizaje/glosario/public-key/</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/learning/glossary/public-key/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/aprendizaje/glosario/public-key/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/learning/glossary/public-key/"/>
+	</url>
+	<url>
+		<loc>https://humanauthn.com/es/aprendizaje/glosario/public-key-cryptography/</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/learning/glossary/public-key-cryptography/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/aprendizaje/glosario/public-key-cryptography/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/learning/glossary/public-key-cryptography/"/>
 	</url>
 	<url>
 		<loc>https://humanauthn.com/es/aprendizaje/glosario/public-key-infrastructure/</loc>
@@ -294,6 +384,12 @@
 		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/learning/glossary/scim/"/>
 		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/aprendizaje/glosario/scim/"/>
 		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/learning/glossary/scim/"/>
+	</url>
+	<url>
+		<loc>https://humanauthn.com/es/aprendizaje/glosario/self-sovereign-identity/</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/learning/glossary/self-sovereign-identity/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/aprendizaje/glosario/self-sovereign-identity/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/learning/glossary/self-sovereign-identity/"/>
 	</url>
 	<url>
 		<loc>https://humanauthn.com/es/aprendizaje/glosario/sha-256/</loc>
@@ -330,6 +426,12 @@
 		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/learning/glossary/two-factor-authentication/"/>
 		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/aprendizaje/glosario/two-factor-authentication/"/>
 		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/learning/glossary/two-factor-authentication/"/>
+	</url>
+	<url>
+		<loc>https://humanauthn.com/es/aprendizaje/glosario/verifiable-credential/</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/learning/glossary/verifiable-credential/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/aprendizaje/glosario/verifiable-credential/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/learning/glossary/verifiable-credential/"/>
 	</url>
 	<url>
 		<loc>https://humanauthn.com/es/aprendizaje/glosario/webauthn/</loc>
@@ -446,6 +548,24 @@
 		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/learning/glossary/authorization/"/>
 	</url>
 	<url>
+		<loc>https://humanauthn.com/learning/glossary/biometric-root-of-trust/</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/learning/glossary/biometric-root-of-trust/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/aprendizaje/glosario/biometric-root-of-trust/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/learning/glossary/biometric-root-of-trust/"/>
+	</url>
+	<url>
+		<loc>https://humanauthn.com/learning/glossary/biometric-template/</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/learning/glossary/biometric-template/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/aprendizaje/glosario/biometric-template/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/learning/glossary/biometric-template/"/>
+	</url>
+	<url>
+		<loc>https://humanauthn.com/learning/glossary/biometric-tokenization/</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/learning/glossary/biometric-tokenization/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/aprendizaje/glosario/biometric-tokenization/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/learning/glossary/biometric-tokenization/"/>
+	</url>
+	<url>
 		<loc>https://humanauthn.com/learning/glossary/biometrics-and-trust/</loc>
 		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/learning/glossary/biometrics-and-trust/"/>
 		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/aprendizaje/glosario/biometrics-and-trust/"/>
@@ -488,6 +608,18 @@
 		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/learning/glossary/cryptographic-foundations/"/>
 	</url>
 	<url>
+		<loc>https://humanauthn.com/learning/glossary/customer-identity-and-access-management/</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/learning/glossary/customer-identity-and-access-management/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/aprendizaje/glosario/customer-identity-and-access-management/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/learning/glossary/customer-identity-and-access-management/"/>
+	</url>
+	<url>
+		<loc>https://humanauthn.com/learning/glossary/decentralized-identifier/</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/learning/glossary/decentralized-identifier/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/aprendizaje/glosario/decentralized-identifier/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/learning/glossary/decentralized-identifier/"/>
+	</url>
+	<url>
 		<loc>https://humanauthn.com/learning/glossary/diffie-hellman-key-exchange/</loc>
 		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/learning/glossary/diffie-hellman-key-exchange/"/>
 		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/aprendizaje/glosario/diffie-hellman-key-exchange/"/>
@@ -498,6 +630,12 @@
 		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/learning/glossary/digital-identity/"/>
 		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/aprendizaje/glosario/digital-identity/"/>
 		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/learning/glossary/digital-identity/"/>
+	</url>
+	<url>
+		<loc>https://humanauthn.com/learning/glossary/digital-signature/</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/learning/glossary/digital-signature/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/aprendizaje/glosario/digital-signature/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/learning/glossary/digital-signature/"/>
 	</url>
 	<url>
 		<loc>https://humanauthn.com/learning/glossary/dpop/</loc>
@@ -524,6 +662,12 @@
 		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/learning/glossary/eddsa/"/>
 	</url>
 	<url>
+		<loc>https://humanauthn.com/learning/glossary/electronic-identity/</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/learning/glossary/electronic-identity/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/aprendizaje/glosario/electronic-identity/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/learning/glossary/electronic-identity/"/>
+	</url>
+	<url>
 		<loc>https://humanauthn.com/learning/glossary/elliptic-curve-cryptography/</loc>
 		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/learning/glossary/elliptic-curve-cryptography/"/>
 		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/aprendizaje/glosario/elliptic-curve-cryptography/"/>
@@ -548,10 +692,22 @@
 		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/learning/glossary/forward-secrecy/"/>
 	</url>
 	<url>
+		<loc>https://humanauthn.com/learning/glossary/hardware-root-of-trust/</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/learning/glossary/hardware-root-of-trust/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/aprendizaje/glosario/hardware-root-of-trust/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/learning/glossary/hardware-root-of-trust/"/>
+	</url>
+	<url>
 		<loc>https://humanauthn.com/learning/glossary/harvest-now-decrypt-later/</loc>
 		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/learning/glossary/harvest-now-decrypt-later/"/>
 		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/aprendizaje/glosario/harvest-now-decrypt-later/"/>
 		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/learning/glossary/harvest-now-decrypt-later/"/>
+	</url>
+	<url>
+		<loc>https://humanauthn.com/learning/glossary/hash-function/</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/learning/glossary/hash-function/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/aprendizaje/glosario/hash-function/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/learning/glossary/hash-function/"/>
 	</url>
 	<url>
 		<loc>https://humanauthn.com/learning/glossary/hybrid-key-establishment/</loc>
@@ -578,10 +734,22 @@
 		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/learning/glossary/integer-factorization/"/>
 	</url>
 	<url>
+		<loc>https://humanauthn.com/learning/glossary/key-derivation-function/</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/learning/glossary/key-derivation-function/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/aprendizaje/glosario/key-derivation-function/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/learning/glossary/key-derivation-function/"/>
+	</url>
+	<url>
 		<loc>https://humanauthn.com/learning/glossary/key-encapsulation-mechanism/</loc>
 		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/learning/glossary/key-encapsulation-mechanism/"/>
 		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/aprendizaje/glosario/key-encapsulation-mechanism/"/>
 		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/learning/glossary/key-encapsulation-mechanism/"/>
+	</url>
+	<url>
+		<loc>https://humanauthn.com/learning/glossary/liveness-detection/</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/learning/glossary/liveness-detection/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/aprendizaje/glosario/liveness-detection/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/learning/glossary/liveness-detection/"/>
 	</url>
 	<url>
 		<loc>https://humanauthn.com/learning/glossary/ml-dsa/</loc>
@@ -632,6 +800,18 @@
 		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/learning/glossary/post-quantum-cryptography/"/>
 	</url>
 	<url>
+		<loc>https://humanauthn.com/learning/glossary/presentation-attack-detection/</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/learning/glossary/presentation-attack-detection/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/aprendizaje/glosario/presentation-attack-detection/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/learning/glossary/presentation-attack-detection/"/>
+	</url>
+	<url>
+		<loc>https://humanauthn.com/learning/glossary/private-key/</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/learning/glossary/private-key/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/aprendizaje/glosario/private-key/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/learning/glossary/private-key/"/>
+	</url>
+	<url>
 		<loc>https://humanauthn.com/learning/glossary/proof-of-authenticity/</loc>
 		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/learning/glossary/proof-of-authenticity/"/>
 		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/aprendizaje/glosario/proof-of-authenticity/"/>
@@ -648,6 +828,18 @@
 		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/learning/glossary/proof-of-presence/"/>
 		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/aprendizaje/glosario/proof-of-presence/"/>
 		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/learning/glossary/proof-of-presence/"/>
+	</url>
+	<url>
+		<loc>https://humanauthn.com/learning/glossary/public-key/</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/learning/glossary/public-key/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/aprendizaje/glosario/public-key/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/learning/glossary/public-key/"/>
+	</url>
+	<url>
+		<loc>https://humanauthn.com/learning/glossary/public-key-cryptography/</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/learning/glossary/public-key-cryptography/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/aprendizaje/glosario/public-key-cryptography/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/learning/glossary/public-key-cryptography/"/>
 	</url>
 	<url>
 		<loc>https://humanauthn.com/learning/glossary/public-key-infrastructure/</loc>
@@ -678,6 +870,12 @@
 		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/learning/glossary/scim/"/>
 		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/aprendizaje/glosario/scim/"/>
 		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/learning/glossary/scim/"/>
+	</url>
+	<url>
+		<loc>https://humanauthn.com/learning/glossary/self-sovereign-identity/</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/learning/glossary/self-sovereign-identity/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/aprendizaje/glosario/self-sovereign-identity/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/learning/glossary/self-sovereign-identity/"/>
 	</url>
 	<url>
 		<loc>https://humanauthn.com/learning/glossary/sha-256/</loc>
@@ -714,6 +912,12 @@
 		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/learning/glossary/two-factor-authentication/"/>
 		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/aprendizaje/glosario/two-factor-authentication/"/>
 		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/learning/glossary/two-factor-authentication/"/>
+	</url>
+	<url>
+		<loc>https://humanauthn.com/learning/glossary/verifiable-credential/</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/learning/glossary/verifiable-credential/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/aprendizaje/glosario/verifiable-credential/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/learning/glossary/verifiable-credential/"/>
 	</url>
 	<url>
 		<loc>https://humanauthn.com/learning/glossary/webauthn/</loc>

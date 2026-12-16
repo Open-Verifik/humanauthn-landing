@@ -12,6 +12,7 @@
  */
 
 import { glossaryBatch } from "./glossary-batch.js";
+import { glossaryTerms18 } from "./glossary-terms-18.js";
 
 export const glossaryEntries = [
 	{
@@ -3209,4 +3210,5 @@ export const glossaryEntries = [
 		],
 	},
 	...glossaryBatch,
+	...glossaryTerms18,
 ];

@@ -65,10 +65,15 @@ export const glossaryBatch = [
 			"Authorization",
 			"Account Recovery",
 			"Biometric Root of Trust",
+			"Presentation Attack Detection",
+			"Biometric Template",
+			"Biometric Tokenization",
+			"Hardware Root of Trust",
 		],
 		relatedParagraphs: [
 			"Biometric Authentication and Liveness Detection explain recognition and capture checks. Identity Proofing concerns the identity relationship established at enrollment. Proof of Humanity and Proof of Presence concern human participation and its timing.",
 			"WebAuthn and Passkey explain credential-based authentication. Authentication, Authorization, Account Recovery, and Biometric Root of Trust describe other parts of the identity and access design.",
+			"Presentation Attack Detection, Biometric Template, Biometric Tokenization, and Hardware Root of Trust explain capture checks, reference data, protected representations, and device anchors.",
 		],
 		references: [
 			{
@@ -148,10 +153,13 @@ export const glossaryBatch = [
 			"Key Encapsulation Mechanism",
 			"ML-KEM",
 			"Crypto Agility",
+			"Private Key",
+			"Key Derivation Function",
 		],
 		relatedParagraphs: [
 			"Symmetric Encryption, AES, Public-Key Cryptography, Public Key, and Digital Signature explain the major mechanisms. Hash Function and SHA-256 cover digests; TLS and Public Key Infrastructure show how mechanisms support larger systems.",
 			"Forward Secrecy, Post-Quantum Cryptography, Key Encapsulation Mechanism, ML-KEM, and Crypto Agility address protection over time and changes to cryptographic systems.",
+			"Private Key and Key Derivation Function explain protected key material and the derivation of working keys.",
 		],
 		references: [
 			{ label: "NIST FIPS 197: Advanced Encryption Standard", href: "https://csrc.nist.gov/pubs/fips/197/final" },
@@ -165,86 +173,6 @@ export const glossaryBatch = [
 			},
 			{ label: "RFC 8446: TLS 1.3", href: "https://www.rfc-editor.org/rfc/rfc8446.html" },
 			{ label: "NIST FIPS 203: ML-KEM", href: "https://csrc.nist.gov/pubs/fips/203/final" },
-		],
-	},
-	{
-		id: "digital-identity",
-		term: "Digital Identity",
-		aliases: [],
-		title: "What Is Digital Identity? Explained — HumanAuthn",
-		description:
-			"Learn what digital identity means, how identifiers, attributes, credentials, and authentication work together, and why identity depends on context.",
-		topic: "Identity and Access Management",
-		definition:
-			"Digital identity is the context-specific digital representation of a person or other entity, expressed through identifiers, attributes, and claims used by a service or system.",
-		sections: [
-			{
-				heading: "What is digital identity?",
-				paragraphs: [
-					"Digital identity lets an online service distinguish the subjects it interacts with and associate relevant information with them. A customer account, an employee record, and a professional credential can each represent aspects of a person's identity in a particular setting.",
-					"A digital identity is not necessarily a complete copy of a legal identity. A discussion forum may accept a pseudonymous account, while a regulated onboarding process may need verified identity attributes. NIST's Digital Identity Guidelines emphasize context: one person can have multiple digital identities, and the real-world person behind an account may not be known.",
-					"An identifier distinguishes a subject within a system; examples include an account number or a provider-issued subject identifier. An attribute describes a property, such as employment status. A claim is a statement about a subject. A credential packages or binds information in a form that a verifier can evaluate under an applicable trust model.",
-					"These elements differ from the authenticator used for sign-in. A passkey can help authenticate an account without containing the person's entire identity record. HumanAuthn can contribute verification against an enrolled person within a larger identity design, while the application determines which attributes and permissions are relevant.",
-				],
-			},
-			{
-				heading: "How does it work?",
-				steps: [
-					"Establish the identity record. The service decides which subject it needs to recognize and what information is necessary. Where identity assurance matters, identity proofing evaluates evidence and connects the applicant with the claimed identity. A pseudonymous service can use a different enrollment policy without pretending that legal identity has been verified.",
-					"Associate approved ways to authenticate. The account is connected to suitable authenticators through a controlled enrollment process. Later sign-in checks the accepted evidence for that account. A successful login does not automatically confirm that every profile attribute is accurate or still current.",
-					"Communicate claims where needed. In a federated arrangement, an application relies on an identity provider under an agreed protocol and policy. Federation assertions carry authentication or subscriber information across that boundary. The receiving application must validate the assertion and map its subject to the correct local account.",
-					"Evaluate credentials in context. A verifiable credential can express claims issued by an organization, such as a university qualification. The verifier needs a reason to trust the issuer for those claims and must apply the relevant validity, status, and presentation checks. Cryptographic protection does not make every issuer authoritative for every purpose.",
-					"Maintain the relationship over time. People change jobs, replace devices, correct names, and lose access to authenticators. Identity records, credentials, and permissions need appropriate update and recovery processes. Closing an account or ending a relationship should also affect access where that relationship was relied upon.",
-				],
-			},
-			{
-				heading: "Why does it matter?",
-				paragraphs: [
-					"Digital identity connects online decisions to the right subjects. When that connection fails, a service can disclose one customer's information to another, accept an impersonator, or attach a genuine applicant to the wrong record. Reliable identity relationships help prevent these errors and make decisions easier to explain.",
-					"The information needed varies by task. Proving eligibility for a service may require a particular attribute without requiring a full identity profile. A business application may need to know that someone is an active employee, while another application needs a verified professional qualification. Collecting every available attribute increases exposure without necessarily improving the decision.",
-					"Different architectures distribute responsibility differently. A service can maintain its own accounts, rely on federation, or accept credentials presented by a holder. None of these choices automatically guarantees privacy, anonymity, decentralization, or security. The actual identifiers, data flows, trust relationships, and implementation determine those properties.",
-					"Authentication and authorization remain separate. OpenID Connect provides a standard way to communicate authentication and user claims, but an application still controls its permissions. Similarly, a fresh person-verification result may strengthen confidence in the participant without proving that they are entitled to approve a payment or read a particular record.",
-				],
-			},
-			{
-				heading: "Common usage and examples",
-				paragraphs: [
-					"Customer banking: a customer completes the required enrollment process and later authenticates to the account. The bank maintains the identity relationship, while account ownership, transaction limits, and approval rules determine which financial actions are available.",
-					"Employee applications: an organization can supply sign-in assertions to several business systems. Each system links the asserted subject to its own records and permissions. An employee's change of role should reach the applications that depend on that employment relationship.",
-					"Professional qualifications: a person presents a credential issued by an accepted institution. The recipient checks the credential and any required connection to its presenter. Holding a credential about a qualification does not automatically establish current employment or authority to act for an organization.",
-					"HumanAuthn-enabled account changes: a service may require verification against the enrolled person before a sensitive profile update. The result is used for that request, while the service separately checks the account's rights and records the authorized change.",
-				],
-			},
-		],
-		related: [
-			"Identity Proofing",
-			"Authentication",
-			"Authorization",
-			"Account Recovery",
-			"Public Key",
-			"Digital Signature",
-			"Public Key Infrastructure",
-			"Verifiable Credential",
-			"Proof of Humanity",
-			"Proof of Presence",
-			"Proof of Authenticity",
-			"WebAuthn",
-			"Passkey",
-			"HumanAuthn",
-		],
-		relatedParagraphs: [
-			"Identity Proofing, Authentication, Authorization, and Account Recovery explain the identity lifecycle. Public Key, Digital Signature, Public Key Infrastructure, and Verifiable Credential explain mechanisms used to protect and exchange identity evidence.",
-			"Proof of Humanity, Proof of Presence, and Proof of Authenticity distinguish specific claims about participation and evidence. WebAuthn and Passkey explain account credentials; HumanAuthn contributes a focus on verification against an enrolled person.",
-		],
-		references: [
-			{ label: "NIST SP 800-63-4: Digital Identity Guidelines", href: "https://pages.nist.gov/800-63-4/sp800-63.html" },
-			{ label: "NIST SP 800-63A-4: Identity Proofing and Enrollment", href: "https://pages.nist.gov/800-63-4/sp800-63a.html" },
-			{ label: "NIST SP 800-63C-4: Federation and Assertions", href: "https://pages.nist.gov/800-63-4/sp800-63c.html" },
-			{ label: "W3C Verifiable Credentials Data Model 2.0", href: "https://www.w3.org/TR/vc-data-model-2.0/" },
-			{
-				label: "OpenID Connect Core 1.0, incorporating errata set 2",
-				href: "https://openid.net/specs/openid-connect-core-1_0.html",
-			},
 		],
 	},
 ];

@@ -64,10 +64,15 @@ export const glossaryBatchEs = [
 			"Autorización",
 			"Recuperación de cuenta",
 			"Raíz de confianza biométrica",
+			"Detección de ataques de presentación",
+			"Plantilla biométrica",
+			"Tokenización biométrica",
+			"Raíz de confianza de hardware",
 		],
 		relatedParagraphs: [
 			"Autenticación biométrica y Detección de vida explican el reconocimiento y los controles de captura. Verificación de identidad se ocupa de la relación de identidad establecida en el enrolamiento. Prueba de humanidad y Prueba de presencia se ocupan de la participación humana y de su momento.",
 			"WebAuthn y Passkey explican la autenticación basada en credenciales. Autenticación, Autorización, Recuperación de cuenta y Raíz de confianza biométrica describen otras partes del diseño de identidad y de acceso.",
+			"Detección de ataques de presentación, Plantilla biométrica, Tokenización biométrica y Raíz de confianza de hardware explican los controles de captura, los datos de referencia, las representaciones protegidas y los anclajes del dispositivo.",
 		],
 		references: [
 			{
@@ -147,10 +152,13 @@ export const glossaryBatchEs = [
 			"Mecanismo de encapsulación de claves",
 			"ML-KEM",
 			"Criptoagilidad",
+			"Clave privada",
+			"Función de derivación de claves",
 		],
 		relatedParagraphs: [
 			"Cifrado simétrico, AES, Criptografía de clave pública, Clave pública y Firma digital explican los mecanismos principales. Función hash y SHA-256 cubren los resúmenes; TLS e Infraestructura de clave pública muestran cómo los mecanismos sostienen sistemas más amplios.",
 			"Secreto hacia adelante, Criptografía poscuántica, Mecanismo de encapsulación de claves, ML-KEM y Criptoagilidad abordan la protección a lo largo del tiempo y los cambios en los sistemas criptográficos.",
+			"Clave privada y Función de derivación de claves explican el material de clave protegido y la derivación de claves de trabajo.",
 		],
 		references: [
 			{ label: "NIST FIPS 197: Estándar de cifrado avanzado", href: "https://csrc.nist.gov/pubs/fips/197/final" },
@@ -164,89 +172,6 @@ export const glossaryBatchEs = [
 			},
 			{ label: "RFC 8446: TLS 1.3", href: "https://www.rfc-editor.org/rfc/rfc8446.html" },
 			{ label: "NIST FIPS 203: ML-KEM", href: "https://csrc.nist.gov/pubs/fips/203/final" },
-		],
-	},
-	{
-		id: "digital-identity",
-		term: "Identidad digital",
-		aliases: [],
-		title: "¿Qué es la identidad digital? Explicada | HumanAuthn",
-		description:
-			"Aprenda qué significa la identidad digital, cómo trabajan juntos los identificadores, los atributos, las credenciales y la autenticación, y por qué la identidad depende del contexto.",
-		topic: "Gestión de identidad y acceso",
-		definition:
-			"La identidad digital es la representación digital, específica de un contexto, de una persona u otra entidad, expresada mediante identificadores, atributos y afirmaciones que usa un servicio o un sistema.",
-		sections: [
-			{
-				heading: "¿Qué es la identidad digital?",
-				paragraphs: [
-					"La identidad digital permite a un servicio en línea distinguir a los sujetos con los que interactúa y asociarles la información pertinente. Una cuenta de cliente, un registro de empleado y una credencial profesional pueden representar, cada uno, aspectos de la identidad de una persona en un entorno determinado.",
-					"Una identidad digital no es necesariamente una copia completa de una identidad legal. Un foro de discusión puede aceptar una cuenta seudónima, mientras un proceso de alta regulado puede necesitar atributos de identidad verificados. Las Directrices de identidad digital de NIST enfatizan el contexto: una persona puede tener varias identidades digitales, y la persona del mundo real detrás de una cuenta puede no ser conocida.",
-					"Un identificador distingue a un sujeto dentro de un sistema; los ejemplos incluyen un número de cuenta o un identificador de sujeto emitido por un proveedor. Un atributo describe una propiedad, como el estado laboral. Una afirmación es una declaración sobre un sujeto. Una credencial empaqueta o vincula información en una forma que un verificador puede evaluar conforme a un modelo de confianza aplicable.",
-					"Estos elementos son distintos del autenticador usado para el inicio de sesión. Una passkey puede ayudar a autenticar una cuenta sin contener todo el registro de identidad de la persona. HumanAuthn puede aportar verificación contra una persona inscrita dentro de un diseño de identidad más amplio, mientras la aplicación determina qué atributos y permisos son pertinentes.",
-				],
-			},
-			{
-				heading: "¿Cómo funciona?",
-				steps: [
-					"Establecer el registro de identidad. El servicio decide qué sujeto necesita reconocer y qué información es necesaria. Donde importa la garantía de identidad, la verificación de identidad evalúa la evidencia y conecta al solicitante con la identidad afirmada. Un servicio seudónimo puede usar una política de enrolamiento distinta sin pretender que se ha verificado la identidad legal.",
-					"Asociar formas aprobadas de autenticar. La cuenta se conecta con autenticadores adecuados mediante un proceso controlado de enrolamiento. El inicio de sesión posterior comprueba la evidencia aceptada para esa cuenta. Un inicio de sesión exitoso no confirma de forma automática que todos los atributos del perfil sean exactos o sigan vigentes.",
-					"Comunicar las afirmaciones cuando haga falta. En un acuerdo federado, una aplicación se apoya en un proveedor de identidad conforme a un protocolo y una política acordados. Las aserciones de federación transportan información de autenticación o del suscriptor a través de ese límite. La aplicación receptora debe validar la aserción y asignar su sujeto a la cuenta local correcta.",
-					"Evaluar las credenciales en su contexto. Una credencial verificable puede expresar afirmaciones emitidas por una organización, como una calificación universitaria. El verificador necesita un motivo para confiar en el emisor respecto de esas afirmaciones y debe aplicar los controles pertinentes de validez, estado y presentación. La protección criptográfica no hace que todos los emisores sean autoridad para todos los propósitos.",
-					"Mantener la relación a lo largo del tiempo. Las personas cambian de trabajo, reemplazan dispositivos, corrigen nombres y pierden el acceso a los autenticadores. Los registros de identidad, las credenciales y los permisos necesitan procesos apropiados de actualización y de recuperación. Cerrar una cuenta o terminar una relación también debe afectar el acceso allí donde se había confiado en esa relación.",
-				],
-			},
-			{
-				heading: "¿Por qué es importante?",
-				paragraphs: [
-					"La identidad digital conecta las decisiones en línea con los sujetos correctos. Cuando esa conexión falla, un servicio puede revelar la información de un cliente a otro, aceptar a un suplantador o asociar a un solicitante genuino con el registro equivocado. Las relaciones de identidad confiables ayudan a prevenir estos errores y hacen que las decisiones sean más fáciles de explicar.",
-					"La información necesaria varía según la tarea. Demostrar la elegibilidad para un servicio puede exigir un atributo determinado sin exigir un perfil completo de identidad. Una aplicación de negocio puede necesitar saber que alguien es un empleado activo, mientras otra aplicación necesita una calificación profesional verificada. Recoger todos los atributos disponibles aumenta la exposición sin mejorar necesariamente la decisión.",
-					"Las distintas arquitecturas distribuyen la responsabilidad de forma distinta. Un servicio puede mantener sus propias cuentas, apoyarse en la federación o aceptar credenciales presentadas por un titular. Ninguna de estas opciones garantiza de forma automática la privacidad, el anonimato, la descentralización o la seguridad. Los identificadores reales, los flujos de datos, las relaciones de confianza y la implementación determinan esas propiedades.",
-					"La autenticación y la autorización siguen siendo cosas separadas. OpenID Connect ofrece una forma estándar de comunicar la autenticación y las afirmaciones del usuario, pero una aplicación sigue controlando sus permisos. Del mismo modo, un resultado reciente de verificación de la persona puede reforzar la confianza en el participante sin demostrar que tiene derecho a aprobar un pago o a leer un registro determinado.",
-				],
-			},
-			{
-				heading: "Uso habitual y ejemplos",
-				paragraphs: [
-					"Banca de clientes: un cliente completa el proceso de enrolamiento exigido y después se autentica en la cuenta. El banco mantiene la relación de identidad, mientras la titularidad de la cuenta, los límites de transacción y las reglas de aprobación determinan qué acciones financieras están disponibles.",
-					"Aplicaciones de empleados: una organización puede suministrar aserciones de inicio de sesión a varios sistemas de negocio. Cada sistema vincula el sujeto afirmado con sus propios registros y permisos. Un cambio de función del empleado debe llegar a las aplicaciones que dependen de esa relación laboral.",
-					"Calificaciones profesionales: una persona presenta una credencial emitida por una institución aceptada. El destinatario comprueba la credencial y cualquier conexión exigida con quien la presenta. Tener una credencial sobre una calificación no establece de forma automática el empleo actual ni la autoridad para actuar en nombre de una organización.",
-					"Cambios de cuenta con HumanAuthn: un servicio puede exigir verificación contra la persona inscrita antes de una actualización sensible del perfil. El resultado se usa para esa solicitud, mientras el servicio comprueba por separado los derechos de la cuenta y registra el cambio autorizado.",
-				],
-			},
-		],
-		related: [
-			"Verificación de identidad",
-			"Autenticación",
-			"Autorización",
-			"Recuperación de cuenta",
-			"Clave pública",
-			"Firma digital",
-			"Infraestructura de clave pública",
-			"Credencial verificable",
-			"Prueba de humanidad",
-			"Prueba de presencia",
-			"Prueba de autenticidad",
-			"WebAuthn",
-			"Passkey",
-			"HumanAuthn",
-		],
-		relatedParagraphs: [
-			"Verificación de identidad, Autenticación, Autorización y Recuperación de cuenta explican el ciclo de vida de la identidad. Clave pública, Firma digital, Infraestructura de clave pública y Credencial verificable explican los mecanismos usados para proteger e intercambiar evidencia de identidad.",
-			"Prueba de humanidad, Prueba de presencia y Prueba de autenticidad distinguen afirmaciones específicas sobre la participación y la evidencia. WebAuthn y Passkey explican las credenciales de cuenta; HumanAuthn aporta un enfoque centrado en la verificación contra una persona inscrita.",
-		],
-		references: [
-			{ label: "NIST SP 800-63-4: Directrices de identidad digital", href: "https://pages.nist.gov/800-63-4/sp800-63.html" },
-			{
-				label: "NIST SP 800-63A-4: Verificación de identidad y enrolamiento",
-				href: "https://pages.nist.gov/800-63-4/sp800-63a.html",
-			},
-			{ label: "NIST SP 800-63C-4: Federación y aserciones", href: "https://pages.nist.gov/800-63-4/sp800-63c.html" },
-			{ label: "W3C Verifiable Credentials Data Model 2.0", href: "https://www.w3.org/TR/vc-data-model-2.0/" },
-			{
-				label: "OpenID Connect Core 1.0, con el conjunto de erratas 2",
-				href: "https://openid.net/specs/openid-connect-core-1_0.html",
-			},
 		],
 	},
 ];
