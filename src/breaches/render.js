@@ -343,8 +343,7 @@ export function breachDocument(lang, code = null) {
 				<h2>${esc(copy.ctaTitle)}</h2>
 				<p>${esc(copy.ctaBody)}</p>
 				<div class="db-cta__actions">
-					<a class="va-btn va-btn--violet" href="${esc(copy.passwordlessHref)}">${esc(copy.ctaPasswordless)}</a>
-					<a class="va-btn va-btn--outline-dark" href="${esc(copy.faceHref)}">${esc(copy.ctaFace)}</a>
+					<a class="va-btn va-btn--violet" href="${esc(copy.ctaHref)}">${esc(copy.ctaButton)}</a>
 				</div>
 			</div>
 		</section>
