@@ -63,16 +63,26 @@ export function eyebrow(text, tone = "light") {
 	return `<p class="va-eyebrow va-eyebrow--${tone}">${IA.arrow}<span>${esc(text)}</span></p>`;
 }
 
+const attackIcon = `<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 7.5v6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="16.4" r="1" fill="currentColor"/></svg>`;
+
+export function attackPill(lang) {
+	const href = lang === "es" ? "/es/bajo-ataque/" : "/under-attack/";
+	const label = lang === "es" ? "¿Bajo ataque?" : "Under attack?";
+	return `<a class="va-attack" href="${href}">${attackIcon}<span>${label}</span></a>`;
+}
+
 export function nav(t, lang, links, cta = { label: t.nav.demo, href: "#demo", track: "demo_nav" }, options = {}) {
 	const logoHref = options.logoHref || "#top";
 	const current = options.current || "";
 	const navLabel = lang === "es" ? "Principal" : "Main";
+	const attack = attackPill(lang);
 	return `
 	<header class="va-nav mega-host" id="top">
 		<div class="va-container va-nav__inner">
 			<a class="va-logo${options.playLogo ? " va-logo--play" : ""}" href="${esc(logoHref)}" aria-label="HumanAuthn">${logo}</a>
 			<nav class="mega-nav" aria-label="${navLabel}">${megaTriggers(lang, { current })}</nav>
 			<div class="va-nav__actions">
+				${attack}
 				<div class="va-lang">
 					<button type="button" class="va-lang__btn" aria-label="${esc(t.nav.langLabel)}" aria-expanded="false" data-dropdown>${IA.globe}<span class="va-lang__code">${lang.toUpperCase()}</span></button>
 					<div class="va-nav__menu va-nav__menu--right">
@@ -89,6 +99,7 @@ export function nav(t, lang, links, cta = { label: t.nav.demo, href: "#demo", tr
 		<div class="va-nav__mobile" data-mobile-menu hidden>
 			${megaMobile(lang, { current })}
 			<div class="va-nav__mobile-ctas">
+				${attack}
 				<a class="va-btn va-btn--outline" href="${links.login}" data-track="login">${esc(t.nav.login)}</a>
 				<a class="va-btn va-btn--violet" href="${cta.href}" data-track="${cta.track}">${esc(cta.label)}</a>
 			</div>

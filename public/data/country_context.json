@@ -1,0 +1,271 @@
+{
+ "generated": "2026-12-16",
+ "note_en": "Every figure carries its source URL and period. 'null' value means no official figure was found; the note says so.",
+ "countries": {
+  "ES": {
+   "regulator": {
+    "name": "Agencia Española de Protección de Datos (AEPD)",
+    "url": "https://www.aepd.es"
+   },
+   "notification_rule": {
+    "en": "Controllers must notify the supervisory authority within 72 hours of becoming aware of a breach (GDPR art. 33); notify affected people when risk is high (art. 34).",
+    "es": "El responsable debe notificar a la autoridad de control en 72 horas desde que tiene constancia de la brecha (art. 33 RGPD); y a los afectados si el riesgo es alto (art. 34).",
+    "source_url": "https://www.aepd.es/derechos-y-deberes/cumple-tus-deberes/medidas-de-cumplimiento/brechas-de-seguridad"
+   },
+   "statistics": [
+    {
+     "label_en": "Notifications received, 2024",
+     "label_es": "Notificaciones recibidas, 2024",
+     "value": 2933,
+     "period": "2024",
+     "source_url": "https://www.aepd.es/documento/informe-brechas-octubre-2026.pdf"
+    },
+    {
+     "label_en": "Notifications received, 2025",
+     "label_es": "Notificaciones recibidas, 2025",
+     "value": 2765,
+     "period": "2025",
+     "source_url": "https://www.aepd.es/documento/informe-brechas-octubre-2026.pdf"
+    },
+    {
+     "label_en": "Notifications received, October 2026",
+     "label_es": "Notificaciones recibidas, octubre 2026",
+     "value": 1576,
+     "period": "October 2026",
+     "source_url": "https://www.aepd.es/documento/informe-brechas-octubre-2026.pdf",
+     "note": "1,520 via the online form; 1,217 flagged malicious; 105 involve special categories (102 health); 14 very high severity (form notifications only)."
+    },
+    {
+     "label_en": "Notifications received, Jan–Oct 2026 (sum of the monthly table)",
+     "label_es": "Notificaciones recibidas, ene–oct 2026 (suma de la tabla mensual)",
+     "value": 7090,
+     "period": "Jan–Oct 2026",
+     "source_url": "https://www.aepd.es/documento/informe-brechas-octubre-2026.pdf",
+     "note": "Computed by us by adding the report's monthly figures: 216+287+786+527+696+518+919+626+939+1576."
+    }
+   ],
+   "report_or_check": {
+    "url": "https://www.aepd.es/derechos-y-deberes/cumple-tus-deberes/medidas-de-cumplimiento/brechas-de-seguridad",
+    "en": "AEPD page explaining how to notify a breach (online form on its electronic office).",
+    "es": "Página de la AEPD sobre cómo notificar una brecha (formulario en su sede electrónica)."
+   },
+   "official_incident_list": {
+    "en": "AEPD publishes monthly aggregate statistics only, not named organisations.",
+    "es": "La AEPD publica estadísticas mensuales agregadas, no los nombres de las organizaciones."
+   }
+  },
+  "BR": {
+   "regulator": {
+    "name": "Autoridade Nacional de Proteção de Dados (ANPD)",
+    "url": "https://www.gov.br/anpd"
+   },
+   "notification_rule": {
+    "en": "Controller must notify ANPD and data subjects within 3 business days of learning of an incident that may cause relevant risk or damage (Resolução CD/ANPD nº 15/2024); a preliminary notice may be supplemented within 20 business days.",
+    "es": "El controlador debe notificar a la ANPD y a los titulares en 3 días hábiles tras conocer un incidente con riesgo o daño relevante (Resolución CD/ANPD nº 15/2024); un aviso preliminar puede complementarse en 20 días hábiles.",
+    "source_url": "https://www.gov.br/anpd/pt-br/canais_atendimento/agente-de-tratamento/comunicado-de-incidente-de-seguranca-cis"
+   },
+   "statistics": [
+    {
+     "label_en": "Security incident notices received by ANPD, 2025",
+     "label_es": "Comunicaciones de incidentes recibidas por la ANPD, 2025",
+     "value": 362,
+     "period": "2025",
+     "source_url": "https://motrizbrasil.com.br/anpd-recebeu-362-comunicacoes-de-incidentes-em-2025/",
+     "note": "Reported by the press (Motriz Brasil, 25 Aug 2026) as coming from ANPD's Relatório Integrado de Gestão 2025; the report PDF could not be read as text. Same article: 1,508 notices 2021–2025. Treat as secondary."
+    }
+   ],
+   "report_or_check": {
+    "url": "https://www.gov.br/anpd/pt-br/canais_atendimento/agente-de-tratamento/comunicado-de-incidente-de-seguranca-cis",
+    "en": "ANPD security-incident notice (CIS) page.",
+    "es": "Página de comunicación de incidente de seguridad (CIS) de la ANPD."
+   },
+   "official_incident_list": {
+    "en": "ANPD publishes aggregate data (see https://www.gov.br/anpd/pt-br/assuntos/noticias/anpd-divulga-dados-agregados-sobre-comunicacoes-de-incidentes-de-seguranca-e-reformula-pagina-web — page not read by us) but no list of named organisations.",
+    "es": "La ANPD publica datos agregados (página citada, no leída por nosotros) pero no una lista de organizaciones."
+   }
+  },
+  "CO": {
+   "regulator": {
+    "name": "Superintendencia de Industria y Comercio (SIC) – Delegatura para la Protección de Datos Personales",
+    "url": "https://sedeelectronica.sic.gov.co"
+   },
+   "notification_rule": {
+    "en": "Security incidents must be reported to the SIC within 15 business days of being detected and brought to the attention of the responsible person or area (via the RNBD or the SIC's 'Reporte de incidentes de seguridad' module).",
+    "es": "Los incidentes de seguridad deben reportarse a la SIC dentro de los 15 días hábiles siguientes a que se detecten y se pongan en conocimiento de la persona o área encargada (vía RNBD o el módulo 'Reporte de incidentes de seguridad').",
+    "source_url": "https://sedeelectronica.sic.gov.co/publicaciones/boletin-juridico/concepto/cumplimiento-de-la-obligacion-del-reporte-de-incidentes-de-seguridad"
+   },
+   "statistics": [
+    {
+     "label_en": "SIC decisions against companies for not reporting security incidents or answering requests, 2026",
+     "label_es": "Decisiones de la SIC contra empresas por no reportar incidentes ni atender requerimientos, 2026",
+     "value": 8,
+     "period": "2026 (to 24 Oct 2026)",
+     "source_url": "https://newlegal.business/incidentes-seguridad-no-reportados-sic-2026/",
+     "note": "Press report (New Legal Business), not a SIC statistic."
+    },
+    {
+     "label_en": "Total incidents reported to the SIC",
+     "label_es": "Total de incidentes reportados a la SIC",
+     "value": null,
+     "period": "n/a",
+     "source_url": "https://sedeelectronica.sic.gov.co/publicaciones/boletin-juridico/concepto/cumplimiento-de-la-obligacion-del-reporte-de-incidentes-de-seguridad",
+     "note": "No public aggregate count found in the sources we checked."
+    }
+   ],
+   "report_or_check": {
+    "url": "https://sedeelectronica.sic.gov.co/publicaciones/boletin-juridico/concepto/cumplimiento-de-la-obligacion-del-reporte-de-incidentes-de-seguridad",
+    "en": "SIC legal opinion explaining where and when to report incidents.",
+    "es": "Concepto jurídico de la SIC sobre dónde y cuándo reportar incidentes."
+   },
+   "official_incident_list": {
+    "en": "No official list of incidents. COLCERT (national CSIRT) publishes technical alerts, e.g. https://colcert.gov.co/800/w3-article-428924.html",
+    "es": "No hay lista oficial de incidentes. COLCERT publica alertas técnicas."
+   }
+  },
+  "PE": {
+   "regulator": {
+    "name": "Autoridad Nacional de Protección de Datos Personales (ANPD), Ministerio de Justicia y Derechos Humanos (MINJUSDH)",
+    "url": "https://www.gob.pe/anpd"
+   },
+   "notification_rule": {
+    "en": "Since March 2025 the Regulation of Law 29733 (D.S. 016-2024-JUS) requires notifying the ANPD of a security incident within 48 hours of becoming aware, even if resolved internally; affected people must also be told if their fundamental rights are affected.",
+    "es": "Desde marzo de 2025 el Reglamento de la Ley 29733 (D.S. 016-2024-JUS) exige notificar a la ANPD un incidente de seguridad en 48 horas desde que se conoce, aunque se resuelva internamente; y avisar a los titulares si se afectan sus derechos fundamentales.",
+    "source_url": "https://www.garrigues.com/es_ES/noticia/incidentes-seguridad-peru-balance-primeras-fiscalizaciones-nuevo-reglamento-ley-proteccion"
+   },
+   "statistics": [
+    {
+     "label_en": "Security incident reports received by the ANPD since the Regulation (D.S. 016-2024-JUS, 30 Nov 2024); 24 of them in September 2025",
+     "label_es": "Reportes de incidentes recibidos por la ANPD desde el Reglamento (D.S. 016-2024-JUS, 30-nov-2024); 24 en setiembre de 2025",
+     "value": 43,
+     "period": "30 Nov 2024 – Sep 2025 (article of 29 Sep 2025)",
+     "source_url": "https://www.elperuano.pe/noticia/279802-anpd-aumenta-la-cultura-de-proteccion-de-datos-personales",
+     "note": "Stated by the head of the ANPD to El Peruano."
+    },
+    {
+     "label_en": "Personal-data breach events on State-run platforms (press analysis)",
+     "label_es": "Eventos de vulneración de datos personales en plataformas del Estado (análisis periodístico)",
+     "value": 41,
+     "period": "2020–2026 (Aug 2026)",
+     "source_url": "https://ojo-publico.com/6464/datos-vulnerados-graves-fallas-seguridad-el-estado-peruano",
+     "note": "At least 41; not an official count."
+    }
+   ],
+   "report_or_check": {
+    "url": "https://reporte.cnsd.gob.pe/home/minjus",
+    "en": "Joint incident-report form (Centro Nacional de Seguridad Digital / MINJUSDH), per the ANPD head.",
+    "es": "Formulario conjunto de reporte de incidentes (CNSD / MINJUSDH), según el jefe de la ANPD."
+   },
+   "official_incident_list": {
+    "en": "No official list of named incidents found.",
+    "es": "No se encontró una lista oficial de incidentes con nombres."
+   }
+  },
+  "MX": {
+   "regulator": {
+    "name": "Secretaría Anticorrupción y Buen Gobierno (SABG) – Unidad de Protección de Datos Personales (replaced INAI after its 2025 dissolution)",
+    "url": "https://protecciondatospersonales.buengobierno.gob.mx/"
+   },
+   "notification_rule": {
+    "en": "Under the 2025 LFPDPPP (art. 19), security breaches that significantly affect people's property or moral rights must be reported to the data subjects immediately by the controller. We found no fixed hours/days deadline or mandatory notice to the authority in the article text.",
+    "es": "Según la LFPDPPP 2025 (art. 19), las vulneraciones que afecten de forma significativa los derechos patrimoniales o morales deben informarse de inmediato a los titulares. No encontramos en el texto del artículo un plazo fijo ni una notificación obligatoria a la autoridad.",
+    "source_url": "https://www.ordenjuridico.gob.mx/Documentos/Federal/html/wo125102.html"
+   },
+   "statistics": [
+    {
+     "label_en": "Official count of reported breaches",
+     "label_es": "Cifra oficial de brechas reportadas",
+     "value": null,
+     "period": "n/a",
+     "source_url": "https://protecciondatospersonales.buengobierno.gob.mx/sector-privado.html",
+     "note": "No official statistics found."
+    }
+   ],
+   "report_or_check": {
+    "url": "https://protecciondatospersonales.buengobierno.gob.mx/sector-privado.html",
+    "en": "SABG private-sector page: complaints (denuncias) for breaches such as hacking or unauthorised access.",
+    "es": "Página del sector privado de la SABG: denuncias por vulneraciones como hackeo o accesos no autorizados."
+   },
+   "official_incident_list": {
+    "en": "None. See also https://davara.com.mx/2025/03/21/publican-nuevo-reglamento-interior-de-la-sabg/ on the SABG's rules.",
+    "es": "Ninguna."
+   }
+  },
+  "US": {
+   "regulator": {
+    "name": "No single regulator. HHS Office for Civil Rights (health data, HIPAA); state attorneys general (state breach laws); FTC; SEC (listed companies)",
+    "url": "https://ocrportal.hhs.gov/ocr/breach/breach_report_hip.jsf"
+   },
+   "notification_rule": {
+    "en": "HIPAA: individuals must be told without unreasonable delay and within 60 days of discovery; breaches of 500+ people are reported to HHS and listed publicly. SEC: public companies file Form 8-K Item 1.05 generally within four business days after deciding an incident is material. Other sectors follow state laws, which vary.",
+    "es": "HIPAA: avisar a los afectados sin demora injustificada y en máximo 60 días desde el descubrimiento; las brechas de 500+ personas se reportan a HHS y se publican. SEC: las empresas cotizadas presentan el 8-K punto 1.05 normalmente en cuatro días hábiles tras determinar que el incidente es material. Los demás sectores siguen leyes estatales, que varían.",
+    "source_url": "https://www.hhs.gov/hipaa/for-professionals/breach-notification/index.html",
+    "additional_source_url": "https://www.sec.gov/files/33-11216-fact-sheet.pdf"
+   },
+   "statistics": [
+    {
+     "label_en": "Data compromises tracked (ITRC, a nonprofit — not a regulator)",
+     "label_es": "Compromisos de datos registrados (ITRC, organización sin fines de lucro, no regulador)",
+     "value": 3322,
+     "period": "2025",
+     "source_url": "https://www.idtheftcenter.org/post/2025-annual-data-breach-report-record-number-compromises/",
+     "note": "2024: 3,152."
+    },
+    {
+     "label_en": "Victim notices (ITRC)",
+     "label_es": "Avisos a víctimas (ITRC)",
+     "value": 278827933,
+     "period": "2025",
+     "source_url": "https://www.idtheftcenter.org/post/2025-annual-data-breach-report-record-number-compromises/",
+     "note": "2024: 1,367,117,021."
+    }
+   ],
+   "report_or_check": {
+    "url": "https://ocrportal.hhs.gov/ocr/breach/breach_report_hip.jsf",
+    "en": "HHS OCR breach portal (public list of 500+ health breaches under investigation, last 24 months). Texas AG also publishes filings: https://oag.my.site.com/datasecuritybreachreport/apex/DataSecurityReportsPage",
+    "es": "Portal de brechas de HHS OCR (lista pública de brechas de salud de 500+ personas, últimos 24 meses). La fiscalía de Texas también publica avisos."
+   },
+   "official_incident_list": {
+    "en": "Yes for health data (HHS OCR portal) and several state AG sites; no federal list for other sectors.",
+    "es": "Sí para datos de salud (portal HHS OCR) y varias fiscalías estatales; no hay lista federal para otros sectores."
+   }
+  },
+  "GB": {
+   "regulator": {
+    "name": "Information Commissioner's Office (ICO)",
+    "url": "https://ico.org.uk"
+   },
+   "notification_rule": {
+    "en": "Organisations must report personal data breaches to the ICO within 72 hours of discovery (UK GDPR art. 33).",
+    "es": "Las organizaciones deben notificar las brechas a la ICO en 72 horas desde su descubrimiento (art. 33 UK GDPR).",
+    "source_url": "https://ico.org.uk/action-weve-taken/data-security-incident-trends/"
+   },
+   "statistics": [
+    {
+     "label_en": "Data security incident reports received by the ICO, Q3 2026",
+     "label_es": "Reportes de incidentes de seguridad recibidos por la ICO, T3 2026",
+     "value": 4604,
+     "period": "Jul–Sep 2026",
+     "source_url": "https://therecord.media/record-number-of-cyber-incidents-reported-to-uk-regulator",
+     "note": "Quarterly record per The Record's analysis of ICO data; the ICO dashboard (https://ico.org.uk/action-weve-taken/data-security-incident-trends/, updated 26 Oct 2026 to Q3 2026) is interactive and could not be read as text."
+    },
+    {
+     "label_en": "…of which cyber incidents",
+     "label_es": "…de los cuales incidentes cibernéticos",
+     "value": 1371,
+     "period": "Jul–Sep 2026",
+     "source_url": "https://therecord.media/record-number-of-cyber-incidents-reported-to-uk-regulator",
+     "note": "The ICO notes it classifies cyber vs non-cyber 'best fit' and the method is under review."
+    }
+   ],
+   "report_or_check": {
+    "url": "https://ico.org.uk/action-weve-taken/data-security-incident-trends/",
+    "en": "ICO quarterly incident dashboard (anonymised, no organisation names). NCSC reporting: https://report.ncsc.gov.uk/",
+    "es": "Panel trimestral de incidentes de la ICO (anonimizado). Reportes al NCSC: https://report.ncsc.gov.uk/"
+   },
+   "official_incident_list": {
+    "en": "ICO publishes fines and reprimands naming organisations (used for several incidents here) but the incident dashboard is anonymous.",
+    "es": "La ICO publica multas y amonestaciones con nombres (usadas aquí), pero el panel de incidentes es anónimo."
+   }
+  }
+ }
+}

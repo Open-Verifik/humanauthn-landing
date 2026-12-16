@@ -1,0 +1,360 @@
+import { readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { COPY_A } from "../copyA.js";
+import { LINKS } from "../i18n.js";
+import { IA, footer, logo } from "../pageA.js";
+import { breachCopy } from "./copy.js";
+import { COUNTRIES, countryByCode, indexPath, pagePath } from "./countries.js";
+
+const dataDir = join(dirname(fileURLToPath(import.meta.url)), "../data");
+const SITE = "https://humanauthn.com";
+const FONT_HREF =
+	"https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap";
+
+export function loadBreaches() {
+	return JSON.parse(readFileSync(join(dataDir, "breaches.json"), "utf8"));
+}
+
+export function loadContext() {
+	return JSON.parse(readFileSync(join(dataDir, "country_context.json"), "utf8"));
+}
+
+const esc = (value) =>
+	String(value ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+
+function formatValue(value, lang) {
+	if (value === null || value === undefined) return null;
+	return new Intl.NumberFormat(lang === "es" ? "es" : "en").format(value);
+}
+
+function dataTypes(row, lang) {
+	const list = lang === "es" ? row.data_types_es : row.data_types;
+	return Array.isArray(list) ? list : [];
+}
+
+function searchBlob(row) {
+	const country = countryByCode(row.country);
+	return [
+		row.organization,
+		row.domain,
+		row.sector,
+		country?.en,
+		country?.es,
+		row.summary_en,
+		row.summary_es,
+		...(row.data_types || []),
+		...(row.data_types_es || []),
+	]
+		.filter(Boolean)
+		.join(" ")
+		.toLowerCase();
+}
+
+function tags(row, copy) {
+	const items = [];
+	if ((row.flags || []).includes("older_incident")) items.push(copy.tagOlder);
+	if (row.org_type === "public") items.push(copy.tagPublic);
+	if ((row.flags || []).includes("scope_unconfirmed")) items.push(copy.tagScope);
+	return items.map((label) => `<span class="db-tag">${esc(label)}</span>`).join("");
+}
+
+function rowHtml(row, copy) {
+	const types = dataTypes(row, copy.lang);
+	const summary = copy.lang === "es" ? row.summary_es : row.summary_en;
+	const records = formatValue(row.records_affected, copy.lang);
+	const sources = (row.sources || [])
+		.map(
+			(source) =>
+				`<li><a href="${esc(source.url)}" target="_blank" rel="noopener noreferrer">${esc(source.title)}</a> <span class="db-publisher">${esc(source.publisher || "")}</span></li>`,
+		)
+		.join("");
+	const country = countryByCode(row.country);
+	const countryName = country ? country[copy.lang] : row.country;
+	return `
+		<details class="db-row" id="${esc(row.id)}" data-country="${esc(row.country)}" data-risk="${esc(row.risk)}" data-status="${esc(row.status)}" data-search="${esc(searchBlob(row))}">
+			<summary>
+				<span class="db-date"><span class="db-k">${esc(copy.colDate)}</span>${esc(row.date)}</span>
+				<span class="db-who">
+					<span class="db-flag" title="${esc(countryName)}"><span aria-hidden="true">${country?.flag || ""}</span><span class="db-sr">${esc(countryName)}</span></span>
+					<span class="db-org"><span class="db-k">${esc(copy.colOrg)}</span><span class="db-org__name">${esc(row.organization)}</span>${tags(row, copy)}</span>
+				</span>
+				<span class="db-data"><span class="db-k">${esc(copy.colData)}</span>${esc(types.join(", "))}</span>
+				<span class="db-badge db-badge--${esc(row.risk)}">${esc(copy.risk[row.risk] || row.risk)}</span>
+				<span class="db-badge db-badge--${esc(row.status)}">${esc(copy.status[row.status] || row.status)}</span>
+			</summary>
+			<div class="db-detail">
+				<h3>${esc(copy.summary)}</h3>
+				<p>${esc(summary)}</p>
+				${row.date_basis ? `<p class="db-basis"><strong>${esc(copy.dateBasis)}.</strong> ${esc(row.date_basis)}</p>` : ""}
+				${
+					records || row.records_note
+						? `<p class="db-records"><strong>${esc(copy.records)}.</strong> ${records ? esc(records) : esc(copy.notPublished)}${row.records_note ? `. ${esc(row.records_note)}` : ""}</p>`
+						: ""
+				}
+				<h3>${esc(copy.sources)}</h3>
+				<ul class="db-sources">${sources}</ul>
+			</div>
+		</details>`;
+}
+
+function contextPanel(code, context, copy, { link } = {}) {
+	const country = countryByCode(code);
+	const name = country[copy.lang];
+	const block = context.countries[code];
+	const rule = block.notification_rule;
+	const figures = (block.statistics || [])
+		.map((stat) => {
+			const value = formatValue(stat.value, copy.lang);
+			const label = copy.lang === "es" ? stat.label_es : stat.label_en;
+			return `<li>
+				<span class="db-fig__label">${esc(label)}</span>
+				<strong>${value ? esc(value) : esc(copy.notPublished)}</strong>
+				<span class="db-fig__meta">${esc(copy.period)}: ${esc(stat.period)}. <a href="${esc(stat.source_url)}" target="_blank" rel="noopener noreferrer">${esc(copy.source)}</a></span>
+				${stat.note ? `<span class="db-fig__note">${esc(stat.note)}</span>` : ""}
+			</li>`;
+		})
+		.join("");
+	const extra = rule.additional_source_url
+		? ` <a href="${esc(rule.additional_source_url)}" target="_blank" rel="noopener noreferrer">${esc(copy.additionalSource)}</a>`
+		: "";
+	return `
+		<article class="db-context" id="country-${esc(code)}" data-country="${esc(code)}">
+			<h3><span aria-hidden="true">${country.flag}</span> ${esc(name)}</h3>
+			${link ? `<p><a href="${esc(pagePath(copy.lang, code))}">${esc(copy.openCountry(name))}</a></p>` : ""}
+			<h4>${esc(copy.regulator)}</h4>
+			<p><a href="${esc(block.regulator.url)}" target="_blank" rel="noopener noreferrer">${esc(block.regulator.name)}</a></p>
+			<h4>${esc(copy.deadline)}</h4>
+			<p>${esc(rule[copy.lang])}</p>
+			<p><a href="${esc(rule.source_url)}" target="_blank" rel="noopener noreferrer">${esc(copy.source)}</a>${extra}</p>
+			<h4>${esc(copy.figures)}</h4>
+			<ul class="db-figs">${figures}</ul>
+			<h4>${esc(copy.where)}</h4>
+			<p>${esc(block.report_or_check[copy.lang])}</p>
+			<p><a href="${esc(block.report_or_check.url)}" target="_blank" rel="noopener noreferrer">${esc(copy.source)}</a></p>
+			<h4>${esc(copy.officialList)}</h4>
+			<p>${esc(block.official_incident_list[copy.lang])}</p>
+		</article>`;
+}
+
+function chips(copy, activeCode) {
+	const allCurrent = activeCode ? "" : ` aria-current="page"`;
+	const all = activeCode
+		? `<a class="db-chip" href="${esc(indexPath(copy.lang))}">${esc(copy.all)}</a>`
+		: `<button type="button" class="db-chip is-active" data-country-chip="ALL" aria-pressed="true">${esc(copy.all)}</button>`;
+	const rest = COUNTRIES.map((country) => {
+		const name = country[copy.lang];
+		const label = `<span aria-hidden="true">${country.flag}</span> ${esc(name)}`;
+		if (activeCode) {
+			const current = country.code === activeCode ? ` aria-current="page" class="db-chip is-active"` : ` class="db-chip"`;
+			return `<a${current} href="${esc(pagePath(copy.lang, country.code))}">${label}</a>`;
+		}
+		return `<button type="button" class="db-chip" data-country-chip="${country.code}" aria-pressed="false">${label}</button>`;
+	}).join("");
+	return `<div class="db-chips" role="group" aria-label="${esc(copy.countryLabel)}">${all}${rest}</div>`;
+}
+
+function selectOptions(map, anyLabel) {
+	const items = Object.entries(map)
+		.map(([value, label]) => `<option value="${esc(value)}">${esc(label)}</option>`)
+		.join("");
+	return `<option value="all">${esc(anyLabel)}</option>${items}`;
+}
+
+function jsonLd(copy, url, code, downloads) {
+	const places = (code ? [countryByCode(code)] : COUNTRIES).map((country) => ({
+		"@type": "Place",
+		name: country[copy.lang],
+	}));
+	const data = {
+		"@context": "https://schema.org",
+		"@graph": [
+			{
+				"@type": "Dataset",
+				name: code ? copy.countryTitle(countryByCode(code)[copy.lang]).replace(" | HumanAuthn", "") : copy.name,
+				description: copy.description,
+				url,
+				inLanguage: copy.lang,
+				dateModified: "2026-12-16",
+				creator: { "@type": "Organization", name: "HumanAuthn", url: `${SITE}/` },
+				isAccessibleForFree: true,
+				spatialCoverage: places,
+				distribution: [
+					{
+						"@type": "DataDownload",
+						encodingFormat: "text/csv",
+						contentUrl: `${SITE}${downloads.csv}`,
+					},
+					{
+						"@type": "DataDownload",
+						encodingFormat: "application/json",
+						contentUrl: `${SITE}${downloads.json}`,
+					},
+				],
+				isPartOf: { "@type": "WebSite", name: "HumanAuthn", url: `${SITE}/` },
+			},
+			{
+				"@type": "WebPage",
+				name: code ? copy.countryTitle(countryByCode(code)[copy.lang]) : copy.title,
+				url,
+				inLanguage: copy.lang,
+				isPartOf: { "@type": "WebSite", name: "HumanAuthn", url: `${SITE}/` },
+			},
+		],
+	};
+	return JSON.stringify(data).replace(/</g, "\\u003c");
+}
+
+function downloadsFor(code) {
+	if (!code) return { csv: "/data/breaches.csv", json: "/data/breaches.json" };
+	const slug = countryByCode(code).slug.en;
+	return { csv: `/data/breaches-${slug}.csv`, json: `/data/breaches-${slug}.json` };
+}
+
+export function breachDocument(lang, code = null) {
+	const copy = breachCopy[lang];
+	const t = COPY_A[lang];
+	const links = LINKS[lang];
+	const country = code ? countryByCode(code) : null;
+	const name = country ? country[lang] : "";
+	const context = loadContext();
+	const rows = loadBreaches().filter((row) => !code || row.country === code);
+	const self = pagePath(lang, code);
+	const url = `${SITE}${self}`;
+	const enUrl = `${SITE}${pagePath("en", code)}`;
+	const esUrl = `${SITE}${pagePath("es", code)}`;
+	const title = country ? copy.countryTitle(name) : copy.title;
+	const regulator = country ? context.countries[code].regulator.name : "";
+	const description = country ? copy.countryDescription(name, regulator) : copy.description;
+	const lead = country ? copy.countryLead(name) : copy.heroLead;
+	const files = downloadsFor(code);
+	const panels = (code ? [code] : COUNTRIES.map((item) => item.code))
+		.map((item) => contextPanel(item, context, copy, { link: !code }))
+		.join("");
+	const home = copy.home;
+	const foot = { logoHref: home, hashBase: home, playLogo: true, lang };
+	const body = `
+	<div class="db-wash" aria-hidden="true"></div>
+	<main>
+		<div class="db-top">
+			<header class="db-bar">
+				<div class="va-container db-bar__inner">
+					<a class="va-logo va-logo--play" href="${esc(home)}" aria-label="HumanAuthn">${logo}</a>
+					<div class="db-bar__actions">
+						<a class="va-attack" href="${lang === "es" ? "/es/bajo-ataque/" : "/under-attack/"}"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 7.5v6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="16.4" r="1" fill="currentColor"/></svg><span>${lang === "es" ? "¿Bajo ataque?" : "Under attack?"}</span></a>
+						<div class="va-lang">
+							<button type="button" class="va-lang__btn" aria-label="${esc(copy.langLabel)}" aria-expanded="false" aria-haspopup="true" data-dropdown>${IA.globe}<span class="va-lang__code">${lang.toUpperCase()}</span></button>
+							<div class="va-nav__menu va-nav__menu--right">
+								<button type="button" data-lang="es" data-href="${esc(pagePath("es", code))}" class="${lang === "es" ? "is-active" : ""}">Español</button>
+								<button type="button" data-lang="en" data-href="${esc(pagePath("en", code))}" class="${lang === "en" ? "is-active" : ""}">English</button>
+							</div>
+						</div>
+					</div>
+				</div>
+			</header>
+			<section class="db-hero">
+				<div class="va-container db-hero__inner">
+					<p class="db-pill">${esc(copy.eyebrow)}</p>
+					<h1>${esc(country ? (lang === "es" ? `Brechas en ${name}` : `Data breaches in ${name}`) : copy.name)}</h1>
+					<p>${esc(lead)}</p>
+				</div>
+			</section>
+		</div>
+		<section class="db-tool" id="register" aria-labelledby="db-tool-title">
+			<div class="va-container">
+				<h2 id="db-tool-title" class="db-sr">${esc(copy.name)}</h2>
+				${chips(copy, code)}
+				<div class="db-filters">
+					<label class="db-search">${esc(copy.searchLabel)}
+						<input id="db-search" type="search" placeholder="${esc(copy.searchPlaceholder)}" autocomplete="off" />
+					</label>
+					<label>${esc(copy.riskLabel)}
+						<select id="db-risk">${selectOptions(copy.risk, copy.any)}</select>
+					</label>
+					<label>${esc(copy.statusLabel)}
+						<select id="db-status">${selectOptions(copy.status, copy.any)}</select>
+					</label>
+				</div>
+				<p id="db-count" class="db-count" aria-live="polite">${esc(copy.count(rows.length))}</p>
+				<div class="db-head" aria-hidden="true"><span>${esc(copy.colDate)}</span><span class="db-head__who"><span>${esc(copy.colCountry)}</span><span>${esc(copy.colOrg)}</span></span><span>${esc(copy.colData)}</span><span>${esc(copy.colRisk)}</span><span>${esc(copy.colStatus)}</span></div>
+				<div class="db-list">${rows.map((row) => rowHtml(row, copy)).join("")}</div>
+				<p id="db-empty" class="db-empty" hidden>${esc(copy.empty)}</p>
+				<div class="db-downloads" aria-label="${esc(copy.downloadsLabel)}">
+					<a class="va-btn va-btn--outline-dark" href="${esc(files.csv)}" download>${esc(copy.downloadCsv)}</a>
+					<a class="va-btn va-btn--outline-dark" href="${esc(files.json)}" download>${esc(copy.downloadJson)}</a>
+				</div>
+			</div>
+		</section>
+		<section class="db-contexts" id="regulators">
+			<div class="va-container">
+				<h2>${esc(copy.regulatorsTitle)}</h2>
+				<p class="db-lead">${esc(copy.regulatorsLead)}</p>
+				<div class="db-context-grid">${panels}</div>
+			</div>
+		</section>
+		<section class="db-notes" id="method">
+			<div class="va-container db-notes__grid">
+				<div>
+					<h2>${esc(copy.methodTitle)}</h2>
+					<ul>${copy.method.map((item) => `<li>${esc(item)}</li>`).join("")}</ul>
+				</div>
+				<div>
+					<h2>${esc(copy.riskTitle)}</h2>
+					<p>${esc(copy.riskLead)}</p>
+					<ul>${copy.riskItems.map(([level, text]) => `<li><strong>${esc(level)}.</strong> ${esc(text)}</li>`).join("")}</ul>
+					<p>${esc(copy.riskNote)}</p>
+				</div>
+			</div>
+		</section>
+		<section class="db-disclaimer">
+			<div class="va-container">
+				<h2>${esc(copy.disclaimerTitle)}</h2>
+				<p>${esc(copy.disclaimer)}</p>
+			</div>
+		</section>
+		<section class="db-cta">
+			<div class="va-container">
+				<h2>${esc(copy.ctaTitle)}</h2>
+				<p>${esc(copy.ctaBody)}</p>
+				<div class="db-cta__actions">
+					<a class="va-btn va-btn--violet" href="${esc(copy.ctaHref)}">${esc(copy.ctaButton)}</a>
+				</div>
+			</div>
+		</section>
+	</main>
+	${footer(t, links, foot)}`;
+
+	return `<!doctype html>
+<html lang="${lang}">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>${esc(title)}</title>
+	<meta name="description" content="${esc(description)}" />
+	<link rel="canonical" href="${esc(url)}" />
+	<link rel="alternate" hreflang="en" href="${esc(enUrl)}" />
+	<link rel="alternate" hreflang="es" href="${esc(esUrl)}" />
+	<link rel="alternate" hreflang="x-default" href="${esc(enUrl)}" />
+	<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+	<meta name="theme-color" content="#f9f6f3" />
+	<meta property="og:type" content="website" />
+	<meta property="og:site_name" content="HumanAuthn" />
+	<meta property="og:url" content="${esc(url)}" />
+	<meta property="og:title" content="${esc(title)}" />
+	<meta property="og:description" content="${esc(description)}" />
+	<meta property="og:image" content="https://humanauthn.com/og/og-humanauthn.png" />
+	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:title" content="${esc(title)}" />
+	<meta name="twitter:description" content="${esc(description)}" />
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link href="${FONT_HREF}" rel="stylesheet" />
+	<script type="application/ld+json">${jsonLd(copy, url, code, files)}</script>
+</head>
+<body class="va page-breach"${code ? ` data-page-country="${esc(code)}"` : ""}>
+	${body}
+	<script type="module" src="/src/breaches/filter.js"></script>
+</body>
+</html>
+`;
+}

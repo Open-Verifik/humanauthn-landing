@@ -77,7 +77,7 @@ const COPY = {
 		resources: {
 			id: "resources",
 			wide: false,
-			items: [["Blog"], ["Learning Center", "/learning/"], ["Signature Generator", "/signature-generator/"], ["Documentation"], ["Comparison"], ["Case Studies"], ["Security"]],
+			items: [["Blog"], ["Learning Center", "/learning/"], ["Signature Generator", "/signature-generator/"], ["Data Breaches", "/data-breaches/"], ["Documentation"], ["Comparison"], ["Case Studies"], ["Security"]],
 			button: "explore",
 		},
 		company: {
@@ -134,7 +134,7 @@ const COPY = {
 		resources: {
 			id: "resources",
 			wide: false,
-			items: [["Blog"], ["Centro de aprendizaje", "/es/aprendizaje/"], ["Generador de firmas", "/es/generador-de-firmas/"], ["Documentación"], ["Comparación"], ["Casos de estudio"], ["Seguridad"]],
+			items: [["Blog"], ["Centro de aprendizaje", "/es/aprendizaje/"], ["Generador de firmas", "/es/generador-de-firmas/"], ["Brechas", "/es/brechas/"], ["Documentación"], ["Comparación"], ["Casos de estudio"], ["Seguridad"]],
 			button: "explore",
 		},
 		company: {
