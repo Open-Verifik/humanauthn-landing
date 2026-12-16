@@ -1,0 +1,493 @@
+[
+  {
+    "id": "gb-nhs-dumfries-galloway-2026-12-16",
+    "country": "GB",
+    "date": "2026-12-16",
+    "organization": "NHS Dumfries and Galloway",
+    "sector": "NHS health board (Scotland)",
+    "org_type": "public",
+    "data_types": [
+      "Health / medical records",
+      "Names",
+      "Personal data (not specified)"
+    ],
+    "data_types_es": [
+      "Datos de salud e historiales médicos",
+      "Nombres",
+      "Datos personales (sin detallar)"
+    ],
+    "records_affected": 474741,
+    "risk": "very_high",
+    "status": "confirmed",
+    "summary_en": "The ICO fined NHS Dumfries and Galloway £102,900 after a 2024 cyber attack in which about 4.7 TB was exfiltrated, belonging to at least 474,741 people, including sensitive patient and staff information and National Records of Scotland datasets; much of it was published online.",
+    "summary_es": "La ICO multó a NHS Dumfries and Galloway con 102.900 libras tras un ciberataque de 2024 en el que se extrajeron unos 4,7 TB de al menos 474.741 personas, con información sensible de pacientes y personal y conjuntos de datos de los Archivos Nacionales de Escocia; gran parte se publicó en línea.",
+    "sources": [
+      {
+        "title": "£102,900 fine issued to NHS Dumfries and Galloway following major cyber attack",
+        "url": "https://ico.org.uk/about-the-ico/media-centre/news-and-blogs/2026/12/102-900-fine-issued-to-nhs-dumfries-and-galloway-following-major-cyber-attack/",
+        "publisher": "ICO"
+      }
+    ],
+    "records_note": "'At least 474,741' people per the ICO; about 4.7 TB exfiltrated.",
+    "flags": [
+      "older_incident",
+      "regulator_resolution"
+    ],
+    "date_basis": "ICO fine announced 16 Dec 2026; the attack began in February 2024"
+  },
+  {
+    "id": "gb-the-range-wilko-homebase-2026-12-16",
+    "country": "GB",
+    "date": "2026-12-16",
+    "organization": "CDS Superstores (The Range, Wilko, Homebase)",
+    "sector": "Retail",
+    "org_type": "private",
+    "data_types": [
+      "Names",
+      "Contact details (phone, address)",
+      "Partial payment card number"
+    ],
+    "data_types_es": [
+      "Nombres",
+      "Datos de contacto (teléfono, dirección)",
+      "Número parcial de tarjeta de pago"
+    ],
+    "records_affected": null,
+    "risk": "high",
+    "status": "confirmed",
+    "summary_en": "CDS Superstores, owner of The Range, Wilko and Homebase, emailed customers that an unauthorised third party accessed its systems, compromising online account and order information: names, addresses and, depending on the retailer, some card payment details.",
+    "summary_es": "CDS Superstores, propietaria de The Range, Wilko y Homebase, avisó por correo a sus clientes de que un tercero no autorizado accedió a sus sistemas y comprometió información de cuentas y pedidos en línea: nombres, direcciones y, según la tienda, algunos datos de pago con tarjeta.",
+    "sources": [
+      {
+        "title": "The Range, Wilko and Homebase warn customer data accessed in latest cyber breach",
+        "url": "https://www.bbc.co.uk/news/articles/c6gm30dg29rlo",
+        "publisher": "BBC News"
+      }
+    ],
+    "date_basis": "BBC report; CDS emailed customers on Wednesday 16 Dec 2026"
+  },
+  {
+    "id": "gb-tesco-whoosh-stuart-2026-12-11",
+    "country": "GB",
+    "date": "2026-12-11",
+    "organization": "Tesco Whoosh (via delivery partner Stuart)",
+    "sector": "Grocery retail / delivery",
+    "org_type": "private",
+    "data_types": [
+      "Contact details (phone, address)",
+      "Dates of birth",
+      "Names"
+    ],
+    "data_types_es": [
+      "Datos de contacto (teléfono, dirección)",
+      "Fechas de nacimiento",
+      "Nombres"
+    ],
+    "records_affected": null,
+    "risk": "medium",
+    "status": "confirmed",
+    "summary_en": "Tesco said personal data of customers using its Whoosh rapid-delivery service was breached after an attack at last-mile provider Stuart. Data included addresses, phone numbers and dates of birth; Tesco says no bank details were taken.",
+    "summary_es": "Tesco informó de una brecha de datos personales de clientes de su servicio de reparto rápido Whoosh tras un ataque al proveedor de última milla Stuart. Los datos incluyen direcciones, teléfonos y fechas de nacimiento; Tesco dice que no se robaron datos bancarios.",
+    "sources": [
+      {
+        "title": "Tesco Whoosh deliveries hit by cyberattack",
+        "url": "https://www.thegrocer.co.uk/news/tesco-whoosh-deliveries-hit-by-cyberattack/726845.article",
+        "publisher": "The Grocer"
+      }
+    ]
+  },
+  {
+    "id": "gb-hargreaves-lansdown-2026-12-09",
+    "country": "GB",
+    "date": "2026-12-09",
+    "organization": "Hargreaves Lansdown",
+    "sector": "Investment platform",
+    "org_type": "private",
+    "data_types": [
+      "Names",
+      "Dates of birth",
+      "Social security / tax ID numbers",
+      "Contact details (phone, address)",
+      "Financial records"
+    ],
+    "data_types_es": [
+      "Nombres",
+      "Fechas de nacimiento",
+      "Números de seguridad social o identificación fiscal",
+      "Datos de contacto (teléfono, dirección)",
+      "Datos financieros"
+    ],
+    "records_affected": null,
+    "risk": "very_high",
+    "status": "confirmed",
+    "summary_en": "Hargreaves Lansdown confirmed on 9 December that an unauthorised third party obtained client data: names, dates of birth, National Insurance numbers, contact details and holdings balances. It says passwords, bank details and ID copies were not taken, and reported the breach to the ICO.",
+    "summary_es": "Hargreaves Lansdown confirmó el 9 de diciembre que un tercero no autorizado obtuvo datos de clientes: nombres, fechas de nacimiento, números de Seguro Nacional (NI), contacto y saldos de inversiones. Dice que no se llevaron contraseñas, datos bancarios ni copias de documentos de identidad, y notificó la brecha a la ICO.",
+    "sources": [
+      {
+        "title": "Hargreaves Lansdown data breach: what HL clients should do now",
+        "url": "https://www.sharesoc.org/sharesoc-news/hargreaves-lansdown-data-breach/",
+        "publisher": "ShareSoc"
+      }
+    ]
+  },
+  {
+    "id": "gb-university-liverpool-2026-11-30",
+    "country": "GB",
+    "date": "2026-11-30",
+    "organization": "University of Liverpool",
+    "sector": "Higher education",
+    "org_type": "public",
+    "data_types": [
+      "Personal data (not specified)"
+    ],
+    "data_types_es": [
+      "Datos personales (sin detallar)"
+    ],
+    "records_affected": null,
+    "risk": "medium",
+    "status": "confirmed",
+    "summary_en": "The University of Liverpool confirmed on 30 November that some data it holds was compromised after suspicious activity it noticed on 25 November. It is identifying who was affected and will contact individuals directly.",
+    "summary_es": "La Universidad de Liverpool confirmó el 30 de noviembre que se comprometieron algunos datos que custodia, tras detectar actividad sospechosa el 25 de noviembre. Está identificando a los afectados y los contactará directamente.",
+    "sources": [
+      {
+        "title": "Update on Monday, 30 November: Cyber incident latest",
+        "url": "https://news.liverpool.ac.uk/2026/11/30/update-on-monday-30-november-cyber-incident-latest/",
+        "publisher": "University of Liverpool"
+      }
+    ],
+    "flags": [
+      "scope_unconfirmed"
+    ]
+  },
+  {
+    "id": "gb-gatwick-dropoff-2026-11-24",
+    "country": "GB",
+    "date": "2026-11-24",
+    "organization": "Gatwick Airport (drop-off payment supplier)",
+    "sector": "Aviation / payments",
+    "org_type": "private",
+    "data_types": [
+      "Email addresses",
+      "Contact details (phone, address)",
+      "Booking / travel records",
+      "Partial payment card number"
+    ],
+    "data_types_es": [
+      "Direcciones de correo electrónico",
+      "Datos de contacto (teléfono, dirección)",
+      "Reservas y datos de viaje",
+      "Número parcial de tarjeta de pago"
+    ],
+    "records_affected": null,
+    "risk": "high",
+    "status": "confirmed",
+    "summary_en": "Gatwick confirmed a data breach at a third-party payment system used for drop-off charges, exposing customers' email and home addresses and registered vehicles, plus limited payment information.",
+    "summary_es": "Gatwick confirmó una brecha en un sistema de pagos de terceros usado para las tasas de recogida, que expuso correos, domicilios y vehículos registrados de clientes, además de información de pago limitada.",
+    "sources": [
+      {
+        "title": "Airport customers hit by payment data breach",
+        "url": "https://www.bbc.co.uk/news/articles/ckx283l7n17ro",
+        "publisher": "BBC News"
+      },
+      {
+        "title": "Gatwick drop-off customers' personal data exposed in supplier breach",
+        "url": "https://www.theregister.com/security/2026/11/25/gatwick-drop-off-customers-personal-data-exposed-in-supplier-breach/5312060",
+        "publisher": "The Register"
+      }
+    ]
+  },
+  {
+    "id": "gb-next-2026-11-23",
+    "country": "GB",
+    "date": "2026-11-23",
+    "organization": "Next plc (via a third-party online supplier)",
+    "sector": "Retail",
+    "org_type": "private",
+    "data_types": [
+      "No personal data confirmed"
+    ],
+    "data_types_es": [
+      "Sin datos personales confirmados"
+    ],
+    "records_affected": null,
+    "risk": "low",
+    "status": "confirmed",
+    "summary_en": "Next said some of its data was accessed in a breach at a third-party online supplier that informed it of the incident. It says there is no evidence customers' personal data was compromised.",
+    "summary_es": "Next informó de que se accedió a parte de sus datos en una brecha de un proveedor en línea externo que le avisó del incidente. Dice que no hay evidencia de que se comprometieran datos personales de clientes.",
+    "sources": [
+      {
+        "title": "Next data accessed in cyber breach",
+        "url": "https://www.bbc.co.uk/news/articles/cqj3kjr7ez3vo",
+        "publisher": "BBC News"
+      }
+    ]
+  },
+  {
+    "id": "gb-tfl-oyster-2026-11-19",
+    "country": "GB",
+    "date": "2026-11-19",
+    "organization": "Transport for London (TfL)",
+    "sector": "Public transport",
+    "org_type": "public",
+    "data_types": [
+      "Names",
+      "Email addresses",
+      "Contact details (phone, address)",
+      "Dates of birth",
+      "Account credentials"
+    ],
+    "data_types_es": [
+      "Nombres",
+      "Direcciones de correo electrónico",
+      "Datos de contacto (teléfono, dirección)",
+      "Fechas de nacimiento",
+      "Credenciales de acceso"
+    ],
+    "records_affected": 265000,
+    "risk": "high",
+    "status": "confirmed",
+    "summary_en": "TfL said about 265,000 Oyster photocard customers' details were accessed in a cyber breach: names, email and home addresses, phone numbers, dates of birth and security questions and answers.",
+    "summary_es": "TfL informó de que se accedió a los datos de unos 265.000 clientes de tarjetas Oyster con fotografía: nombres, correos, domicilios, teléfonos, fechas de nacimiento y preguntas y respuestas de seguridad.",
+    "sources": [
+      {
+        "title": "TfL photocard breach exposes 265,000 customers",
+        "url": "https://www.bbc.com/news/articles/c6n4kz3lgdz5o",
+        "publisher": "BBC News"
+      }
+    ],
+    "records_note": "About 265,000 Oyster photocard customers, per TfL."
+  },
+  {
+    "id": "gb-data-cymru-ogi-2026-10-20",
+    "country": "GB",
+    "date": "2026-10-20",
+    "organization": "Ogi Networks Limited and Data Cymru (Local Government Data Unit – Wales)",
+    "sector": "Local government IT / ISP",
+    "org_type": "public",
+    "data_types": [
+      "Data of minors",
+      "Personal data (not specified)"
+    ],
+    "data_types_es": [
+      "Datos de menores",
+      "Datos personales (sin detallar)"
+    ],
+    "records_affected": 3300,
+    "risk": "high",
+    "status": "confirmed",
+    "summary_en": "The ICO reprimanded two Welsh organisations after a ransomware attack that took the personal information of 3,300 people, mostly children, through a 12-year-old 'Test2' account with a weak password.",
+    "summary_es": "La ICO amonestó a dos organizaciones galesas tras un ataque de ransomware que se llevó datos personales de 3.300 personas, en su mayoría niños, a través de una cuenta de prueba 'Test2' de más de 12 años con una contraseña débil.",
+    "sources": [
+      {
+        "title": "'Password1' is not an appropriate password: Two Welsh organisations reprimanded",
+        "url": "https://ico.org.uk/about-the-ico/media-centre/news-and-blogs/2026/10/password1-is-not-an-appropriate-password/",
+        "publisher": "ICO"
+      }
+    ],
+    "flags": [
+      "regulator_resolution"
+    ],
+    "date_basis": "ICO reprimand announced 20 Oct 2026"
+  },
+  {
+    "id": "gb-tfg-london-2026-10-13",
+    "country": "GB",
+    "date": "2026-10-13",
+    "organization": "TFG London (Hobbs, Whistles, Phase Eight)",
+    "sector": "Fashion retail",
+    "org_type": "private",
+    "data_types": [
+      "Personal data (not specified)"
+    ],
+    "data_types_es": [
+      "Datos personales (sin detallar)"
+    ],
+    "records_affected": null,
+    "risk": "medium",
+    "status": "confirmed",
+    "summary_en": "TFG London, owner of Hobbs, Whistles and Phase Eight, had IT systems offline after a cyber incident and filed a breach report with the ICO; it had not yet said whether customer data was taken.",
+    "summary_es": "TFG London, propietaria de Hobbs, Whistles y Phase Eight, tuvo sistemas informáticos caídos tras un incidente cibernético y presentó un informe de brecha ante la ICO; aún no había dicho si se robaron datos de clientes.",
+    "sources": [
+      {
+        "title": "Hobbs, Whistles and Phase Eight owner TFG London hit by cyber attack",
+        "url": "https://secnews.co.uk/2026/10/tfg-london-cyber-attack-hobbs-whistles-phase-eight/",
+        "publisher": "SECNEWS"
+      }
+    ],
+    "flags": [
+      "scope_unconfirmed"
+    ]
+  },
+  {
+    "id": "gb-asos-2026-10-08",
+    "country": "GB",
+    "date": "2026-10-08",
+    "organization": "ASOS",
+    "sector": "Online fashion retail",
+    "org_type": "private",
+    "data_types": [
+      "Names",
+      "Contact details (phone, address)",
+      "Purchase / order history"
+    ],
+    "data_types_es": [
+      "Nombres",
+      "Datos de contacto (teléfono, dirección)",
+      "Historial de compras o pedidos"
+    ],
+    "records_affected": null,
+    "risk": "medium",
+    "status": "confirmed",
+    "summary_en": "ASOS confirmed hackers accessed customers' names, addresses, phone numbers and recent search histories; the breach emerged after app users received a rogue 'Asos hacked' notification. The NCSC also issued a notice about the incident.",
+    "summary_es": "ASOS confirmó que los atacantes accedieron a nombres, direcciones, teléfonos e historiales de búsqueda recientes de clientes; la brecha salió a la luz cuando usuarios de la app recibieron una notificación falsa 'Asos hacked'. El NCSC también publicó un aviso.",
+    "sources": [
+      {
+        "title": "Asos says customers' names, contact details and search histories hacked",
+        "url": "https://www.theguardian.com/business/2026/oct/08/asos-customer-data-accessed-hacker-posing-impersonated",
+        "publisher": "The Guardian"
+      },
+      {
+        "title": "Asos confirms breach of customer data after hackers send rogue app notification",
+        "url": "https://techcrunch.com/2026/10/08/asos-confirms-breach-of-customer-data-after-hackers-send-rogue-app-notification/",
+        "publisher": "TechCrunch"
+      },
+      {
+        "title": "Incident affecting ASOS customers",
+        "url": "https://www.ncsc.gov.uk/news/incident-affecting-asos-customers",
+        "publisher": "National Cyber Security Centre"
+      }
+    ],
+    "records_note": "'Millions' of customers' search histories; no exact count published in the cited reports."
+  },
+  {
+    "id": "gb-nottingham-2026-06-17",
+    "country": "GB",
+    "date": "2026-06-17",
+    "organization": "University of Nottingham",
+    "sector": "Higher education",
+    "org_type": "public",
+    "data_types": [
+      "Student records"
+    ],
+    "data_types_es": [
+      "Datos de alumnado"
+    ],
+    "records_affected": null,
+    "risk": "medium",
+    "status": "confirmed",
+    "summary_en": "The University of Nottingham said criminals attacked its Campus Solutions student-record platform via a third party on 9 June, accessing a 'significant amount' of personal student data.",
+    "summary_es": "La Universidad de Nottingham informó de que delincuentes atacaron su plataforma de expedientes estudiantiles Campus Solutions a través de un tercero el 9 de junio y accedieron a una 'cantidad significativa' de datos personales de estudiantes.",
+    "sources": [
+      {
+        "title": "University shares more details on major cyber-attack",
+        "url": "https://www.bbc.co.uk/news/articles/cwy076gyq0vo",
+        "publisher": "BBC News"
+      },
+      {
+        "title": "Cyber attack incident",
+        "url": "https://www.nottingham.ac.uk/home/alerts/cyber-attack-incident.aspx",
+        "publisher": "University of Nottingham"
+      }
+    ]
+  },
+  {
+    "id": "gb-bedfordshire-hospitals-2026-06-01",
+    "country": "GB",
+    "date": "2026-06-01",
+    "organization": "Bedfordshire Hospitals NHS Foundation Trust",
+    "sector": "NHS hospital trust",
+    "org_type": "public",
+    "data_types": [
+      "Personal data (not specified)",
+      "Health / medical records"
+    ],
+    "data_types_es": [
+      "Datos personales (sin detallar)",
+      "Datos de salud e historiales médicos"
+    ],
+    "records_affected": 33000,
+    "risk": "very_high",
+    "status": "confirmed",
+    "summary_en": "The trust said almost 33,000 patients had personal data stolen and published online in a ransomware attack two years earlier; the files were administrative and may relate to lab or diagnostic tests at Bedford and Luton and Dunstable hospitals between 2011 and 2020.",
+    "summary_es": "El hospital informó de que casi 33.000 pacientes sufrieron el robo y la publicación en línea de datos personales en un ataque de ransomware dos años antes; los archivos eran administrativos y pueden estar relacionados con pruebas de laboratorio o diagnósticas en los hospitales de Bedford y Luton y Dunstable entre 2011 y 2020.",
+    "sources": [
+      {
+        "title": "Almost 33,000 Bedfordshire patients had data stolen in cyber attack",
+        "url": "https://www.digitalhealth.net/2026/06/almost-33000-bedfordshire-patients-had-data-stolen-in-cyber-attack/",
+        "publisher": "Digital Health"
+      }
+    ],
+    "records_note": "'Almost 33,000' patients.",
+    "flags": [
+      "older_incident"
+    ],
+    "date_basis": "trust statement of 1 Jun 2026 about a ransomware attack from two years earlier"
+  },
+  {
+    "id": "gb-south-staffs-water-2026-05-11",
+    "country": "GB",
+    "date": "2026-05-11",
+    "organization": "South Staffordshire Plc and South Staffordshire Water Plc",
+    "sector": "Water utility",
+    "org_type": "private",
+    "data_types": [
+      "Personal data (not specified)"
+    ],
+    "data_types_es": [
+      "Datos personales (sin detallar)"
+    ],
+    "records_affected": 633000,
+    "risk": "medium",
+    "status": "confirmed",
+    "summary_en": "The ICO fined South Staffordshire Plc and South Staffordshire Water nearly £1 million after a cyber attack compromised the personal data of over 633,000 customers and employees; initial access had gone undetected for nearly two years.",
+    "summary_es": "La ICO multó con casi 1 millón de libras a South Staffordshire Plc y South Staffordshire Water tras un ciberataque que comprometió datos personales de más de 633.000 clientes y empleados; el acceso inicial pasó inadvertido casi dos años.",
+    "sources": [
+      {
+        "title": "Fine of nearly £1m issued against South Staffordshire Plc and South Staffordshire Water Plc",
+        "url": "https://ico.org.uk/about-the-ico/media-centre/news-and-blogs/2026/05/fine-of-nearly-1m-issued-against-south-staffordshire-plc-and-south-staffordshire-water-plc",
+        "publisher": "ICO"
+      }
+    ],
+    "records_note": "'Over 633,000' customers and employees, per the ICO.",
+    "flags": [
+      "older_incident",
+      "regulator_resolution"
+    ],
+    "date_basis": "ICO fine announced 11 May 2026; the attack's initial access went undetected for nearly two years"
+  },
+  {
+    "id": "gb-m-and-s-co-op-2025-05-02",
+    "country": "GB",
+    "date": "2025-05-02",
+    "organization": "Marks & Spencer and Co-op Group",
+    "sector": "Retail",
+    "org_type": "private",
+    "data_types": [
+      "Personal data (not specified)"
+    ],
+    "data_types_es": [
+      "Datos personales (sin detallar)"
+    ],
+    "records_affected": null,
+    "risk": "medium",
+    "status": "confirmed",
+    "summary_en": "The ICO said on 2 May 2025 it had received breach reports from Marks & Spencer and the Co-op Group about cyber incidents and was making enquiries with the NCSC. Four people were later arrested by the National Crime Agency over attacks on M&S, Co-op and Harrods.",
+    "summary_es": "La ICO informó el 2 de mayo de 2025 de que había recibido notificaciones de brecha de Marks & Spencer y Co-op Group por incidentes cibernéticos y realizaba indagaciones con el NCSC. Después, la Agencia Nacional del Crimen arrestó a cuatro personas por los ataques a M&S, Co-op y Harrods.",
+    "sources": [
+      {
+        "title": "Statement on cyber incidents impacting retailers",
+        "url": "https://ico.org.uk/about-the-ico/media-centre/news-and-blogs/2025/05/statement-on-cyber-incidents-impacting-retailers",
+        "publisher": "ICO"
+      },
+      {
+        "title": "Retail cyber attacks: NCA arrest four for attacks on M&S, Co-op and Harrods",
+        "url": "https://www.nationalcrimeagency.gov.uk/news/retail-cyber-attacks-nca-arrest-four-for-attacks-on-m-s-co-op-and-harrods",
+        "publisher": "National Crime Agency"
+      }
+    ],
+    "flags": [
+      "scope_unconfirmed"
+    ],
+    "date_basis": "ICO statement of 2 May 2025 confirming reports received from M&S and the Co-op"
+  }
+]

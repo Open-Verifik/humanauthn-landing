@@ -1,0 +1,359 @@
+[
+  {
+    "id": "mx-kio-2026-12-13",
+    "country": "MX",
+    "date": "2026-12-13",
+    "organization": "KIO Networks (alleged)",
+    "sector": "Data centres / IT services",
+    "org_type": "private",
+    "data_types": [
+      "Personal data (not specified)"
+    ],
+    "data_types_es": [
+      "Datos personales (sin detallar)"
+    ],
+    "records_affected": null,
+    "risk": "medium",
+    "status": "unconfirmed",
+    "summary_en": "A criminal actor is offering 701,175 personal records of Mexicans on underground forums, which has been linked to data-centre provider KIO. Neither KIO nor the authorities have confirmed the claim or its origin.",
+    "summary_es": "Un actor criminal ofrece 701.175 registros personales de mexicanos en foros clandestinos, vinculados con el proveedor de centros de datos KIO. Ni KIO ni las autoridades han confirmado la veracidad ni el origen.",
+    "sources": [
+      {
+        "title": "KIO, vinculada con presunta venta de 701,175 registros personales",
+        "url": "https://cisoclub.mx/kio-vinculada-con-presunta-venta-de-701175-registros-personales/",
+        "publisher": "CISO Club"
+      }
+    ],
+    "records_note": "An actor offers 701,175 personal records on criminal forums and links them to KIO; neither KIO nor authorities have confirmed authenticity or origin."
+  },
+  {
+    "id": "mx-diri-2026-11-15",
+    "country": "MX",
+    "date": "2026-11-15",
+    "organization": "Diri Telecomunicaciones (Diri Móvil, PilloFon, Newww, TurboCel)",
+    "sector": "Mobile telecoms (MVNO)",
+    "org_type": "private",
+    "data_types": [
+      "Personal data (not specified)"
+    ],
+    "data_types_es": [
+      "Datos personales (sin detallar)"
+    ],
+    "records_affected": null,
+    "risk": "medium",
+    "status": "confirmed",
+    "summary_en": "Diri Telecomunicaciones acknowledged improper access to personal information of customers of four mobile brands (Diri Móvil, PilloFon, Newww and TurboCel) without saying how many people were affected.",
+    "summary_es": "Diri Telecomunicaciones reconoció un acceso indebido a información personal de clientes de cuatro marcas móviles (Diri Móvil, PilloFon, Newww y TurboCel) sin precisar cuántas personas fueron afectadas.",
+    "sources": [
+      {
+        "title": "Diri admite acceso indebido a datos de PilloFon, Newww y TurboCel, sin precisar afectados",
+        "url": "https://nitronews.mx/tecnologia/iri-acceso-indebido-datos-pillofon-newww-turbocel/",
+        "publisher": "NITRO"
+      },
+      {
+        "title": "Ciberataque a Diri Telecomunicaciones habría expuesto 746.000 registros de clientes",
+        "url": "https://mobiletime.la/noticias/20/11/2026/ciberataque-a-diri-telecom/",
+        "publisher": "Mobile Time"
+      }
+    ],
+    "records_note": "Diri did not say how many customers were affected; a DarkForums seller claims 746,000 subscribers."
+  },
+  {
+    "id": "mx-call-centers-12-9m-2026-09-24",
+    "country": "MX",
+    "date": "2026-09-24",
+    "organization": "Call-centre databases of several companies (reported by the Anti-Corruption Secretariat)",
+    "sector": "Customer-service / multiple sectors",
+    "org_type": "private",
+    "data_types": [
+      "Names",
+      "Dates of birth",
+      "Contact details (phone, address)",
+      "Bank account numbers"
+    ],
+    "data_types_es": [
+      "Nombres",
+      "Fechas de nacimiento",
+      "Datos de contacto (teléfono, dirección)",
+      "Números de cuenta bancaria o IBAN"
+    ],
+    "records_affected": 12900000,
+    "risk": "high",
+    "status": "confirmed",
+    "summary_en": "Mexico's Anti-Corruption and Good Government Secretariat (which now oversees private-sector data protection) said it found signs of a possible leak of more than 12.9 million records, attributed to call centres, being sold on Telegram: full name, birth date, address and bank data, among others.",
+    "summary_es": "La Secretaría Anticorrupción y Buen Gobierno (que ahora vigila la protección de datos del sector privado) informó de indicios de una posible filtración de más de 12,9 millones de registros atribuidos a call centers y vendidos en Telegram: nombre completo, fecha de nacimiento, dirección y datos bancarios, entre otros.",
+    "sources": [
+      {
+        "title": "Anticorrupción investiga filtración de 12.9 millones de registros de datos personales; se atribuye a call centers",
+        "url": "https://www.eluniversal.com.mx/nacion/anticorrupcion-investiga-filtracion-de-129-millones-de-registros-de-datos-personales-se-atribuye-a-call-centers/",
+        "publisher": "El Universal"
+      },
+      {
+        "title": "Venden en Telegram más de 12.9 millones de registros con datos personales: Secretaría Anticorrupción",
+        "url": "https://www.jornada.com.mx/noticia/2026/09/24/politica/comercializan-en-telegram-mas-de-129-millones-de-registros-con-datos-personales-sabg",
+        "publisher": "La Jornada"
+      }
+    ],
+    "records_note": "'More than 12.9 million' records, per the Secretaría Anticorrupción y Buen Gobierno; described as a possible leak under investigation."
+  },
+  {
+    "id": "mx-aeromexico-2026-09-21",
+    "country": "MX",
+    "date": "2026-09-21",
+    "organization": "Aeroméxico",
+    "sector": "Airlines",
+    "org_type": "private",
+    "data_types": [
+      "Names",
+      "Dates of birth",
+      "Email addresses",
+      "Phone numbers"
+    ],
+    "data_types_es": [
+      "Nombres",
+      "Fechas de nacimiento",
+      "Direcciones de correo electrónico",
+      "Números de teléfono"
+    ],
+    "records_affected": null,
+    "risk": "medium",
+    "status": "confirmed",
+    "summary_en": "After the Anti-Corruption Secretariat reported an alleged Aeroméxico customer database offered on Telegram, the airline said preliminary findings show names and, in some cases, birth dates, emails and phone numbers. It found no financial data, passwords or itineraries, and says its systems were not affected.",
+    "summary_es": "Tras el aviso de la Secretaría Anticorrupción sobre una presunta base de clientes de Aeroméxico ofrecida en Telegram, la aerolínea dijo que los hallazgos preliminares apuntan a nombres y, en algunos casos, fechas de nacimiento, correos y teléfonos. No halló datos financieros, contraseñas ni itinerarios y afirma que sus sistemas no se vieron afectados.",
+    "sources": [
+      {
+        "title": "Aeroméxico informa avances de su investigación forense (21 de septiembre de 2026)",
+        "url": "https://www.aeromexico.com/cms/sites/default/files/documents/2026-09/2026_09_21_Statement_2-AEROMEXICO_INFORMA_AVANCES_DE_SU_INVESTIGACION_FORENSE.pdf",
+        "publisher": "Aeroméxico"
+      },
+      {
+        "title": "Aeroméxico admite filtración: revela qué datos de clientes fueron vulnerados",
+        "url": "https://www.elfinanciero.com.mx/empresas/2026/09/21/activamos-nuestros-protocolos-aeromexico-revela-que-datos-de-clientes-fueron-vulnerados-en-ciberataque/",
+        "publisher": "El Financiero"
+      }
+    ],
+    "date_basis": "company statement no. 2 of 21 Sep 2026 (first statement 20 Sep)"
+  },
+  {
+    "id": "mx-sidac-2026-07-28",
+    "country": "MX",
+    "date": "2026-07-28",
+    "organization": "Sistema Integral de Atención Ciudadana (SIDAC)",
+    "sector": "Federal government",
+    "org_type": "public",
+    "data_types": [
+      "Personal data (not specified)"
+    ],
+    "data_types_es": [
+      "Datos personales (sin detallar)"
+    ],
+    "records_affected": null,
+    "risk": "medium",
+    "status": "unconfirmed",
+    "summary_en": "An attacker published what is presumed to be a database of more than 400,000 records of Mexico's citizen-complaint system, which could expose people who reported crimes, corruption and abuses. Infobae's follow-up still describes it as an alleged leak.",
+    "summary_es": "Un atacante publicó lo que sería una base de más de 400.000 registros del sistema de atención ciudadana, que podría exponer a personas que denunciaron delitos, corrupción y abusos. El seguimiento de Infobae aún la describe como una presunta filtración.",
+    "sources": [
+      {
+        "title": "Seguimiento a la filtración del SIDAC que dejó expuestos a quienes acudieron al gobierno en busca de ayuda",
+        "url": "https://www.infobae.com/mexico/2026/08/29/seguimiento-a-la-filtracion-del-sidac-que-dejo-expuestos-a-quienes-acudieron-al-gobierno-en-busca-de-ayuda/",
+        "publisher": "Infobae"
+      }
+    ],
+    "records_note": "More than 400,000 records reported as allegedly leaked."
+  },
+  {
+    "id": "mx-bienestar-2026-05-30",
+    "country": "MX",
+    "date": "2026-05-30",
+    "organization": "Coordinación de Programas para el Bienestar",
+    "sector": "Federal social programmes",
+    "org_type": "public",
+    "data_types": [
+      "Names",
+      "Bank account numbers",
+      "Government ID numbers"
+    ],
+    "data_types_es": [
+      "Nombres",
+      "Números de cuenta bancaria o IBAN",
+      "Números de documento de identidad"
+    ],
+    "records_affected": null,
+    "risk": "very_high",
+    "status": "confirmed",
+    "summary_en": "Personal and bank data of hundreds of beneficiaries of government welfare programmes (such as the Elderly Pension) was exposed on a Bienestar portal. The government says the access used valid credentials rather than a system hack.",
+    "summary_es": "Datos personales y bancarios de cientos de beneficiarios de programas sociales (como la Pensión para Adultos Mayores) quedaron expuestos en un portal de Bienestar. El gobierno dice que el acceso se hizo con claves vigentes y no por un hackeo al sistema.",
+    "sources": [
+      {
+        "title": "Exponen datos de beneficiarios de programas del Bienestar: Gobierno señala que 'hackeo' fue con claves y credenciales vigentes",
+        "url": "https://www.infobae.com/mexico/2026/05/30/exponen-datos-de-beneficiarios-de-programas-del-bienestar-gobierno-senala-que-hackeo-fue-con-claves-y-credenciales-vigentes/",
+        "publisher": "Infobae"
+      }
+    ],
+    "records_note": "Reported as 'hundreds' of beneficiaries; no exact count."
+  },
+  {
+    "id": "mx-ine-sat-ai-intrusion-2026-02-26",
+    "country": "MX",
+    "date": "2026-02-26",
+    "organization": "INE, SAT and several state governments",
+    "sector": "Federal and state government",
+    "org_type": "public",
+    "data_types": [
+      "Financial records",
+      "Government ID numbers",
+      "Account credentials"
+    ],
+    "data_types_es": [
+      "Datos financieros",
+      "Números de documento de identidad",
+      "Credenciales de acceso"
+    ],
+    "records_affected": null,
+    "risk": "very_high",
+    "status": "unconfirmed",
+    "summary_en": "Security firm Gambit Security, as reported by Bloomberg, says an attacker using AI chatbots intruded into at least 10 Mexican government bodies (including INE, SAT and state governments) between December and January, taking about 150 GB including tax data, civil-registry files and employee credentials.",
+    "summary_es": "La firma Gambit Security, según Bloomberg, informa de que un atacante que usó chatbots de IA entró en al menos 10 organismos del gobierno mexicano (entre ellos INE, SAT y gobiernos estatales) entre diciembre y enero y extrajo unos 150 GB, con datos fiscales, archivos del Registro Civil y credenciales de empleados.",
+    "sources": [
+      {
+        "title": "Hackean bases de datos a INE y SAT: Bloomberg",
+        "url": "https://www.elmanana.com/noticias/nacional/hackeo-al-sat-e-ine-tras-ciberataque/6099312",
+        "publisher": "El Mañana"
+      },
+      {
+        "title": "El INE, el SAT y diversos gobiernos estatales fueron hackeados con ayuda de Claude y GPT-4.1",
+        "url": "https://es.wired.com/articulos/el-ine-el-sat-y-diversos-gobiernos-estatales-fueron-hackeados-con-ayuda-de-claude-y-gpt-41",
+        "publisher": "WIRED en Español"
+      }
+    ],
+    "records_note": "Security firm Gambit Security reports about 195 million identities and 150 GB extracted; not confirmed by the authorities in the cited reports."
+  },
+  {
+    "id": "mx-cnsf-2026-02-09",
+    "country": "MX",
+    "date": "2026-02-09",
+    "organization": "Comisión Nacional de Seguros y Fianzas (CNSF)",
+    "sector": "Insurance regulator",
+    "org_type": "public",
+    "data_types": [
+      "Names",
+      "Government ID numbers",
+      "Passport / ID document images"
+    ],
+    "data_types_es": [
+      "Nombres",
+      "Números de documento de identidad",
+      "Pasaportes o imágenes de documentos de identidad"
+    ],
+    "records_affected": 95178,
+    "risk": "very_high",
+    "status": "confirmed",
+    "summary_en": "The insurance regulator CNSF confirmed a hack, a week after the attack, that exposed data of 95,178 insurance agents: photo, full name, CURP, RFC, licence number, validity and occupation.",
+    "summary_es": "La Comisión Nacional de Seguros y Fianzas confirmó, una semana después del ataque, un hackeo que expuso datos de 95.178 agentes de seguros: foto, nombre completo, CURP, RFC, número de cédula, vigencia y ocupación.",
+    "sources": [
+      {
+        "title": "Confirmado, 'hackeo' que expuso cédulas de agentes de seguros",
+        "url": "https://www.jornada.com.mx/noticia/2026/02/09/economia/confirmado-hackeo-que-expuso-cedulas-de-agentes-de-seguros",
+        "publisher": "La Jornada"
+      }
+    ]
+  },
+  {
+    "id": "mx-chronus-2026-01-30",
+    "country": "MX",
+    "date": "2026-01-30",
+    "organization": "Federal agencies, state governments and parties (alleged, 'Chronus')",
+    "sector": "Government / political parties",
+    "org_type": "public",
+    "data_types": [
+      "Personal data (not specified)"
+    ],
+    "data_types_es": [
+      "Datos personales (sin detallar)"
+    ],
+    "records_affected": null,
+    "risk": "medium",
+    "status": "unconfirmed",
+    "summary_en": "A group calling itself Chronus claimed to have hacked at least 25 Mexican bodies (reportedly including SAT, IMSS, SEP and political parties) and leaked 2.3 TB affecting about 36.5 million people. The federal digital agency (ATDT) denied the agencies were compromised.",
+    "summary_es": "Un grupo llamado Chronus afirmó haber hackeado al menos 25 organismos mexicanos (entre ellos, según reportes, SAT, IMSS, SEP y partidos) y filtrado 2,3 TB que afectarían a unos 36,5 millones de personas. La Agencia de Transformación Digital (ATDT) negó que las dependencias estuvieran comprometidas.",
+    "sources": [
+      {
+        "title": "Hackean 25 dependencias del gobierno; ATDT niega que dependencias estén comprometidas",
+        "url": "https://www.elfinanciero.com.mx/empresas/2026/01/30/hackean-25-dependencias-del-gobierno-atdt-niega-que-dependencias-esten-comprometidas/",
+        "publisher": "El Financiero"
+      },
+      {
+        "title": "Big Breach or Smooth Sailing? Mexican Gov't Faces Leak Allegations",
+        "url": "https://www.darkreading.com/cyberattacks-data-breaches/big-breach-or-nada-de-nada-mexican-govt-faces-leak-allegations",
+        "publisher": "Dark Reading"
+      }
+    ],
+    "records_note": "Group claims 2.3 TB and data of 36.5 million people from at least 25 bodies; the federal digital agency (ATDT) denies a mega-hack."
+  },
+  {
+    "id": "mx-imss-pensioners-2025-10-08",
+    "country": "MX",
+    "date": "2025-10-08",
+    "organization": "IMSS",
+    "sector": "Social security / health",
+    "org_type": "public",
+    "data_types": [
+      "Names",
+      "Government ID numbers",
+      "Social security / tax ID numbers",
+      "Contact details (phone, address)",
+      "Health / medical records"
+    ],
+    "data_types_es": [
+      "Nombres",
+      "Números de documento de identidad",
+      "Números de seguridad social o identificación fiscal",
+      "Datos de contacto (teléfono, dirección)",
+      "Datos de salud e historiales médicos"
+    ],
+    "records_affected": null,
+    "risk": "very_high",
+    "status": "unconfirmed",
+    "summary_en": "Reports said data of 20 million IMSS pensioners (names, CURP, social-security numbers, addresses and medical history) was offered on underground forums. IMSS acknowledged a possible leak but denied a hack.",
+    "summary_es": "Se informó de que datos de 20 millones de pensionados del IMSS (nombres, CURP, números de seguridad social, domicilios y antecedentes médicos) se ofrecían en foros clandestinos. El IMSS reconoció una posible filtración pero negó un hackeo.",
+    "sources": [
+      {
+        "title": "Filtración de 20 millones de datos de pensionados del IMSS, 'primer gran reto' de la nueva Unidad de Protección de Datos",
+        "url": "https://www.infobae.com/mexico/2025/10/08/filtracion-de-20-millones-de-datos-de-pensionados-del-imss-primer-gran-reto-de-la-nueva-unidad-de-proteccion-de-datos/",
+        "publisher": "Infobae"
+      }
+    ],
+    "records_note": "Reported as data of 20 million pensioners offered for sale; IMSS acknowledged a possible leak but denied a hack."
+  },
+  {
+    "id": "mx-81m-forum-2025-01-22",
+    "country": "MX",
+    "date": "2025-01-22",
+    "organization": "Unknown source (database of 81 million Mexicans)",
+    "sector": "Unknown",
+    "org_type": "private",
+    "data_types": [
+      "Government ID numbers",
+      "Names",
+      "Contact details (phone, address)"
+    ],
+    "data_types_es": [
+      "Números de documento de identidad",
+      "Nombres",
+      "Datos de contacto (teléfono, dirección)"
+    ],
+    "records_affected": null,
+    "risk": "very_high",
+    "status": "unconfirmed",
+    "summary_en": "An actor offered on a Russian-language hacking forum a database with data on 81 million Mexican citizens (CURP, names, addresses and more); its origin is suspected to be corporate but is unverified.",
+    "summary_es": "Un actor ofreció en un foro ruso de hackers una base de datos con información de 81 millones de ciudadanos mexicanos (CURP, nombres, domicilios y más); se sospecha un origen empresarial, sin verificar.",
+    "sources": [
+      {
+        "title": "Alerta: ofertan datos sensibles de 81 millones de mexicanos en foro ruso de hackers",
+        "url": "https://www.publimetro.com.mx/noticias/2025/01/22/alerta-ofertan-datos-sensibles-de-81-millones-de-mexicanos-en-foro-ruso-de-hackers/",
+        "publisher": "Publimetro"
+      }
+    ],
+    "records_note": "Actor 'Intel_Data' offered a database of 81 million citizens; origin suspected to be a company but unverified."
+  }
+]

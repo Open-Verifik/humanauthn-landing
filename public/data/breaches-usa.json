@@ -1,0 +1,634 @@
+[
+  {
+    "id": "us-abbott-cancer-dx-2026-12-11",
+    "country": "US",
+    "date": "2026-12-11",
+    "organization": "Abbott Cancer Diagnostics (formerly Exact Sciences)",
+    "sector": "Healthcare / diagnostics",
+    "org_type": "private",
+    "data_types": [
+      "Personal data (not specified)",
+      "Health / medical records"
+    ],
+    "data_types_es": [
+      "Datos personales (sin detallar)",
+      "Datos de salud e historiales médicos"
+    ],
+    "records_affected": 14458982,
+    "risk": "very_high",
+    "status": "confirmed",
+    "summary_en": "Abbott began notifying individuals after a July 2026 vishing-led cyber incident at its Cancer Diagnostics business; the files involved personal and personal health information, varying by person.",
+    "summary_es": "Abbott comenzó a notificar a las personas tras un incidente informático de julio de 2026, iniciado con vishing, en su negocio de diagnóstico del cáncer; los archivos incluían datos personales y de salud, según cada persona.",
+    "sources": [
+      {
+        "title": "Abbott statement on cyber incident in Cancer Diagnostics business",
+        "url": "https://www.abbott.com/en-us/corpnewsroom/cancer/abbott-statement-on-cyber-incident-in-cancer-diagnostics-business",
+        "publisher": "Abbott"
+      },
+      {
+        "title": "Abbott Cancer Diagnostics data breach: 14,458,982 people",
+        "url": "https://claimmoney.com/data-breach/abbott-cancer-diagnostics-2026-december/",
+        "publisher": "ClaimMoney"
+      }
+    ],
+    "records_note": "Figure as listed by BreachTally from state-AG / HHS filings; verify on the regulator portal. Abbott's own statement gives no count."
+  },
+  {
+    "id": "us-avant-2026-12-09",
+    "country": "US",
+    "date": "2026-12-09",
+    "organization": "Avant",
+    "sector": "Consumer lending / fintech",
+    "org_type": "private",
+    "data_types": [
+      "Names",
+      "Dates of birth",
+      "Social security / tax ID numbers",
+      "Phone numbers",
+      "Email addresses",
+      "Contact details (phone, address)",
+      "Government ID numbers",
+      "Bank account numbers"
+    ],
+    "data_types_es": [
+      "Nombres",
+      "Fechas de nacimiento",
+      "Números de seguridad social o identificación fiscal",
+      "Números de teléfono",
+      "Direcciones de correo electrónico",
+      "Datos de contacto (teléfono, dirección)",
+      "Números de documento de identidad",
+      "Números de cuenta bancaria o IBAN"
+    ],
+    "records_affected": 10986148,
+    "risk": "very_high",
+    "status": "confirmed",
+    "summary_en": "Online lender Avant disclosed a breach affecting nearly 11 million people: hackers used a third-party vendor's credentials from 8 April 2026. Data varies by person and can include SSNs, government IDs, and bank account and routing numbers.",
+    "summary_es": "El prestamista en línea Avant comunicó una brecha que afecta a casi 11 millones de personas: los atacantes usaron credenciales de un proveedor externo desde el 8 de abril de 2026. Los datos varían por persona e incluyen números de seguridad social, documentos de identidad y cuentas bancarias.",
+    "sources": [
+      {
+        "title": "Avant Data Breach Impacts Close to 11 Million People",
+        "url": "https://www.securityweek.com/avant-data-breach-impacts-close-to-11-million-people/",
+        "publisher": "SecurityWeek"
+      }
+    ],
+    "records_note": "'Nearly 11 million' per SecurityWeek; exact figure as listed by BreachTally from the Texas AG filing."
+  },
+  {
+    "id": "us-osaic-2026-11-30",
+    "country": "US",
+    "date": "2026-11-30",
+    "organization": "Osaic Wealth, Inc.",
+    "sector": "Financial advisory",
+    "org_type": "private",
+    "data_types": [
+      "Names",
+      "Social security / tax ID numbers",
+      "Bank account numbers"
+    ],
+    "data_types_es": [
+      "Nombres",
+      "Números de seguridad social o identificación fiscal",
+      "Números de cuenta bancaria o IBAN"
+    ],
+    "records_affected": 3336120,
+    "risk": "very_high",
+    "status": "confirmed",
+    "summary_en": "Osaic received an email on 9 November 2026 from an actor claiming to hold stolen data. It confirmed the accessed data included names, Social Security numbers and financial account numbers, and began mailing notices on 25 November.",
+    "summary_es": "Osaic recibió el 9 de noviembre de 2026 un correo de un actor que decía tener datos robados. Confirmó que los datos incluían nombres, números de seguridad social y números de cuenta financiera, y empezó a enviar avisos el 25 de noviembre.",
+    "sources": [
+      {
+        "title": "Osaic Wealth, Inc. — incident notification to the Iowa Attorney General (30 Nov 2026)",
+        "url": "https://www.iowaattorneygeneral.gov/media/cms/11302026_Osaic_Wealth_Inc_29F7E2F5A626F.pdf",
+        "publisher": "Iowa Attorney General"
+      },
+      {
+        "title": "Osaic Wealth data breach case file",
+        "url": "https://breachtally.com/company/osaic-wealth/case-file",
+        "publisher": "BreachTally"
+      }
+    ],
+    "records_note": "Figure as listed by BreachTally from state-AG / HHS filings; verify on the regulator portal. Iowa letter: 68,899 Iowa residents."
+  },
+  {
+    "id": "us-centerpoint-2026-10-15",
+    "country": "US",
+    "date": "2026-10-15",
+    "organization": "CenterPoint Energy",
+    "sector": "Utilities",
+    "org_type": "private",
+    "data_types": [
+      "Names",
+      "Contact details (phone, address)",
+      "Social security / tax ID numbers",
+      "Government ID numbers"
+    ],
+    "data_types_es": [
+      "Nombres",
+      "Datos de contacto (teléfono, dirección)",
+      "Números de seguridad social o identificación fiscal",
+      "Números de documento de identidad"
+    ],
+    "records_affected": 2383340,
+    "risk": "very_high",
+    "status": "confirmed",
+    "summary_en": "CenterPoint Energy notified Texas authorities that personal data of over 1 million Texans (names, addresses, SSNs, driver's licence numbers) was stolen, a month after telling the SEC that customer information had been taken.",
+    "summary_es": "CenterPoint Energy notificó a las autoridades de Texas que datos personales de más de 1 millón de texanos (nombres, direcciones, números de seguridad social y de licencia de conducir) fueron robados, un mes después de informar a la SEC de que se había robado información de clientes.",
+    "sources": [
+      {
+        "title": "CenterPoint Energy Data Breach Impacts 1 Million Texans",
+        "url": "https://www.securityweek.com/centerpoint-energy-data-breach-impacts-1-million-texans/",
+        "publisher": "SecurityWeek"
+      }
+    ],
+    "records_note": "'Over 1 million' Texans per SecurityWeek; 2,383,340 total across states per BreachTally's aggregation of AG filings."
+  },
+  {
+    "id": "us-oracle-health-cerner-2026-10-08",
+    "country": "US",
+    "date": "2026-10-08",
+    "organization": "Oracle Health (legacy Cerner systems)",
+    "sector": "Health IT",
+    "org_type": "private",
+    "data_types": [
+      "Names",
+      "Health / medical records"
+    ],
+    "data_types_es": [
+      "Nombres",
+      "Datos de salud e historiales médicos"
+    ],
+    "records_affected": 19929149,
+    "risk": "very_high",
+    "status": "confirmed",
+    "summary_en": "The personal and medical information of nearly 20 million people was compromised in a cyberattack on Oracle Health's legacy Cerner systems in early 2025, according to a tally in a Texas attorney-general report cited by Bloomberg.",
+    "summary_es": "La información personal y médica de casi 20 millones de personas se vio comprometida en un ciberataque a los sistemas heredados Cerner de Oracle Health a principios de 2025, según un recuento de un informe de la fiscalía de Texas citado por Bloomberg.",
+    "sources": [
+      {
+        "title": "Oracle Health Data Breach Tally Climbs to Nearly 20 Million",
+        "url": "https://www.securityweek.com/oracle-health-data-breach-tally-climbs-to-nearly-20-million/",
+        "publisher": "SecurityWeek"
+      }
+    ],
+    "records_note": "'Nearly 20 million' per SecurityWeek citing Bloomberg and a Texas AG report; exact figure as listed by BreachTally. The attack dates from early 2025.",
+    "date_basis": "date of the SecurityWeek report on the tally; the cyberattack occurred in early 2025"
+  },
+  {
+    "id": "us-arizona-courts-2026-10-07",
+    "country": "US",
+    "date": "2026-10-07",
+    "organization": "Arizona court system",
+    "sector": "State judiciary",
+    "org_type": "public",
+    "data_types": [
+      "Personal data (not specified)"
+    ],
+    "data_types_es": [
+      "Datos personales (sin detallar)"
+    ],
+    "records_affected": 1300000,
+    "risk": "medium",
+    "status": "confirmed",
+    "summary_en": "Arizona court officials said federal and state investigators confirmed hackers accessed and copied backup court files holding sensitive information on more than 1.3 million people.",
+    "summary_es": "Funcionarios de los tribunales de Arizona dijeron que investigadores federales y estatales confirmaron que hackers accedieron y copiaron archivos de respaldo con información sensible de más de 1,3 millones de personas.",
+    "sources": [
+      {
+        "title": "Arizona courts say hackers stole info on more than 1.3 million people",
+        "url": "https://therecord.media/arizona-courts-say-hackers-stole-info-on-over-1-million",
+        "publisher": "The Record (Recorded Future News)"
+      }
+    ],
+    "records_note": "'More than 1.3 million' people per court officials; data types described only as sensitive."
+  },
+  {
+    "id": "us-drivewealth-2026-09-30",
+    "country": "US",
+    "date": "2026-09-30",
+    "organization": "DriveWealth",
+    "sector": "Brokerage infrastructure / fintech",
+    "org_type": "private",
+    "data_types": [
+      "Personal data (not specified)"
+    ],
+    "data_types_es": [
+      "Datos personales (sin detallar)"
+    ],
+    "records_affected": 30000000,
+    "risk": "medium",
+    "status": "confirmed",
+    "summary_en": "DriveWealth filed breach notices with the California, Texas and Washington attorneys general (California notice dated 30 September 2026); the Texas filing lists 30 million people affected.",
+    "summary_es": "DriveWealth presentó avisos de brecha ante las fiscalías de California, Texas y Washington (el de California, del 30 de septiembre de 2026); el de Texas indica 30 millones de personas afectadas.",
+    "sources": [
+      {
+        "title": "DriveWealth Data Breach (September 2026)",
+        "url": "https://breachrecord.com/breach/drivewealth-2026-09/",
+        "publisher": "BreachRecord"
+      },
+      {
+        "title": "DriveWealth, LLC data breach case file",
+        "url": "https://breachtally.com/company/drivewealth/case-file",
+        "publisher": "BreachTally"
+      }
+    ],
+    "records_note": "30 million per the Texas AG total as reported by BreachRecord; the exposed data types were not verified."
+  },
+  {
+    "id": "us-idscan-2026-09-28",
+    "country": "US",
+    "date": "2026-09-28",
+    "organization": "IDScan.net",
+    "sector": "Identity verification",
+    "org_type": "private",
+    "data_types": [
+      "Government ID numbers"
+    ],
+    "data_types_es": [
+      "Números de documento de identidad"
+    ],
+    "records_affected": 13000000,
+    "risk": "very_high",
+    "status": "confirmed",
+    "summary_en": "A Texas breach filing lists 13 million people affected in the IDScan.net breach, after a dark-web marketplace claimed to hold 153 million driver's licence records.",
+    "summary_es": "Un aviso de brecha presentado en Texas indica 13 millones de personas afectadas en la brecha de IDScan.net, tras la afirmación de un mercado de la dark web de tener 153 millones de registros de licencias de conducir.",
+    "sources": [
+      {
+        "title": "IDScan Breach Filing: 13M People Affected After 153M-Record Dark Web Claim",
+        "url": "https://www.esecurityplanet.com/news/news-idscan-data-breach-13-million-people/",
+        "publisher": "eSecurityPlanet"
+      },
+      {
+        "title": "Notification of Data Security Incident (4 Sep 2026)",
+        "url": "https://consumer.sc.gov/sites/consumer/files/Documents/Security%20Breach%20Notices/2026/Consumer%20Letter%20-%20IDScan.net_.pdf",
+        "publisher": "South Carolina Department of Consumer Affairs"
+      }
+    ],
+    "records_note": "13 million per the Texas filing reported by eSecurityPlanet; a dark-web seller claimed 153 million driver's-licence records."
+  },
+  {
+    "id": "us-aesto-2026-08-14",
+    "country": "US",
+    "date": "2026-08-14",
+    "organization": "Aesto Health",
+    "sector": "Healthcare technology",
+    "org_type": "private",
+    "data_types": [
+      "Health / medical records",
+      "Names"
+    ],
+    "data_types_es": [
+      "Datos de salud e historiales médicos",
+      "Nombres"
+    ],
+    "records_affected": 9540683,
+    "risk": "very_high",
+    "status": "confirmed",
+    "summary_en": "A breach at Birmingham-based Aesto Health, affecting at least 40 of its healthcare-provider clients, was reported to HHS as involving the protected health information of 9,540,683 people.",
+    "summary_es": "Una brecha en Aesto Health (Birmingham, Alabama), que afectó al menos a 40 de sus clientes proveedores de salud, se reportó al HHS como un incidente con información de salud protegida de 9.540.683 personas.",
+    "sources": [
+      {
+        "title": "Aesto Health Data Breach Affects 9.5 Million Patients",
+        "url": "https://www.hipaajournal.com/aesto-health-data-breach/",
+        "publisher": "HIPAA Journal"
+      },
+      {
+        "title": "Aesto Health says data breach affects over 9.5 million patients",
+        "url": "https://www.bleepingcomputer.com/news/security/aesto-health-says-data-breach-affects-over-95-million-patients/",
+        "publisher": "BleepingComputer"
+      }
+    ],
+    "records_note": "9,540,683 individuals per the HHS OCR filing, as reported by HIPAA Journal.",
+    "date_basis": "first public report (HIPAA Journal, 14 Aug 2026); HHS count reported 1 Sep 2026"
+  },
+  {
+    "id": "us-dentaquest-2026-07-23",
+    "country": "US",
+    "date": "2026-07-23",
+    "organization": "DentaQuest",
+    "sector": "Dental benefits administration",
+    "org_type": "private",
+    "data_types": [
+      "Names",
+      "Contact details (phone, address)",
+      "Social security / tax ID numbers",
+      "Health / medical records",
+      "Government ID numbers"
+    ],
+    "data_types_es": [
+      "Nombres",
+      "Datos de contacto (teléfono, dirección)",
+      "Números de seguridad social o identificación fiscal",
+      "Datos de salud e historiales médicos",
+      "Números de documento de identidad"
+    ],
+    "records_affected": 15000000,
+    "risk": "very_high",
+    "status": "confirmed",
+    "summary_en": "DentaQuest began notifying people about a May 2026 cyber incident affecting at least 15 million individuals; data included names, addresses, SSNs, Medicaid and Medicare numbers and dental or vision health information.",
+    "summary_es": "DentaQuest empezó a notificar un incidente de mayo de 2026 que afecta al menos a 15 millones de personas; los datos incluyen nombres, direcciones, números de seguridad social, números de Medicaid y Medicare e información de salud dental o visual.",
+    "sources": [
+      {
+        "title": "DentaQuest Starts Notifying 15 Million Individuals About May 2026 Cyber Incident",
+        "url": "https://www.hipaajournal.com/dentaquest-data-breach/",
+        "publisher": "HIPAA Journal"
+      },
+      {
+        "title": "DentaQuest breach exposes data of 15M people, a record this year",
+        "url": "https://www.healthcaredive.com/news/Dental-benefits-administrator-discloses-breach/827533/",
+        "publisher": "Healthcare Dive"
+      }
+    ],
+    "records_note": "'At least 15 million' per HIPAA Journal; the total could rise to more than 23.4 million."
+  },
+  {
+    "id": "us-puerto-rico-crim-2026-07-09",
+    "country": "US",
+    "date": "2026-07-09",
+    "organization": "Centro de Recaudación de Ingresos Municipales (CRIM), Puerto Rico",
+    "sector": "Property tax agency",
+    "org_type": "public",
+    "data_types": [
+      "Social security / tax ID numbers"
+    ],
+    "data_types_es": [
+      "Números de seguridad social o identificación fiscal"
+    ],
+    "records_affected": 1000000,
+    "risk": "very_high",
+    "status": "confirmed",
+    "summary_en": "Puerto Rico's property-tax agency inadvertently exposed the Social Security numbers of about 1 million people through a flaw in an official mapping service, according to Centro de Periodismo Investigativo and ProPublica.",
+    "summary_es": "La agencia de recaudación de impuestos a la propiedad de Puerto Rico expuso por error los números de seguro social de cerca de 1 millón de personas por una falla en un servicio oficial de mapas, según el Centro de Periodismo Investigativo y ProPublica.",
+    "sources": [
+      {
+        "title": "A Puerto Rico Government Agency Exposed 1 Million Social Security Numbers",
+        "url": "https://periodismoinvestigativo.com/en/2026/07/puerto-rico-crim-data-breach/",
+        "publisher": "Centro de Periodismo Investigativo / ProPublica"
+      }
+    ],
+    "records_note": "'Approximately 1 million' people per CPI/ProPublica. Puerto Rico is a US territory."
+  },
+  {
+    "id": "us-texas-parks-wildlife-2026-06-18",
+    "country": "US",
+    "date": "2026-06-18",
+    "organization": "Texas Parks and Wildlife Department",
+    "sector": "State government",
+    "org_type": "public",
+    "data_types": [
+      "Government ID numbers",
+      "Passport / ID document images",
+      "Names"
+    ],
+    "data_types_es": [
+      "Números de documento de identidad",
+      "Pasaportes o imágenes de documentos de identidad",
+      "Nombres"
+    ],
+    "records_affected": 3187000,
+    "risk": "very_high",
+    "status": "confirmed",
+    "summary_en": "A breach at the Texas Parks and Wildlife Department let hackers take driver's licence and passport numbers of more than 3 million people, per the Texas attorney general's breach notice.",
+    "summary_es": "Una brecha en el Departamento de Parques y Vida Silvestre de Texas permitió a hackers llevarse números de licencia de conducir y de pasaporte de más de 3 millones de personas, según el aviso de la fiscalía de Texas.",
+    "sources": [
+      {
+        "title": "Texas government data breach allowed hackers to steal 3 million driver's licenses and passports",
+        "url": "https://techcrunch.com/2026/06/18/texas-government-data-breach-allowed-hackers-to-steal-3-million-drivers-licenses-and-passports/",
+        "publisher": "TechCrunch"
+      },
+      {
+        "title": "Notification of Data Security Incident",
+        "url": "https://tpwd.texas.gov/about/notification-of-data-security-incident",
+        "publisher": "Texas Parks and Wildlife Department"
+      }
+    ],
+    "records_note": "'More than 3 million' per TechCrunch citing the Texas AG; 3,187,000 as listed by BreachTally."
+  },
+  {
+    "id": "us-illuminate-ftc-2026-06-05",
+    "country": "US",
+    "date": "2026-06-05",
+    "organization": "Illuminate Education",
+    "sector": "K-12 education software",
+    "org_type": "private",
+    "data_types": [
+      "Student records",
+      "Names"
+    ],
+    "data_types_es": [
+      "Datos de alumnado",
+      "Nombres"
+    ],
+    "records_affected": 10000000,
+    "risk": "medium",
+    "status": "confirmed",
+    "summary_en": "The FTC finalised an order requiring Illuminate Education to strengthen data security and stop misrepresenting its privacy practices after a breach affecting about 10 million students.",
+    "summary_es": "La FTC finalizó una orden que obliga a Illuminate Education a reforzar su seguridad de datos y a dejar de tergiversar sus prácticas de privacidad tras una brecha que afectó a unos 10 millones de estudiantes.",
+    "sources": [
+      {
+        "title": "FTC orders Illuminate Education to bolster data security after breach impacting 10M students",
+        "url": "https://statescoop.com/ftc-orders-illuminate-education-to-bolster-data-security-after-breach-impacting-10m-students/",
+        "publisher": "StateScoop"
+      }
+    ],
+    "records_note": "About 10 million students, per StateScoop's report of the FTC order.",
+    "flags": [
+      "older_incident",
+      "regulator_resolution"
+    ],
+    "date_basis": "FTC final order, 5 Jun 2026; the breach occurred earlier"
+  },
+  {
+    "id": "us-conduent-2026-06-04",
+    "country": "US",
+    "date": "2026-06-04",
+    "organization": "Conduent Business Services",
+    "sector": "Business process services (health plans, government)",
+    "org_type": "private",
+    "data_types": [
+      "Names",
+      "Contact details (phone, address)",
+      "Social security / tax ID numbers",
+      "Health / medical records",
+      "Dates of birth"
+    ],
+    "data_types_es": [
+      "Nombres",
+      "Datos de contacto (teléfono, dirección)",
+      "Números de seguridad social o identificación fiscal",
+      "Datos de salud e historiales médicos",
+      "Fechas de nacimiento"
+    ],
+    "records_affected": 62200000,
+    "risk": "very_high",
+    "status": "confirmed",
+    "summary_en": "Conduent's breach, identified in January 2025, has grown to more than 62.2 million affected people. Data includes names, addresses, Social Security numbers and medical records.",
+    "summary_es": "La brecha de Conduent, detectada en enero de 2025, ha crecido a más de 62,2 millones de personas afectadas. Los datos incluyen nombres, direcciones, números de seguridad social e historiales médicos.",
+    "sources": [
+      {
+        "title": "Conduent Business Services Data Breach Affected More Than 62.2 Million Individuals",
+        "url": "https://www.hipaajournal.com/conduent-business-solutions-data-breach/",
+        "publisher": "HIPAA Journal"
+      },
+      {
+        "title": "Conduent data breach grows, affecting at least 25M people",
+        "url": "https://techcrunch.com/2026/02/24/conduent-data-breach-grows-affecting-at-least-25m-people/",
+        "publisher": "TechCrunch"
+      }
+    ],
+    "records_note": "More than 62.2 million per HIPAA Journal (4 Jun 2026); the count grew from 10M to 25M to 62M+.",
+    "date_basis": "latest count update (HIPAA Journal, 4 Jun 2026); breach identified 13 Jan 2025"
+  },
+  {
+    "id": "us-carnival-2026-05-28",
+    "country": "US",
+    "date": "2026-05-28",
+    "organization": "Carnival Corporation",
+    "sector": "Cruise / travel",
+    "org_type": "private",
+    "data_types": [
+      "Names",
+      "Dates of birth",
+      "Email addresses",
+      "Membership / customer account data"
+    ],
+    "data_types_es": [
+      "Nombres",
+      "Fechas de nacimiento",
+      "Direcciones de correo electrónico",
+      "Datos de socios o cuentas de clientes"
+    ],
+    "records_affected": 5995277,
+    "risk": "medium",
+    "status": "confirmed",
+    "summary_en": "Carnival confirmed a breach, claimed by the ShinyHunters gang in April 2026, affecting nearly 6 million people; exposed data included names, dates of birth, email addresses, genders and loyalty-programme details.",
+    "summary_es": "Carnival confirmó una brecha, reivindicada por el grupo ShinyHunters en abril de 2026, que afecta a casi 6 millones de personas; los datos expuestos incluyen nombres, fechas de nacimiento, correos, género y datos del programa de fidelidad.",
+    "sources": [
+      {
+        "title": "Carnival Cruise confirms data breach affecting nearly 6 million people",
+        "url": "https://www.bleepingcomputer.com/news/security/carnival-cruise-confirms-data-breach-affecting-nearly-6-million-people/",
+        "publisher": "BleepingComputer"
+      },
+      {
+        "title": "Carnival Corporation Notice of Data Breach",
+        "url": "https://www.prnewswire.com/news-releases/carnival-corporation-notice-of-data-breach-302783524.html",
+        "publisher": "Carnival Corporation (PR Newswire)"
+      }
+    ],
+    "records_note": "'Nearly 6 million' per BleepingComputer; exact figure as listed by BreachTally."
+  },
+  {
+    "id": "us-nyc-health-hospitals-2026-05-18",
+    "country": "US",
+    "date": "2026-05-18",
+    "organization": "NYC Health + Hospitals",
+    "sector": "Public healthcare",
+    "org_type": "public",
+    "data_types": [
+      "Health / medical records",
+      "Biometric data",
+      "Bank account numbers",
+      "Names"
+    ],
+    "data_types_es": [
+      "Datos de salud e historiales médicos",
+      "Datos biométricos",
+      "Números de cuenta bancaria o IBAN",
+      "Nombres"
+    ],
+    "records_affected": 1800000,
+    "risk": "very_high",
+    "status": "confirmed",
+    "summary_en": "NYC Health + Hospitals said a months-long breach let hackers steal personal data, medical records and fingerprint scans of at least 1.8 million people.",
+    "summary_es": "NYC Health + Hospitals informó de que una brecha de varios meses permitió a hackers robar datos personales, historiales médicos y huellas dactilares de al menos 1,8 millones de personas.",
+    "sources": [
+      {
+        "title": "NYC Health + Hospitals says hackers stole medical data and fingerprints during breach",
+        "url": "https://techcrunch.com/2026/05/18/nyc-health-and-hospitals-says-hackers-stole-medical-data-and-fingerprints-during-breach-affecting-at-least-1-8-million-people/",
+        "publisher": "TechCrunch"
+      },
+      {
+        "title": "Notice of Data Breach - NYC Health + Hospitals",
+        "url": "https://www.nychealthandhospitals.org/pressrelease/notice-of-data-breach/",
+        "publisher": "NYC Health + Hospitals"
+      }
+    ],
+    "records_note": "'At least 1.8 million' people."
+  },
+  {
+    "id": "us-instructure-canvas-2026-05-03",
+    "country": "US",
+    "date": "2026-05-03",
+    "organization": "Instructure (Canvas)",
+    "sector": "Education technology",
+    "org_type": "private",
+    "data_types": [
+      "Names",
+      "Email addresses",
+      "Private messages / communications"
+    ],
+    "data_types_es": [
+      "Nombres",
+      "Direcciones de correo electrónico",
+      "Mensajes y comunicaciones privadas"
+    ],
+    "records_affected": null,
+    "risk": "high",
+    "status": "confirmed",
+    "summary_en": "Instructure confirmed that data was stolen from its Canvas platform; the ShinyHunters gang claimed the attack and said it took students' names, personal emails and teacher-student messages. Instructure later reportedly paid a ransom.",
+    "summary_es": "Instructure confirmó el robo de datos de su plataforma Canvas; el grupo ShinyHunters reivindicó el ataque y dijo haberse llevado nombres, correos personales y mensajes entre docentes y estudiantes. Según informes, Instructure pagó después un rescate.",
+    "sources": [
+      {
+        "title": "Instructure confirms data breach, ShinyHunters claims attack",
+        "url": "https://www.bleepingcomputer.com/news/security/instructure-confirms-data-breach-shinyhunters-claims-attack/",
+        "publisher": "BleepingComputer"
+      },
+      {
+        "title": "Hackers steal students' data during breach at education tech giant Instructure",
+        "url": "https://techcrunch.com/2026/05/05/hackers-steal-students-data-during-breach-at-education-tech-giant-instructure/",
+        "publisher": "TechCrunch"
+      },
+      {
+        "title": "Instructure Pays Ransom to Canvas Hackers",
+        "url": "https://www.insidehighered.com/news/tech-innovation/administrative-tech/2026/05/11/instructure-pays-ransom-canvas-hackers",
+        "publisher": "Inside Higher Ed"
+      }
+    ]
+  },
+  {
+    "id": "us-change-healthcare-2025-08-06",
+    "country": "US",
+    "date": "2025-08-06",
+    "organization": "Change Healthcare (UnitedHealth Group)",
+    "sector": "Healthcare payments / clearinghouse",
+    "org_type": "private",
+    "data_types": [
+      "Names",
+      "Health / medical records"
+    ],
+    "data_types_es": [
+      "Nombres",
+      "Datos de salud e historiales médicos"
+    ],
+    "records_affected": 192700000,
+    "risk": "very_high",
+    "status": "confirmed",
+    "summary_en": "UnitedHealth Group gave its final tally for the February 2024 Change Healthcare ransomware attack: about 193 million people, the largest US healthcare breach on record.",
+    "summary_es": "UnitedHealth Group dio la cifra final del ataque de ransomware de febrero de 2024 a Change Healthcare: unos 193 millones de personas, la mayor brecha de salud registrada en EE. UU.",
+    "sources": [
+      {
+        "title": "New numbers from the Change Healthcare data breach: 193 million affected",
+        "url": "https://www.healthcareitnews.com/news/new-numbers-change-healthcare-data-breach-193-million-affected",
+        "publisher": "Healthcare IT News"
+      },
+      {
+        "title": "Hack at UnitedHealth's tech unit impacted 192.7 million people, US health dept website shows",
+        "url": "https://www.reuters.com/business/hack-unitedhealths-tech-unit-impacted-1927-million-people-us-health-dept-website-2025-08-14/",
+        "publisher": "Reuters"
+      }
+    ],
+    "records_note": "192.7 million per the HHS breach portal as reported by Reuters; UnitedHealth's final tally reported as 193 million.",
+    "flags": [
+      "older_incident"
+    ],
+    "date_basis": "final-tally report, Healthcare IT News, 6 Aug 2025; the ransomware attack occurred in February 2024"
+  }
+]

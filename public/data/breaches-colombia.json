@@ -1,0 +1,448 @@
+[
+  {
+    "id": "co-buda-2026-11-26",
+    "country": "CO",
+    "date": "2026-11-26",
+    "organization": "Buda.com",
+    "sector": "Crypto exchange",
+    "org_type": "private",
+    "data_types": [
+      "Names",
+      "Government ID numbers",
+      "Contact details (phone, address)"
+    ],
+    "data_types_es": [
+      "Nombres",
+      "Números de documento de identidad",
+      "Datos de contacto (teléfono, dirección)"
+    ],
+    "records_affected": 190000,
+    "risk": "very_high",
+    "status": "confirmed",
+    "summary_en": "Buda.com confirmed in a 26 November statement that an attacker copied billing data from an external accounting system (Odoo); about 190,000 people in Chile, Colombia and Peru are affected.",
+    "summary_es": "Buda.com confirmó en un comunicado del 26 de noviembre que un atacante copió datos de facturación de un sistema contable externo (Odoo); hay unas 190.000 personas afectadas en Chile, Colombia y Perú.",
+    "sources": [
+      {
+        "title": "Buda fue hackeado, robaron datos de clientes en 3 países",
+        "url": "https://centraldenoticias.cl/buda-fue-hackeado-robaron-datos-de-clientes-en-3-paises/",
+        "publisher": "Central de Noticias"
+      },
+      {
+        "title": "Hackean a Buda: expuestos DNI y datos de clientes en Perú",
+        "url": "https://elnanometro.com/post/hackeo-buda-datos-clientes-peru-que-hacer/",
+        "publisher": "El Nanómetro"
+      }
+    ],
+    "records_note": "About 190,000 people across Chile, Colombia and Peru combined (Colombia-only count not published)."
+  },
+  {
+    "id": "co-cobre-2026-11-19",
+    "country": "CO",
+    "date": "2026-11-19",
+    "organization": "Cobre",
+    "sector": "Fintech / business payments",
+    "org_type": "private",
+    "data_types": [
+      "Personal data (not specified)"
+    ],
+    "data_types_es": [
+      "Datos personales (sin detallar)"
+    ],
+    "records_affected": null,
+    "risk": "medium",
+    "status": "confirmed",
+    "summary_en": "Colombian business-payments fintech Cobre confirmed a cybersecurity incident on 19 November 2026 and said it was working to contain it; an investigation was ongoing. It had not detailed what data was involved.",
+    "summary_es": "La fintech colombiana de pagos empresariales Cobre confirmó un incidente de ciberseguridad el 19 de noviembre de 2026 y dijo trabajar en su contención; la investigación seguía en curso. No había detallado qué datos estaban implicados.",
+    "sources": [
+      {
+        "title": "Cobre confirma incidente de ciberseguridad y asegura que trabaja en su contención",
+        "url": "https://www.portafolio.co/tecnologia/cobre-confirma-incidente-de-ciberseguridad-y-asegura-que-trabaja-en-su-contencion-este-19-de-noviembre-506702",
+        "publisher": "Portafolio"
+      }
+    ],
+    "flags": [
+      "scope_unconfirmed"
+    ]
+  },
+  {
+    "id": "co-registraduria-2026-11-05",
+    "country": "CO",
+    "date": "2026-11-05",
+    "organization": "Registraduría Nacional del Estado Civil",
+    "sector": "Civil registry / elections",
+    "org_type": "public",
+    "data_types": [
+      "Biometric data",
+      "Government ID numbers"
+    ],
+    "data_types_es": [
+      "Datos biométricos",
+      "Números de documento de identidad"
+    ],
+    "records_affected": null,
+    "risk": "very_high",
+    "status": "unconfirmed",
+    "summary_en": "A forum user claimed to be selling photos and fingerprints of 41 million Colombians linked to the civil registry. The Registraduría said its audit logs and monitoring found no signs of intrusion or unauthorised access.",
+    "summary_es": "Un usuario de un foro afirmó vender fotos y huellas de 41 millones de colombianos vinculadas a la Registraduría. La entidad dijo que sus registros de auditoría y monitoreo no mostraron señales de intrusión ni accesos no autorizados.",
+    "sources": [
+      {
+        "title": "Denuncian hackeo a la Registraduría: estarían vendiendo fotos y huellas de 41 millones de colombianos",
+        "url": "https://www.publimetro.co/noticias/2026/11/05/denuncian-hackeo-a-la-registraduria-estarian-vendiendo-fotos-y-huellas-de-41-millones-de-colombianos/",
+        "publisher": "Publimetro"
+      },
+      {
+        "title": "Registraduría se pronunció tras rumores de hackeo a la información de los ciudadanos",
+        "url": "https://www.vanguardia.com/colombia/2026/11/05/registraduria-se-pronuncio-tras-rumores-de-hackeo-a-la-informacion-de-los-ciudadanos/",
+        "publisher": "Vanguardia"
+      }
+    ],
+    "records_note": "A forum seller claimed photos and fingerprints of 41 million citizens; the Registraduría says its audits found no intrusion."
+  },
+  {
+    "id": "co-nueva-eps-2026-10-06",
+    "country": "CO",
+    "date": "2026-10-06",
+    "organization": "Nueva EPS",
+    "sector": "Health insurance (EPS)",
+    "org_type": "private",
+    "data_types": [
+      "Contact details (phone, address)",
+      "Health / medical records"
+    ],
+    "data_types_es": [
+      "Datos de contacto (teléfono, dirección)",
+      "Datos de salud e historiales médicos"
+    ],
+    "records_affected": null,
+    "risk": "very_high",
+    "status": "unconfirmed",
+    "summary_en": "An anonymous actor claimed on 4 October 2026 to hold contact, health and other data of 11.5 million Nueva EPS members. The insurer said it activated its incident-response protocol and formed a cybersecurity team.",
+    "summary_es": "Un actor anónimo afirmó el 4 de octubre de 2026 tener datos de contacto, salud y otros de 11,5 millones de afiliados de Nueva EPS. La aseguradora dijo haber activado su protocolo de respuesta y formado un equipo de ciberseguridad.",
+    "sources": [
+      {
+        "title": "¿Datos de afiliados de Nueva EPS están en manos de hackers? Esto dijo la compañía",
+        "url": "https://www.elcolombiano.com/colombia/salud/nueva-eps-datos-afiliados-hackers-11-millones-GK41969294",
+        "publisher": "El Colombiano"
+      },
+      {
+        "title": "Nueva EPS, Colombia's largest regional healthcare promoting entity, has allegedly been hacked",
+        "url": "https://databreaches.net/2026/10/05/nueva-eps-colombias-largest-regional-healthcare-promoting-entity-has-allegedly-been-hacked/",
+        "publisher": "DataBreaches.net"
+      }
+    ],
+    "records_note": "An anonymous forum actor claimed data of 11.5 million members; the company had not confirmed the figure."
+  },
+  {
+    "id": "co-icetex-2026-09-18",
+    "country": "CO",
+    "date": "2026-09-18",
+    "organization": "ICETEX",
+    "sector": "Student loans (public)",
+    "org_type": "public",
+    "data_types": [
+      "No personal data confirmed"
+    ],
+    "data_types_es": [
+      "Sin datos personales confirmados"
+    ],
+    "records_affected": null,
+    "risk": "low",
+    "status": "confirmed",
+    "summary_en": "ICETEX said a security incident at an external provider on 16 September disrupted its services. It told users that personal data was not breached or exposed.",
+    "summary_es": "ICETEX informó de que un incidente de seguridad en un proveedor externo el 16 de septiembre interrumpió sus servicios. Dijo a los usuarios que los datos personales no fueron vulnerados ni expuestos.",
+    "sources": [
+      {
+        "title": "Comunicado institucional sobre incidente de seguridad de la información en proveedor externo",
+        "url": "https://web.icetex.gov.co/es/-/comunicado-institucional-sobre-incidente-seguridad-informacion-en-proveedor-externo",
+        "publisher": "ICETEX"
+      },
+      {
+        "title": "ICETEX reporta presunto hackeo que afecta sus servicios",
+        "url": "https://caracol.com.co/2026/09/21/icetex-reporta-presunto-hackeo-que-afecta-sus-servicios-y-activa-protocolos-de-seguridad/",
+        "publisher": "Caracol Radio"
+      }
+    ]
+  },
+  {
+    "id": "co-minjusticia-2026-08-03",
+    "country": "CO",
+    "date": "2026-08-03",
+    "organization": "Ministerio de Justicia y del Derecho",
+    "sector": "Central government",
+    "org_type": "public",
+    "data_types": [
+      "Personal data (not specified)"
+    ],
+    "data_types_es": [
+      "Datos personales (sin detallar)"
+    ],
+    "records_affected": null,
+    "risk": "medium",
+    "status": "confirmed",
+    "summary_en": "The Ministry of Justice said it was hit by ransomware that compromised part of its infrastructure and some services; COLCERT inspected its datacentre on 3 August. The ministry has not published which personal data was affected.",
+    "summary_es": "El Ministerio de Justicia informó de un ataque de ransomware que comprometió parte de su infraestructura y algunos servicios; COLCERT inspeccionó su centro de datos el 3 de agosto. No ha publicado qué datos personales se vieron afectados.",
+    "sources": [
+      {
+        "title": "Comunicado del Ministerio de Justicia y del Derecho a la opinión pública",
+        "url": "https://www.minjusticia.gov.co/Sala-de-prensa/Paginas/COMUNICADO-DEL-MINISTERIO-DE-JUSTICIA-Y-DEL-DERECHO-A-LA-OPINION-PUBLICA1.aspx",
+        "publisher": "Ministerio de Justicia y del Derecho"
+      },
+      {
+        "title": "Actualización sobre el ataque cibernético",
+        "url": "https://www.minjusticia.gov.co/Sala-de-prensa/Paginas/Actualizacion-sobre-el-ataque-cibernetico.aspx",
+        "publisher": "Ministerio de Justicia y del Derecho"
+      }
+    ],
+    "flags": [
+      "scope_unconfirmed"
+    ]
+  },
+  {
+    "id": "co-ecopetrol-2026-07-17",
+    "country": "CO",
+    "date": "2026-07-17",
+    "organization": "Ecopetrol",
+    "sector": "Energy (state-controlled)",
+    "org_type": "public",
+    "data_types": [
+      "Personal data (not specified)"
+    ],
+    "data_types_es": [
+      "Datos personales (sin detallar)"
+    ],
+    "records_affected": 3300,
+    "risk": "medium",
+    "status": "confirmed",
+    "summary_en": "Ecopetrol said an external actor gained unauthorised access to part of its digital resources, compromising information from 3,300 user accounts.",
+    "summary_es": "Ecopetrol informó de que un actor externo accedió sin autorización a parte de sus recursos digitales y comprometió información de 3.300 cuentas de usuario.",
+    "sources": [
+      {
+        "title": "Ecopetrol confirma ciberataque: acceso ilegal comprometió información de 3.300 cuentas de usuario",
+        "url": "https://www.portafolio.co/economia/gobierno/ecopetrol-confirma-ciberataque-acceso-ilegal-comprometio-informacion-de-3-300-cuentas-de-usuario-498476",
+        "publisher": "Portafolio"
+      }
+    ],
+    "records_note": "3,300 user accounts, not necessarily 3,300 people."
+  },
+  {
+    "id": "co-sdm-bogota-2026-07-03",
+    "country": "CO",
+    "date": "2026-07-03",
+    "organization": "Secretaría Distrital de Movilidad de Bogotá",
+    "sector": "Municipal transport",
+    "org_type": "public",
+    "data_types": [
+      "Personal data (not specified)"
+    ],
+    "data_types_es": [
+      "Datos personales (sin detallar)"
+    ],
+    "records_affected": null,
+    "risk": "medium",
+    "status": "confirmed",
+    "summary_en": "Bogotá's mobility secretariat confirmed on 3 July that data was exfiltrated from a historical database run by a third-party technology provider. Scope, volume and periods were still being validated.",
+    "summary_es": "La Secretaría de Movilidad de Bogotá confirmó el 3 de julio la exfiltración de datos de una base histórica administrada por un proveedor tecnológico. El alcance, volumen y periodos seguían en validación.",
+    "sources": [
+      {
+        "title": "Comunicado a la opinión pública",
+        "url": "https://www.movilidadbogota.gov.co/noticias/comunicado-la-opinion-publica-3",
+        "publisher": "Secretaría Distrital de Movilidad"
+      },
+      {
+        "title": "Confirman filtración de una base de datos de la Secretaría de Movilidad",
+        "url": "https://www.semana.com/vehiculos/articulo/confirman-filtracion-de-una-base-de-datos-de-la-secretaria-de-movilidad-esto-se-sabe/202620/",
+        "publisher": "Semana"
+      }
+    ],
+    "flags": [
+      "scope_unconfirmed"
+    ]
+  },
+  {
+    "id": "co-addi-2026-04-01",
+    "country": "CO",
+    "date": "2026-04-01",
+    "organization": "Addi",
+    "sector": "Fintech / buy-now-pay-later",
+    "org_type": "private",
+    "data_types": [
+      "Personal data (not specified)"
+    ],
+    "data_types_es": [
+      "Datos personales (sin detallar)"
+    ],
+    "records_affected": null,
+    "risk": "medium",
+    "status": "confirmed",
+    "summary_en": "Addi said it detected and contained unauthorised access on 25 March 2026 and warned that users' personal data may have been exposed. Operations continued normally.",
+    "summary_es": "Addi informó de que detectó y contuvo un acceso no autorizado el 25 de marzo de 2026 y advirtió de una posible exposición de datos personales de usuarios. La operación continuó con normalidad.",
+    "sources": [
+      {
+        "title": "Pilas: Addi también advierte sobre posible filtración de datos de sus usuarios tras ciberataque",
+        "url": "https://www.elcolombiano.com/negocios/addi-ciberataque-hackeo-datos-filtracion-datos-usuarios-BB35164432",
+        "publisher": "El Colombiano"
+      }
+    ],
+    "flags": [
+      "scope_unconfirmed"
+    ],
+    "date_basis": "press report; unauthorised access detected 25 Mar 2026"
+  },
+  {
+    "id": "co-supersalud-2026-03-31",
+    "country": "CO",
+    "date": "2026-03-31",
+    "organization": "Superintendencia Nacional de Salud (Supersalud)",
+    "sector": "Health regulator",
+    "org_type": "public",
+    "data_types": [
+      "Personal data (not specified)"
+    ],
+    "data_types_es": [
+      "Datos personales (sin detallar)"
+    ],
+    "records_affected": null,
+    "risk": "medium",
+    "status": "confirmed",
+    "summary_en": "Supersalud confirmed a high-criticality attack on 27 March on its SUPERARGO document-management platform, with 1.6% of the document base downloaded. The files support citizens' complaints and petitions and may contain personal and even sensitive data.",
+    "summary_es": "La Supersalud confirmó un ataque de alta criticidad el 27 de marzo a su plataforma de gestión documental SUPERARGO, con la descarga del 1,6 % de la base documental. Los archivos corresponden a peticiones y quejas de ciudadanos y pueden contener datos personales e incluso sensibles.",
+    "sources": [
+      {
+        "title": "Supersalud confirma acceso no autorizado y descarga de datos tras ciberataques alertados",
+        "url": "https://caracol.com.co/2026/03/31/supersalud-confirma-acceso-no-autorizado-y-descarga-de-datos-tras-ciberataques-alertados/",
+        "publisher": "Caracol Radio"
+      },
+      {
+        "title": "Supersalud confirma filtración masiva de datos sensibles de su archivo documental",
+        "url": "https://www.eltiempo.com/datos/supersalud-confirma-filtracion-masiva-de-datos-sensibles-de-su-archivo-documental-en-ciberataque-3544641",
+        "publisher": "El Tiempo"
+      }
+    ],
+    "date_basis": "official statement; attack on 27 Mar 2026"
+  },
+  {
+    "id": "co-bbva-nu-provider-2026-03-29",
+    "country": "CO",
+    "date": "2026-03-29",
+    "organization": "Collections provider of BBVA Colombia and Nu Colombia",
+    "sector": "Banking / debt collection",
+    "org_type": "private",
+    "data_types": [
+      "Names",
+      "Government ID numbers",
+      "Phone numbers"
+    ],
+    "data_types_es": [
+      "Nombres",
+      "Números de documento de identidad",
+      "Números de teléfono"
+    ],
+    "records_affected": null,
+    "risk": "very_high",
+    "status": "unconfirmed",
+    "summary_en": "Portafolio reported that a cyberattack on an external collections provider would have let attackers extract names, ID numbers and phone numbers of customers of BBVA and Nu in Colombia. The banks' own systems were reportedly not hit.",
+    "summary_es": "Portafolio informó de que un ciberataque a un proveedor externo de cobranza habría permitido extraer nombres, cédulas y teléfonos de clientes de BBVA y Nu en Colombia. Según los reportes, los sistemas de los bancos no fueron afectados.",
+    "sources": [
+      {
+        "title": "Ciberataque habría filtrado datos de clientes de BBVA y Nu Colombia",
+        "url": "https://www.portafolio.co/economia/ciberataque-a-proveedor-externo-habria-expuesto-datos-de-clientes-de-bbva-y-nu-colombia-490994",
+        "publisher": "Portafolio"
+      }
+    ]
+  },
+  {
+    "id": "co-dian-2026-03-05",
+    "country": "CO",
+    "date": "2026-03-05",
+    "organization": "DIAN (tax and customs authority)",
+    "sector": "Tax authority",
+    "org_type": "public",
+    "data_types": [
+      "Personal data (not specified)"
+    ],
+    "data_types_es": [
+      "Datos personales (sin detallar)"
+    ],
+    "records_affected": null,
+    "risk": "medium",
+    "status": "confirmed",
+    "summary_en": "The DIAN and its supplier CIEL Ingeniería investigated a possible data theft from the appointment-booking system and reported an extortion attempt. The DIAN says tax and customs data and credentials were not compromised.",
+    "summary_es": "La DIAN y su proveedor CIEL Ingeniería investigaron un posible robo de información del sistema de agendamiento de citas y denunciaron un intento de extorsión. La DIAN asegura que no se comprometió información tributaria ni aduanera ni credenciales.",
+    "sources": [
+      {
+        "title": "Comunicado de Prensa No. 033 (5 de marzo de 2026)",
+        "url": "https://www.dian.gov.co/Prensa/Paginas/NG-Comunicado-de-Prensa-033-2026.aspx",
+        "publisher": "DIAN"
+      },
+      {
+        "title": "Comunicado de Prensa No. 034 (6 de marzo de 2026)",
+        "url": "https://www.dian.gov.co/Prensa/Paginas/NG-Comunicado-de-Prensa-034-2026.aspx",
+        "publisher": "DIAN"
+      },
+      {
+        "title": "Hackeo de la entidad no comprometió información de los ciudadanos: Dian",
+        "url": "https://www.eltiempo.com/economia/sectores/hackeo-de-la-entidad-no-comprometio-informacion-de-los-ciudadanos-dian-3541548",
+        "publisher": "El Tiempo"
+      }
+    ],
+    "flags": [
+      "scope_unconfirmed"
+    ]
+  },
+  {
+    "id": "co-laika-2026-02-23",
+    "country": "CO",
+    "date": "2026-02-23",
+    "organization": "Laika",
+    "sector": "Pet products e-commerce",
+    "org_type": "private",
+    "data_types": [
+      "Personal data (not specified)"
+    ],
+    "data_types_es": [
+      "Datos personales (sin detallar)"
+    ],
+    "records_affected": null,
+    "risk": "medium",
+    "status": "confirmed",
+    "summary_en": "Laika confirmed on 23 February 2026 that an unauthorised third party accessed a database with information on some users, and said it had refused an extortion attempt. It asked users to change their passwords.",
+    "summary_es": "Laika confirmó el 23 de febrero de 2026 que un tercero no autorizado accedió a una base de datos con información de algunos usuarios y dijo haber rechazado un intento de extorsión. Pidió a los usuarios cambiar sus contraseñas.",
+    "sources": [
+      {
+        "title": "Laika confirma ataque cibernético y revela que está siendo extorsionada",
+        "url": "https://muchohacker.lol/2026/02/laika-confirma-ataque-cibernetico-y-revela-que-esta-siendo-extorsionada-piden-a-usuarios-cambios-de-contrasenas/",
+        "publisher": "MuchoHacker"
+      }
+    ]
+  },
+  {
+    "id": "co-scotiabank-colpatria-2025-09-22",
+    "country": "CO",
+    "date": "2025-09-22",
+    "organization": "Scotiabank Colpatria",
+    "sector": "Banking",
+    "org_type": "private",
+    "data_types": [
+      "Personal data (not specified)"
+    ],
+    "data_types_es": [
+      "Datos personales (sin detallar)"
+    ],
+    "records_affected": 712371,
+    "risk": "medium",
+    "status": "confirmed",
+    "summary_en": "The SIC fined Scotiabank Colpatria COP 700 million after a former employee leaked confidential information on 712,371 customers and sold it to a call centre.",
+    "summary_es": "La SIC multó a Scotiabank Colpatria con 700 millones de pesos después de que un exempleado filtrara información confidencial de 712.371 clientes y la vendiera a un call center.",
+    "sources": [
+      {
+        "title": "Multan a Scotiabank Colpatria por filtración de datos que afectó a más de 700.000 clientes",
+        "url": "https://www.elcolombiano.com/negocios/sic-sancion-millonaria-scotiabank-colpatria-filtracion-datos-colombia-FM29342968",
+        "publisher": "El Colombiano"
+      }
+    ],
+    "flags": [
+      "regulator_resolution"
+    ],
+    "date_basis": "press report of the SIC fine, 22 Sep 2025"
+  }
+]

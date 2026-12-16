@@ -746,6 +746,102 @@
 		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/products/verifiable-credentials/"/>
 	</url>
 	<url>
+		<loc>https://humanauthn.com/data-breaches/</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/data-breaches/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/brechas/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/data-breaches/"/>
+	</url>
+	<url>
+		<loc>https://humanauthn.com/es/brechas/</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/data-breaches/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/brechas/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/data-breaches/"/>
+	</url>
+	<url>
+		<loc>https://humanauthn.com/data-breaches/spain/</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/data-breaches/spain/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/brechas/espana/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/data-breaches/spain/"/>
+	</url>
+	<url>
+		<loc>https://humanauthn.com/es/brechas/espana/</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/data-breaches/spain/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/brechas/espana/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/data-breaches/spain/"/>
+	</url>
+	<url>
+		<loc>https://humanauthn.com/data-breaches/brazil/</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/data-breaches/brazil/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/brechas/brasil/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/data-breaches/brazil/"/>
+	</url>
+	<url>
+		<loc>https://humanauthn.com/es/brechas/brasil/</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/data-breaches/brazil/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/brechas/brasil/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/data-breaches/brazil/"/>
+	</url>
+	<url>
+		<loc>https://humanauthn.com/data-breaches/colombia/</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/data-breaches/colombia/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/brechas/colombia/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/data-breaches/colombia/"/>
+	</url>
+	<url>
+		<loc>https://humanauthn.com/es/brechas/colombia/</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/data-breaches/colombia/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/brechas/colombia/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/data-breaches/colombia/"/>
+	</url>
+	<url>
+		<loc>https://humanauthn.com/data-breaches/peru/</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/data-breaches/peru/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/brechas/peru/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/data-breaches/peru/"/>
+	</url>
+	<url>
+		<loc>https://humanauthn.com/es/brechas/peru/</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/data-breaches/peru/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/brechas/peru/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/data-breaches/peru/"/>
+	</url>
+	<url>
+		<loc>https://humanauthn.com/data-breaches/mexico/</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/data-breaches/mexico/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/brechas/mexico/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/data-breaches/mexico/"/>
+	</url>
+	<url>
+		<loc>https://humanauthn.com/es/brechas/mexico/</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/data-breaches/mexico/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/brechas/mexico/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/data-breaches/mexico/"/>
+	</url>
+	<url>
+		<loc>https://humanauthn.com/data-breaches/usa/</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/data-breaches/usa/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/brechas/estados-unidos/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/data-breaches/usa/"/>
+	</url>
+	<url>
+		<loc>https://humanauthn.com/es/brechas/estados-unidos/</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/data-breaches/usa/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/brechas/estados-unidos/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/data-breaches/usa/"/>
+	</url>
+	<url>
+		<loc>https://humanauthn.com/data-breaches/uk/</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/data-breaches/uk/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/brechas/reino-unido/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/data-breaches/uk/"/>
+	</url>
+	<url>
+		<loc>https://humanauthn.com/es/brechas/reino-unido/</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/data-breaches/uk/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/brechas/reino-unido/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/data-breaches/uk/"/>
+	</url>
+	<url>
 		<loc>https://humanauthn.com/signature-generator/</loc>
 		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/signature-generator/"/>
 		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/generador-de-firmas/"/>

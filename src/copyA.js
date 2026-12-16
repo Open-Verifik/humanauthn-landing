@@ -369,6 +369,7 @@ export const COPY_A = {
 							links: [
 								["Document Signing", "https://sign.humanauthn.com/"],
 								["Signature Generator", "/signature-generator/"],
+								["Data Breaches", "/data-breaches/"],
 							],
 						},
 					],
@@ -747,6 +748,7 @@ export const COPY_A = {
 							links: [
 								["Firma de documentos", "https://sign.humanauthn.com/"],
 								["Generador de firmas", "/es/generador-de-firmas/"],
+								["Brechas", "/es/brechas/"],
 							],
 						},
 					],
