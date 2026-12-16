@@ -4,6 +4,7 @@ import { integrationStage } from "./integrationArt.js";
 import { homeSolution } from "./solutionMotion.js";
 import { megaMobile, megaPanels, megaTriggers } from "./megaMenu.js";
 import { whyArt } from "./whyArt.js";
+import { whyChoose } from "./whyChoose.js";
 
 /* Landing A: built from the Figma frame "humanauthn.com V1.0 (A)". Styles live in a.css under .va. */
 
@@ -488,7 +489,7 @@ export function footer(t, links, options = {}) {
 export function renderA(lang, links) {
 	const t = COPY_A[lang];
 	return {
-		html: [nav(t, lang, links), `<main>${hero(t, links)}${why(t)}${how(t)}${versus(t)}${solutions(t, lang)}${integration(t, links)}${compare(t)}${resources(t, lang)}${faq(t)}${finalCta(t, links)}</main>`, footer(t, links, { lang })].join(""),
+		html: [nav(t, lang, links), `<main>${hero(t, links)}${whyChoose(lang)}${why(t)}${how(t)}${versus(t)}${solutions(t, lang)}${integration(t, links)}${compare(t)}${resources(t, lang)}${faq(t)}${finalCta(t, links)}</main>`, footer(t, links, { lang })].join(""),
 		modal: t.modal,
 	};
 }
