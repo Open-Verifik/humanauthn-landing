@@ -824,7 +824,7 @@ function sectionBody(section, linkItems = []) {
 }
 
 function peerTermLinks(bundle, term) {
-	return ["biometrics-and-trust", "cryptographic-foundations", "digital-identity"]
+	return ["digital-identity"]
 		.filter((id) => id !== term.id)
 		.map((id) => bundle.glossary.find((item) => item.id === id))
 		.filter(Boolean)

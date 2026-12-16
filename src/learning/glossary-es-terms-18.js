@@ -13,7 +13,7 @@ export const glossaryEsTerms18 = [
 		definition: "La detección de vida es la evaluación de evidencia biológica o conductual para ayudar a determinar si una captura biométrica proviene de una persona viva presente durante la captura.",
 		sections: [
 			{
-				heading: "¿Qué es?",
+				heading: "¿Qué es la detección de vida?",
 				paragraphs: [
 					"La detección de vida añade un control de participación a una interacción biométrica. Una comparación facial pregunta si una captura se parece a la persona inscrita. Un control de vida pregunta si la captura contiene la evidencia de una persona viva que el método elegido espera. Una fotografía puede parecerse mucho a un cliente y, aun así, no superar una evaluación de vida adecuada.",
 					"Los métodos activos piden a la persona que realice una acción, como seguir una instrucción. Los métodos pasivos evalúan las señales disponibles sin exigir esa acción adicional. Estas etiquetas describen la interacción, y no una clasificación universal de seguridad. El método de captura, los ataques evaluados y la implementación determinan la protección.",
@@ -69,7 +69,7 @@ export const glossaryEsTerms18 = [
 		topic: "Gestión de identidad y acceso",
 		definition: "La detección de ataques de presentación, o PAD, es la evaluación automatizada de una presentación biométrica para identificar intentos de interferir con el sistema biométrico a través de su interfaz de captura.",
 		sections: [
-			{ heading: "¿Qué es?", paragraphs: [
+			{ heading: "¿Qué es la detección de ataques de presentación?", paragraphs: [
 				"Un ataque de presentación ocurre cuando alguien presenta un artefacto o una característica manipulada a un sistema de captura biométrica para afectar su comportamiento. Los ejemplos incluyen una imagen facial impresa, un video reproducido, una huella artificial o una máscara, según la modalidad y el ataque.",
 				"La PAD evalúa la presentación en lugar de preguntar simplemente a quién se parecen las características biométricas. Un comparador facial puede encontrar una gran similitud entre una fotografía y un cliente inscrito. La PAD añade una evaluación destinada a distinguir las presentaciones aceptables de los ataques que está diseñada y probada para reconocer.",
 				"La guía de verificación de identidad de NIST distingue la detección de vida como parte del vocabulario más amplio de la PAD. Ninguna de las dos etiquetas es una promesa de resistencia completa a la suplantación. Las señales admitidas y las clases de ataque evaluadas determinan qué significa un resultado.",
@@ -115,7 +115,7 @@ export const glossaryEsTerms18 = [
 		topic: "Gestión de identidad y acceso",
 		definition: "Una plantilla biométrica es una representación de características extraídas de una muestra biométrica y usada por un sistema de reconocimiento para compararla con otros datos biométricos.",
 		sections: [
-			{ heading: "¿Qué es?", paragraphs: [
+			{ heading: "¿Qué es una plantilla biométrica?", paragraphs: [
 				"Una plantilla ayuda al software a comparar mediciones de una persona. Un modelo de reconocimiento facial puede convertir una captura en una representación numérica; un sistema de huellas puede registrar características distintivas seleccionadas. La representación está diseñada para el método de reconocimiento, y no para una inspección visual ordinaria.",
 				"Una plantilla difiere de la captura original, pero esa diferencia no la hace inofensiva ni anónima. Respalda una relación de reconocimiento. Su potencial de comparación, vinculación o reconstrucción depende del formato, el modelo, el esquema de protección y la información disponible para un atacante.",
 				"Una referencia biométrica es información contra la cual se compara una muestra nueva. Una plantilla puede servir como esa referencia, aunque no todas las referencias usan la misma representación. Embedding y vector de características describen representaciones particulares cuya relación precisa con una plantilla depende del sistema.",
@@ -161,7 +161,7 @@ export const glossaryEsTerms18 = [
 		topic: "Gestión de identidad y acceso",
 		definition: "La tokenización biométrica es el uso de un token o una representación protegida en lugar de información relacionada con la biometría dentro de un sistema definido, con propiedades de seguridad determinadas por la construcción subyacente.",
 		sections: [
-			{ heading: "¿Qué es?", paragraphs: [
+			{ heading: "¿Qué es la tokenización biométrica?", paragraphs: [
 				"La tokenización biométrica describe una familia de enfoques, y no un estándar o un algoritmo universal. Permite que una aplicación trabaje con un artefacto sustituto mientras reduce cierta exposición de la información biométrica o de la relación de identidad que hay detrás.",
 				"Un token puede significar cosas distintas. Un diseño emite un identificador opaco que apunta a una plantilla en otro lugar. Otro usa una transformación protegida de características. Un criptosistema biométrico puede involucrar una entrada biométrica para recuperar o vincular material criptográfico. Estas disposiciones conservan información distinta.",
 				"Un token por sí solo no es evidencia de que los datos biométricos se hayan eliminado. Un token de referencia puede trasladar el acceso a un repositorio sin cambiar su contenido. Una representación cifrada puede seguir conteniendo datos derivados de la biometría. La irreversibilidad y la no vinculabilidad requieren un análisis de la construcción real y de la información auxiliar disponible.",
@@ -207,7 +207,7 @@ export const glossaryEsTerms18 = [
 		topic: "Gestión de identidad y acceso",
 		definition: "Una raíz de confianza de hardware es un componente o un conjunto de funciones basado en hardware del que un sistema depende como punto de partida para garantías de seguridad especificadas.",
 		sections: [
-			{ heading: "¿Qué es?", paragraphs: [
+			{ heading: "¿Qué es una raíz de confianza de hardware?", paragraphs: [
 				"Una raíz de confianza ancla una cadena de seguridad. Otros componentes dependen de su comportamiento al comprobar software, proteger operaciones de clave o evaluar un dispositivo. El hardware ofrece un límite destinado a hacer que determinadas operaciones sean más difíciles de alterar o exponer mediante el software ordinario de la aplicación.",
 				"Los ejemplos incluyen funciones implementadas mediante un módulo de plataforma de confianza, un elemento seguro o un subsistema de seguridad del procesador. Estas tecnologías tienen modelos de amenaza, interfaces y propiedades de garantía distintos. Sus capacidades no deben suponerse intercambiables.",
 				"Las especificaciones de TPM del Trusted Computing Group ofrecen un marco concreto para operaciones de clave protegidas y mediciones de la plataforma. La presencia de un TPM no establece por sí misma un enrolamiento seguro de la aplicación, una verificación correcta ni permisos apropiados.",
@@ -253,7 +253,7 @@ export const glossaryEsTerms18 = [
 		topic: "Gestión de identidad y acceso",
 		definition: "Una raíz de confianza biométrica es un enfoque de arquitectura en el que una relación protegida con las características biométricas de una persona inscrita ayuda a anclar operaciones especificadas de identidad o de credencial.",
 		sections: [
-			{ heading: "¿Qué es?", paragraphs: [
+			{ heading: "¿Qué es una raíz de confianza biométrica?", paragraphs: [
 				"El concepto describe dónde una arquitectura sitúa parte de su confianza en la persona que hay detrás de una interacción. La verificación biométrica contribuye a decidir si una operación sensible de credencial o de identidad se acepta en conexión con la persona inscrita.",
 				"La expresión no identifica un protocolo, un algoritmo o una certificación universales. Un sistema podría usar la biometría para activar una clave del dispositivo, ayudar a recuperar material mediante una construcción protegida o verificar a una persona antes de aceptar un resultado de la aplicación. Estos mecanismos exigen argumentos de seguridad distintos.",
 				"La documentación pública de HumanAuthn usa un modelo de confianza biométrica al explicar la verificación de la persona y las operaciones criptográficas. La terminología debe leerse junto con el proceso de enrolamiento, los artefactos almacenados, los controles de captura y el diseño de verificación, y no como una prueba independiente de todas las propiedades afirmadas.",
@@ -299,7 +299,7 @@ export const glossaryEsTerms18 = [
 		topic: "Criptografía y seguridad",
 		definition: "La criptografía de clave pública es una familia de técnicas criptográficas que usa claves públicas y privadas relacionadas para operaciones como firmas digitales, cifrado y establecimiento de secretos compartidos.",
 		sections: [
-			{ heading: "¿Qué es?", paragraphs: [
+			{ heading: "¿Qué es la criptografía de clave pública?", paragraphs: [
 				"La criptografía de clave pública permite ciertas operaciones de seguridad sin que los participantes compartan de antemano el mismo secreto. Una clave pública puede distribuirse para un propósito previsto mientras el material privado correspondiente permanece protegido. Su relación permite que un esquema especificado funcione.",
 				"La familia incluye tareas distintas. En las firmas, una clave privada firma y una clave pública verifica. El cifrado de clave pública sigue las reglas de cifrado y descifrado del esquema. El acuerdo de claves y la encapsulación de claves establecen material compartido para otros mecanismos.",
 				"Estas tareas no deben reducirse a la afirmación de que firmar es cifrar con una clave privada. Las especificaciones de RSA, por ejemplo, definen esquemas separados de cifrado y de firma. Otras familias también tienen construcciones y requisitos de uso distintos.",
@@ -347,7 +347,7 @@ export const glossaryEsTerms18 = [
 		topic: "Criptografía y seguridad",
 		definition: "Una clave pública es el componente compartible de un esquema criptográfico de clave pública, usado para una operación especificada como la verificación de firmas, el cifrado o el establecimiento de claves.",
 		sections: [
-			{ heading: "¿Qué es?", paragraphs: [
+			{ heading: "¿Qué es una clave pública?", paragraphs: [
 				"Una clave pública permite que otro participante realice una operación definida por un esquema criptográfico. Un verificador puede comprobar firmas sin poseer el material privado de firma. Otros esquemas usan claves públicas para cifrar datos o establecer secretos compartidos.",
 				"El componente público está relacionado matemáticamente con el material privado, pero está diseñado para compartirse sin hacer práctica la recuperación de ese material bajo los supuestos del esquema. Esta propiedad depende del algoritmo, los parámetros y la implementación.",
 				"Una clave pública no es un registro completo de identidad. No establece por sí misma un nombre legal, una organización, el titular de una cuenta ni un permiso. Una vinculación de confianza conecta la clave con el sujeto y el propósito que un servicio pretende reconocer.",
@@ -395,7 +395,7 @@ export const glossaryEsTerms18 = [
 		topic: "Criptografía y seguridad",
 		definition: "Una clave privada es material criptográfico de clave protegido que se usa para una operación privada en un esquema de clave pública, como firmar, descifrar o establecer un secreto compartido.",
 		sections: [
-			{ heading: "¿Qué es?", paragraphs: [
+			{ heading: "¿Qué es una clave privada?", paragraphs: [
 				"El material privado permite a su titular o a un componente autorizado realizar una operación definida por un esquema criptográfico. Una clave de firma produce firmas que la clave pública correspondiente verifica. Otros esquemas especifican operaciones privadas distintas.",
 				"La clave difiere de una contraseña, un PIN del dispositivo o una característica biométrica. Esos mecanismos pueden autorizar su uso o contribuir a una construcción protegida. La distinción identifica qué necesita obtener o controlar un atacante para usar mal una credencial.",
 				"El material privado puede almacenarse, reconstruirse bajo un esquema documentado o usarse mediante una interfaz que limita la exportación. Estas disposiciones crean caminos de ataque y de recuperación distintos. La protección de hardware debe identificar qué garantías y operaciones aporta el componente.",
@@ -443,7 +443,7 @@ export const glossaryEsTerms18 = [
 		topic: "Criptografía y seguridad",
 		definition: "Una firma digital es evidencia criptográfica generada con una clave privada de firma y comprobada con una clave pública correspondiente para respaldar la integridad y una conexión con la clave de firma.",
 		sections: [
-			{ heading: "¿Qué es?", paragraphs: [
+			{ heading: "¿Qué es una firma digital?", paragraphs: [
 				"Una firma permite a los destinatarios comprobar si el contenido protegido corresponde a una firma bajo material de verificación aceptado. Las respuestas de autenticación, los paquetes de software, los documentos y las credenciales pueden usar firmas sin entregar a los destinatarios la clave privada.",
 				"Difiere de una marca manuscrita escaneada o de un nombre escrito. Un proceso de firma electrónica puede usar firmas criptográficas, mientras la aprobación, la evidencia de identidad y los requisitos legales involucran contexto adicional.",
 				"El Estándar de firma digital de NIST describe la generación de firmas con clave privada y la verificación con clave pública. El esquema define las reglas de procesamiento. Firmar no debe explicarse de forma genérica como cifrar con una clave privada, porque firmar y cifrar sirven propósitos distintos.",
@@ -491,7 +491,7 @@ export const glossaryEsTerms18 = [
 		topic: "Criptografía y seguridad",
 		definition: "Una función hash asigna de forma determinista datos de entrada a una salida llamada hash o resumen; una función hash criptográfica está diseñada para cumplir propiedades de seguridad adicionales.",
 		sections: [
-			{ heading: "¿Qué es?", paragraphs: [
+			{ heading: "¿Qué es una función hash?", paragraphs: [
 				"Una función hash calcula una representación de los datos de entrada. El mismo algoritmo y la misma entrada exacta producen la misma salida. Los hashes de propósito general pueden respaldar la búsqueda de datos, mientras los hashes criptográficos están diseñados para tareas de seguridad. Las categorías no son intercambiables.",
 				"SHA-256 produce un resumen de longitud fija. Un resumen no es contenido cifrado con una clave de descifrado. Es la salida de un diseño de una sola vía con propiedades computacionales especificadas.",
 				"Las propiedades importantes incluyen la resistencia a encontrar entradas adecuadas a partir de resúmenes y a encontrar entradas distintas con el mismo resumen. Las colisiones existen matemáticamente porque un espacio de salida fijo representa muchas más entradas posibles. La resistencia a colisiones concierne la dificultad de encontrarlas.",
@@ -539,7 +539,7 @@ export const glossaryEsTerms18 = [
 		topic: "Criptografía y seguridad",
 		definition: "Una función de derivación de claves, o KDF, calcula material criptográfico de clave a partir de entradas y parámetros especificados conforme a una construcción y un modelo de seguridad definidos.",
 		sections: [
-			{ heading: "¿Qué es?", paragraphs: [
+			{ heading: "¿Qué es una función de derivación de claves?", paragraphs: [
 				"Las KDF ayudan a las aplicaciones a obtener material en la forma y para el propósito que exige un protocolo. Pueden derivar claves de trabajo separadas a partir de un secreto compartido, incorporar contexto o respaldar la generación basada en contraseñas cuando están diseñadas para esa tarea.",
 				"La entrada y el propósito importan. Un secreto establecido por un acuerdo de claves tiene propiedades distintas de las de una contraseña elegida por el usuario. Una construcción destinada a una entrada no debe suponerse que aporta protección equivalente para cualquier otra entrada.",
 				"HKDF es un ejemplo de KDF de propósito general para protocolos. Las construcciones orientadas a contraseñas abordan el costo de las adivinaciones repetidas; Argon2 ilustra una familia con requisitos configurables de cómputo y de memoria.",
@@ -587,7 +587,7 @@ export const glossaryEsTerms18 = [
 		topic: "Gestión de identidad y acceso",
 		definition: "La identidad digital es la representación digital, específica de un contexto, de una persona u otra entidad, expresada mediante identificadores, atributos y afirmaciones que usa un servicio o un sistema.",
 		sections: [
-			{ heading: "¿Qué es?", paragraphs: [
+			{ heading: "¿Qué es la identidad digital?", paragraphs: [
 				"La identidad digital permite a un servicio distinguir sujetos y asociarles la información pertinente. Una cuenta de cliente, un registro de empleado y una credencial profesional pueden representar, cada uno, aspectos de la identidad de una persona en un entorno determinado.",
 				"No es necesariamente una copia completa de una identidad legal. Un foro puede aceptar un seudónimo, mientras otro servicio necesita atributos verificados. Las Directrices de identidad digital de NIST enfatizan que una persona puede tener varias identidades digitales y que la persona del mundo real detrás de una cuenta puede no ser conocida.",
 				"Un identificador distingue a un sujeto dentro de un sistema. Un atributo describe una propiedad, como el estado laboral. Una afirmación es una declaración sobre un sujeto. Una credencial empaqueta o vincula información para su evaluación conforme a un modelo de confianza aplicable.",
@@ -636,7 +636,7 @@ export const glossaryEsTerms18 = [
 		topic: "Gestión de identidad y acceso",
 		definition: "La identidad electrónica, habitualmente llamada eID, es una identidad representada de forma digital que se usa mediante mecanismos de identificación y autenticación electrónicos para acceder a servicios o demostrar atributos de identidad especificados.",
 		sections: [
-			{ heading: "¿Qué es?", paragraphs: [
+			{ heading: "¿Qué es la identidad electrónica (eID)?", paragraphs: [
 				"Una eID respalda el reconocimiento de un sujeto en una interacción electrónica. El término puede referirse a un medio de identidad emitido, a un servicio de identificación o a un esquema más amplio. Su significado depende del contexto institucional, legal y técnico.",
 				"La abreviatura también se expande habitualmente como identificación electrónica: el proceso de usar datos electrónicos de identificación de una persona para representar a un sujeto. Las tarjetas, las aplicaciones móviles y los servicios de identidad en línea pueden adoptar formas distintas y servir a ese propósito más amplio.",
 				"La explicación de eID de la Comisión Europea ofrece un ejemplo del sector público que respalda el acceso a servicios y las transacciones bajo un marco de identidad. La aceptación, la garantía y el efecto legal dependen del esquema aplicable y de los requisitos del servicio que confía.",
@@ -684,7 +684,7 @@ export const glossaryEsTerms18 = [
 		topic: "Gestión de identidad y acceso",
 		definition: "Una credencial verificable es un conjunto estructurado de afirmaciones hechas por un emisor que puede protegerse y comprobarse mediante un mecanismo de verificación y un modelo de confianza especificados.",
 		sections: [
-			{ heading: "¿Qué es?", paragraphs: [
+			{ heading: "¿Qué es una credencial verificable?", paragraphs: [
 				"Una credencial puede representar calificaciones, pertenencia o atributos de identidad en una forma procesable por software. Combina afirmaciones con la información necesaria para evaluar su protección, en lugar de depender solo de la apariencia visible de un documento.",
 				"El modelo de datos de credenciales verificables del W3C describe emisores, titulares y verificadores. Los emisores hacen afirmaciones, los titulares poseen o gestionan credenciales y pueden presentarlas, y los verificadores evalúan la evidencia. El sujeto y el titular no tienen que ser la misma entidad.",
 				"Verificable no significa universalmente verdadero o aceptado. Una protección criptográfica válida puede cubrir afirmaciones de un emisor en el que un destinatario no confía para ese propósito. El estado y la relación de quien presenta con el sujeto también pueden importar.",
@@ -732,7 +732,7 @@ export const glossaryEsTerms18 = [
 		topic: "Gestión de identidad y acceso",
 		definition: "Un identificador descentralizado, o DID, es un identificador definido por la arquitectura DID del W3C que asocia un sujeto con información específica del método que respalda interacciones verificables.",
 		sections: [
-			{ heading: "¿Qué es?", paragraphs: [
+			{ heading: "¿Qué es un identificador descentralizado (DID)?", paragraphs: [
 				"Un DID identifica a un sujeto dentro de un sistema de identificadores descentralizados. Los sujetos pueden ser personas, organizaciones, dispositivos u otras entidades. El identificador no establece por sí mismo un nombre legal ni prueba que un ser humano lo controla.",
 				"W3C DID Core distingue sujeto, controlador y documento DID. Los controladores tienen autoridad para cambios especificados conforme a un método. Los documentos pueden describir métodos de verificación y otra información que respalda las interacciones asociadas al sujeto.",
 				"Un DID incluye un nombre de método y un identificador específico del método. El método define la creación, la resolución, las actualizaciones y la desactivación cuando se admiten. Los métodos toman decisiones distintas sobre registros, dependencias, gobernanza y seguridad.",
@@ -780,7 +780,7 @@ export const glossaryEsTerms18 = [
 		topic: "Gestión de identidad y acceso",
 		definition: "La identidad autosoberana, o SSI, es un enfoque que enfatiza el control y la agencia de un sujeto sobre las relaciones de identidad digital y sobre el uso y la revelación de la información de identidad.",
 		sections: [
-			{ heading: "¿Qué es?", paragraphs: [
+			{ heading: "¿Qué es la identidad autosoberana?", paragraphs: [
 				"La SSI busca dar a las personas y a otros sujetos una mayor capacidad de gestionar la representación y el intercambio. Es un conjunto de objetivos de arquitectura y de gobernanza, y no un solo protocolo, producto o nivel universal de garantía.",
 				"Los principios de SSI de Trust Over IP incluyen el control, la agencia, la interoperabilidad, la portabilidad, la seguridad y la revelación mínima. Estos objetivos necesitan implementación y evaluación; los principios no son por sí mismos una certificación técnica de cumplimiento.",
 				"El control no hace autoridad toda afirmación autoemitida. Una institución emite una afirmación de calificación o de pertenencia, y un verificador decide si el emisor y la afirmación son aceptables. La agencia del sujeto coexiste con la autoridad del emisor y la política del destinatario.",
@@ -829,7 +829,7 @@ export const glossaryEsTerms18 = [
 		topic: "Gestión de identidad y acceso",
 		definition: "La gestión de identidad y acceso de clientes, o CIAM, es el conjunto de servicios y procesos usados para registrar clientes, autenticar cuentas, gestionar información de identidad y controlar el acceso a aplicaciones orientadas al cliente.",
 		sections: [
-			{ heading: "¿Qué es?", paragraphs: [
+			{ heading: "¿Qué es la gestión de identidad y acceso de clientes (CIAM)?", paragraphs: [
 				"CIAM gestiona relaciones de identidad con personas u organizaciones que usan servicios de negocio externos. Coordina la creación de cuentas, el inicio de sesión, el mantenimiento del perfil, los cambios de credencial, la recuperación y el acceso a lo largo del ciclo de vida del cliente.",
 				"Es una categoría de sistema, y no un protocolo. Un diseño puede admitir credenciales, proveedores de federación, aplicaciones y políticas distintas según las necesidades del cliente y las consecuencias de una decisión incorrecta de identidad o de acceso.",
 				"La documentación de identidad externa de Microsoft ilustra capacidades como el registro, el inicio de sesión personalizado y la gestión de cuentas de clientes. Los productos varían, de modo que la categoría no promete funciones o comportamientos idénticos entre implementaciones.",

@@ -11,7 +11,6 @@
  * Account Recovery, Proof of Humanity, Proof of Presence, and Proof of Authenticity.
  */
 
-import { glossaryBatch } from "./glossary-batch.js";
 import { glossaryTerms18 } from "./glossary-terms-18.js";
 
 export const glossaryEntries = [
@@ -3209,6 +3208,5 @@ export const glossaryEntries = [
 			{ label: "HumanAuthn product overview", href: "https://humanauthn.com/" },
 		],
 	},
-	...glossaryBatch,
 	...glossaryTerms18,
 ];

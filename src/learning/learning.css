@@ -1096,6 +1096,11 @@
 	padding-bottom: 20px;
 }
 
+/* Space under the definition box before the first section heading. */
+[data-page="glossary-term"] .ln-entry__grid {
+	padding-top: 48px;
+}
+
 .ln-toc {
 	position: sticky;
 	top: calc(var(--ln-header) + 24px);
@@ -1423,6 +1428,10 @@
 	[data-page="glossary-term"] .ln-definition,
 	[data-page="article"] .ln-definition {
 		margin-top: 28px;
+	}
+
+	[data-page="glossary-term"] .ln-entry__grid {
+		padding-top: 32px;
 	}
 
 	.ln-termlist,

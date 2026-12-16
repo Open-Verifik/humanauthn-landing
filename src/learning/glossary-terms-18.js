@@ -15,7 +15,7 @@ export const glossaryTerms18 = [
 		definition: "Liveness detection is the assessment of biological or behavioral evidence to help determine whether a biometric capture comes from a living person present during the capture.",
 		sections: [
 			{
-				heading: "What is it?",
+				heading: "What is Liveness Detection?",
 				paragraphs: [
 					"Liveness detection adds a participation check to a biometric interaction. A facial comparison asks whether a capture resembles the enrolled person. A liveness check asks whether the capture contains the evidence of a live person that the chosen method expects. A photograph can resemble a customer closely while failing a suitable liveness assessment.",
 					"Active methods ask the person to perform an action, such as following an instruction. Passive methods evaluate available signals without requiring that additional action. These labels describe the interaction, rather than a universal ranking of security. Capture method, evaluated attacks, and implementation determine the protection.",
@@ -72,7 +72,7 @@ export const glossaryTerms18 = [
 		definition: "Presentation attack detection, or PAD, is the automated assessment of a biometric presentation to identify attempts to interfere with the biometric system through its capture interface.",
 		sections: [
 			{
-				heading: "What is it?",
+				heading: "What is Presentation Attack Detection?",
 				paragraphs: [
 					"A presentation attack occurs when someone presents an artifact or manipulated characteristic to a biometric capture system to affect its behavior. Examples include a printed facial image, replayed video, artificial fingerprint, or mask, depending on the modality and attack.",
 					"PAD evaluates the presentation rather than simply asking whose biometric characteristics it resembles. A face matcher can find strong similarity between a photograph and an enrolled customer. PAD adds an assessment intended to distinguish acceptable presentations from the attacks it is designed and tested to recognize.",
@@ -130,7 +130,7 @@ export const glossaryTerms18 = [
 		definition: "A biometric template is a representation of features extracted from a biometric sample and used by a recognition system for comparison with other biometric data.",
 		sections: [
 			{
-				heading: "What is it?",
+				heading: "What is Biometric Template?",
 				paragraphs: [
 					"A template helps software compare measurements of a person. A facial recognition model might convert a capture into a numerical representation; a fingerprint system might record selected distinguishing features. The representation is designed for the recognition method rather than ordinary visual inspection.",
 					"A template differs from the original capture, but that difference does not make it harmless or anonymous. It supports a recognition relationship. Its potential for comparison, linkage, or reconstruction depends on format, model, protection scheme, and information available to an attacker.",
@@ -188,7 +188,7 @@ export const glossaryTerms18 = [
 		definition: "Biometric tokenization is the use of a token or protected representation in place of biometric-related information within a defined system, with security properties determined by the underlying construction.",
 		sections: [
 			{
-				heading: "What is it?",
+				heading: "What is Biometric Tokenization?",
 				paragraphs: [
 					"Biometric tokenization describes a family of approaches rather than one universal standard or algorithm. It lets an application work with a substitute artifact while reducing some exposure of biometric information or the identity relationship behind it.",
 					"A token can mean different things. One design issues an opaque identifier pointing to a template elsewhere. Another uses a protected transformation of features. A biometric cryptosystem may involve biometric input in recovering or binding cryptographic material. These arrangements retain different information.",
@@ -246,7 +246,7 @@ export const glossaryTerms18 = [
 		definition: "A hardware root of trust is a hardware-based component or set of functions that a system relies on as a starting point for specified security guarantees.",
 		sections: [
 			{
-				heading: "What is it?",
+				heading: "What is Hardware Root of Trust?",
 				paragraphs: [
 					"A root of trust anchors a security chain. Other components depend on its behavior when checking software, protecting key operations, or evaluating a device. Hardware provides a boundary intended to make selected operations harder to alter or expose through ordinary application software.",
 					"Examples include functions implemented through a Trusted Platform Module, secure element, or processor security subsystem. These technologies have different threat models, interfaces, and assurance properties. Their capabilities should not be assumed interchangeable.",
@@ -304,7 +304,7 @@ export const glossaryTerms18 = [
 		definition: "A biometric root of trust is an architectural approach in which a protected relationship to an enrolled person's biometric characteristics helps anchor specified identity or credential operations.",
 		sections: [
 			{
-				heading: "What is it?",
+				heading: "What is Biometric Root of Trust?",
 				paragraphs: [
 					"The concept describes where an architecture places part of its confidence in the person behind an interaction. Biometric verification contributes to whether a sensitive credential or identity operation is accepted in connection with the enrolled person.",
 					"The phrase does not identify one universal protocol, algorithm, or certification. A system might use biometrics to activate a device key, help recover material through a protected construction, or verify a person before accepting an application result. These mechanisms require different security arguments.",
@@ -362,7 +362,7 @@ export const glossaryTerms18 = [
 		definition: "Public-key cryptography is a family of cryptographic techniques that uses related public and private keys for operations such as digital signatures, encryption, and establishing shared secrets.",
 		sections: [
 			{
-				heading: "What is it?",
+				heading: "What is Public-Key Cryptography?",
 				paragraphs: [
 					"Public-key cryptography enables certain security operations without participants sharing the same secret in advance. A public key can be distributed for an intended purpose while corresponding private material is protected. Their relationship enables a specified scheme to work.",
 					"The family includes different tasks. In signatures, a private key signs and a public key verifies. Public-key encryption follows a scheme's encryption and decryption rules. Key agreement and key encapsulation establish shared material for other mechanisms.",
@@ -422,7 +422,7 @@ export const glossaryTerms18 = [
 		definition: "A public key is the shareable component of a public-key cryptographic scheme, used for a specified operation such as signature verification, encryption, or key establishment.",
 		sections: [
 			{
-				heading: "What is it?",
+				heading: "What is Public Key?",
 				paragraphs: [
 					"A public key lets another participant perform an operation defined by a cryptographic scheme. A verifier can check signatures without possessing private signing material. Other schemes use public keys to encrypt data or establish shared secrets.",
 					"The public component is mathematically related to private material but is designed to be shared without making recovery of that material practical under the scheme's assumptions. This property depends on algorithm, parameters, and implementation.",
@@ -482,7 +482,7 @@ export const glossaryTerms18 = [
 		definition: "A private key is protected cryptographic key material used for a private operation in a public-key scheme, such as signing, decryption, or shared-secret establishment.",
 		sections: [
 			{
-				heading: "What is it?",
+				heading: "What is Private Key?",
 				paragraphs: [
 					"Private material lets its holder or an authorized component perform an operation defined by a cryptographic scheme. A signing key produces signatures that the corresponding public key verifies. Other schemes specify different private operations.",
 					"The key differs from a password, device PIN, or biometric characteristic. Those mechanisms may authorize its use or contribute to a protected construction. The distinction identifies what an attacker needs to obtain or control to misuse a credential.",
@@ -542,7 +542,7 @@ export const glossaryTerms18 = [
 		definition: "A digital signature is cryptographic evidence generated with a private signing key and checked with a corresponding public key to support integrity and a connection to the signing key.",
 		sections: [
 			{
-				heading: "What is it?",
+				heading: "What is Digital Signature?",
 				paragraphs: [
 					"A signature lets recipients check whether protected content corresponds to a signature under accepted verification material. Authentication responses, software packages, documents, and credentials can use signatures without giving recipients the private key.",
 					"It differs from a scanned handwritten mark or typed name. An electronic-signature process may use cryptographic signatures, while approval, identity evidence, and legal requirements involve additional context.",
@@ -602,7 +602,7 @@ export const glossaryTerms18 = [
 		definition: "A hash function deterministically maps input data to an output called a hash or digest; a cryptographic hash function is designed to meet additional security properties.",
 		sections: [
 			{
-				heading: "What is it?",
+				heading: "What is Hash Function?",
 				paragraphs: [
 					"A hash function computes a representation of input data. The same algorithm and exact input produce the same output. General-purpose hashes can support data lookup, while cryptographic hashes are designed for security tasks. The categories are not interchangeable.",
 					"SHA-256 produces a fixed-length digest. A digest is not encrypted content with a decryption key. It is the output of a one-way design with specified computational properties.",
@@ -662,7 +662,7 @@ export const glossaryTerms18 = [
 		definition: "A key derivation function, or KDF, computes cryptographic key material from specified inputs and parameters according to a defined construction and security model.",
 		sections: [
 			{
-				heading: "What is it?",
+				heading: "What is Key Derivation Function?",
 				paragraphs: [
 					"KDFs help applications obtain material in the form and for the purpose required by a protocol. They can derive separate working keys from a shared secret, incorporate context, or support password-based generation when designed for that task.",
 					"Input and purpose matter. A secret established by key agreement has different properties from a user-chosen password. A construction intended for one input should not be assumed to provide equivalent protection for every other input.",
@@ -722,7 +722,7 @@ export const glossaryTerms18 = [
 		definition: "Digital identity is the context-specific digital representation of a person or other entity, expressed through identifiers, attributes, and claims used by a service or system.",
 		sections: [
 			{
-				heading: "What is it?",
+				heading: "What is Digital Identity?",
 				paragraphs: [
 					"Digital identity lets a service distinguish subjects and associate relevant information with them. A customer account, employee record, and professional credential can each represent aspects of a person's identity in a particular setting.",
 					"It is not necessarily a complete copy of legal identity. A forum can accept a pseudonym while a different service needs verified attributes. NIST's Digital Identity Guidelines emphasize that a person can have multiple digital identities and the real-world person behind an account may not be known.",
@@ -783,7 +783,7 @@ export const glossaryTerms18 = [
 		definition: "Electronic identity, commonly called eID, is a digitally represented identity used through electronic identification and authentication mechanisms to access services or demonstrate specified identity attributes.",
 		sections: [
 			{
-				heading: "What is it?",
+				heading: "What is Electronic Identity (eID)?",
 				paragraphs: [
 					"An eID supports recognition of a subject in an electronic interaction. The term can refer to an issued identity means, an identification service, or a wider scheme. Its meaning depends on institutional, legal, and technical context.",
 					"The abbreviation also commonly expands to electronic identification: the process of using electronic person-identification data to represent a subject. Cards, mobile applications, and online identity services can take different forms while serving that broader purpose.",
@@ -843,7 +843,7 @@ export const glossaryTerms18 = [
 		definition: "A verifiable credential is a structured set of claims made by an issuer that can be protected and checked using a specified verification mechanism and trust model.",
 		sections: [
 			{
-				heading: "What is it?",
+				heading: "What is Verifiable Credential?",
 				paragraphs: [
 					"A credential can represent qualifications, membership, or identity attributes in a software-processable form. It combines claims with information needed to evaluate their protection instead of depending only on a document's visible appearance.",
 					"The W3C Verifiable Credentials Data Model describes issuers, holders, and verifiers. Issuers make claims, holders possess or manage credentials and may present them, and verifiers evaluate evidence. The subject and holder need not be the same entity.",
@@ -903,7 +903,7 @@ export const glossaryTerms18 = [
 		definition: "A decentralized identifier, or DID, is an identifier defined by the W3C DID architecture that associates a subject with method-specific information supporting verifiable interactions.",
 		sections: [
 			{
-				heading: "What is it?",
+				heading: "What is Decentralized Identifier (DID)?",
 				paragraphs: [
 					"A DID identifies a subject within a decentralized identifier system. Subjects can be people, organizations, devices, or other entities. The identifier does not inherently establish a legal name or prove that a human controls it.",
 					"W3C DID Core distinguishes subject, controller, and DID document. Controllers have authority for specified changes under a method. Documents can describe verification methods and other information supporting interactions associated with the subject.",
@@ -963,7 +963,7 @@ export const glossaryTerms18 = [
 		definition: "Self-sovereign identity, or SSI, is an approach emphasizing a subject's control and agency over digital identity relationships and the use and disclosure of identity information.",
 		sections: [
 			{
-				heading: "What is it?",
+				heading: "What is Self-Sovereign Identity?",
 				paragraphs: [
 					"SSI aims to give people and other subjects greater ability to manage representation and sharing. It is a set of architectural and governance goals rather than a single protocol, product, or universal assurance level.",
 					"The Trust Over IP Principles of SSI include control, agency, interoperability, portability, security, and minimal disclosure. These goals need implementation and evaluation; the principles are not themselves a technical compliance certification.",
@@ -1024,7 +1024,7 @@ export const glossaryTerms18 = [
 		definition: "Customer identity and access management, or CIAM, is the set of services and processes used to register customers, authenticate accounts, manage identity information, and control access to customer-facing applications.",
 		sections: [
 			{
-				heading: "What is it?",
+				heading: "What is Customer Identity and Access Management (CIAM)?",
 				paragraphs: [
 					"CIAM manages identity relationships with people or organizations using external business services. It coordinates account creation, sign-in, profile maintenance, credential changes, recovery, and access across a customer lifecycle.",
 					"It is a system category rather than one protocol. A design can support different credentials, federation providers, applications, and policies according to customer needs and the consequences of incorrect identity or access decisions.",
