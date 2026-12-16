@@ -781,6 +781,10 @@ body.va .va-nav__mobile .va-attack {
 	margin-bottom: 22px !important;
 }
 
+.va-trust__col:not(.va-trust__col--stack) .va-trust__title {
+	color: #fff;
+}
+
 .va-trust__cases {
 	display: flex;
 	flex-direction: column;
@@ -926,17 +930,27 @@ body.va .va-nav__mobile .va-attack {
 }
 
 .va-stack__icon {
-	flex: none;
+	flex: 0 0 44px;
+	align-self: flex-start;
 	display: grid;
 	place-items: center;
+	box-sizing: border-box;
 	width: 44px;
 	height: 44px;
+	min-width: 44px;
+	min-height: 44px;
 	border-radius: 12px;
 	background: #efe7ff;
 	color: #6d28d9;
 }
 
+.va-stack span.va-stack__icon {
+	display: grid;
+	margin-top: 0;
+}
+
 .va-stack__icon svg {
+	display: block;
 	width: 24px;
 	height: 24px;
 }
