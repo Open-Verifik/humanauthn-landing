@@ -196,9 +196,9 @@ function bindStickyNav() {
 	const mark = () => {
 		const nav = document.querySelector(".va-nav");
 		if (!nav || document.body.classList.contains("page-product")) return;
-		const hero = document.querySelector(".va-hero, .vb-hero");
-		const past = hero ? hero.offsetTop + hero.offsetHeight - nav.offsetHeight : 72;
-		nav.classList.toggle("is-stuck", window.scrollY > past);
+		// The bar is clear only at the top of the hero. Any scroll puts content under it,
+		// including the proof card, so the frost starts immediately rather than after the hero.
+		nav.classList.toggle("is-stuck", window.scrollY > 8);
 	};
 	mark();
 	if (navScrollBound) return;
