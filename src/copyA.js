@@ -429,7 +429,7 @@ export const COPY_A = {
 		hero: {
 			badgeNew: "Nuevo",
 			badge: "Más allá de contraseñas, passkeys y Face ID",
-			title: "Sabe que es tu cliente, en cualquier dispositivo, sin guardar su rostro.",
+			title: "Reconoce tu cliente, en cualquier dispositivo, sin guardar su rostro.",
 			subtitle:
 				"Las contraseñas prueban un secreto. Las passkeys y Face ID prueban que alguien puede desbloquear un teléfono. HumanAuthn convierte un rostro en vivo en una llave criptográfica, para que sepas que es el cliente que registraste, sin guardar ningún rostro en ninguna parte.",
 			ctaVideo: "Mira cómo funciona",
