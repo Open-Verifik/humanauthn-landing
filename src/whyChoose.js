@@ -23,11 +23,7 @@ const COPY = {
 			{ tag: "High", tone: "high", title: "SIM swap", body: "MFA fatigue after a SIM swap, pushing approve prompts." },
 			{ tag: "Critical", tone: "crit", title: "Stored biometrics", body: "Stolen face templates or password hashes from a stored database." },
 		],
-		humans: [
-			"HumanID verified · live person · no face stored",
-			"HumanID verified · liveness passed · 1:1 match",
-			"HumanID verified · person present · nothing retained",
-		],
+		humans: ["liveness passed", "access granted", "real human", "same human", "human present"],
 	},
 	es: {
 		lead: "Por qué elegir",
@@ -44,31 +40,29 @@ const COPY = {
 			{ tag: "Alta", tone: "high", title: "SIM swap", body: "Fatiga de MFA tras un SIM swap, con avisos de aprobación." },
 			{ tag: "Crítica", tone: "crit", title: "Biometría almacenada", body: "Plantillas faciales o hashes de contraseñas robados de una base guardada." },
 		],
-		humans: [
-			"HumanID verificado · persona en vivo · sin rostro guardado",
-			"HumanID verificado · prueba de vida · coincidencia 1:1",
-			"HumanID verificado · persona presente · nada se conserva",
-		],
+		humans: ["prueba de vida superada", "acceso concedido", "humano real", "mismo humano", "humano presente"],
 	},
 };
 
 export function whyChoose(lang) {
 	const t = COPY[lang] || COPY.en;
-	const cards = t.attacks
-		.map(
-			(item, i) => `
-			<article class="wc-card" style="--i:${i};--lane:${i % 4}">
-				<span class="wc-tag wc-tag--${item.tone}">${esc(item.tag)}</span>
-				<strong>${esc(item.title)}</strong>
-				<p>${esc(item.body)}</p>
-			</article>`,
-		)
-		.join("");
-	const chips = t.attacks
-		.map((_, i) => `<span class="wc-blocked" style="--i:${i};--lane:${i % 4}">${esc(t.blocked)}</span>`)
+	const lanes = t.attacks
+		.map((item, i) => {
+			const lane = i % 4;
+			const slot = Math.floor(i / 4);
+			return `
+			<div class="wc-lane" style="--i:${i};--lane:${lane};--slot:${slot}">
+				<article class="wc-card">
+					<span class="wc-tag wc-tag--${item.tone}">${esc(item.tag)}</span>
+					<strong>${esc(item.title)}</strong>
+					<p>${esc(item.body)}</p>
+				</article>
+				<span class="wc-blocked">${esc(t.blocked)}</span>
+			</div>`;
+		})
 		.join("");
 	const humans = t.humans
-		.map((line, i) => `<p class="wc-human" style="--i:${i}"><span aria-hidden="true">✓</span> ${esc(line)}</p>`)
+		.map((line, i) => `<p class="wc-human" style="--i:${i}"><span aria-hidden="true">✓</span> HumanID · ${esc(line)}</p>`)
 		.join("");
 	return `
 	<section class="wc" id="why-choose" aria-labelledby="wc-title">
@@ -80,10 +74,7 @@ export function whyChoose(lang) {
 			<p class="wc-sub">${esc(t.sub)}</p>
 			<p class="wc-sr">${esc(t.sr)}</p>
 			<div class="wc-board">
-				<div class="wc-chaos" aria-hidden="true">
-					<div class="wc-cards">${cards}</div>
-					<div class="wc-blocks">${chips}</div>
-				</div>
+				<div class="wc-chaos" aria-hidden="true">${lanes}</div>
 				<div class="wc-gate" aria-hidden="true"></div>
 				<div class="wc-clean">
 					<h3>${esc(t.clean)}</h3>

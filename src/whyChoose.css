@@ -10,11 +10,7 @@ html[data-variant="b"] .wc {
 }
 
 .wc-title {
-	display: flex;
-	flex-wrap: wrap;
-	justify-content: center;
-	align-items: baseline;
-	gap: 0.28em;
+	display: block;
 	margin: 0;
 	font-family: var(--font-display);
 	font-weight: 600;
@@ -33,9 +29,9 @@ html[data-variant="b"] .wc {
 	text-decoration: none;
 }
 
-.wc-sub {
-	max-width: 680px;
-	margin: 14px auto 28px;
+.wc p.wc-sub {
+	width: 100%;
+	margin: 40px 0;
 	text-align: center;
 	font-size: 18px;
 	line-height: 1.45;
@@ -87,21 +83,30 @@ html[data-variant="b"] .wc {
 	overflow: hidden;
 }
 
+.wc-lane {
+	position: absolute;
+	left: 16px;
+	right: 8px;
+	height: 108px;
+	top: calc(14px + var(--lane) * 116px);
+	container-type: size;
+}
+
 .wc-card,
-.wc-blocked,
-.wc-human {
-	animation-duration: 16s;
+.wc-blocked {
+	animation-duration: 20s;
 	animation-timing-function: linear;
 	animation-iteration-count: infinite;
-	animation-delay: calc(var(--i) * -2.2s);
+	animation-delay: calc(var(--slot) * -10s);
 }
 
 .wc-card {
 	position: absolute;
 	z-index: 1;
-	left: 7%;
-	width: min(300px, 84%);
-	top: calc(7% + var(--lane) * 21%);
+	left: 0;
+	top: 0;
+	opacity: 0;
+	width: min(280px, calc(100cqi - 8px));
 	padding: 10px 12px 12px;
 	border-radius: 12px;
 	border: 1px solid rgba(19, 10, 61, 0.08);
@@ -148,8 +153,8 @@ html[data-variant="b"] .wc {
 .wc-blocked {
 	position: absolute;
 	z-index: 2;
-	right: 12px;
-	top: calc(7% + var(--lane) * 21% + 28px);
+	top: 36px;
+	right: 0;
 	padding: 6px 10px;
 	border-radius: 999px;
 	border: 1px solid #ddd6fe;
@@ -157,6 +162,7 @@ html[data-variant="b"] .wc {
 	color: #6d28d9;
 	font: 600 12px/1 var(--font-display);
 	box-shadow: 0 4px 14px rgba(109, 40, 217, 0.18);
+	opacity: 0;
 	animation-name: wc-chip;
 }
 
@@ -199,27 +205,34 @@ html[data-variant="b"] .wc {
 }
 
 .wc-humans {
-	position: absolute;
+	position: relative;
 	z-index: 1;
-	left: 24px;
-	right: 24px;
-	bottom: 24px;
-	display: grid;
-	gap: 10px;
+	height: 44px;
+	margin-top: 28px;
 }
 
 .wc-human {
+	position: absolute;
+	left: 0;
+	right: 0;
 	margin: 0;
 	display: flex;
-	align-items: flex-start;
+	align-items: center;
 	gap: 8px;
-	padding: 10px 14px;
+	width: max-content;
+	max-width: 100%;
+	padding: 8px 14px;
 	border-radius: 999px;
 	border: 1px solid rgba(255, 255, 255, 0.28);
 	background: rgba(255, 255, 255, 0.14);
-	font: 500 14px/1.35 var(--font-body);
+	font: 500 14px/1 var(--font-body);
+	white-space: nowrap;
+	opacity: 0;
 	animation-name: wc-pass;
-	animation-duration: 12s;
+	animation-duration: 15s;
+	animation-timing-function: linear;
+	animation-iteration-count: infinite;
+	animation-delay: calc(var(--i) * -3s);
 }
 
 .wc-human span {
@@ -228,37 +241,37 @@ html[data-variant="b"] .wc {
 }
 
 @keyframes wc-drift {
-	0% { transform: translateX(-115%); opacity: 0; filter: none; }
-	8% { opacity: 1; }
-	62% { transform: translateX(8%); opacity: 1; filter: none; }
-	76% { transform: translateX(28%) scale(0.9); opacity: 0; filter: blur(7px); }
-	100% { transform: translateX(28%); opacity: 0; }
+	0% { transform: translateX(0); opacity: 0; filter: none; }
+	4% { opacity: 1; }
+	36% { transform: translateX(calc(100cqi - 100%)); opacity: 1; filter: none; }
+	46% { transform: translateX(calc(100cqi - 100%)) scale(0.96); opacity: 0; filter: blur(6px); }
+	50%, 100% { transform: translateX(calc(100cqi - 100%)); opacity: 0; filter: none; }
 }
 
 @keyframes wc-chip {
-	0%, 60% { opacity: 0; transform: scale(0.72); }
-	70%, 86% { opacity: 1; transform: scale(1); }
-	96%, 100% { opacity: 0; transform: scale(0.9); }
+	0%, 34% { opacity: 0; transform: scale(0.8); }
+	42%, 48% { opacity: 1; transform: scale(1); }
+	54%, 100% { opacity: 0; transform: scale(0.9); }
 }
 
 @keyframes wc-pass {
-	0% { opacity: 0; transform: translateX(-18%); }
-	14%, 72% { opacity: 1; transform: none; }
-	90%, 100% { opacity: 0; transform: translateX(6%); }
+	0%, 1% { opacity: 0; }
+	5%, 16% { opacity: 1; }
+	20%, 100% { opacity: 0; }
 }
 
 @keyframes wc-fall {
-	0% { transform: translateY(-130%); opacity: 0; filter: none; }
-	10% { opacity: 1; }
-	62% { transform: translateY(18%); opacity: 1; filter: none; }
-	78% { transform: translateY(46%) scale(0.9); opacity: 0; filter: blur(7px); }
-	100% { opacity: 0; }
+	0% { transform: translateY(0); opacity: 0; filter: none; }
+	2% { opacity: 1; }
+	11% { transform: translateY(calc(100cqb - 100%)); opacity: 1; filter: none; }
+	14% { transform: translateY(calc(100cqb - 100%)) scale(0.96); opacity: 0; filter: blur(6px); }
+	15%, 100% { opacity: 0; filter: none; }
 }
 
 @media (max-width: 800px) {
 	.wc-board {
 		grid-template-columns: 1fr;
-		grid-template-rows: 300px 40px auto;
+		grid-template-rows: 440px 40px auto;
 		min-height: 0;
 	}
 
@@ -267,7 +280,26 @@ html[data-variant="b"] .wc {
 	}
 
 	.wc-chaos {
-		min-height: 300px;
+		min-height: 440px;
+	}
+
+	.wc-lane {
+		left: 12px;
+		right: 12px;
+		top: 12px;
+		bottom: 12px;
+		height: auto;
+	}
+
+	.wc-card,
+	.wc-blocked {
+		animation-duration: 35s;
+		animation-delay: calc(var(--i) * -5s);
+	}
+
+	.wc-card {
+		width: 100%;
+		animation-name: wc-fall;
 	}
 
 	.wc-gate {
@@ -284,21 +316,17 @@ html[data-variant="b"] .wc {
 		transform: none;
 	}
 
-	.wc-card {
-		animation-name: wc-fall;
-		width: min(280px, 86%);
-	}
-
 	.wc-blocked {
 		top: auto;
-		bottom: 14px;
 		right: auto;
-		left: calc(12% + var(--lane) * 18%);
+		bottom: 0;
+		left: 50%;
+		translate: -50% 0;
 	}
 
 	.wc-clean {
-		min-height: 300px;
-		padding-bottom: 168px;
+		min-height: 0;
+		padding-bottom: 32px;
 	}
 }
 
@@ -321,10 +349,18 @@ html[data-variant="b"] .wc {
 		padding: 16px;
 	}
 
-	.wc-cards {
-		display: flex;
-		flex-direction: column;
-		gap: 10px;
+	.wc-lane {
+		position: relative;
+		top: auto;
+		left: auto;
+		right: auto;
+		bottom: auto;
+		height: auto;
+		container-type: normal;
+	}
+
+	.wc-lane:nth-child(n + 4) {
+		display: none;
 	}
 
 	.wc-card {
@@ -334,25 +370,30 @@ html[data-variant="b"] .wc {
 		width: auto;
 	}
 
-	.wc-card:nth-child(n + 4),
-	.wc-blocked:nth-child(n + 2) {
-		display: none;
-	}
-
 	.wc-blocked {
 		position: relative;
+		top: auto;
 		right: auto;
 		bottom: auto;
 		left: auto;
-		align-self: flex-start;
+		translate: none;
+		display: inline-block;
+		margin-top: 8px;
+	}
+
+	.wc-lane:nth-child(n + 2) .wc-blocked {
+		display: none;
 	}
 
 	.wc-humans {
 		position: relative;
-		left: auto;
-		right: auto;
-		bottom: auto;
+		height: auto;
 		margin-top: 22px;
+	}
+
+	.wc-human {
+		position: relative;
+		margin-top: 8px;
 	}
 
 	.wc-clean {
