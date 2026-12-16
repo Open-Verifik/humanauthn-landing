@@ -98,6 +98,15 @@ html[data-variant="b"] .va-nav .va-btn--outline {
 	color: #130a3d;
 }
 
+html[data-variant="b"] .vb-hero::before {
+	background-image:
+		radial-gradient(circle, rgba(255, 244, 228, 0.34) 0.45px, transparent 0.75px),
+		radial-gradient(circle, rgba(150, 96, 58, 0.14) 0.4px, transparent 0.7px);
+	background-size: 3px 3px, 5px 5px;
+	background-position: 0 0, 1px 2px;
+	opacity: 0.8;
+}
+
 html[data-variant="b"] .vb-hero {
 	margin: 112px 14px 20px;
 	padding-top: 120px;
