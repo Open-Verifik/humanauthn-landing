@@ -241,6 +241,7 @@ export function breachDocument(lang, code = null) {
 				<div class="va-container db-bar__inner">
 					<a class="va-logo va-logo--play" href="${esc(home)}" aria-label="HumanAuthn">${logo}</a>
 					<div class="db-bar__actions">
+						<a class="va-attack" href="${lang === "es" ? "/es/bajo-ataque/" : "/under-attack/"}"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 7.5v6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="16.4" r="1" fill="currentColor"/></svg><span>${lang === "es" ? "¿Bajo ataque?" : "Under attack?"}</span></a>
 						<div class="va-lang">
 							<button type="button" class="va-lang__btn" aria-label="${esc(copy.langLabel)}" aria-expanded="false" aria-haspopup="true" data-dropdown>${IA.globe}<span class="va-lang__code">${lang.toUpperCase()}</span></button>
 							<div class="va-nav__menu va-nav__menu--right">
@@ -248,7 +249,6 @@ export function breachDocument(lang, code = null) {
 								<button type="button" data-lang="en" data-href="${esc(pagePath("en", code))}" class="${lang === "en" ? "is-active" : ""}">English</button>
 							</div>
 						</div>
-						<a class="va-btn va-btn--violet va-btn--sm" href="${esc(copy.navCtaHref)}">${esc(copy.navCta)}</a>
 					</div>
 				</div>
 			</header>
