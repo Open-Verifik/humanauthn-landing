@@ -887,6 +887,7 @@ body.va .va-nav__mobile .va-attack {
 
 .va-stack li {
 	display: flex;
+	align-items: flex-start;
 	gap: 14px;
 }
 
@@ -894,12 +895,40 @@ body.va .va-nav__mobile .va-attack {
 	flex: none;
 	display: grid;
 	place-items: center;
-	width: 38px;
-	height: 38px;
-	border-radius: 9px;
-	background: rgba(255, 255, 255, 0.14);
+	width: 44px;
+	height: 44px;
+	border-radius: 12px;
+	background: #f4efff;
+	color: #6d28d9;
+}
+
+.va-stack__icon svg {
+	width: 24px;
+	height: 24px;
+}
+
+/* Deep indigo panel with light type, so the list stays on-brand and readable. */
+.va-trust__col--stack {
+	margin: 12px;
+	padding: 22px 22px 26px;
+	border-radius: 14px;
+	background:
+		radial-gradient(90% 80% at 100% 0%, rgba(167, 139, 250, 0.28), transparent 58%),
+		linear-gradient(180deg, #3a2494 0%, #2c1a74 100%);
+	border: 1px solid rgba(221, 214, 254, 0.32);
+}
+
+.va-trust__col + .va-trust__col.va-trust__col--stack {
+	border-left: 0;
+}
+
+.va-trust__col--stack .va-trust__title,
+.va-trust__col--stack .va-stack strong {
 	color: #fff;
-	box-shadow: 0 0 16px rgba(196, 181, 253, 0.28);
+}
+
+.va-trust__col--stack .va-stack span {
+	color: #efe6ff;
 }
 
 .va-stack strong {
@@ -2529,6 +2558,11 @@ body.va .va-nav__mobile .va-attack {
 	.va-trust__col + .va-trust__col {
 		border-left: 0;
 		border-top: 1px solid var(--a-glass-line);
+	}
+
+	.va-trust__col + .va-trust__col.va-trust__col--stack {
+		border-top: 0;
+		margin: 0 12px 12px;
 	}
 
 	.va-gcard,
