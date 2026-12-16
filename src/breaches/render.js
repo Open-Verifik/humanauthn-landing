@@ -8,8 +8,6 @@ import { breachCopy } from "./copy.js";
 import { COUNTRIES, countryByCode, indexPath, pagePath } from "./countries.js";
 
 const dataDir = join(dirname(fileURLToPath(import.meta.url)), "../data");
-const orgDomains = JSON.parse(readFileSync(join(dataDir, "org-domains.json"), "utf8"));
-const logoManifest = JSON.parse(readFileSync(join(dataDir, "logo-manifest.json"), "utf8"));
 const SITE = "https://humanauthn.com";
 const FONT_HREF =
 	"https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap";
@@ -33,30 +31,6 @@ function formatValue(value, lang) {
 function dataTypes(row, lang) {
 	const list = lang === "es" ? row.data_types_es : row.data_types;
 	return Array.isArray(list) ? list : [];
-}
-
-function monogram(name) {
-	const skip = new Set(["of", "the", "and", "de", "del", "da", "do", "dos", "la", "las", "los", "y", "e", "via", "for", "com"]);
-	const words = name
-		.replace(/\(.*?\)/g, " ")
-		.split(/[^A-Za-zÀ-ÿ0-9+]+/)
-		.filter((word) => word && !skip.has(word.toLowerCase()));
-	if (!words.length) return name.slice(0, 2).toUpperCase();
-	if (words.length === 1) return words[0].slice(0, 2).toUpperCase();
-	return words
-		.slice(0, 2)
-		.map((word) => word[0])
-		.join("")
-		.toUpperCase();
-}
-
-function orgMark(row) {
-	const domain = orgDomains[row.organization];
-	const file = domain && logoManifest[domain];
-	if (file) {
-		return `<img class="db-logo" src="/breach-logos/${esc(file)}" alt="${esc(row.organization)}" width="28" height="28" loading="lazy" />`;
-	}
-	return `<span class="db-mono" aria-hidden="true">${esc(monogram(row.organization))}</span>`;
 }
 
 function searchBlob(row) {
@@ -103,7 +77,7 @@ function rowHtml(row, copy) {
 				<span class="db-date"><span class="db-k">${esc(copy.colDate)}</span>${esc(row.date)}</span>
 				<span class="db-who">
 					<span class="db-flag" title="${esc(countryName)}"><span aria-hidden="true">${country?.flag || ""}</span><span class="db-sr">${esc(countryName)}</span></span>
-					<span class="db-org"><span class="db-k">${esc(copy.colOrg)}</span>${orgMark(row)}<span class="db-org__name">${esc(row.organization)}</span>${tags(row, copy)}</span>
+					<span class="db-org"><span class="db-k">${esc(copy.colOrg)}</span><span class="db-org__name">${esc(row.organization)}</span>${tags(row, copy)}</span>
 				</span>
 				<span class="db-data"><span class="db-k">${esc(copy.colData)}</span>${esc(types.join(", "))}</span>
 				<span class="db-badge db-badge--${esc(row.risk)}">${esc(copy.risk[row.risk] || row.risk)}</span>
