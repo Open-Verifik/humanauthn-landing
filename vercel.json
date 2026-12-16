@@ -101,6 +101,14 @@
 		}
 	],
 	"redirects": [
+		{ "source": "/learning/glossary/biometrics-and-trust", "destination": "/learning/glossary/", "permanent": true },
+		{ "source": "/learning/glossary/biometrics-and-trust/", "destination": "/learning/glossary/", "permanent": true },
+		{ "source": "/learning/glossary/cryptographic-foundations", "destination": "/learning/glossary/", "permanent": true },
+		{ "source": "/learning/glossary/cryptographic-foundations/", "destination": "/learning/glossary/", "permanent": true },
+		{ "source": "/es/aprendizaje/glosario/biometrics-and-trust", "destination": "/es/aprendizaje/glosario/", "permanent": true },
+		{ "source": "/es/aprendizaje/glosario/biometrics-and-trust/", "destination": "/es/aprendizaje/glosario/", "permanent": true },
+		{ "source": "/es/aprendizaje/glosario/cryptographic-foundations", "destination": "/es/aprendizaje/glosario/", "permanent": true },
+		{ "source": "/es/aprendizaje/glosario/cryptographic-foundations/", "destination": "/es/aprendizaje/glosario/", "permanent": true },
 		{ "source": "/a", "destination": "/", "permanent": false },
 		{ "source": "/b", "destination": "/?variant=b", "permanent": false },
 		{

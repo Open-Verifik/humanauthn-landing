@@ -806,20 +806,29 @@ function articlePage(bundle, article) {
 	${cta(bundle, !bundle.draft)}`;
 }
 
-function sectionBody(section) {
+function sectionBody(section, linkItems = []) {
+	const text = (value) => (linkItems.length ? linkRelatedParagraph(value, linkItems) : esc(value));
 	if (section.blocks?.length) {
 		return section.blocks
 			.map((block) => {
-				if (block.h3) return `<h3 id="${esc(block.id)}">${esc(block.h3)}</h3>`;
-				if (block.p) return `<p>${esc(block.p)}</p>`;
+				if (block.h3) return `<h3 id="${esc(block.id)}">${text(block.h3)}</h3>`;
+				if (block.p) return `<p>${text(block.p)}</p>`;
 				throw new Error(`Glossary section ${section.heading} has an unknown block`);
 			})
 			.join("");
 	}
-	const paras = (list) => (list || []).map((paragraph) => `<p>${esc(paragraph)}</p>`).join("");
-	const steps = section.steps?.length ? `<ol>${section.steps.map((step) => `<li>${esc(step)}</li>`).join("")}</ol>` : "";
-	const bullets = section.bullets?.length ? `<ul>${section.bullets.map((item) => `<li>${esc(item)}</li>`).join("")}</ul>` : "";
+	const paras = (list) => (list || []).map((paragraph) => `<p>${text(paragraph)}</p>`).join("");
+	const steps = section.steps?.length ? `<ol>${section.steps.map((step) => `<li>${text(step)}</li>`).join("")}</ol>` : "";
+	const bullets = section.bullets?.length ? `<ul>${section.bullets.map((item) => `<li>${text(item)}</li>`).join("")}</ul>` : "";
 	return `${paras(section.paragraphs)}${steps}${bullets}${paras(section.after)}`;
+}
+
+function peerTermLinks(bundle, term) {
+	return ["digital-identity"]
+		.filter((id) => id !== term.id)
+		.map((id) => bundle.glossary.find((item) => item.id === id))
+		.filter(Boolean)
+		.map((item) => ({ label: item.term, href: item.href }));
 }
 
 function relatedItems(items) {
@@ -832,6 +841,52 @@ function relatedItems(items) {
 		.join("");
 }
 
+/** Word characters that should not sit inside a related-term match. */
+function relatedBoundary(text, start, length) {
+	const word = /[0-9A-Za-zÁÉÍÓÚÜÑáéíóúüñ]/;
+	const before = start > 0 ? text[start - 1] : "";
+	const after = text[start + length] || "";
+	return !(before && word.test(before)) && !(after && word.test(after));
+}
+
+/**
+ * Renders a related-terms sentence with glossary links.
+ * Longer labels win, so "Public Key Infrastructure" is not split into "Public Key".
+ * Labels without a page stay as the original words.
+ */
+function linkRelatedParagraph(paragraph, items) {
+	const sorted = [...items].sort((a, b) => b.label.length - a.label.length);
+	let out = "";
+	let index = 0;
+	const source = String(paragraph);
+	while (index < source.length) {
+		const hit = sorted.find((item) => {
+			if (!item.label || source.length < index + item.label.length) return false;
+			const slice = source.slice(index, index + item.label.length);
+			if (slice !== item.label || !relatedBoundary(source, index, item.label.length)) return false;
+			// Keep the NIST publication title intact on the digital-identity page.
+			return source.slice(index + item.label.length, index + item.label.length + " Guidelines".length) !== " Guidelines";
+		});
+		if (!hit) {
+			out += esc(source[index]);
+			index += 1;
+			continue;
+		}
+		const slice = source.slice(index, index + hit.label.length);
+		out += hit.href ? `<a href="${esc(hit.href)}">${esc(slice)}</a>` : esc(slice);
+		index += hit.label.length;
+	}
+	return out;
+}
+
+function relatedSectionBody(bundle, term) {
+	if (term.relatedParagraphs?.length) {
+		const items = [...term.relatedItems, ...peerTermLinks(bundle, term)];
+		return term.relatedParagraphs.map((paragraph) => `<p class="ln-term__related">${linkRelatedParagraph(paragraph, items)}</p>`).join("");
+	}
+	return `<p class="ln-term__related">${relatedItems(term.relatedItems)}</p>`;
+}
+
 function termPage(bundle, term) {
 	const { ui } = bundle;
 	const used = new Set(term.sections.map((section) => section.id));
@@ -841,14 +896,15 @@ function termPage(bundle, term) {
 	if (referencesId) tocItems.push({ id: referencesId, heading: ui.referencesTitle });
 	if (relatedId) tocItems.push({ id: relatedId, heading: ui.relatedTerms });
 	const toc = tocItems.map((item) => `<li><a href="#${esc(item.id)}">${esc(item.heading)}</a></li>`).join("");
+	const peerLinks = peerTermLinks(bundle, term);
 	const body = term.sections
-		.map((section) => `<section><h2 id="${esc(section.id)}">${esc(section.heading)}</h2>${sectionBody(section)}</section>`)
+		.map((section) => `<section><h2 id="${esc(section.id)}">${esc(section.heading)}</h2>${sectionBody(section, peerLinks)}</section>`)
 		.join("");
 	const references = referencesId
 		? `<section><h2 id="${esc(referencesId)}">${esc(ui.referencesTitle)}</h2>${referenceList(term.references)}</section>`
 		: "";
 	const related = relatedId
-		? `<section><h2 id="${esc(relatedId)}">${esc(ui.relatedTerms)}</h2><p class="ln-term__related">${relatedItems(term.relatedItems)}</p></section>`
+		? `<section><h2 id="${esc(relatedId)}">${esc(ui.relatedTerms)}</h2>${relatedSectionBody(bundle, term)}</section>`
 		: "";
 	return `
 	<article class="ln-entry">

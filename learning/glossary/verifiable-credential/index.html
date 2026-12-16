@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>What Is Verifiable Credential? — HumanAuthn</title>
+	<meta name="description" content="Learn how verifiable credentials express issuer claims, how holders present them, and what verifiers must check beyond a cryptographic proof." />
+	<meta name="robots" content="index, follow" />
+	<link rel="canonical" href="https://humanauthn.com/learning/glossary/verifiable-credential/" />
+	<link rel="alternate" hreflang="en" href="https://humanauthn.com/learning/glossary/verifiable-credential/" />
+	<link rel="alternate" hreflang="es" href="https://humanauthn.com/es/aprendizaje/glosario/verifiable-credential/" />
+	<link rel="alternate" hreflang="x-default" href="https://humanauthn.com/learning/glossary/verifiable-credential/" />
+	<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+	<meta name="theme-color" content="#ffffff" />
+	<meta property="og:site_name" content="HumanAuthn" />
+	<meta property="og:type" content="website" />
+	<meta property="og:url" content="https://humanauthn.com/learning/glossary/verifiable-credential/" />
+	<meta property="og:title" content="What Is Verifiable Credential? — HumanAuthn" />
+	<meta property="og:description" content="Learn how verifiable credentials express issuer claims, how holders present them, and what verifiers must check beyond a cryptographic proof." />
+	<meta property="og:image" content="https://humanauthn.com/og/og-humanauthn.png" />
+	<meta property="og:image:width" content="1200" />
+	<meta property="og:image:height" content="630" />
+	<meta property="og:image:type" content="image/png" />
+	<meta property="og:image:alt" content="HumanAuthn: Know it&#39;s your customer, on any device, without storing their face." />
+	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:site" content="@humanauthn" />
+	<meta name="twitter:title" content="What Is Verifiable Credential? — HumanAuthn" />
+	<meta name="twitter:description" content="Learn how verifiable credentials express issuer claims, how holders present them, and what verifiers must check beyond a cryptographic proof." />
+	<meta name="twitter:image" content="https://humanauthn.com/og/og-humanauthn.png" />
+	<meta name="twitter:image:alt" content="HumanAuthn: Know it&#39;s your customer, on any device, without storing their face." />
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap" rel="stylesheet" />
+	<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://humanauthn.com/"},{"@type":"ListItem","position":2,"name":"Learning","item":"https://humanauthn.com/learning/"},{"@type":"ListItem","position":3,"name":"Glossary","item":"https://humanauthn.com/learning/glossary/"},{"@type":"ListItem","position":4,"name":"Verifiable Credential","item":"https://humanauthn.com/learning/glossary/verifiable-credential/"}]},{"@type":"DefinedTerm","name":"Verifiable Credential","description":"A verifiable credential is a structured set of claims made by an issuer that can be protected and checked using a specified verification mechanism and trust model.","url":"https://humanauthn.com/learning/glossary/verifiable-credential/","inDefinedTermSet":"https://humanauthn.com/learning/glossary/"}]}</script>
+</head>
+<body class="va page-learning" data-page="glossary-term" data-draft="false">
+	<!-- Generated from src/learning/content.js. -->
+	<a class="ln-skip" href="#main">Skip to content</a>
+	
+	<header class="ln-header mega-host">
+		<div class="va-container ln-header__inner">
+			<a class="va-logo va-logo--play" href="/" aria-label="HumanAuthn home"><span class="va-logo__text">Human<span class="va-logo__lambda">Λ</span>uthn</span></a>
+			<nav class="mega-nav mega-nav--light" aria-label="Main"><button type="button" class="mega-trigger" id="mega-trigger-products" aria-expanded="false" aria-controls="mega-panel-products" aria-haspopup="true" data-mega-trigger>Products<span class="mega-chevron" aria-hidden="true">
+		<img class="mega-chevron__right mega-chevron__right--dark" src="/menu/nav-trigger-chevron-16.svg" alt="" width="16" height="16.6667" />
+		<img class="mega-chevron__down mega-chevron__down--dark" src="/menu/nav-trigger-chevron-active-16.svg" alt="" width="16" height="16.6667" />
+		<img class="mega-chevron__right mega-chevron__right--light" src="/menu/nav-trigger-chevron-active-16.svg" alt="" width="16" height="16.6667" />
+		<img class="mega-chevron__down mega-chevron__down--light" src="/menu/nav-trigger-chevron-16.svg" alt="" width="16" height="16.6667" />
+	</span></button><button type="button" class="mega-trigger" id="mega-trigger-solutions" aria-expanded="false" aria-controls="mega-panel-solutions" aria-haspopup="true" data-mega-trigger>Solutions<span class="mega-chevron" aria-hidden="true">
+		<img class="mega-chevron__right mega-chevron__right--dark" src="/menu/nav-trigger-chevron-16.svg" alt="" width="16" height="16.6667" />
+		<img class="mega-chevron__down mega-chevron__down--dark" src="/menu/nav-trigger-chevron-active-16.svg" alt="" width="16" height="16.6667" />
+		<img class="mega-chevron__right mega-chevron__right--light" src="/menu/nav-trigger-chevron-active-16.svg" alt="" width="16" height="16.6667" />
+		<img class="mega-chevron__down mega-chevron__down--light" src="/menu/nav-trigger-chevron-16.svg" alt="" width="16" height="16.6667" />
+	</span></button><button type="button" class="mega-trigger" id="mega-trigger-resources" aria-expanded="false" aria-controls="mega-panel-resources" aria-haspopup="true" data-mega-trigger>Resources<span class="mega-chevron" aria-hidden="true">
+		<img class="mega-chevron__right mega-chevron__right--dark" src="/menu/nav-trigger-chevron-16.svg" alt="" width="16" height="16.6667" />
+		<img class="mega-chevron__down mega-chevron__down--dark" src="/menu/nav-trigger-chevron-active-16.svg" alt="" width="16" height="16.6667" />
+		<img class="mega-chevron__right mega-chevron__right--light" src="/menu/nav-trigger-chevron-active-16.svg" alt="" width="16" height="16.6667" />
+		<img class="mega-chevron__down mega-chevron__down--light" src="/menu/nav-trigger-chevron-16.svg" alt="" width="16" height="16.6667" />
+	</span></button><button type="button" class="mega-trigger" id="mega-trigger-company" aria-expanded="false" aria-controls="mega-panel-company" aria-haspopup="true" data-mega-trigger>Company<span class="mega-chevron" aria-hidden="true">
+		<img class="mega-chevron__right mega-chevron__right--dark" src="/menu/nav-trigger-chevron-16.svg" alt="" width="16" height="16.6667" />
+		<img class="mega-chevron__down mega-chevron__down--dark" src="/menu/nav-trigger-chevron-active-16.svg" alt="" width="16" height="16.6667" />
+		<img class="mega-chevron__right mega-chevron__right--light" src="/menu/nav-trigger-chevron-active-16.svg" alt="" width="16" height="16.6667" />
+		<img class="mega-chevron__down mega-chevron__down--light" src="/menu/nav-trigger-chevron-16.svg" alt="" width="16" height="16.6667" />
+	</span></button></nav>
+			<div class="ln-header__actions"><div class="va-lang">
+		<button type="button" class="va-lang__btn" aria-label="Language" aria-expanded="false" aria-haspopup="true" data-dropdown><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span class="va-lang__code">EN</span></button>
+		<div class="va-nav__menu va-nav__menu--right">
+			<button type="button" data-lang="es" data-lang-href="/es/aprendizaje/glosario/verifiable-credential/" hreflang="es" lang="es">Español</button>
+			<button type="button" data-lang="en" class="is-active" hreflang="en" lang="en">English</button>
+		</div>
+	</div>
+				<a class="va-btn va-btn--violet va-btn--sm ln-book" href="/en/book-meeting/">Book a meeting</a>
+				<button type="button" class="ln-burger" aria-expanded="false" aria-controls="ln-mobile" data-menu data-label-open="Open menu" data-label-close="Close menu">
+					<span class="ln-sr">Open menu</span>
+					<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+				</button>
+			</div>
+		</div>
+		<div class="mega-slot"><div class="va-container mega-slot__inner"><div class="mega-panel mega-panel--wide" id="mega-panel-products" role="region" aria-labelledby="mega-trigger-products" inert>
+		<div class="mega-panel__card"><div class="mega-cols"><div class="mega-col">
+				<div class="mega-col__head"><img src="/menu/menu-icon-products-identity-access.svg" alt="" width="16" height="16" /><span class="mega-col__label mega-col__label--stack">IDENTITY &amp; ACCESS<br />MANAGEMENT</span></div>
+				<div class="mega-col__items"><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><a class="mega-link" href="/products/passwordless-login/">Passwordless Login</a></div><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><a class="mega-link" href="/products/passwordless-sso/">Single Sign On (SSO)</a></div><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><a class="mega-link" href="/products/face-authentication/">Face Authentication</a></div><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><a class="mega-link" href="/products/digital-id-platform/">Digital ID</a></div></div>
+			</div><div class="mega-col">
+				<div class="mega-col__head"><img src="/menu/menu-icon-lock-security-usecase.svg" alt="" width="16" height="16" /><span class="mega-col__label">SECURITY</span></div>
+				<div class="mega-col__items"><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><a class="mega-link" href="/products/data-encryption/">Data Encryption</a></div><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><a class="mega-link" href="/products/public-key-infrastructure/">Public Key Infrastructure (PKI)</a></div></div>
+			</div><div class="mega-col">
+				<div class="mega-col__head"><img src="/menu/menu-icon-products-capabilities.svg" alt="" width="16" height="16" /><span class="mega-col__label">CAPABILITIES</span></div>
+				<div class="mega-col__items"><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><a class="mega-link" href="/products/verifiable-credentials/">Verifiable Credentials</a></div><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">Proof of Humanity</span></div></div>
+			</div><div class="mega-feature">
+		<div class="mega-feature__head">
+			<span class="mega-feature__label">FEATURED</span>
+			<span class="mega-feature__slot" aria-hidden="true"></span>
+		</div>
+		<div class="mega-feature__body">
+			<div class="mega-card">
+				<div class="mega-card__copy">
+					<p class="mega-card__eyebrow">Discover Human Authn</p>
+					<p class="mega-card__title"><span>Secure every</span><span>digital interaction.</span></p>
+				</div>
+				<span class="mega-card__btn" aria-disabled="true"><img class="mega-card__glow" src="/menu/menu-featured-button-glow.svg" alt="" width="163" height="45" /><span>Explore solution</span><img class="mega-card__arrow" src="/menu/menu-featured-button-arrow-16.svg" alt="" width="16" height="16" /></span>
+			</div>
+			<p class="mega-card__caption">Explore identity, security and authentication in one place.</p>
+		</div>
+	</div></div><div class="mega-foot">
+		<p class="mega-foot__note">Identity · Authentication · Data security</p>
+		<span class="mega-foot__docs" aria-disabled="true"><span class="mega-foot__docs-label">Developer documentation </span><span class="mega-foot__arrow" aria-hidden="true">↗</span></span>
+	</div></div>
+	</div><div class="mega-panel mega-panel--wide" id="mega-panel-solutions" role="region" aria-labelledby="mega-trigger-solutions" inert>
+		<div class="mega-panel__card"><div class="mega-cols"><div class="mega-col">
+				<div class="mega-col__head"><img src="/menu/menu-icon-solutions-identity-type.svg" alt="" width="16" height="16" /><span class="mega-col__label">BY IDENTITY TYPE</span></div>
+				<div class="mega-col__items"><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><a class="mega-link" href="/products/customer-iam/">Customer IAM</a></div><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">Workforce IAM</span></div></div>
+			</div><div class="mega-col">
+				<div class="mega-col__head"><img src="/menu/menu-icon-lock-security-usecase.svg" alt="" width="16" height="16" /><span class="mega-col__label">BY USE CASE</span></div>
+				<div class="mega-col__items"><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">Reusable eKYC</span></div><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">Account Recovery</span></div><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">Fraud Prevention</span></div></div>
+			</div><div class="mega-col">
+				<div class="mega-col__head"><img src="/menu/menu-icon-solutions-industry.svg" alt="" width="16" height="16" /><span class="mega-col__label">BY INDUSTRY</span></div>
+				<div class="mega-col__items"><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">Banking</span></div><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">Fintech</span></div><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">Ticketing</span></div><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">E-commerce</span></div><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">eGaming &amp; Casinos</span></div><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">Crypto &amp; Web3</span></div></div>
+			</div><div class="mega-feature">
+		<div class="mega-feature__head">
+			<span class="mega-feature__label">FEATURED</span>
+			<span class="mega-feature__slot" aria-hidden="true"></span>
+		</div>
+		<div class="mega-feature__body">
+			<div class="mega-card">
+				<div class="mega-card__copy">
+					<p class="mega-card__eyebrow">Discover Human Authn</p>
+					<p class="mega-card__title"><span>Secure every</span><span>digital interaction.</span></p>
+				</div>
+				<a class="mega-card__btn" href="/products/digital-id-platform/"><img class="mega-card__glow" src="/menu/menu-featured-button-glow.svg" alt="" width="163" height="45" /><span>Digital ID</span><img class="mega-card__arrow" src="/menu/menu-featured-button-arrow-16.svg" alt="" width="16" height="16" /></a>
+			</div>
+			<p class="mega-card__caption">Explore identity, security and authentication in one place.</p>
+		</div>
+	</div></div><div class="mega-foot">
+		<p class="mega-foot__note">Identity · Authentication · Data security</p>
+		<span class="mega-foot__docs" aria-disabled="true"><span class="mega-foot__docs-label">Developer documentation </span><span class="mega-foot__arrow" aria-hidden="true">↗</span></span>
+	</div></div>
+	</div><div class="mega-panel mega-panel--narrow" id="mega-panel-resources" role="region" aria-labelledby="mega-trigger-resources" inert>
+		<div class="mega-panel__card"><div class="mega-cols mega-cols--narrow">
+		<div class="mega-col mega-col--links">
+			<div class="mega-col__spacer" aria-hidden="true"></div>
+			<div class="mega-col__items mega-col__items--narrow"><div class="mega-linkwrap mega-linkwrap--narrow"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">Blog</span></div><div class="mega-linkwrap mega-linkwrap--narrow"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><a class="mega-link" href="/learning/">Learning Center</a></div><div class="mega-linkwrap mega-linkwrap--narrow"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><a class="mega-link" href="/signature-generator/">Signature Generator</a></div><div class="mega-linkwrap mega-linkwrap--narrow"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><a class="mega-link" href="/data-breaches/">Data Breaches</a></div><div class="mega-linkwrap mega-linkwrap--narrow"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">Documentation</span></div><div class="mega-linkwrap mega-linkwrap--narrow"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">Comparison</span></div><div class="mega-linkwrap mega-linkwrap--narrow"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">Case Studies</span></div><div class="mega-linkwrap mega-linkwrap--narrow"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">Security</span></div></div>
+		</div>
+		<div class="mega-feature">
+		<div class="mega-feature__head">
+			<span class="mega-feature__label">FEATURED</span>
+			<span class="mega-feature__slot" aria-hidden="true"></span>
+		</div>
+		<div class="mega-feature__body">
+			<div class="mega-card">
+				<div class="mega-card__copy">
+					<p class="mega-card__eyebrow">Discover Human Authn</p>
+					<p class="mega-card__title"><span>Secure every</span><span>digital interaction.</span></p>
+				</div>
+				<span class="mega-card__btn" aria-disabled="true"><img class="mega-card__glow" src="/menu/menu-featured-button-glow.svg" alt="" width="163" height="45" /><span>Explore solution</span><img class="mega-card__arrow" src="/menu/menu-featured-button-arrow-16.svg" alt="" width="16" height="16" /></span>
+			</div>
+			<p class="mega-card__caption">Explore identity, security and authentication in one place.</p>
+		</div>
+	</div>
+	</div><div class="mega-foot">
+		<p class="mega-foot__note">Identity · Authentication · Data security</p>
+		<span class="mega-foot__docs" aria-disabled="true"><span class="mega-foot__docs-label">Developer documentation </span><span class="mega-foot__arrow" aria-hidden="true">↗</span></span>
+	</div></div>
+	</div><div class="mega-panel mega-panel--narrow" id="mega-panel-company" role="region" aria-labelledby="mega-trigger-company" inert>
+		<div class="mega-panel__card"><div class="mega-cols mega-cols--narrow">
+		<div class="mega-col mega-col--links">
+			<div class="mega-col__spacer" aria-hidden="true"></div>
+			<div class="mega-col__items mega-col__items--narrow"><div class="mega-linkwrap mega-linkwrap--narrow"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">About Us</span></div><div class="mega-linkwrap mega-linkwrap--narrow"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">Contact</span></div><div class="mega-linkwrap mega-linkwrap--narrow"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">Request Demo</span></div></div>
+		</div>
+		<div class="mega-feature">
+		<div class="mega-feature__head">
+			<span class="mega-feature__label">FEATURED</span>
+			<span class="mega-feature__slot" aria-hidden="true"></span>
+		</div>
+		<div class="mega-feature__body">
+			<div class="mega-card">
+				<div class="mega-card__copy">
+					<p class="mega-card__eyebrow">Discover Human Authn</p>
+					<p class="mega-card__title"><span>Secure every</span><span>digital interaction.</span></p>
+				</div>
+				<span class="mega-card__btn" aria-disabled="true"><img class="mega-card__glow" src="/menu/menu-featured-button-glow.svg" alt="" width="163" height="45" /><span>Explore solution</span><img class="mega-card__arrow" src="/menu/menu-featured-button-arrow-16.svg" alt="" width="16" height="16" /></span>
+			</div>
+			<p class="mega-card__caption">Explore identity, security and authentication in one place.</p>
+		</div>
+	</div>
+	</div><div class="mega-foot">
+		<p class="mega-foot__note">Identity · Authentication · Data security</p>
+		<span class="mega-foot__docs" aria-disabled="true"><span class="mega-foot__docs-label">Developer documentation </span><span class="mega-foot__arrow" aria-hidden="true">↗</span></span>
+	</div></div>
+	</div></div></div>
+		<div class="ln-mobile" id="ln-mobile" data-mobile-menu hidden>
+			<div class="mega-acc">
+			<button type="button" class="mega-acc__trigger" aria-expanded="false" aria-controls="mega-acc-products" data-mega-acc>Products<img class="mega-acc__chev" src="/menu/nav-trigger-chevron-active-16.svg" alt="" width="16" height="16.6667" /></button>
+			<div class="mega-acc__panel" id="mega-acc-products" hidden>
+				<p class="mega-acc__label">IDENTITY &amp; ACCESS MANAGEMENT</p><a class="mega-link" href="/products/passwordless-login/">Passwordless Login</a><a class="mega-link" href="/products/passwordless-sso/">Single Sign On (SSO)</a><a class="mega-link" href="/products/face-authentication/">Face Authentication</a><a class="mega-link" href="/products/digital-id-platform/">Digital ID</a><p class="mega-acc__label">SECURITY</p><a class="mega-link" href="/products/data-encryption/">Data Encryption</a><a class="mega-link" href="/products/public-key-infrastructure/">Public Key Infrastructure (PKI)</a><p class="mega-acc__label">CAPABILITIES</p><a class="mega-link" href="/products/verifiable-credentials/">Verifiable Credentials</a><span class="mega-link" aria-disabled="true">Proof of Humanity</span>
+				<p class="mega-acc__label">FEATURED</p>
+				<span class="mega-link" aria-disabled="true">Explore solution</span>
+				<span class="mega-link" aria-disabled="true">Developer documentation</span>
+			</div>
+		</div><div class="mega-acc">
+			<button type="button" class="mega-acc__trigger" aria-expanded="false" aria-controls="mega-acc-solutions" data-mega-acc>Solutions<img class="mega-acc__chev" src="/menu/nav-trigger-chevron-active-16.svg" alt="" width="16" height="16.6667" /></button>
+			<div class="mega-acc__panel" id="mega-acc-solutions" hidden>
+				<p class="mega-acc__label">BY IDENTITY TYPE</p><a class="mega-link" href="/products/customer-iam/">Customer IAM</a><span class="mega-link" aria-disabled="true">Workforce IAM</span><p class="mega-acc__label">BY USE CASE</p><span class="mega-link" aria-disabled="true">Reusable eKYC</span><span class="mega-link" aria-disabled="true">Account Recovery</span><span class="mega-link" aria-disabled="true">Fraud Prevention</span><p class="mega-acc__label">BY INDUSTRY</p><span class="mega-link" aria-disabled="true">Banking</span><span class="mega-link" aria-disabled="true">Fintech</span><span class="mega-link" aria-disabled="true">Ticketing</span><span class="mega-link" aria-disabled="true">E-commerce</span><span class="mega-link" aria-disabled="true">eGaming &amp; Casinos</span><span class="mega-link" aria-disabled="true">Crypto &amp; Web3</span>
+				<p class="mega-acc__label">FEATURED</p>
+				<a class="mega-link" href="/products/digital-id-platform/">Digital ID</a>
+				<span class="mega-link" aria-disabled="true">Developer documentation</span>
+			</div>
+		</div><div class="mega-acc">
+			<button type="button" class="mega-acc__trigger" aria-expanded="false" aria-controls="mega-acc-resources" data-mega-acc>Resources<img class="mega-acc__chev" src="/menu/nav-trigger-chevron-active-16.svg" alt="" width="16" height="16.6667" /></button>
+			<div class="mega-acc__panel" id="mega-acc-resources" hidden>
+				<span class="mega-link" aria-disabled="true">Blog</span><a class="mega-link" href="/learning/">Learning Center</a><a class="mega-link" href="/signature-generator/">Signature Generator</a><a class="mega-link" href="/data-breaches/">Data Breaches</a><span class="mega-link" aria-disabled="true">Documentation</span><span class="mega-link" aria-disabled="true">Comparison</span><span class="mega-link" aria-disabled="true">Case Studies</span><span class="mega-link" aria-disabled="true">Security</span>
+				<p class="mega-acc__label">FEATURED</p>
+				<span class="mega-link" aria-disabled="true">Explore solution</span>
+				<span class="mega-link" aria-disabled="true">Developer documentation</span>
+			</div>
+		</div><div class="mega-acc">
+			<button type="button" class="mega-acc__trigger" aria-expanded="false" aria-controls="mega-acc-company" data-mega-acc>Company<img class="mega-acc__chev" src="/menu/nav-trigger-chevron-active-16.svg" alt="" width="16" height="16.6667" /></button>
+			<div class="mega-acc__panel" id="mega-acc-company" hidden>
+				<span class="mega-link" aria-disabled="true">About Us</span><span class="mega-link" aria-disabled="true">Contact</span><span class="mega-link" aria-disabled="true">Request Demo</span>
+				<p class="mega-acc__label">FEATURED</p>
+				<span class="mega-link" aria-disabled="true">Explore solution</span>
+				<span class="mega-link" aria-disabled="true">Developer documentation</span>
+			</div>
+		</div>
+			<div class="va-lang">
+		<button type="button" class="va-lang__btn" aria-label="Language" aria-expanded="false" aria-haspopup="true" data-dropdown><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span class="va-lang__code">EN</span></button>
+		<div class="va-nav__menu va-nav__menu--right">
+			<button type="button" data-lang="es" data-lang-href="/es/aprendizaje/glosario/verifiable-credential/" hreflang="es" lang="es">Español</button>
+			<button type="button" data-lang="en" class="is-active" hreflang="en" lang="en">English</button>
+		</div>
+	</div>
+			<a class="va-btn va-btn--violet" href="/en/book-meeting/">Book a meeting</a>
+		</div>
+	</header>
+	<div class="ln-progress" aria-hidden="true"><span data-progress></span></div>
+	<main id="main">
+		
+		
+	<article class="ln-entry">
+		<header class="ln-entry__head">
+			<div class="va-container ln-entry__intro">
+				
+	<nav class="ln-crumbs" aria-label="Breadcrumb">
+		<ol>
+			<li><a href="/">Home</a></li><li><a href="/learning/">Learning</a></li><li><a href="/learning/glossary/">Glossary</a></li><li aria-current="page">Verifiable Credential</li>
+		</ol>
+	</nav>
+				<p class="ln-kicker">Identity and Access Management</p>
+				<h1>Verifiable Credential</h1>
+				<p class="ln-definition">A verifiable credential is a structured set of claims made by an issuer that can be protected and checked using a specified verification mechanism and trust model.</p>
+			</div>
+		</header>
+		<div class="va-container ln-entry__grid">
+			<nav class="ln-toc" aria-label="On this page">
+				<p class="ln-toc__label">On this page</p>
+				<button type="button" class="ln-toc__toggle" aria-expanded="true" aria-controls="ln-toc-list">On this page</button>
+				<ol id="ln-toc-list"><li><a href="#what-is-verifiable-credential">What is Verifiable Credential?</a></li><li><a href="#how-does-it-work">How does it work?</a></li><li><a href="#why-does-it-matter">Why does it matter?</a></li><li><a href="#common-usage-and-examples">Common usage and examples</a></li><li><a href="#primary-references">Primary references</a></li><li><a href="#related-terms">Related terms</a></li></ol>
+			</nav>
+			<div class="ln-prose"><section><h2 id="what-is-verifiable-credential">What is Verifiable Credential?</h2><p>A credential can represent qualifications, membership, or identity attributes in a software-processable form. It combines claims with information needed to evaluate their protection instead of depending only on a document&#39;s visible appearance.</p><p>The W3C Verifiable Credentials Data Model describes issuers, holders, and verifiers. Issuers make claims, holders possess or manage credentials and may present them, and verifiers evaluate evidence. The subject and holder need not be the same entity.</p><p>Verifiable does not mean universally true or accepted. Valid cryptographic protection can cover claims from an issuer that a recipient does not trust for the purpose. Status and the presenter&#39;s relationship to the subject may also matter.</p><p>Credentials do not inherently require blockchains or one identifier method. Holder binding, selective disclosure, privacy, and status mechanisms depend on selected formats, protocols, and implementation rather than the label alone.</p><p>A credential and a presentation are related artifacts with different roles. A credential records issuer claims; a presentation can package evidence for a particular interaction. Depending on the protocol, the presentation can include a challenge or other binding information. Simply possessing a copy of an issuer-protected artifact does not establish every required relationship between its subject, holder, and current presenter.</p></section><section><h2 id="how-does-it-work">How does it work?</h2><ol><li>Issue defined claims. The organization determines what it can assert and the required supporting evidence. It creates the credential using a supported model and securing mechanism.</li><li>Protect and deliver it. Apply the cryptographic process and supply the artifact to its intended holder or system. Specify storage, permitted presentation, and any further binding evidence.</li><li>Present appropriate information. A holder responds through a supported exchange. Some constructions support limited disclosure; others reveal more. Applications must use actual format capabilities rather than assume all presentations minimize data.</li><li>Check protection and conditions. Validate accepted issuer authority, cryptographic protection, context, and relevant validity or status. Verifiable Credential Data Integrity is one securing framework, while other approaches exist.</li><li>Interpret the evidence. Decide whether claims meet policy. Additional proof may be needed connecting the presenter to a subject or account. Permission for a requested action remains a separate decision.</li></ol></section><section><h2 id="why-does-it-matter">Why does it matter?</h2><p>Credentials can make claims easier to exchange and evaluate across organizations. Recipients assess protected data through a defined process instead of relying entirely on manual inspection or images of uncertain origin.</p><p>Trust remains essential. A university may be authoritative for qualifications and an employer for employment status. The same organization need not be trusted for every claim. Recipients must define what they accept and why.</p><p>Lifecycle requirements follow the claim. Qualifications may remain relevant for years, while membership can end quickly. Validity, status, key changes, and replacement processes should match the evidence being relied upon.</p><p>Privacy depends on implementation. Identifiers, disclosure patterns, requests, and status checks can link activity. Systems should evaluate these flows and collect only information necessary for their decisions.</p><p>Verification should be distinguishable from the final business decision. The system can record that protection validated, that an issuer was accepted for a particular claim, and that application eligibility was separately evaluated. These distinctions help investigate why a credential was rejected or accepted and avoid attributing every outcome to a single cryptographic check.</p></section><section><h2 id="common-usage-and-examples">Common usage and examples</h2><p>Qualifications: a practitioner presents an institution-issued credential. The employer validates the claim and separately establishes the applicant&#39;s relationship to it.</p><p>Eligibility: a service requests evidence of a required attribute. Format and protocol determine disclosure, and the service evaluates whether the authority and currency of the claim are sufficient.</p><p>HumanAuthn-enabled presentations: an application may require fresh enrolled-person verification for a sensitive use. It must connect that result to presenter, credential context, and current request without assuming those connections are supplied automatically.</p><p>Membership changes: an organization issues a credential for an ongoing relationship and defines how recipients determine current acceptance. A previously genuine artifact should not be treated as permanent evidence of an active membership when the governing policy requires a current status assessment.</p></section><section><h2 id="primary-references">Primary references</h2><ol class="ln-refs"><li id="ref-1"><a href="https://www.w3.org/TR/vc-data-model-2.0/" rel="noopener noreferrer">W3C Verifiable Credentials Data Model 2.0</a></li><li id="ref-2"><a href="https://www.w3.org/TR/vc-data-integrity/" rel="noopener noreferrer">W3C Verifiable Credential Data Integrity 1.0</a></li><li id="ref-3"><a href="https://www.w3.org/TR/did-core/" rel="noopener noreferrer">W3C Decentralized Identifiers v1.0</a></li></ol></section><section><h2 id="related-terms">Related terms</h2><p class="ln-term__related"><a href="/learning/glossary/digital-signature/">Digital Signature</a>, <a href="/learning/glossary/public-key/">Public Key</a>, and <a href="/learning/glossary/public-key-infrastructure/">Public Key Infrastructure</a> explain common protection and trust mechanisms. <a href="/learning/glossary/digital-identity/">Digital Identity</a> and <a href="/learning/glossary/electronic-identity/">Electronic Identity</a> explain represented subjects.</p><p class="ln-term__related"><a href="/learning/glossary/decentralized-identifier/">Decentralized Identifier</a>, <a href="/learning/glossary/self-sovereign-identity/">Self-Sovereign Identity</a>, <a href="/learning/glossary/proof-of-authenticity/">Proof of Authenticity</a>, and <a href="/learning/glossary/identity-proofing/">Identity Proofing</a> cover related identifiers, governance, and evidence.</p></section></div>
+		</div>
+	</article>
+	
+	<section class="ln-cta" aria-labelledby="ln-cta-title">
+		<div class="va-container">
+			<div class="ln-cta__panel">
+				<div>
+					<p class="ln-kicker">Next step</p>
+					<h2 id="ln-cta-title">Walk a real verification flow.</h2>
+					<p>Book a meeting and we will go through the product with you.</p>
+				</div>
+				<a class="va-btn va-btn--violet va-btn--lg" href="/en/book-meeting/">Book a meeting <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10.5 8.5L14 12l-3.5 3.5"/></svg></a>
+			</div>
+		</div>
+	</section>
+	</main>
+	
+	<footer class="va-foot" id="footer">
+		<div class="va-container va-foot__inner">
+			<div class="va-foot__brand">
+				<a class="va-logo va-logo--lg" href="/" aria-label="HumanAuthn home"><span class="va-logo__text">Human<span class="va-logo__lambda">Λ</span>uthn</span></a>
+				<p>Authentication that checks the person, not the device. Built by Verifik.</p>
+				<div class="va-foot__social"><a href="https://www.linkedin.com/company/humanauthn/" target="_blank" rel="noopener noreferrer" aria-label="HumanAuthn on LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM3.3 9h3.4v11.5H3.3zM9 9h3.3v1.6c.5-.9 1.7-1.9 3.5-1.9 3.6 0 4.3 2.4 4.3 5.4v6.4h-3.4v-5.7c0-1.4 0-3.1-1.9-3.1s-2.2 1.5-2.2 3v5.8H9z"/></svg></a><a href="https://www.youtube.com/channel/UCVe8WbruOzlGur3UJNiwxPg" target="_blank" rel="noopener noreferrer" aria-label="HumanAuthn on YouTube"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.6 2.6 0 0 0 2.4 7.2 27 27 0 0 0 2 12a27 27 0 0 0 .4 4.8 2.6 2.6 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.6 2.6 0 0 0 1.8-1.8A27 27 0 0 0 22 12a27 27 0 0 0-.4-4.8zM10 15V9l5.2 3z"/></svg></a><a href="https://x.com/humanauthn" target="_blank" rel="noopener noreferrer" aria-label="HumanAuthn on X"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.727-8.835L1.254 2.25H8.08l4.253 5.622L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a></div>
+			</div>
+			<div class="va-foot__cols">
+				<div class="va-foot__col">
+					<h4>Learning</h4>
+					<a href="/learning/?category=identity">Identity</a><a href="/learning/?category=cybersecurity">Cybersecurity</a><a href="/learning/?category=technology">Technology</a>
+					<a href="/learning/glossary/">Glossary</a>
+				</div>
+				<div class="va-foot__col">
+					<h4>Product</h4>
+					<a href="/">Home</a>
+					<a href="/en/book-meeting/">Book a meeting</a>
+					<a href="https://docs.verifik.co/" target="_blank" rel="noopener">Developer docs</a>
+					<a href="https://verifik.co/en/" target="_blank" rel="noopener">About Verifik</a>
+					<a href="https://ai.verifik.co/human-authn">Log in</a>
+					<h4 class="va-foot__follow">Free Tools</h4>
+					<a href="https://sign.humanauthn.com/" target="_blank" rel="noopener">Document Signing</a>
+					<a href="/signature-generator/">Signature Generator</a>
+					<a href="/data-breaches/">Data Breaches</a>
+				</div>
+			</div>
+		</div>
+		<div class="va-foot__bar">
+			<div class="va-container va-foot__bar-inner">
+				<span>© 2026 HumanAuthn. All rights reserved.</span>
+				<span>Face ID is a trademark of Apple Inc. Okta and Auth0 are trademarks of Okta, Inc. HumanAuthn is not affiliated with either company.</span>
+			</div>
+		</div>
+	</footer>
+	<script type="module" src="/src/learning/ui.js"></script>
+</body>
+</html>
