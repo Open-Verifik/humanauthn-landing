@@ -1,7 +1,7 @@
 /* Navbar mega menus. Tokens follow the Figma menu spec; type uses the site's Inter / Sora stack. */
 
 .mega-host {
-	--mega-top: 84px;
+	--mega-top: 68px;
 }
 
 .ln-header.mega-host {

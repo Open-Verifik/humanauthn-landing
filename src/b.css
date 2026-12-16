@@ -99,7 +99,7 @@ html[data-variant="b"] .va-nav .va-btn--outline {
 }
 
 html[data-variant="b"] .vb-hero::before {
-	top: 112px;
+	top: 90px;
 	right: 14px;
 	bottom: 20px;
 	left: 14px;
@@ -118,7 +118,7 @@ html[data-variant="b"] .vb-hero::before {
 
 html[data-variant="b"] .vb-hero {
 	margin: 0;
-	padding: 232px 0 20px;
+	padding: 210px 0 20px;
 	border-radius: 0;
 	background: #f9f6f3;
 }
@@ -147,22 +147,22 @@ html[data-variant="b"] .vb-hero__avatar {
 
 @media (max-width: 960px) {
 	html[data-variant="b"] .vb-hero {
-		padding-top: 200px;
+		padding-top: 178px;
 	}
 
 	html[data-variant="b"] .vb-hero::before {
-		top: 112px;
+		top: 90px;
 	}
 }
 
 @media (max-width: 640px) {
 	html[data-variant="b"] .vb-hero {
-		padding: 176px 0 12px;
+		padding: 160px 0 12px;
 	}
 
 	html[data-variant="b"] .vb-hero::before,
 	html[data-variant="b"] .vb-hero::after {
-		top: 80px;
+		top: 64px;
 		right: 8px;
 		bottom: 12px;
 		left: 8px;

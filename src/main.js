@@ -8,6 +8,7 @@ import { esc, renderA } from "./pageA.js";
 import { buildBrief, renderB } from "./pageB.js";
 import "./a.css";
 import "./b.css";
+import "./whyChoose.css";
 
 const VARIANT_COOKIE = "ha_variant";
 const LANG_KEY = "ha_lang";

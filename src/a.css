@@ -486,7 +486,7 @@ body.va:not(.page-product) .va-nav.is-stuck .va-lang__btn {
 	align-items: center;
 	justify-content: space-between;
 	gap: 24px;
-	height: 112px;
+	height: 90px;
 }
 
 .va-nav__links {
@@ -664,7 +664,7 @@ body.va .va-nav__mobile .va-attack {
 
 .va-hero {
 	position: relative;
-	padding: 190px 0 88px;
+	padding: 168px 0 88px;
 	color: #130a3d;
 	background-color: #f9f6f3;
 	background-image:
@@ -2654,7 +2654,7 @@ body.va .va-nav__mobile .va-attack {
 	}
 
 	.va-nav__inner {
-		height: 80px;
+		height: 64px;
 	}
 
 	.va-hide-sm,
@@ -2663,7 +2663,7 @@ body.va .va-nav__mobile .va-attack {
 	}
 
 	.va-hero {
-		padding-top: 120px;
+		padding-top: 104px;
 		background-image: radial-gradient(
 			78% 36% at 100% 0%,
 			#6d28d9 0%,
