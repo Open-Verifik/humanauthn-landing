@@ -814,13 +814,333 @@ body:not(.no-scroll) .page-product .vb-mock__fields li:hover .vb-mock__ok {
 	backdrop-filter: blur(6px);
 }
 
-.vb-product img {
-	display: block;
+.vb-product img,
+.vb-art {
+	display: flex;
 	width: 100%;
 	aspect-ratio: 1.76;
-	object-fit: cover;
 	border-radius: 12px;
 	margin-bottom: 20px;
+}
+
+.vb-art {
+	align-items: center;
+	justify-content: center;
+	gap: 22px;
+	padding: 22px 28px;
+	overflow: hidden;
+	color: #6d28d9;
+	background:
+		radial-gradient(70% 90% at 100% 0%, rgba(124, 58, 237, 0.14), transparent 58%),
+		linear-gradient(180deg, #f7f5ff 0%, #fff 72%);
+	border: 1.5px solid #ddd6fe;
+	box-shadow: 0 14px 32px rgba(19, 10, 61, 0.14);
+}
+
+.vb-art__qr,
+.vb-art__cred,
+.vb-art__window {
+	position: relative;
+	background: #fff;
+	border: 1.5px solid #c4b5fd;
+	box-shadow: 0 10px 24px rgba(76, 29, 149, 0.12);
+}
+
+.vb-art__qr {
+	width: auto;
+	height: 68%;
+	aspect-ratio: 1;
+	flex: none;
+	border-radius: 18px;
+	padding: 14px;
+	overflow: hidden;
+}
+
+.vb-art__qrcode {
+	display: block;
+	width: 100%;
+	height: 100%;
+}
+
+.vb-art__beam {
+	position: absolute;
+	left: 14px;
+	right: 14px;
+	top: 16%;
+	height: 2px;
+	border-radius: 2px;
+	background: linear-gradient(90deg, transparent, #ddd6fe 12%, #7c3aed 50%, #ddd6fe 88%, transparent);
+	box-shadow: 0 0 10px rgba(124, 58, 237, 0.7);
+	animation: vb-art-beam 4.4s linear infinite;
+}
+
+.vb-art__cred {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	min-width: 0;
+	width: min(300px, 64%);
+	height: 68%;
+	padding: 18px 46px 18px 18px;
+	border-radius: 18px;
+}
+
+.vb-art__face {
+	width: 84px;
+	height: 84px;
+}
+
+.vb-art__rows {
+	display: grid;
+	gap: 8px;
+	flex: 1;
+	min-width: 0;
+}
+
+.vb-art__rows i {
+	display: block;
+	height: 7px;
+	border-radius: 4px;
+	background: #ece8fb;
+}
+
+.vb-art__rows i.is-short {
+	width: 62%;
+}
+
+.vb-art__seal,
+.vb-art__check {
+	display: grid;
+	place-items: center;
+	color: #fff;
+}
+
+.vb-art__seal {
+	position: absolute;
+	top: 10px;
+	right: 10px;
+	width: 28px;
+	height: 28px;
+	border-radius: 50%;
+	background: #6d28d9;
+	box-shadow: 0 6px 14px rgba(109, 40, 217, 0.32);
+	animation: vb-art-seal 4.4s ease-in-out infinite;
+}
+
+.vb-art__seal svg,
+.vb-art__check svg {
+	width: 18px;
+	height: 18px;
+}
+
+.vb-art__seal svg {
+	stroke: #fff;
+}
+
+.vb-art__window {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	width: min(270px, 58%);
+	height: 68%;
+	padding: 14px 16px;
+	border-radius: 16px;
+}
+
+.vb-art__chrome {
+	display: flex;
+	gap: 5px;
+}
+
+.vb-art__chrome i {
+	width: 7px;
+	height: 7px;
+	border-radius: 50%;
+	background: #c4b5fd;
+}
+
+.vb-art__login {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	margin-top: 12px;
+}
+
+.vb-art__key {
+	width: 46px;
+	height: 32px;
+	flex: none;
+	animation: vb-art-key 7.2s linear infinite;
+}
+
+.vb-art__check {
+	width: 32px;
+	height: 32px;
+	flex: none;
+	color: #22a560;
+	filter: drop-shadow(0 0 6px rgba(34, 165, 96, 0.4));
+	animation: vb-art-check 7.2s linear infinite;
+}
+
+.vb-art__check svg {
+	width: 32px;
+	height: 32px;
+}
+
+.vb-art__track {
+	position: relative;
+	width: 46px;
+	height: 2px;
+	flex: none;
+	border-radius: 2px;
+	background: linear-gradient(90deg, rgba(196, 181, 253, 0.35), #c4b5fd);
+}
+
+.vb-art__track::after {
+	content: "";
+	position: absolute;
+	right: -1px;
+	top: -3px;
+	border: 4px solid transparent;
+	border-left: 5px solid #c4b5fd;
+	border-right: 0;
+}
+
+.vb-art__dot {
+	position: absolute;
+	top: -5px;
+	left: 0;
+	width: 12px;
+	height: 12px;
+	border-radius: 50%;
+	background: #7c3aed;
+	box-shadow: 0 0 0 3px #fff, 0 0 12px 3px rgba(167, 139, 250, 0.9);
+	animation: vb-art-dot 7.2s linear infinite;
+}
+
+.vb-art__stack {
+	display: grid;
+	gap: 10px;
+	flex: none;
+}
+
+.vb-art__pill {
+	display: grid;
+	place-items: center;
+	min-width: 78px;
+	height: 34px;
+	padding: 0 12px;
+	border-radius: 10px;
+	border: 1.5px solid #c4b5fd;
+	background: #fff;
+	color: #5b2ee0;
+	font: 700 13px/1 Inter, var(--font-body), sans-serif;
+	letter-spacing: 0.02em;
+	box-shadow: 0 8px 18px rgba(76, 29, 149, 0.1);
+	animation: vb-art-pill 7.2s linear infinite;
+}
+
+.vb-art__pill + .vb-art__pill {
+	animation-delay: 0.35s;
+}
+
+@keyframes vb-art-beam {
+	0%,
+	58%,
+	100% { top: 18%; opacity: 0; }
+	10% { opacity: 1; }
+	46% { top: 78%; opacity: 1; }
+	54% { opacity: 0; }
+}
+
+@keyframes vb-art-seal {
+	0%,
+	100% { box-shadow: 0 6px 14px rgba(109, 40, 217, 0.28); }
+	50% { box-shadow: 0 0 0 4px rgba(196, 181, 253, 0.7), 0 8px 18px rgba(109, 40, 217, 0.4); }
+}
+
+@keyframes vb-art-key {
+	0%,
+	18%,
+	100% { opacity: 0.45; filter: none; }
+	6%,
+	14% { opacity: 1; filter: drop-shadow(0 0 8px rgba(167, 139, 250, 0.95)); }
+}
+
+@keyframes vb-art-check {
+	0%,
+	28%,
+	100% { opacity: 0; transform: scale(0.86); }
+	38%,
+	88% { opacity: 1; transform: none; }
+}
+
+@keyframes vb-art-dot {
+	0%,
+	42%,
+	100% { opacity: 0; left: 0; }
+	48% { opacity: 1; left: 0; }
+	68% { opacity: 1; left: calc(100% - 12px); }
+	76% { opacity: 0; left: calc(100% - 12px); }
+}
+
+@keyframes vb-art-pill {
+	0%,
+	64%,
+	100% { box-shadow: 0 8px 18px rgba(76, 29, 149, 0.1); }
+	72%,
+	90% { box-shadow: 0 0 0 3px rgba(221, 214, 254, 0.9), 0 8px 18px rgba(109, 40, 217, 0.22); }
+}
+
+@media (max-width: 640px) {
+	.vb-art {
+		gap: 12px;
+		padding: 16px;
+	}
+
+	.vb-art__qr {
+		height: 52%;
+		padding: 8px;
+	}
+
+	.vb-art__cred,
+	.vb-art__window {
+		width: auto;
+		height: 62%;
+		flex: 1;
+	}
+
+	.vb-art__face {
+		width: 52px;
+		height: 52px;
+	}
+
+	.vb-art__track {
+		width: 28px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.vb-art__beam,
+	.vb-art__seal,
+	.vb-art__key,
+	.vb-art__check,
+	.vb-art__dot,
+	.vb-art__pill {
+		animation: none;
+	}
+
+	.vb-art__beam,
+	.vb-art__dot {
+		opacity: 0;
+	}
+
+	.vb-art__key,
+	.vb-art__check {
+		opacity: 1;
+		transform: none;
+		filter: none;
+	}
 }
 
 .vb-product .vb-tag,
@@ -1042,8 +1362,9 @@ body:not(.no-scroll) .page-product .vb-mock__fields li:hover .vb-mock__ok {
 	margin-right: 6px;
 }
 
-.vb-table .vb-ha {
-	color: var(--a-ink) !important;
+.vb-table .vb-ha,
+.vb-hamark {
+	color: #6d28d9 !important;
 }
 
 .vb-hamark {

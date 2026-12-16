@@ -114,6 +114,7 @@ export const learningEn = {
 		footerTools: "Free Tools",
 		footerSign: "Document Signing",
 		footerSignature: "Signature Generator",
+		footerBreaches: "Data Breaches",
 		footerLegal:
 			"Face ID is a trademark of Apple Inc. Okta and Auth0 are trademarks of Okta, Inc. HumanAuthn is not affiliated with either company.",
 		metaHubTitle: "Learning | HumanAuthn",

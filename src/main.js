@@ -73,7 +73,7 @@ function resolveVariant() {
 	if (localeHomeLang()) {
 		const url = new URL(window.location.href);
 		let changed = false;
-		for (const key of ["variant", "v", "lang"]) {
+		for (const key of ["variant", "v", "lang", "hero", "texture"]) {
 			if (url.searchParams.has(key)) {
 				url.searchParams.delete(key);
 				changed = true;
@@ -102,6 +102,8 @@ function resolveVariant() {
 
 	url.searchParams.delete("v");
 	url.searchParams.delete("variant");
+	url.searchParams.delete("hero");
+	url.searchParams.delete("texture");
 	if (VARIANTS.includes(fromPath)) url.pathname = url.pathname.replace(/\/(a|b)\/*$/i, "/");
 	if (variant === "b") url.searchParams.set("variant", "b");
 	if (url.href !== window.location.href) window.history.replaceState(null, "", url);
@@ -179,9 +181,30 @@ function render() {
 	document.body.classList.add("va");
 	const page = state.variant === "a" ? renderA(state.lang, links).html : renderB(state.lang, links);
 	document.getElementById("app").innerHTML = page + modal(t);
+	if (state.variant === "a") {
+		document.querySelector(".va-nav .mega-nav")?.classList.add("mega-nav--light");
+	}
 	bindFaq();
 	bindFaceScan();
 	bindLogoCollapse();
+	bindStickyNav();
+}
+
+let navScrollBound = false;
+
+function bindStickyNav() {
+	const mark = () => {
+		const nav = document.querySelector(".va-nav");
+		if (!nav || document.body.classList.contains("page-product")) return;
+		const hero = document.querySelector(".va-hero, .vb-hero");
+		const past = hero ? hero.offsetTop + hero.offsetHeight - nav.offsetHeight : 72;
+		nav.classList.toggle("is-stuck", window.scrollY > past);
+	};
+	mark();
+	if (navScrollBound) return;
+	navScrollBound = true;
+	window.addEventListener("scroll", mark, { passive: true });
+	window.addEventListener("resize", mark);
 }
 
 let faceScanTimer = 0;

@@ -368,7 +368,8 @@ export const COPY_A = {
 							title: "Free Tools",
 							links: [
 								["Document Signing", "https://sign.humanauthn.com/"],
-								["Signature Generator", ""],
+								["Signature Generator", "/signature-generator/"],
+								["Data Breaches", "/data-breaches/"],
 							],
 						},
 					],
@@ -746,7 +747,8 @@ export const COPY_A = {
 							title: "Herramientas gratuitas",
 							links: [
 								["Firma de documentos", "https://sign.humanauthn.com/"],
-								["Generador de firmas", ""],
+								["Generador de firmas", "/es/generador-de-firmas/"],
+								["Brechas", "/es/brechas/"],
 							],
 						},
 					],

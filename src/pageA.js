@@ -63,16 +63,26 @@ export function eyebrow(text, tone = "light") {
 	return `<p class="va-eyebrow va-eyebrow--${tone}">${IA.arrow}<span>${esc(text)}</span></p>`;
 }
 
+const attackIcon = `<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 7.5v6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="16.4" r="1" fill="currentColor"/></svg>`;
+
+export function attackPill(lang) {
+	const href = lang === "es" ? "/es/bajo-ataque/" : "/under-attack/";
+	const label = lang === "es" ? "¿Bajo ataque?" : "Under attack?";
+	return `<a class="va-attack" href="${href}">${attackIcon}<span>${label}</span></a>`;
+}
+
 export function nav(t, lang, links, cta = { label: t.nav.demo, href: "#demo", track: "demo_nav" }, options = {}) {
 	const logoHref = options.logoHref || "#top";
 	const current = options.current || "";
 	const navLabel = lang === "es" ? "Principal" : "Main";
+	const attack = attackPill(lang);
 	return `
 	<header class="va-nav mega-host" id="top">
 		<div class="va-container va-nav__inner">
 			<a class="va-logo${options.playLogo ? " va-logo--play" : ""}" href="${esc(logoHref)}" aria-label="HumanAuthn">${logo}</a>
 			<nav class="mega-nav" aria-label="${navLabel}">${megaTriggers(lang, { current })}</nav>
 			<div class="va-nav__actions">
+				${attack}
 				<div class="va-lang">
 					<button type="button" class="va-lang__btn" aria-label="${esc(t.nav.langLabel)}" aria-expanded="false" data-dropdown>${IA.globe}<span class="va-lang__code">${lang.toUpperCase()}</span></button>
 					<div class="va-nav__menu va-nav__menu--right">
@@ -89,6 +99,7 @@ export function nav(t, lang, links, cta = { label: t.nav.demo, href: "#demo", tr
 		<div class="va-nav__mobile" data-mobile-menu hidden>
 			${megaMobile(lang, { current })}
 			<div class="va-nav__mobile-ctas">
+				${attack}
 				<a class="va-btn va-btn--outline" href="${links.login}" data-track="login">${esc(t.nav.login)}</a>
 				<a class="va-btn va-btn--violet" href="${cta.href}" data-track="${cta.track}">${esc(cta.label)}</a>
 			</div>
@@ -296,6 +307,9 @@ function integration(t, links) {
 	</section>`;
 }
 
+const oktaMark = `<svg class="va-table__mark" width="16" height="18" viewBox="0 0 16 18" aria-hidden="true"><path d="M8 1l6.5 2.6v5.2C14.5 13 11.8 16 8 17 4.2 16 1.5 13 1.5 8.8V3.6z" fill="currentColor"/><path d="M5 8.5l2 2 4-4" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const haMark = `<b class="va-hamark">H/</b>`;
+
 export function compare(t) {
 	const c = t.compare;
 	return `
@@ -309,7 +323,7 @@ export function compare(t) {
 			<div class="va-cmp">
 				<div class="va-cmp__scroll">
 					<table class="va-table">
-						<thead><tr>${c.head.map((h, i) => `<th${i === 2 ? ' class="is-ha"' : ""}>${esc(h)}</th>`).join("")}</tr></thead>
+						<thead><tr><th>${esc(c.head[0])}</th><th>${oktaMark} ${esc(c.head[1])}</th><th class="is-ha is-brand">${haMark} ${esc(c.head[2])}</th></tr></thead>
 						<tbody>
 							${c.rows
 								.map(

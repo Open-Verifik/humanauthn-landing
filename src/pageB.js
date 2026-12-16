@@ -1,5 +1,7 @@
 import { COPY_B } from "./copyB.js";
 import { faceOval, facePortrait } from "./faceScan.js";
+import { integrationStage } from "./integrationArt.js";
+import { productIllustration } from "./productArt.js";
 import { IA, esc, eyebrow, faq, footer, nav, resources } from "./pageA.js";
 
 /* Landing B: built from the Figma page "humanauthn.com V1.0 (B)" (desktop frame of "Diseño de Home de HumanAuthn").
@@ -219,7 +221,7 @@ function products(t, links) {
 					.map(
 						(c) => `
 					<article class="vb-product">
-						<img src="/img/${c.img}.webp" alt="" width="1000" height="560" loading="lazy" />
+						${productIllustration(c.img)}
 						<span class="vb-tag vb-tag--light">${esc(c.tag)}</span>
 						<h3>${esc(c.title)}</h3>
 						<p>${esc(c.body)}</p>
@@ -302,9 +304,9 @@ function standards(t, links) {
 				<div class="va-grid3 va-int-cards">
 					${st.cards
 						.map(
-							(c) => `
+							(c, i) => `
 						<article class="va-int">
-							<span class="vb-int__icon">${IA[c.icon]}</span>
+							${integrationStage(i)}
 							<span class="va-int__tag">→ ${esc(c.tag)}</span>
 							<h3>${esc(c.title)}</h3>
 							<p>${esc(c.body)}</p>

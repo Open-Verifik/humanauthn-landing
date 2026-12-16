@@ -391,7 +391,8 @@ function footer(bundle) {
 					<a href="${esc(bundle.loginHref)}">${esc(ui.footerLogin)}</a>
 					<h4 class="va-foot__follow">${esc(ui.footerTools)}</h4>
 					<a href="https://sign.humanauthn.com/" target="_blank" rel="noopener">${esc(ui.footerSign)}</a>
-					<span class="va-foot__text">${esc(ui.footerSignature)}</span>
+					<a href="${bundle.htmlLang === "es" ? "/es/generador-de-firmas/" : "/signature-generator/"}">${esc(ui.footerSignature)}</a>
+					<a href="${bundle.htmlLang === "es" ? "/es/brechas/" : "/data-breaches/"}">${esc(ui.footerBreaches)}</a>
 				</div>
 			</div>
 		</div>
