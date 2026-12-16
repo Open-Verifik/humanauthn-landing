@@ -591,8 +591,8 @@ body.va .va-nav .va-attack {
 	min-height: 36px;
 	padding: 0 12px;
 	border-radius: 999px;
-	border: 1px solid rgba(220, 38, 38, 0.45);
-	background: transparent;
+	border: 1px solid #dc2626;
+	background: #fff;
 	color: #dc2626;
 	font: 600 14px/1 Inter, var(--font-body), sans-serif;
 	text-decoration: none;
@@ -600,14 +600,9 @@ body.va .va-nav .va-attack {
 }
 
 body.va .va-nav .va-attack:hover {
-	background: rgba(220, 38, 38, 0.08);
+	background: #fef2f2;
 	color: #b91c1c;
-}
-
-html[data-variant="b"] body.va .va-nav .va-attack {
-	color: #f87171;
-	border-color: rgba(248, 113, 113, 0.7);
-	background: rgba(255, 255, 255, 0.06);
+	border-color: #b91c1c;
 }
 
 body.va .va-nav__mobile .va-attack {

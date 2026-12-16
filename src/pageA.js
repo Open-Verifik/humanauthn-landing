@@ -78,6 +78,7 @@ export function nav(t, lang, links, cta = { label: t.nav.demo, href: "#demo", tr
 			<a class="va-logo${options.playLogo ? " va-logo--play" : ""}" href="${esc(logoHref)}" aria-label="HumanAuthn">${logo}</a>
 			<nav class="mega-nav" aria-label="${navLabel}">${megaTriggers(lang, { current })}</nav>
 			<div class="va-nav__actions">
+				${attack}
 				<div class="va-lang">
 					<button type="button" class="va-lang__btn" aria-label="${esc(t.nav.langLabel)}" aria-expanded="false" data-dropdown>${IA.globe}<span class="va-lang__code">${lang.toUpperCase()}</span></button>
 					<div class="va-nav__menu va-nav__menu--right">
@@ -86,7 +87,7 @@ export function nav(t, lang, links, cta = { label: t.nav.demo, href: "#demo", tr
 					</div>
 				</div>
 				<a class="va-btn va-btn--outline va-btn--sm va-hide-sm" href="${links.login}" data-track="login">${esc(t.nav.login)}</a>
-				${attack}
+				<a class="va-btn va-btn--violet va-btn--sm va-hide-xs" href="${cta.href}" data-track="${cta.track}">${esc(cta.label)} ${IA.circleChevron}</a>
 				<button type="button" class="va-nav__burger" aria-label="${esc(t.nav.menu)}" aria-expanded="false" data-menu>${IA.menu}</button>
 			</div>
 		</div>
@@ -94,8 +95,9 @@ export function nav(t, lang, links, cta = { label: t.nav.demo, href: "#demo", tr
 		<div class="va-nav__mobile" data-mobile-menu hidden>
 			${megaMobile(lang, { current })}
 			<div class="va-nav__mobile-ctas">
-				<a class="va-btn va-btn--outline" href="${links.login}" data-track="login">${esc(t.nav.login)}</a>
 				${attack}
+				<a class="va-btn va-btn--outline" href="${links.login}" data-track="login">${esc(t.nav.login)}</a>
+				<a class="va-btn va-btn--violet" href="${cta.href}" data-track="${cta.track}">${esc(cta.label)}</a>
 			</div>
 		</div>
 	</header>`;
