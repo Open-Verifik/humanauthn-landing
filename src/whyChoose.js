@@ -11,7 +11,7 @@ const COPY = {
 	en: {
 		lead: "Why choose",
 		sub: "Stop malicious internet traffic before it breaks in your system",
-		clean: "Only humans get through",
+		clean: "Only verified users get through",
 		blocked: "Blocked",
 		sr: "HumanAuthn stops deepfakes, presentation attacks, phishing, account takeover, synthetic sign-ups, SIM swap, and breaches of stored face templates or passwords. A live person can pass, and no face is stored.",
 		attacks: [
@@ -28,7 +28,7 @@ const COPY = {
 	es: {
 		lead: "Por qué elegir",
 		sub: "Detén el tráfico malicioso de internet antes de que irrumpa en tu sistema",
-		clean: "Solo pasan humanos",
+		clean: "Solo pasan usuarios verificados",
 		blocked: "Bloqueado",
 		sr: "HumanAuthn frena deepfakes, ataques de presentación, phishing, toma de cuentas, altas sintéticas, SIM swap y brechas de plantillas faciales o contraseñas guardadas. Pasa una persona en vivo y no se guarda ningún rostro.",
 		attacks: [
@@ -53,8 +53,10 @@ export function whyChoose(lang) {
 			return `
 			<div class="wc-lane" style="--i:${i};--lane:${lane};--slot:${slot}">
 				<article class="wc-card">
-					<span class="wc-tag wc-tag--${item.tone}">${esc(item.tag)}</span>
-					<strong>${esc(item.title)}</strong>
+					<div class="wc-card__top">
+						<strong>${esc(item.title)}</strong>
+						<span class="wc-tag wc-tag--${item.tone}">${esc(item.tag)}</span>
+					</div>
 					<p>${esc(item.body)}</p>
 				</article>
 				<span class="wc-blocked">${esc(t.blocked)}</span>
