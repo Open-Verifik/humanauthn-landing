@@ -64,9 +64,9 @@
 /* Variant B only: white frame, header on the band, hero as a rounded inset card. */
 html[data-variant="b"] body.va:not(.page-product) .va-nav,
 html[data-variant="b"] body.va:not(.page-product) .va-nav.is-stuck {
-	background: #fff;
-	backdrop-filter: none;
-	box-shadow: none;
+	background: rgba(249, 246, 243, 0.94);
+	backdrop-filter: blur(16px);
+	box-shadow: 0 1px 0 rgba(19, 10, 61, 0.08);
 }
 
 html[data-variant="b"] .va-nav .va-logo,
@@ -99,29 +99,42 @@ html[data-variant="b"] .va-nav .va-btn--outline {
 }
 
 html[data-variant="b"] .vb-hero::before {
+	top: 112px;
+	right: 14px;
+	bottom: 20px;
+	left: 14px;
+	border-radius: 18px;
+	opacity: 1;
 	background-image:
 		radial-gradient(circle, rgba(255, 244, 228, 0.34) 0.45px, transparent 0.75px),
-		radial-gradient(circle, rgba(150, 96, 58, 0.14) 0.4px, transparent 0.7px);
-	background-size: 3px 3px, 5px 5px;
-	background-position: 0 0, 1px 2px;
-	opacity: 0.8;
+		radial-gradient(circle, rgba(150, 96, 58, 0.14) 0.4px, transparent 0.7px),
+		radial-gradient(45% 55% at 0% 100%, rgba(236, 160, 255, 0.85), rgba(150, 80, 240, 0.45) 45%, transparent 75%),
+		radial-gradient(45% 55% at 100% 100%, rgba(236, 160, 255, 0.85), rgba(150, 80, 240, 0.45) 45%, transparent 75%),
+		radial-gradient(70% 60% at 50% 100%, rgba(110, 60, 235, 0.9), transparent 75%),
+		linear-gradient(180deg, #0a0830 0%, #1d1270 55%, #5b2ee0 100%);
+	background-size: 3px 3px, 5px 5px, auto, auto, auto, auto;
+	background-position: 0 0, 1px 2px, 0 0, 0 0, 0 0, 0 0;
 }
 
 html[data-variant="b"] .vb-hero {
-	margin: 112px 14px 20px;
-	padding-top: 120px;
-	border-radius: 18px;
+	margin: 0;
+	padding: 232px 0 20px;
+	border-radius: 0;
+	background: #f9f6f3;
 }
 
 html[data-variant="b"] .vb-hero::after {
 	content: "";
 	position: absolute;
 	z-index: 0;
-	left: 50%;
-	bottom: -8%;
-	width: 78%;
-	height: 46%;
-	transform: translateX(-50%);
+	top: auto;
+	left: 14px;
+	right: 14px;
+	bottom: 20px;
+	width: auto;
+	height: 42%;
+	transform: none;
+	border-radius: 0 0 18px 18px;
 	background: radial-gradient(ellipse at center, rgba(255, 246, 252, 0.92) 0%, rgba(232, 210, 255, 0.55) 26%, rgba(167, 139, 250, 0.18) 52%, transparent 72%);
 	pointer-events: none;
 }
@@ -134,15 +147,32 @@ html[data-variant="b"] .vb-hero__avatar {
 
 @media (max-width: 960px) {
 	html[data-variant="b"] .vb-hero {
-		padding-top: 88px;
+		padding-top: 200px;
+	}
+
+	html[data-variant="b"] .vb-hero::before {
+		top: 112px;
 	}
 }
 
 @media (max-width: 640px) {
 	html[data-variant="b"] .vb-hero {
-		margin: 80px 8px 12px;
-		padding-top: 96px;
+		padding: 176px 0 12px;
+	}
+
+	html[data-variant="b"] .vb-hero::before,
+	html[data-variant="b"] .vb-hero::after {
+		top: 80px;
+		right: 8px;
+		bottom: 12px;
+		left: 8px;
 		border-radius: 16px;
+	}
+
+	html[data-variant="b"] .vb-hero::after {
+		top: auto;
+		height: 42%;
+		border-radius: 0 0 16px 16px;
 	}
 }
 
