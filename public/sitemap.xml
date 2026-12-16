@@ -842,6 +842,18 @@
 		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/data-breaches/uk/"/>
 	</url>
 	<url>
+		<loc>https://humanauthn.com/under-attack/</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/under-attack/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/bajo-ataque/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/under-attack/"/>
+	</url>
+	<url>
+		<loc>https://humanauthn.com/es/bajo-ataque/</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/under-attack/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/bajo-ataque/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/under-attack/"/>
+	</url>
+	<url>
 		<loc>https://humanauthn.com/signature-generator/</loc>
 		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/signature-generator/"/>
 		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/generador-de-firmas/"/>
