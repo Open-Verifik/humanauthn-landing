@@ -98,6 +98,26 @@ html[data-variant="b"] .va-nav .va-btn--outline {
 	color: #130a3d;
 }
 
+html[data-variant="b"] .vb-hero::before {
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.7 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+	background-size: 160px 160px;
+	opacity: 0.28;
+	mix-blend-mode: soft-light;
+	animation: vb-grain 0.8s steps(2) infinite;
+}
+
+@keyframes vb-grain {
+	to {
+		background-position: 80px 48px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html[data-variant="b"] .vb-hero::before {
+		animation: none;
+	}
+}
+
 html[data-variant="b"] .vb-hero {
 	margin: 112px 14px 20px;
 	padding-top: 120px;
