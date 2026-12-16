@@ -1,6 +1,6 @@
 import { COPY_A } from "../copyA.js";
 import { LINKS } from "../i18n.js";
-import { IA, footer, logo } from "../pageA.js";
+import { IA, attackPill, footer, logo } from "../pageA.js";
 import { SIGN_FONTS, signCopy } from "./content.js";
 
 const FONT_HREF =
@@ -202,6 +202,7 @@ export function signatureDocument(lang) {
 			<div class="va-container sg-bar__inner">
 				<a class="va-logo va-logo--play" href="${home}" aria-label="HumanAuthn">${logo}</a>
 				<div class="sg-bar__actions">
+					${attackPill(lang)}
 					<div class="va-lang">
 						<button type="button" class="va-lang__btn" aria-label="${lang === "es" ? "Idioma" : "Language"}" aria-expanded="false" aria-haspopup="true" data-dropdown>${IA.globe}<span class="va-lang__code">${lang.toUpperCase()}</span></button>
 						<div class="va-nav__menu va-nav__menu--right">
@@ -209,7 +210,6 @@ export function signatureDocument(lang) {
 							<button type="button" data-lang="en" class="${lang === "en" ? "is-active" : ""}">English</button>
 						</div>
 					</div>
-					<a class="va-btn va-btn--violet va-btn--sm" href="${copy.signHref}">${copy.navCta}</a>
 				</div>
 			</div>
 			</header>

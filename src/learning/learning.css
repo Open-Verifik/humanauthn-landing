@@ -109,7 +109,7 @@
 }
 
 .ln-nav a,
-.ln-mobile > a:not(.va-btn) {
+.ln-mobile > a:not(.va-btn):not(.va-attack) {
 	padding: 8px 12px;
 	border-radius: 999px;
 	color: var(--ln-body);
@@ -124,7 +124,7 @@
 }
 
 .ln-nav a:hover,
-.ln-mobile > a:not(.va-btn):hover {
+.ln-mobile > a:not(.va-btn):not(.va-attack):hover {
 	color: var(--ln-accent);
 }
 

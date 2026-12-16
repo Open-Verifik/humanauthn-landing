@@ -584,7 +584,7 @@ body.va:not(.page-product) .va-nav.is-stuck .va-lang__btn {
 	gap: 12px;
 }
 
-body.va .va-nav .va-attack {
+body.va .va-attack {
 	display: inline-flex;
 	align-items: center;
 	gap: 6px;
@@ -599,7 +599,7 @@ body.va .va-nav .va-attack {
 	white-space: nowrap;
 }
 
-body.va .va-nav .va-attack:hover {
+body.va .va-attack:hover {
 	background: #fef2f2;
 	color: #b91c1c;
 	border-color: #b91c1c;

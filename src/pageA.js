@@ -65,13 +65,17 @@ export function eyebrow(text, tone = "light") {
 
 const attackIcon = `<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 7.5v6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="16.4" r="1" fill="currentColor"/></svg>`;
 
+export function attackPill(lang) {
+	const href = lang === "es" ? "/es/bajo-ataque/" : "/under-attack/";
+	const label = lang === "es" ? "¿Bajo ataque?" : "Under attack?";
+	return `<a class="va-attack" href="${href}">${attackIcon}<span>${label}</span></a>`;
+}
+
 export function nav(t, lang, links, cta = { label: t.nav.demo, href: "#demo", track: "demo_nav" }, options = {}) {
 	const logoHref = options.logoHref || "#top";
 	const current = options.current || "";
 	const navLabel = lang === "es" ? "Principal" : "Main";
-	const attackHref = lang === "es" ? "/es/bajo-ataque/" : "/under-attack/";
-	const attackLabel = lang === "es" ? "¿Bajo ataque?" : "Under attack?";
-	const attack = `<a class="va-attack" href="${attackHref}">${attackIcon}<span>${attackLabel}</span></a>`;
+	const attack = attackPill(lang);
 	return `
 	<header class="va-nav mega-host" id="top">
 		<div class="va-container va-nav__inner">

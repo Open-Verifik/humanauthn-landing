@@ -1,6 +1,6 @@
 import { COPY_A } from "../copyA.js";
 import { LINKS } from "../i18n.js";
-import { footer, logo } from "../pageA.js";
+import { attackPill, footer, logo } from "../pageA.js";
 import { attackCopy } from "./copy.js";
 
 const FONT_HREF =
@@ -50,7 +50,10 @@ export function attackDocument(lang) {
 		<header class="ua-bar">
 			<div class="va-container ua-bar__inner">
 				<a class="va-logo" href="${esc(copy.home)}" aria-label="HumanAuthn">${logo}</a>
-				<a class="ua-lang" href="${esc(copy.otherPath)}" hreflang="${lang === "es" ? "en" : "es"}">${lang === "es" ? "English" : "Español"}</a>
+				<div class="ua-bar__actions">
+					${attackPill(lang)}
+					<a class="ua-lang" href="${esc(copy.otherPath)}" hreflang="${lang === "es" ? "en" : "es"}">${lang === "es" ? "English" : "Español"}</a>
+				</div>
 			</div>
 		</header>
 		<div class="va-container ua-grid">

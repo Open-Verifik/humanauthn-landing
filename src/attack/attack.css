@@ -11,11 +11,19 @@ body.page-attack .ua-bar {
 	backdrop-filter: blur(16px);
 }
 
-body.page-attack .ua-bar__inner {
+body.page-attack .ua-bar__inner,
+body.page-attack .ua-bar__actions {
 	display: flex;
 	align-items: center;
+}
+
+body.page-attack .ua-bar__inner {
 	justify-content: space-between;
 	height: 72px;
+}
+
+body.page-attack .ua-bar__actions {
+	gap: 12px;
 }
 
 body.page-attack .ua-bar .va-logo,
