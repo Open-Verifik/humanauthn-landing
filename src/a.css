@@ -395,6 +395,13 @@
 body.va:not(.page-product) .va-nav {
 	position: fixed;
 	z-index: 40;
+	transition: background-color 220ms ease, box-shadow 220ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	body.va:not(.page-product) .va-nav {
+		transition: none;
+	}
 }
 
 /* Variant A homepage sits on khaki, so the bar is navy on a white pill.
