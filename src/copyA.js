@@ -64,13 +64,14 @@ export const COPY_A = {
 			caseName: "Zelf",
 			caseBody:
 				"Crypto wallet, password manager and 2FA where users sign in and recover access with a face scan instead of a seed phrase.",
-			poLine: "Protecting personal data with HumanAuthn encryption.",
+			tomlinName: "Tomlin",
+			tomlinBody: "Cross-border trust and estate software for law firms, trustees and family offices, using HumanAuthn.",
 			builtBy: "Built by Verifik, the identity verification company behind HumanAuthn.",
 			stackTitle: "Drops into the login stack you already run",
 			stack: [
 				{ icon: "stackSaml", title: "SAML 2.0", body: "Plug into your enterprise SSO" },
 				{ icon: "stackOidc", title: "OpenID Connect", body: "Add face login to any web or mobile app" },
-				{ icon: "stackPasskey", title: "Passkeys (FIDO2 / WebAuthn)", body: "Keep passkeys, add a check of the person" },
+				{ icon: "stackPasskey", title: "Passkeys (FIDO2)", body: "Keep passkeys, add a check of the person" },
 				{ icon: "stackVc", title: "W3C Verifiable Credentials", body: "Issue IDs other systems can verify" },
 			],
 		},
@@ -440,13 +441,14 @@ export const COPY_A = {
 			caseName: "Zelf",
 			caseBody:
 				"Billetera cripto, gestor de contraseñas y 2FA donde los usuarios ingresan y recuperan su acceso con un escaneo facial en lugar de una frase semilla.",
-			poLine: "Protegiendo los datos personales con el cifrado de HumanAuthn.",
+			tomlinName: "Tomlin",
+			tomlinBody: "Software de fideicomisos y patrimonios transfronterizos para bufetes, fiduciarias y oficinas familiares, con HumanAuthn.",
 			builtBy: "Creado por Verifik, la compañía de verificación de identidad detrás de HumanAuthn.",
 			stackTitle: "Se integra al stack de login que ya usas",
 			stack: [
 				{ icon: "stackSaml", title: "SAML 2.0", body: "Conéctalo a tu SSO empresarial" },
 				{ icon: "stackOidc", title: "OpenID Connect", body: "Agrega login facial a cualquier app web o móvil" },
-				{ icon: "stackPasskey", title: "Passkeys (FIDO2 / WebAuthn)", body: "Mantén las passkeys y suma una verificación de la persona" },
+				{ icon: "stackPasskey", title: "Passkeys (FIDO2)", body: "Mantén las passkeys y suma una verificación de la persona" },
 				{ icon: "stackVc", title: "Credenciales verificables W3C", body: "Emite identidades que otros sistemas pueden verificar" },
 			],
 		},

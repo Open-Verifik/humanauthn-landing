@@ -34,7 +34,7 @@ export const IA = {
 	passkey: s('<circle cx="8" cy="12" r="3.5"/><path d="M11.5 12H20M17 12v3M20 12v2"/>', 18),
 	credential: s('<circle cx="12" cy="10" r="5.5"/><path d="M9.5 10l1.8 1.8 3.2-3.3M9 15l-1.5 5.5L12 18.5l4.5 2L15 15"/>', 18),
 	stackSaml: s(
-		'<path d="M12 3.2 19 6v5c0 4.1-3 7-7 8.5-4-1.5-7-4.4-7-8.5V6l7-2.8z"/><circle cx="9.4" cy="12.1" r="1.9"/><path d="M11.2 12.1H16.6M14.4 12.1v2"/>',
+		'<path d="M12 3.8 19 6.6v4.8c0 4.2-2.9 7-7 8.6-4.1-1.6-7-4.4-7-8.6V6.6L12 3.8z"/><circle cx="12" cy="11" r="1.55"/><path d="M12 12.55v2.45"/>',
 		24,
 		1.8,
 	),
@@ -145,12 +145,11 @@ function hero(t, links) {
 							<img class="va-trust__logo" src="/logos/zelf.webp" srcset="/logos/zelf.webp 1x, /logos/zelf@2x.webp 2x" alt="${esc(tr.zelfAlt)}" width="44" height="44" />
 							<div><strong>${esc(tr.caseName)}</strong><p>${esc(tr.caseBody)}</p></div>
 						</div>
-						<div class="va-trust__case va-trust__case--po">
-							<a class="va-trust__mark" href="https://privateoffice.so/" target="_blank" rel="noopener">
-								<img src="/logos/private-office.svg" alt="Private Office" width="22" height="27" />
-								<span class="va-trust__mark-word" aria-hidden="true">PrivateOffice<span class="va-trust__mark-suffix">.So</span></span>
+						<div class="va-trust__case va-trust__case--tomlin">
+							<a class="va-trust__tomlin" href="https://tomlin.ai/" target="_blank" rel="noopener">
+								<img src="/logos/tomlin.svg" alt="${esc(tr.tomlinName)}" width="147" height="28" />
 							</a>
-							<p>${esc(tr.poLine)}</p>
+							<p>${esc(tr.tomlinBody)}</p>
 						</div>
 					</div>
 					<p class="va-trust__built"><span class="va-trust__tick">${IA.check}</span>${esc(tr.builtBy)}</p>

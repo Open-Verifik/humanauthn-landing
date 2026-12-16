@@ -836,6 +836,33 @@ body.va .va-nav__mobile .va-attack {
 .va-trust__case strong {
 	display: block;
 	font: 600 15px/1.3 var(--font-display);
+	color: #fff;
+}
+
+.va-trust__case--tomlin {
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 10px;
+}
+
+.va-trust__tomlin {
+	display: inline-flex;
+	align-items: center;
+	gap: 12px;
+	color: #fff;
+	text-decoration: none;
+}
+
+.va-trust__tomlin:focus-visible {
+	outline: 2px solid #fff;
+	outline-offset: 4px;
+	border-radius: 4px;
+}
+
+.va-trust__tomlin img {
+	display: block;
+	height: 28px;
+	width: auto;
 }
 
 .va-trust__case p {
@@ -932,13 +959,15 @@ body.va .va-nav__mobile .va-attack {
 
 .va-stack strong {
 	display: block;
-	font: 600 14px/1.3 var(--font-display);
+	font: 600 14px/1.2 var(--font-display);
 }
 
 .va-stack span {
+	display: block;
+	margin-top: 2px;
 	font-size: 12px;
 	color: rgba(255, 255, 255, 0.55);
-	line-height: 1.4;
+	line-height: 1.45;
 }
 
 /* stats */
