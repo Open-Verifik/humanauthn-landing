@@ -145,10 +145,10 @@ html[data-variant="b"] .wc {
 
 .wc-card,
 .wc-blocked {
-	animation-duration: 20s;
+	animation-duration: var(--dur, 20s);
 	animation-timing-function: linear;
 	animation-iteration-count: infinite;
-	animation-delay: calc(var(--slot) * -10s);
+	animation-delay: var(--delay, 0s);
 }
 
 .wc-card {
@@ -323,22 +323,44 @@ html[data-variant="b"] .wc {
 
 @keyframes wc-drift {
 	0% { transform: translateX(0); opacity: 0; filter: none; }
-	4% { opacity: 1; }
-	36% { transform: translateX(calc(100cqi - 100%)); opacity: 1; filter: none; }
-	46% { transform: translateX(calc(100cqi - 100%)) scale(0.96); opacity: 0; filter: blur(6px); }
-	50%, 100% { transform: translateX(calc(100cqi - 100%)); opacity: 0; filter: none; }
+	3% { opacity: 1; filter: none; }
+	46% { transform: translateX(calc(100cqi - 100%)); opacity: 1; filter: none; }
+	50% { transform: translateX(calc(100cqi - 100%)) scale(0.96); opacity: 0; filter: blur(6px); }
+	51%, 100% { transform: translateX(calc(100cqi - 100%)); opacity: 0; filter: none; }
 }
 
 @keyframes wc-chip {
-	0%, 34% { opacity: 0; transform: scale(0.8); }
-	42%, 48% { opacity: 1; transform: scale(1); }
-	54%, 100% { opacity: 0; transform: scale(0.9); }
+	0%, 44% { opacity: 0; transform: scale(0.8); }
+	48%, 51% { opacity: 1; transform: scale(1); }
+	55%, 100% { opacity: 0; transform: scale(0.9); }
 }
 
 @keyframes wc-pass {
 	0%, 1% { opacity: 0; transform: translate(-50%, -50%) scale(0.94); }
 	5%, 16% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
 	20%, 100% { opacity: 0; transform: translate(-50%, -50%) scale(0.96); }
+}
+
+.wc-lane--solo .wc-card {
+	animation-name: wc-drift-solo;
+}
+
+.wc-lane--solo .wc-blocked {
+	animation-name: wc-chip-solo;
+}
+
+@keyframes wc-drift-solo {
+	0% { transform: translateX(0); opacity: 0; filter: none; }
+	2% { opacity: 1; filter: none; }
+	92% { transform: translateX(calc(100cqi - 100%)); opacity: 1; filter: none; }
+	97% { transform: translateX(calc(100cqi - 100%)) scale(0.96); opacity: 0; filter: blur(6px); }
+	100% { transform: translateX(calc(100cqi - 100%)); opacity: 0; filter: none; }
+}
+
+@keyframes wc-chip-solo {
+	0%, 90% { opacity: 0; transform: scale(0.8); }
+	94%, 97% { opacity: 1; transform: scale(1); }
+	100% { opacity: 0; transform: scale(0.9); }
 }
 
 @keyframes wc-chip-fall {
@@ -391,12 +413,14 @@ html[data-variant="b"] .wc {
 		animation-delay: calc(var(--i) * -5s);
 	}
 
-	.wc-card {
+	.wc-card,
+	.wc-lane--solo .wc-card {
 		width: 100%;
 		animation-name: wc-fall;
 	}
 
-	.wc-blocked {
+	.wc-blocked,
+	.wc-lane--solo .wc-blocked {
 		animation-name: wc-chip-fall;
 	}
 
@@ -445,14 +469,16 @@ html[data-variant="b"] .wc {
 	.wc-hwy,
 	.wc-card,
 	.wc-blocked,
-	.wc-human {
+	.wc-human,
+	.wc-lane--solo .wc-card,
+	.wc-lane--solo .wc-blocked {
 		animation: none;
 	}
 
 	.wc-card {
 		opacity: 1;
 		filter: none;
-		transform: none;
+		transform: translateX(calc(var(--rest, 0) * (100cqi - 100%)));
 	}
 
 	.wc-chaos > .wc-lane:nth-child(n + 6) {
@@ -470,5 +496,15 @@ html[data-variant="b"] .wc {
 
 	.wc-human:first-child {
 		opacity: 1;
+	}
+}
+
+@media (max-width: 800px) and (prefers-reduced-motion: reduce) {
+	.wc-chaos > .wc-lane:nth-child(n + 3) {
+		display: none;
+	}
+
+	.wc-card {
+		transform: none;
 	}
 }

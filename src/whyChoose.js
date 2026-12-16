@@ -66,8 +66,14 @@ export function whyChoose(lang) {
 			const lane = i % 4;
 			const slot = Math.floor(i / 4);
 			const shift = lane >= 2 ? "132px" : "0px";
+			// Own cruise speed and a phase offset so the lanes never form a column.
+			// The second card in a lane is half a cycle behind, after the first has cleared.
+			const solo = slot === 0 && i + 4 >= t.attacks.length;
+			const dur = solo ? 14 : [16, 22, 18, 25][lane];
+			const phase = ([0.05, 0.22, 0.34, 0.46][lane] + slot * 0.5) % 1;
+			const rest = [0.06, 0.55, 0.22, 0.82][lane];
 			return `
-			<div class="wc-lane" style="--i:${i};--lane:${lane};--slot:${slot};--shift:${shift}">
+			<div class="wc-lane${solo ? " wc-lane--solo" : ""}" style="--i:${i};--lane:${lane};--slot:${slot};--shift:${shift};--dur:${dur}s;--delay:${-(phase * dur).toFixed(3)}s;--rest:${rest}">
 				<article class="wc-card">
 					<div class="wc-card__top">
 						<strong>${esc(item.title)}</strong>
