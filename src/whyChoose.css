@@ -363,18 +363,23 @@ html[data-variant="b"] .wc {
 	100% { opacity: 0; transform: scale(0.9); }
 }
 
+@keyframes wc-hwy-down {
+	from { transform: translateY(-50%); }
+	to { transform: translateY(0); }
+}
+
 @keyframes wc-chip-fall {
-	0%, 9% { opacity: 0; transform: scale(0.8); }
-	12%, 14.5% { opacity: 1; transform: scale(1); }
-	17%, 100% { opacity: 0; }
+	0%, 16% { opacity: 0; transform: scale(0.8); }
+	20%, 23% { opacity: 1; transform: scale(1); }
+	27%, 100% { opacity: 0; transform: scale(0.9); }
 }
 
 @keyframes wc-fall {
 	0% { transform: translateY(0); opacity: 0; filter: none; }
-	2% { opacity: 1; }
-	11% { transform: translateY(calc(100cqb - 100%)); opacity: 1; filter: none; }
-	14% { transform: translateY(calc(100cqb - 100%)) scale(0.96); opacity: 0; filter: blur(6px); }
-	15%, 100% { opacity: 0; filter: none; }
+	3% { opacity: 1; filter: none; }
+	18% { transform: translateY(calc(100cqb - 100%)); opacity: 1; filter: none; }
+	22% { transform: translateY(calc(100cqb - 100%)) scale(0.96); opacity: 0; filter: blur(6px); }
+	24%, 100% { transform: translateY(calc(100cqb - 100%)); opacity: 0; filter: none; }
 }
 
 @media (max-width: 800px) {
@@ -385,32 +390,46 @@ html[data-variant="b"] .wc {
 
 	.wc-board {
 		grid-template-columns: 1fr;
-		grid-template-rows: 300px auto;
+		grid-template-rows: 440px auto;
 		min-height: 0;
 	}
 
 	.wc-chaos {
 		grid-row: 1;
-		height: 300px;
-		min-height: 300px;
+		height: 440px;
+		min-height: 440px;
 	}
 
 	.wc-clean {
 		grid-row: 2;
+		min-height: 300px;
+		padding: 28px 18px 28px;
 	}
 
 	.wc-lane {
-		left: 12px;
-		right: 12px;
-		top: 12px;
-		bottom: 12px;
+		top: 10px;
+		bottom: 10px;
+		left: 8px;
+		right: auto;
+		width: calc(50% - 46px);
 		height: auto;
 	}
 
-	.wc-card,
-	.wc-blocked {
-		animation-duration: 35s;
-		animation-delay: calc(var(--i) * -5s);
+	.wc-chaos > .wc-lane:nth-child(odd) {
+		left: auto;
+		right: 8px;
+	}
+
+	.wc-chaos > .wc-lane:nth-child(even) .wc-card,
+	.wc-chaos > .wc-lane:nth-child(even) .wc-blocked {
+		animation-duration: 16s;
+		animation-delay: calc(var(--i) * -2s);
+	}
+
+	.wc-chaos > .wc-lane:nth-child(odd) .wc-card,
+	.wc-chaos > .wc-lane:nth-child(odd) .wc-blocked {
+		animation-duration: 13s;
+		animation-delay: calc(var(--i) * -2.1s);
 	}
 
 	.wc-card,
@@ -424,8 +443,16 @@ html[data-variant="b"] .wc {
 		animation-name: wc-chip-fall;
 	}
 
+	.wc-card strong {
+		font-size: 12px;
+	}
+
+	.wc-card p {
+		font-size: 11px;
+	}
+
 	.wc-gate {
-		top: 300px;
+		top: 440px;
 		bottom: auto;
 		left: 0;
 		width: 100%;
@@ -451,17 +478,56 @@ html[data-variant="b"] .wc {
 	}
 
 	.wc-highway {
-		height: 84px;
+		left: 50%;
+		right: auto;
+		top: 0;
+		bottom: 0;
+		width: 76px;
+		height: auto;
+		transform: translateX(-50%);
+	}
+
+	.wc-highway::after {
+		background: linear-gradient(180deg, #f6f4fb 0%, transparent 7%, transparent 90%, #f6f4fb 100%);
+	}
+
+	.wc-hwy {
+		flex-direction: column;
+		align-items: center;
+		width: 100%;
+		height: max-content;
+		animation-name: wc-hwy-down;
+		animation-duration: 14s;
+	}
+
+	.wc-hwy span {
+		width: calc(var(--h) * 100%);
+		height: 4px;
+		margin: 1.5px 0;
+		background-size: 6px 4px;
+		background-repeat: repeat-x;
+	}
+
+	.wc-rule {
+		left: 50%;
+		right: auto;
+		top: 124px;
+		bottom: 18px;
+		width: 2px;
+		height: auto;
+		transform: translateX(-50%);
+		background-size: 2px 8px;
+		background-repeat: repeat-y;
+	}
+
+	.wc-humans {
+		top: auto;
+		bottom: 78px;
 	}
 
 	.wc-human {
-		font-size: 13px;
-		padding: 7px 12px;
-	}
-
-	.wc-clean {
-		min-height: 260px;
-		padding-bottom: 32px;
+		font-size: 12px;
+		padding: 7px 10px;
 	}
 }
 
@@ -500,11 +566,19 @@ html[data-variant="b"] .wc {
 }
 
 @media (max-width: 800px) and (prefers-reduced-motion: reduce) {
-	.wc-chaos > .wc-lane:nth-child(n + 3) {
+	.wc-chaos > .wc-lane:nth-child(n + 4) {
 		display: none;
 	}
 
-	.wc-card {
-		transform: none;
+	.wc-chaos > .wc-lane:nth-child(2) .wc-card {
+		opacity: 1;
+		filter: none;
+		transform: translateY(calc(0.08 * (100cqb - 100%)));
+	}
+
+	.wc-chaos > .wc-lane:nth-child(3) .wc-card {
+		opacity: 1;
+		filter: none;
+		transform: translateY(calc(0.58 * (100cqb - 100%)));
 	}
 }
