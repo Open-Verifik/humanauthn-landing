@@ -181,7 +181,7 @@ function render() {
 	document.body.classList.add("va");
 	const page = state.variant === "a" ? renderA(state.lang, links).html : renderB(state.lang, links);
 	document.getElementById("app").innerHTML = page + modal(t);
-	if (state.variant === "a") {
+	if (state.variant === "a" || state.variant === "b") {
 		document.querySelector(".va-nav .mega-nav")?.classList.add("mega-nav--light");
 	}
 	bindFaq();

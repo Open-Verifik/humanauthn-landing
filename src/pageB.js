@@ -34,20 +34,11 @@ const IB = {
 
 /* Official marks, drawn in one light color. Zelf has no wordmark file on zelf.world — the header
    is this icon (brand-assets/icons/zelf-icon-white.svg; organization logo is the same mark) plus
-   the word. Private Office's mark is the header graphic on privateoffice.so. Chollo is
+   the word. Tomlin's mark is the ivory wordmark from tomlin.ai. Chollo is
    logo-chollo-blanco.webp with its green asterisk flattened to white. */
 const CUSTOMERS = [
 	{ slug: "zelf", name: "Zelf", href: "https://zelf.world/", src: "/logos/zelf.svg", w: 23, h: 22, word: "Zelf" },
-	{
-		slug: "po",
-		name: "Private Office",
-		href: "https://privateoffice.so/",
-		src: "/logos/private-office.svg",
-		w: 22,
-		h: 27,
-		word: "PrivateOffice",
-		suffix: ".So",
-	},
+	{ slug: "tomlin", name: "Tomlin", href: "https://tomlin.ai/", src: "/logos/tomlin.svg", w: 136, h: 26 },
 	{ slug: "chollo", name: "Chollo", href: "https://chollo.app/", src: "/logos/chollo.webp", w: 118, h: 28 },
 	{ slug: "insurama", name: "Insurama", href: "https://insurama.com/", src: "/logos/insurama.svg", w: 128, h: 25 },
 ];
