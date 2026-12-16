@@ -4,6 +4,7 @@
     "country": "PE",
     "date": "2026-12-15",
     "organization": "Cineplanet Perú",
+    "domain": "cineplanet.com.pe",
     "sector": "Cinemas / entertainment",
     "org_type": "private",
     "data_types": [
@@ -37,6 +38,7 @@
     "country": "PE",
     "date": "2026-11-26",
     "organization": "Buda.com",
+    "domain": "buda.com",
     "sector": "Crypto exchange",
     "org_type": "private",
     "data_types": [
@@ -73,6 +75,7 @@
     "country": "PE",
     "date": "2026-11-25",
     "organization": "RENIEC",
+    "domain": "reniec.gob.pe",
     "sector": "National ID registry",
     "org_type": "public",
     "data_types": [
@@ -102,6 +105,7 @@
     "country": "PE",
     "date": "2026-11-24",
     "organization": "Interbank",
+    "domain": "interbank.pe",
     "sector": "Banking",
     "org_type": "private",
     "data_types": [
@@ -133,6 +137,7 @@
     "country": "PE",
     "date": "2026-11-09",
     "organization": "SUNAT",
+    "domain": "sunat.gob.pe",
     "sector": "Tax authority",
     "org_type": "public",
     "data_types": [
@@ -162,6 +167,7 @@
     "country": "PE",
     "date": "2026-10-23",
     "organization": "EsSalud",
+    "domain": "essalud.gob.pe",
     "sector": "Public health insurance",
     "org_type": "public",
     "data_types": [
@@ -197,6 +203,7 @@
     "country": "PE",
     "date": "2026-10-10",
     "organization": "Interseguro",
+    "domain": "interseguro.pe",
     "sector": "Insurance",
     "org_type": "private",
     "data_types": [
@@ -228,6 +235,7 @@
     "country": "PE",
     "date": "2026-04-30",
     "organization": "Movistar Perú",
+    "domain": "movistar.com.pe",
     "sector": "Telecoms",
     "org_type": "private",
     "data_types": [
@@ -263,6 +271,7 @@
     "country": "PE",
     "date": "2026-01-13",
     "organization": "WIN Internet",
+    "domain": "win.pe",
     "sector": "Internet provider",
     "org_type": "private",
     "data_types": [
@@ -294,6 +303,7 @@
     "country": "PE",
     "date": "2025-06-03",
     "organization": "Movistar Perú (Telefónica)",
+    "domain": "movistar.com.pe",
     "sector": "Telecoms",
     "org_type": "private",
     "data_types": [
@@ -321,6 +331,7 @@
     "country": "PE",
     "date": "2025-04-04",
     "organization": "RENIEC / Ministerio del Interior (MININTER)",
+    "domain": "reniec.gob.pe",
     "sector": "National ID registry",
     "org_type": "public",
     "data_types": [
@@ -357,6 +368,7 @@
     "country": "PE",
     "date": "2025-02-27",
     "organization": "Inkafarma (Intercorp)",
+    "domain": "inkafarma.pe",
     "sector": "Pharmacy retail",
     "org_type": "private",
     "data_types": [

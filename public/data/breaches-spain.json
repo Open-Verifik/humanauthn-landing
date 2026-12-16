@@ -4,6 +4,7 @@
     "country": "ES",
     "date": "2026-12-14",
     "organization": "Redsys",
+    "domain": "redsys.es",
     "sector": "Payments",
     "org_type": "private",
     "data_types": [
@@ -36,6 +37,7 @@
     "country": "ES",
     "date": "2026-12-11",
     "organization": "HM Hospitales",
+    "domain": "hmhospitales.com",
     "sector": "Healthcare",
     "org_type": "private",
     "data_types": [
@@ -73,6 +75,7 @@
     "country": "ES",
     "date": "2026-12-11",
     "organization": "Iberostar",
+    "domain": "iberostar.com",
     "sector": "Hospitality",
     "org_type": "private",
     "data_types": [
@@ -108,6 +111,7 @@
     "country": "ES",
     "date": "2026-12-11",
     "organization": "LaLiga",
+    "domain": "laliga.com",
     "sector": "Sports / media",
     "org_type": "private",
     "data_types": [
@@ -145,6 +149,7 @@
     "country": "ES",
     "date": "2026-12-11",
     "organization": "Organización Nacional de Trasplantes (ONT)",
+    "domain": "ont.es",
     "sector": "Public health",
     "org_type": "public",
     "data_types": [
@@ -184,6 +189,7 @@
     "country": "ES",
     "date": "2026-12-11",
     "organization": "Ryanair (via payment provider APEXX)",
+    "domain": "ryanair.com",
     "sector": "Airlines / payments",
     "org_type": "private",
     "data_types": [
@@ -220,6 +226,7 @@
     "country": "ES",
     "date": "2026-12-02",
     "organization": "Sanitas",
+    "domain": "sanitas.es",
     "sector": "Health insurance",
     "org_type": "private",
     "data_types": [
@@ -255,6 +262,7 @@
     "country": "ES",
     "date": "2026-11-21",
     "organization": "Quirónsalud",
+    "domain": "quironsalud.com",
     "sector": "Healthcare",
     "org_type": "private",
     "data_types": [
@@ -286,6 +294,7 @@
     "country": "ES",
     "date": "2026-10-29",
     "organization": "Servicio Extremeño de Salud (SES)",
+    "domain": "saludextremadura.ses.es",
     "sector": "Public health",
     "org_type": "public",
     "data_types": [
@@ -319,6 +328,7 @@
     "country": "ES",
     "date": "2026-09-29",
     "organization": "Adif",
+    "domain": "adif.es",
     "sector": "Rail infrastructure",
     "org_type": "public",
     "data_types": [
@@ -353,6 +363,7 @@
     "country": "ES",
     "date": "2026-09-26",
     "organization": "Renfe",
+    "domain": "renfe.com",
     "sector": "Rail transport",
     "org_type": "public",
     "data_types": [
@@ -399,6 +410,7 @@
     "country": "ES",
     "date": "2026-08-18",
     "organization": "Gobierno de Castilla-La Mancha",
+    "domain": "castillalamancha.es",
     "sector": "Regional government / education",
     "org_type": "public",
     "data_types": [
@@ -435,6 +447,7 @@
     "country": "ES",
     "date": "2026-05-04",
     "organization": "Naturgy (via a supplier)",
+    "domain": "naturgy.com",
     "sector": "Energy",
     "org_type": "private",
     "data_types": [
@@ -472,6 +485,7 @@
     "country": "ES",
     "date": "2026-04-16",
     "organization": "Inditex (Zara)",
+    "domain": "inditex.com",
     "sector": "Retail",
     "org_type": "private",
     "data_types": [
@@ -503,6 +517,7 @@
     "country": "ES",
     "date": "2026-04-13",
     "organization": "Booking.com",
+    "domain": "booking.com",
     "sector": "Travel",
     "org_type": "private",
     "data_types": [
@@ -533,6 +548,7 @@
     "country": "ES",
     "date": "2026-01-21",
     "organization": "PcComponentes",
+    "domain": "pccomponentes.com",
     "sector": "E-commerce",
     "org_type": "private",
     "data_types": [
@@ -570,6 +586,7 @@
     "country": "ES",
     "date": "2026-01-16",
     "organization": "SegurCaixa Adeslas",
+    "domain": "segurcaixaadeslas.es",
     "sector": "Insurance",
     "org_type": "private",
     "data_types": [
@@ -600,6 +617,7 @@
     "country": "ES",
     "date": "2026-01-12",
     "organization": "Endesa Energía / Energía XXI",
+    "domain": "endesa.com",
     "sector": "Energy",
     "org_type": "private",
     "data_types": [
@@ -637,6 +655,7 @@
     "country": "ES",
     "date": "2025-11-06",
     "organization": "ING España",
+    "domain": "ing.es",
     "sector": "Banking",
     "org_type": "private",
     "data_types": [
@@ -668,6 +687,7 @@
     "country": "ES",
     "date": "2025-01-24",
     "organization": "Ministerio de Defensa (campus virtual)",
+    "domain": "defensa.gob.es",
     "sector": "Defence",
     "org_type": "public",
     "data_types": [
@@ -704,6 +724,7 @@
     "country": "ES",
     "date": "2023-11-27",
     "organization": "Sprinter (JD Sports Fashion)",
+    "domain": "sprintersports.com",
     "sector": "Retail",
     "org_type": "private",
     "data_types": [
@@ -746,6 +767,7 @@
     "country": "ES",
     "date": "2023-11-01",
     "organization": "Vodafone España (supplier platform)",
+    "domain": "vodafone.es",
     "sector": "Telecoms",
     "org_type": "private",
     "data_types": [
@@ -777,6 +799,7 @@
     "country": "ES",
     "date": "2023-04-30",
     "organization": "Hyundai Motor España",
+    "domain": "hyundai.es",
     "sector": "Automotive",
     "org_type": "private",
     "data_types": [

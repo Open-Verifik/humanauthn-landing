@@ -12,6 +12,7 @@ const CSV_FIELDS = [
 	"country",
 	"date",
 	"organization",
+	"domain",
 	"sector",
 	"org_type",
 	"data_types",

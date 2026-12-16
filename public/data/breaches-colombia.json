@@ -4,6 +4,7 @@
     "country": "CO",
     "date": "2026-11-26",
     "organization": "Buda.com",
+    "domain": "buda.com",
     "sector": "Crypto exchange",
     "org_type": "private",
     "data_types": [
@@ -40,6 +41,7 @@
     "country": "CO",
     "date": "2026-11-19",
     "organization": "Cobre",
+    "domain": "cobre.com",
     "sector": "Fintech / business payments",
     "org_type": "private",
     "data_types": [
@@ -69,6 +71,7 @@
     "country": "CO",
     "date": "2026-11-05",
     "organization": "Registraduría Nacional del Estado Civil",
+    "domain": "registraduria.gov.co",
     "sector": "Civil registry / elections",
     "org_type": "public",
     "data_types": [
@@ -103,6 +106,7 @@
     "country": "CO",
     "date": "2026-10-06",
     "organization": "Nueva EPS",
+    "domain": "nuevaeps.com.co",
     "sector": "Health insurance (EPS)",
     "org_type": "private",
     "data_types": [
@@ -137,6 +141,7 @@
     "country": "CO",
     "date": "2026-09-18",
     "organization": "ICETEX",
+    "domain": "icetex.gov.co",
     "sector": "Student loans (public)",
     "org_type": "public",
     "data_types": [
@@ -168,6 +173,7 @@
     "country": "CO",
     "date": "2026-08-03",
     "organization": "Ministerio de Justicia y del Derecho",
+    "domain": "minjusticia.gov.co",
     "sector": "Central government",
     "org_type": "public",
     "data_types": [
@@ -202,6 +208,7 @@
     "country": "CO",
     "date": "2026-07-17",
     "organization": "Ecopetrol",
+    "domain": "ecopetrol.com.co",
     "sector": "Energy (state-controlled)",
     "org_type": "public",
     "data_types": [
@@ -229,6 +236,7 @@
     "country": "CO",
     "date": "2026-07-03",
     "organization": "Secretaría Distrital de Movilidad de Bogotá",
+    "domain": "movilidadbogota.gov.co",
     "sector": "Municipal transport",
     "org_type": "public",
     "data_types": [
@@ -263,6 +271,7 @@
     "country": "CO",
     "date": "2026-04-01",
     "organization": "Addi",
+    "domain": "addi.com",
     "sector": "Fintech / buy-now-pay-later",
     "org_type": "private",
     "data_types": [
@@ -293,6 +302,7 @@
     "country": "CO",
     "date": "2026-03-31",
     "organization": "Superintendencia Nacional de Salud (Supersalud)",
+    "domain": "supersalud.gov.co",
     "sector": "Health regulator",
     "org_type": "public",
     "data_types": [
@@ -355,6 +365,7 @@
     "country": "CO",
     "date": "2026-03-05",
     "organization": "DIAN (tax and customs authority)",
+    "domain": "dian.gov.co",
     "sector": "Tax authority",
     "org_type": "public",
     "data_types": [
@@ -394,6 +405,7 @@
     "country": "CO",
     "date": "2026-02-23",
     "organization": "Laika",
+    "domain": "laika.com.co",
     "sector": "Pet products e-commerce",
     "org_type": "private",
     "data_types": [
@@ -420,6 +432,7 @@
     "country": "CO",
     "date": "2025-09-22",
     "organization": "Scotiabank Colpatria",
+    "domain": "scotiabankcolpatria.com",
     "sector": "Banking",
     "org_type": "private",
     "data_types": [

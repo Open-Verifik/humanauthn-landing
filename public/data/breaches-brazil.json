@@ -4,6 +4,7 @@
     "country": "BR",
     "date": "2026-12-15",
     "organization": "Gol Linhas Aéreas",
+    "domain": "voegol.com.br",
     "sector": "Airlines",
     "org_type": "private",
     "data_types": [
@@ -74,6 +75,7 @@
     "country": "BR",
     "date": "2026-12-02",
     "organization": "Hospital Israelita Albert Einstein",
+    "domain": "einstein.br",
     "sector": "Healthcare",
     "org_type": "private",
     "data_types": [
@@ -108,6 +110,7 @@
     "country": "BR",
     "date": "2026-12-01",
     "organization": "Estapar",
+    "domain": "estapar.com.br",
     "sector": "Parking / mobility",
     "org_type": "private",
     "data_types": [
@@ -139,6 +142,7 @@
     "country": "BR",
     "date": "2026-11-28",
     "organization": "Pluxee Brasil",
+    "domain": "pluxee.com.br",
     "sector": "Benefits / prepaid cards",
     "org_type": "private",
     "data_types": [
@@ -169,6 +173,7 @@
     "country": "BR",
     "date": "2026-11-18",
     "organization": "Banco do Brasil",
+    "domain": "bb.com.br",
     "sector": "Banking",
     "org_type": "public",
     "data_types": [
@@ -200,6 +205,7 @@
     "country": "BR",
     "date": "2026-11-14",
     "organization": "iFood",
+    "domain": "ifood.com.br",
     "sector": "Food delivery",
     "org_type": "private",
     "data_types": [
@@ -229,6 +235,7 @@
     "country": "BR",
     "date": "2026-11-13",
     "organization": "Tesouro Nacional (Ministério da Fazenda)",
+    "domain": "tesourotransparente.gov.br",
     "sector": "Federal government",
     "org_type": "public",
     "data_types": [
@@ -267,6 +274,7 @@
     "country": "BR",
     "date": "2026-11-12",
     "organization": "Caixa Vida e Previdência (Caixa Seguridade)",
+    "domain": "caixaseguridade.com.br",
     "sector": "Insurance / pensions",
     "org_type": "public",
     "data_types": [
@@ -305,6 +313,7 @@
     "country": "BR",
     "date": "2026-11-05",
     "organization": "Fundo Garantidor de Créditos (FGC)",
+    "domain": "fgc.org.br",
     "sector": "Financial guarantee fund",
     "org_type": "private",
     "data_types": [
@@ -348,6 +357,7 @@
     "country": "BR",
     "date": "2026-10-26",
     "organization": "Prefeitura de Feira de Santana (BA)",
+    "domain": "feiradesantana.ba.gov.br",
     "sector": "Municipal government",
     "org_type": "public",
     "data_types": [
@@ -380,6 +390,7 @@
     "country": "BR",
     "date": "2026-10-15",
     "organization": "Ticketmaster Brasil",
+    "domain": "ticketmaster.com.br",
     "sector": "Ticketing / entertainment",
     "org_type": "private",
     "data_types": [
@@ -417,6 +428,7 @@
     "country": "BR",
     "date": "2026-09-28",
     "organization": "CAPES (Plataforma Meus Dados)",
+    "domain": "capes.gov.br",
     "sector": "Education / research funding",
     "org_type": "public",
     "data_types": [
@@ -450,6 +462,7 @@
     "country": "BR",
     "date": "2026-09-03",
     "organization": "ANCINE",
+    "domain": "ancine.gov.br",
     "sector": "Film regulator",
     "org_type": "public",
     "data_types": [
@@ -481,6 +494,7 @@
     "country": "BR",
     "date": "2026-08-19",
     "organization": "LATAM Airlines Brasil",
+    "domain": "latamairlines.com",
     "sector": "Airlines",
     "org_type": "private",
     "data_types": [
@@ -582,6 +596,7 @@
     "country": "BR",
     "date": "2026-06-02",
     "organization": "AmorSaúde",
+    "domain": "amorsaude.com.br",
     "sector": "Healthcare (clinic network)",
     "org_type": "private",
     "data_types": [
@@ -609,6 +624,7 @@
     "country": "BR",
     "date": "2026-05-26",
     "organization": "INSS / Dataprev",
+    "domain": "dataprev.gov.br",
     "sector": "Social security",
     "org_type": "public",
     "data_types": [
@@ -636,6 +652,7 @@
     "country": "BR",
     "date": "2025-07-24",
     "organization": "CNJ / Banco Central (Pix keys via Sisbajud)",
+    "domain": "cnj.jus.br",
     "sector": "Judiciary / payments",
     "org_type": "public",
     "data_types": [
@@ -674,6 +691,7 @@
     "country": "BR",
     "date": "2025-06-25",
     "organization": "Correios",
+    "domain": "correios.com.br",
     "sector": "Postal services",
     "org_type": "public",
     "data_types": [

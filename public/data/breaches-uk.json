@@ -4,6 +4,7 @@
     "country": "GB",
     "date": "2026-12-16",
     "organization": "NHS Dumfries and Galloway",
+    "domain": "nhsdg.co.uk",
     "sector": "NHS health board (Scotland)",
     "org_type": "public",
     "data_types": [
@@ -40,6 +41,7 @@
     "country": "GB",
     "date": "2026-12-16",
     "organization": "CDS Superstores (The Range, Wilko, Homebase)",
+    "domain": "therange.co.uk",
     "sector": "Retail",
     "org_type": "private",
     "data_types": [
@@ -71,6 +73,7 @@
     "country": "GB",
     "date": "2026-12-11",
     "organization": "Tesco Whoosh (via delivery partner Stuart)",
+    "domain": "tesco.com",
     "sector": "Grocery retail / delivery",
     "org_type": "private",
     "data_types": [
@@ -101,6 +104,7 @@
     "country": "GB",
     "date": "2026-12-09",
     "organization": "Hargreaves Lansdown",
+    "domain": "hl.co.uk",
     "sector": "Investment platform",
     "org_type": "private",
     "data_types": [
@@ -135,6 +139,7 @@
     "country": "GB",
     "date": "2026-11-30",
     "organization": "University of Liverpool",
+    "domain": "liverpool.ac.uk",
     "sector": "Higher education",
     "org_type": "public",
     "data_types": [
@@ -164,6 +169,7 @@
     "country": "GB",
     "date": "2026-11-24",
     "organization": "Gatwick Airport (drop-off payment supplier)",
+    "domain": "gatwickairport.com",
     "sector": "Aviation / payments",
     "org_type": "private",
     "data_types": [
@@ -201,6 +207,7 @@
     "country": "GB",
     "date": "2026-11-23",
     "organization": "Next plc (via a third-party online supplier)",
+    "domain": "next.co.uk",
     "sector": "Retail",
     "org_type": "private",
     "data_types": [
@@ -227,6 +234,7 @@
     "country": "GB",
     "date": "2026-11-19",
     "organization": "Transport for London (TfL)",
+    "domain": "tfl.gov.uk",
     "sector": "Public transport",
     "org_type": "public",
     "data_types": [
@@ -262,6 +270,7 @@
     "country": "GB",
     "date": "2026-10-20",
     "organization": "Ogi Networks Limited and Data Cymru (Local Government Data Unit – Wales)",
+    "domain": "data.cymru",
     "sector": "Local government IT / ISP",
     "org_type": "public",
     "data_types": [
@@ -294,6 +303,7 @@
     "country": "GB",
     "date": "2026-10-13",
     "organization": "TFG London (Hobbs, Whistles, Phase Eight)",
+    "domain": "hobbs.com",
     "sector": "Fashion retail",
     "org_type": "private",
     "data_types": [
@@ -323,6 +333,7 @@
     "country": "GB",
     "date": "2026-10-08",
     "organization": "ASOS",
+    "domain": "asos.com",
     "sector": "Online fashion retail",
     "org_type": "private",
     "data_types": [
@@ -364,6 +375,7 @@
     "country": "GB",
     "date": "2026-06-17",
     "organization": "University of Nottingham",
+    "domain": "nottingham.ac.uk",
     "sector": "Higher education",
     "org_type": "public",
     "data_types": [
@@ -395,6 +407,7 @@
     "country": "GB",
     "date": "2026-06-01",
     "organization": "Bedfordshire Hospitals NHS Foundation Trust",
+    "domain": "bedfordshirehospitals.nhs.uk",
     "sector": "NHS hospital trust",
     "org_type": "public",
     "data_types": [
@@ -428,6 +441,7 @@
     "country": "GB",
     "date": "2026-05-11",
     "organization": "South Staffordshire Plc and South Staffordshire Water Plc",
+    "domain": "south-staffs-water.co.uk",
     "sector": "Water utility",
     "org_type": "private",
     "data_types": [

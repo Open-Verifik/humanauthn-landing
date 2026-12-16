@@ -4,6 +4,7 @@
   "country": "GB",
   "date": "2026-12-16",
   "organization": "NHS Dumfries and Galloway",
+  "domain": "nhsdg.co.uk",
   "sector": "NHS health board (Scotland)",
   "org_type": "public",
   "data_types": [
@@ -40,6 +41,7 @@
   "country": "GB",
   "date": "2026-12-16",
   "organization": "CDS Superstores (The Range, Wilko, Homebase)",
+  "domain": "therange.co.uk",
   "sector": "Retail",
   "org_type": "private",
   "data_types": [
@@ -71,6 +73,7 @@
   "country": "BR",
   "date": "2026-12-15",
   "organization": "Gol Linhas Aéreas",
+  "domain": "voegol.com.br",
   "sector": "Airlines",
   "org_type": "private",
   "data_types": [
@@ -110,6 +113,7 @@
   "country": "PE",
   "date": "2026-12-15",
   "organization": "Cineplanet Perú",
+  "domain": "cineplanet.com.pe",
   "sector": "Cinemas / entertainment",
   "org_type": "private",
   "data_types": [
@@ -143,6 +147,7 @@
   "country": "ES",
   "date": "2026-12-14",
   "organization": "Redsys",
+  "domain": "redsys.es",
   "sector": "Payments",
   "org_type": "private",
   "data_types": [
@@ -175,6 +180,7 @@
   "country": "MX",
   "date": "2026-12-13",
   "organization": "KIO Networks (alleged)",
+  "domain": "kionetworks.com",
   "sector": "Data centres / IT services",
   "org_type": "private",
   "data_types": [
@@ -202,6 +208,7 @@
   "country": "ES",
   "date": "2026-12-11",
   "organization": "HM Hospitales",
+  "domain": "hmhospitales.com",
   "sector": "Healthcare",
   "org_type": "private",
   "data_types": [
@@ -239,6 +246,7 @@
   "country": "ES",
   "date": "2026-12-11",
   "organization": "Iberostar",
+  "domain": "iberostar.com",
   "sector": "Hospitality",
   "org_type": "private",
   "data_types": [
@@ -274,6 +282,7 @@
   "country": "ES",
   "date": "2026-12-11",
   "organization": "LaLiga",
+  "domain": "laliga.com",
   "sector": "Sports / media",
   "org_type": "private",
   "data_types": [
@@ -311,6 +320,7 @@
   "country": "ES",
   "date": "2026-12-11",
   "organization": "Organización Nacional de Trasplantes (ONT)",
+  "domain": "ont.es",
   "sector": "Public health",
   "org_type": "public",
   "data_types": [
@@ -350,6 +360,7 @@
   "country": "ES",
   "date": "2026-12-11",
   "organization": "Ryanair (via payment provider APEXX)",
+  "domain": "ryanair.com",
   "sector": "Airlines / payments",
   "org_type": "private",
   "data_types": [
@@ -386,6 +397,7 @@
   "country": "GB",
   "date": "2026-12-11",
   "organization": "Tesco Whoosh (via delivery partner Stuart)",
+  "domain": "tesco.com",
   "sector": "Grocery retail / delivery",
   "org_type": "private",
   "data_types": [
@@ -416,6 +428,7 @@
   "country": "US",
   "date": "2026-12-11",
   "organization": "Abbott Cancer Diagnostics (formerly Exact Sciences)",
+  "domain": "abbott.com",
   "sector": "Healthcare / diagnostics",
   "org_type": "private",
   "data_types": [
@@ -481,6 +494,7 @@
   "country": "GB",
   "date": "2026-12-09",
   "organization": "Hargreaves Lansdown",
+  "domain": "hl.co.uk",
   "sector": "Investment platform",
   "org_type": "private",
   "data_types": [
@@ -515,6 +529,7 @@
   "country": "US",
   "date": "2026-12-09",
   "organization": "Avant",
+  "domain": "avant.com",
   "sector": "Consumer lending / fintech",
   "org_type": "private",
   "data_types": [
@@ -556,6 +571,7 @@
   "country": "BR",
   "date": "2026-12-02",
   "organization": "Hospital Israelita Albert Einstein",
+  "domain": "einstein.br",
   "sector": "Healthcare",
   "org_type": "private",
   "data_types": [
@@ -590,6 +606,7 @@
   "country": "ES",
   "date": "2026-12-02",
   "organization": "Sanitas",
+  "domain": "sanitas.es",
   "sector": "Health insurance",
   "org_type": "private",
   "data_types": [
@@ -625,6 +642,7 @@
   "country": "BR",
   "date": "2026-12-01",
   "organization": "Estapar",
+  "domain": "estapar.com.br",
   "sector": "Parking / mobility",
   "org_type": "private",
   "data_types": [
@@ -656,6 +674,7 @@
   "country": "GB",
   "date": "2026-11-30",
   "organization": "University of Liverpool",
+  "domain": "liverpool.ac.uk",
   "sector": "Higher education",
   "org_type": "public",
   "data_types": [
@@ -685,6 +704,7 @@
   "country": "US",
   "date": "2026-11-30",
   "organization": "Osaic Wealth, Inc.",
+  "domain": "osaic.com",
   "sector": "Financial advisory",
   "org_type": "private",
   "data_types": [
@@ -721,6 +741,7 @@
   "country": "BR",
   "date": "2026-11-28",
   "organization": "Pluxee Brasil",
+  "domain": "pluxee.com.br",
   "sector": "Benefits / prepaid cards",
   "org_type": "private",
   "data_types": [
@@ -751,6 +772,7 @@
   "country": "CO",
   "date": "2026-11-26",
   "organization": "Buda.com",
+  "domain": "buda.com",
   "sector": "Crypto exchange",
   "org_type": "private",
   "data_types": [
@@ -787,6 +809,7 @@
   "country": "PE",
   "date": "2026-11-26",
   "organization": "Buda.com",
+  "domain": "buda.com",
   "sector": "Crypto exchange",
   "org_type": "private",
   "data_types": [
@@ -823,6 +846,7 @@
   "country": "PE",
   "date": "2026-11-25",
   "organization": "RENIEC",
+  "domain": "reniec.gob.pe",
   "sector": "National ID registry",
   "org_type": "public",
   "data_types": [
@@ -852,6 +876,7 @@
   "country": "GB",
   "date": "2026-11-24",
   "organization": "Gatwick Airport (drop-off payment supplier)",
+  "domain": "gatwickairport.com",
   "sector": "Aviation / payments",
   "org_type": "private",
   "data_types": [
@@ -889,6 +914,7 @@
   "country": "PE",
   "date": "2026-11-24",
   "organization": "Interbank",
+  "domain": "interbank.pe",
   "sector": "Banking",
   "org_type": "private",
   "data_types": [
@@ -920,6 +946,7 @@
   "country": "GB",
   "date": "2026-11-23",
   "organization": "Next plc (via a third-party online supplier)",
+  "domain": "next.co.uk",
   "sector": "Retail",
   "org_type": "private",
   "data_types": [
@@ -946,6 +973,7 @@
   "country": "ES",
   "date": "2026-11-21",
   "organization": "Quirónsalud",
+  "domain": "quironsalud.com",
   "sector": "Healthcare",
   "org_type": "private",
   "data_types": [
@@ -977,6 +1005,7 @@
   "country": "CO",
   "date": "2026-11-19",
   "organization": "Cobre",
+  "domain": "cobre.com",
   "sector": "Fintech / business payments",
   "org_type": "private",
   "data_types": [
@@ -1006,6 +1035,7 @@
   "country": "GB",
   "date": "2026-11-19",
   "organization": "Transport for London (TfL)",
+  "domain": "tfl.gov.uk",
   "sector": "Public transport",
   "org_type": "public",
   "data_types": [
@@ -1041,6 +1071,7 @@
   "country": "BR",
   "date": "2026-11-18",
   "organization": "Banco do Brasil",
+  "domain": "bb.com.br",
   "sector": "Banking",
   "org_type": "public",
   "data_types": [
@@ -1072,6 +1103,7 @@
   "country": "MX",
   "date": "2026-11-15",
   "organization": "Diri Telecomunicaciones (Diri Móvil, PilloFon, Newww, TurboCel)",
+  "domain": "diri.com.mx",
   "sector": "Mobile telecoms (MVNO)",
   "org_type": "private",
   "data_types": [
@@ -1104,6 +1136,7 @@
   "country": "BR",
   "date": "2026-11-14",
   "organization": "iFood",
+  "domain": "ifood.com.br",
   "sector": "Food delivery",
   "org_type": "private",
   "data_types": [
@@ -1133,6 +1166,7 @@
   "country": "BR",
   "date": "2026-11-13",
   "organization": "Tesouro Nacional (Ministério da Fazenda)",
+  "domain": "tesourotransparente.gov.br",
   "sector": "Federal government",
   "org_type": "public",
   "data_types": [
@@ -1171,6 +1205,7 @@
   "country": "BR",
   "date": "2026-11-12",
   "organization": "Caixa Vida e Previdência (Caixa Seguridade)",
+  "domain": "caixaseguridade.com.br",
   "sector": "Insurance / pensions",
   "org_type": "public",
   "data_types": [
@@ -1209,6 +1244,7 @@
   "country": "PE",
   "date": "2026-11-09",
   "organization": "SUNAT",
+  "domain": "sunat.gob.pe",
   "sector": "Tax authority",
   "org_type": "public",
   "data_types": [
@@ -1238,6 +1274,7 @@
   "country": "BR",
   "date": "2026-11-05",
   "organization": "Fundo Garantidor de Créditos (FGC)",
+  "domain": "fgc.org.br",
   "sector": "Financial guarantee fund",
   "org_type": "private",
   "data_types": [
@@ -1281,6 +1318,7 @@
   "country": "CO",
   "date": "2026-11-05",
   "organization": "Registraduría Nacional del Estado Civil",
+  "domain": "registraduria.gov.co",
   "sector": "Civil registry / elections",
   "org_type": "public",
   "data_types": [
@@ -1315,6 +1353,7 @@
   "country": "ES",
   "date": "2026-10-29",
   "organization": "Servicio Extremeño de Salud (SES)",
+  "domain": "saludextremadura.ses.es",
   "sector": "Public health",
   "org_type": "public",
   "data_types": [
@@ -1348,6 +1387,7 @@
   "country": "BR",
   "date": "2026-10-26",
   "organization": "Prefeitura de Feira de Santana (BA)",
+  "domain": "feiradesantana.ba.gov.br",
   "sector": "Municipal government",
   "org_type": "public",
   "data_types": [
@@ -1380,6 +1420,7 @@
   "country": "PE",
   "date": "2026-10-23",
   "organization": "EsSalud",
+  "domain": "essalud.gob.pe",
   "sector": "Public health insurance",
   "org_type": "public",
   "data_types": [
@@ -1415,6 +1456,7 @@
   "country": "GB",
   "date": "2026-10-20",
   "organization": "Ogi Networks Limited and Data Cymru (Local Government Data Unit – Wales)",
+  "domain": "data.cymru",
   "sector": "Local government IT / ISP",
   "org_type": "public",
   "data_types": [
@@ -1447,6 +1489,7 @@
   "country": "BR",
   "date": "2026-10-15",
   "organization": "Ticketmaster Brasil",
+  "domain": "ticketmaster.com.br",
   "sector": "Ticketing / entertainment",
   "org_type": "private",
   "data_types": [
@@ -1484,6 +1527,7 @@
   "country": "US",
   "date": "2026-10-15",
   "organization": "CenterPoint Energy",
+  "domain": "centerpointenergy.com",
   "sector": "Utilities",
   "org_type": "private",
   "data_types": [
@@ -1517,6 +1561,7 @@
   "country": "GB",
   "date": "2026-10-13",
   "organization": "TFG London (Hobbs, Whistles, Phase Eight)",
+  "domain": "hobbs.com",
   "sector": "Fashion retail",
   "org_type": "private",
   "data_types": [
@@ -1546,6 +1591,7 @@
   "country": "PE",
   "date": "2026-10-10",
   "organization": "Interseguro",
+  "domain": "interseguro.pe",
   "sector": "Insurance",
   "org_type": "private",
   "data_types": [
@@ -1577,6 +1623,7 @@
   "country": "GB",
   "date": "2026-10-08",
   "organization": "ASOS",
+  "domain": "asos.com",
   "sector": "Online fashion retail",
   "org_type": "private",
   "data_types": [
@@ -1618,6 +1665,7 @@
   "country": "US",
   "date": "2026-10-08",
   "organization": "Oracle Health (legacy Cerner systems)",
+  "domain": "oracle.com",
   "sector": "Health IT",
   "org_type": "private",
   "data_types": [
@@ -1648,6 +1696,7 @@
   "country": "US",
   "date": "2026-10-07",
   "organization": "Arizona court system",
+  "domain": "azcourts.gov",
   "sector": "State judiciary",
   "org_type": "public",
   "data_types": [
@@ -1675,6 +1724,7 @@
   "country": "CO",
   "date": "2026-10-06",
   "organization": "Nueva EPS",
+  "domain": "nuevaeps.com.co",
   "sector": "Health insurance (EPS)",
   "org_type": "private",
   "data_types": [
@@ -1709,6 +1759,7 @@
   "country": "US",
   "date": "2026-09-30",
   "organization": "DriveWealth",
+  "domain": "drivewealth.com",
   "sector": "Brokerage infrastructure / fintech",
   "org_type": "private",
   "data_types": [
@@ -1741,6 +1792,7 @@
   "country": "ES",
   "date": "2026-09-29",
   "organization": "Adif",
+  "domain": "adif.es",
   "sector": "Rail infrastructure",
   "org_type": "public",
   "data_types": [
@@ -1775,6 +1827,7 @@
   "country": "BR",
   "date": "2026-09-28",
   "organization": "CAPES (Plataforma Meus Dados)",
+  "domain": "capes.gov.br",
   "sector": "Education / research funding",
   "org_type": "public",
   "data_types": [
@@ -1808,6 +1861,7 @@
   "country": "US",
   "date": "2026-09-28",
   "organization": "IDScan.net",
+  "domain": "idscan.net",
   "sector": "Identity verification",
   "org_type": "private",
   "data_types": [
@@ -1840,6 +1894,7 @@
   "country": "ES",
   "date": "2026-09-26",
   "organization": "Renfe",
+  "domain": "renfe.com",
   "sector": "Rail transport",
   "org_type": "public",
   "data_types": [
@@ -1924,6 +1979,7 @@
   "country": "MX",
   "date": "2026-09-21",
   "organization": "Aeroméxico",
+  "domain": "aeromexico.com",
   "sector": "Airlines",
   "org_type": "private",
   "data_types": [
@@ -1962,6 +2018,7 @@
   "country": "CO",
   "date": "2026-09-18",
   "organization": "ICETEX",
+  "domain": "icetex.gov.co",
   "sector": "Student loans (public)",
   "org_type": "public",
   "data_types": [
@@ -1993,6 +2050,7 @@
   "country": "BR",
   "date": "2026-09-03",
   "organization": "ANCINE",
+  "domain": "ancine.gov.br",
   "sector": "Film regulator",
   "org_type": "public",
   "data_types": [
@@ -2024,6 +2082,7 @@
   "country": "BR",
   "date": "2026-08-19",
   "organization": "LATAM Airlines Brasil",
+  "domain": "latamairlines.com",
   "sector": "Airlines",
   "org_type": "private",
   "data_types": [
@@ -2060,6 +2119,7 @@
   "country": "ES",
   "date": "2026-08-18",
   "organization": "Gobierno de Castilla-La Mancha",
+  "domain": "castillalamancha.es",
   "sector": "Regional government / education",
   "org_type": "public",
   "data_types": [
@@ -2159,6 +2219,7 @@
   "country": "CO",
   "date": "2026-08-03",
   "organization": "Ministerio de Justicia y del Derecho",
+  "domain": "minjusticia.gov.co",
   "sector": "Central government",
   "org_type": "public",
   "data_types": [
@@ -2220,6 +2281,7 @@
   "country": "US",
   "date": "2026-07-23",
   "organization": "DentaQuest",
+  "domain": "dentaquest.com",
   "sector": "Dental benefits administration",
   "org_type": "private",
   "data_types": [
@@ -2260,6 +2322,7 @@
   "country": "CO",
   "date": "2026-07-17",
   "organization": "Ecopetrol",
+  "domain": "ecopetrol.com.co",
   "sector": "Energy (state-controlled)",
   "org_type": "public",
   "data_types": [
@@ -2287,6 +2350,7 @@
   "country": "US",
   "date": "2026-07-09",
   "organization": "Centro de Recaudación de Ingresos Municipales (CRIM), Puerto Rico",
+  "domain": "crim.pr.gov",
   "sector": "Property tax agency",
   "org_type": "public",
   "data_types": [
@@ -2351,6 +2415,7 @@
   "country": "CO",
   "date": "2026-07-03",
   "organization": "Secretaría Distrital de Movilidad de Bogotá",
+  "domain": "movilidadbogota.gov.co",
   "sector": "Municipal transport",
   "org_type": "public",
   "data_types": [
@@ -2385,6 +2450,7 @@
   "country": "US",
   "date": "2026-06-18",
   "organization": "Texas Parks and Wildlife Department",
+  "domain": "tpwd.texas.gov",
   "sector": "State government",
   "org_type": "public",
   "data_types": [
@@ -2421,6 +2487,7 @@
   "country": "GB",
   "date": "2026-06-17",
   "organization": "University of Nottingham",
+  "domain": "nottingham.ac.uk",
   "sector": "Higher education",
   "org_type": "public",
   "data_types": [
@@ -2452,6 +2519,7 @@
   "country": "US",
   "date": "2026-06-05",
   "organization": "Illuminate Education",
+  "domain": "illuminateed.com",
   "sector": "K-12 education software",
   "org_type": "private",
   "data_types": [
@@ -2486,6 +2554,7 @@
   "country": "US",
   "date": "2026-06-04",
   "organization": "Conduent Business Services",
+  "domain": "conduent.com",
   "sector": "Business process services (health plans, government)",
   "org_type": "private",
   "data_types": [
@@ -2527,6 +2596,7 @@
   "country": "BR",
   "date": "2026-06-02",
   "organization": "AmorSaúde",
+  "domain": "amorsaude.com.br",
   "sector": "Healthcare (clinic network)",
   "org_type": "private",
   "data_types": [
@@ -2554,6 +2624,7 @@
   "country": "GB",
   "date": "2026-06-01",
   "organization": "Bedfordshire Hospitals NHS Foundation Trust",
+  "domain": "bedfordshirehospitals.nhs.uk",
   "sector": "NHS hospital trust",
   "org_type": "public",
   "data_types": [
@@ -2587,6 +2658,7 @@
   "country": "MX",
   "date": "2026-05-30",
   "organization": "Coordinación de Programas para el Bienestar",
+  "domain": "programasparaelbienestar.gob.mx",
   "sector": "Federal social programmes",
   "org_type": "public",
   "data_types": [
@@ -2618,6 +2690,7 @@
   "country": "US",
   "date": "2026-05-28",
   "organization": "Carnival Corporation",
+  "domain": "carnivalcorp.com",
   "sector": "Cruise / travel",
   "org_type": "private",
   "data_types": [
@@ -2656,6 +2729,7 @@
   "country": "BR",
   "date": "2026-05-26",
   "organization": "INSS / Dataprev",
+  "domain": "dataprev.gov.br",
   "sector": "Social security",
   "org_type": "public",
   "data_types": [
@@ -2683,6 +2757,7 @@
   "country": "US",
   "date": "2026-05-18",
   "organization": "NYC Health + Hospitals",
+  "domain": "nychealthandhospitals.org",
   "sector": "Public healthcare",
   "org_type": "public",
   "data_types": [
@@ -2721,6 +2796,7 @@
   "country": "GB",
   "date": "2026-05-11",
   "organization": "South Staffordshire Plc and South Staffordshire Water Plc",
+  "domain": "south-staffs-water.co.uk",
   "sector": "Water utility",
   "org_type": "private",
   "data_types": [
@@ -2753,6 +2829,7 @@
   "country": "ES",
   "date": "2026-05-04",
   "organization": "Naturgy (via a supplier)",
+  "domain": "naturgy.com",
   "sector": "Energy",
   "org_type": "private",
   "data_types": [
@@ -2790,6 +2867,7 @@
   "country": "US",
   "date": "2026-05-03",
   "organization": "Instructure (Canvas)",
+  "domain": "instructure.com",
   "sector": "Education technology",
   "org_type": "private",
   "data_types": [
@@ -2830,6 +2908,7 @@
   "country": "PE",
   "date": "2026-04-30",
   "organization": "Movistar Perú",
+  "domain": "movistar.com.pe",
   "sector": "Telecoms",
   "org_type": "private",
   "data_types": [
@@ -2865,6 +2944,7 @@
   "country": "ES",
   "date": "2026-04-16",
   "organization": "Inditex (Zara)",
+  "domain": "inditex.com",
   "sector": "Retail",
   "org_type": "private",
   "data_types": [
@@ -2896,6 +2976,7 @@
   "country": "ES",
   "date": "2026-04-13",
   "organization": "Booking.com",
+  "domain": "booking.com",
   "sector": "Travel",
   "org_type": "private",
   "data_types": [
@@ -2926,6 +3007,7 @@
   "country": "CO",
   "date": "2026-04-01",
   "organization": "Addi",
+  "domain": "addi.com",
   "sector": "Fintech / buy-now-pay-later",
   "org_type": "private",
   "data_types": [
@@ -2956,6 +3038,7 @@
   "country": "CO",
   "date": "2026-03-31",
   "organization": "Superintendencia Nacional de Salud (Supersalud)",
+  "domain": "supersalud.gov.co",
   "sector": "Health regulator",
   "org_type": "public",
   "data_types": [
@@ -3018,6 +3101,7 @@
   "country": "CO",
   "date": "2026-03-05",
   "organization": "DIAN (tax and customs authority)",
+  "domain": "dian.gov.co",
   "sector": "Tax authority",
   "org_type": "public",
   "data_types": [
@@ -3093,6 +3177,7 @@
   "country": "CO",
   "date": "2026-02-23",
   "organization": "Laika",
+  "domain": "laika.com.co",
   "sector": "Pet products e-commerce",
   "org_type": "private",
   "data_types": [
@@ -3119,6 +3204,7 @@
   "country": "MX",
   "date": "2026-02-09",
   "organization": "Comisión Nacional de Seguros y Fianzas (CNSF)",
+  "domain": "cnsf.gob.mx",
   "sector": "Insurance regulator",
   "org_type": "public",
   "data_types": [
@@ -3181,6 +3267,7 @@
   "country": "ES",
   "date": "2026-01-21",
   "organization": "PcComponentes",
+  "domain": "pccomponentes.com",
   "sector": "E-commerce",
   "org_type": "private",
   "data_types": [
@@ -3218,6 +3305,7 @@
   "country": "ES",
   "date": "2026-01-16",
   "organization": "SegurCaixa Adeslas",
+  "domain": "segurcaixaadeslas.es",
   "sector": "Insurance",
   "org_type": "private",
   "data_types": [
@@ -3248,6 +3336,7 @@
   "country": "PE",
   "date": "2026-01-13",
   "organization": "WIN Internet",
+  "domain": "win.pe",
   "sector": "Internet provider",
   "org_type": "private",
   "data_types": [
@@ -3279,6 +3368,7 @@
   "country": "ES",
   "date": "2026-01-12",
   "organization": "Endesa Energía / Energía XXI",
+  "domain": "endesa.com",
   "sector": "Energy",
   "org_type": "private",
   "data_types": [
@@ -3316,6 +3406,7 @@
   "country": "ES",
   "date": "2025-11-06",
   "organization": "ING España",
+  "domain": "ing.es",
   "sector": "Banking",
   "org_type": "private",
   "data_types": [
@@ -3347,6 +3438,7 @@
   "country": "MX",
   "date": "2025-10-08",
   "organization": "IMSS",
+  "domain": "imss.gob.mx",
   "sector": "Social security / health",
   "org_type": "public",
   "data_types": [
@@ -3382,6 +3474,7 @@
   "country": "CO",
   "date": "2025-09-22",
   "organization": "Scotiabank Colpatria",
+  "domain": "scotiabankcolpatria.com",
   "sector": "Banking",
   "org_type": "private",
   "data_types": [
@@ -3412,6 +3505,7 @@
   "country": "US",
   "date": "2025-08-06",
   "organization": "Change Healthcare (UnitedHealth Group)",
+  "domain": "changehealthcare.com",
   "sector": "Healthcare payments / clearinghouse",
   "org_type": "private",
   "data_types": [
@@ -3450,6 +3544,7 @@
   "country": "BR",
   "date": "2025-07-24",
   "organization": "CNJ / Banco Central (Pix keys via Sisbajud)",
+  "domain": "cnj.jus.br",
   "sector": "Judiciary / payments",
   "org_type": "public",
   "data_types": [
@@ -3488,6 +3583,7 @@
   "country": "BR",
   "date": "2025-06-25",
   "organization": "Correios",
+  "domain": "correios.com.br",
   "sector": "Postal services",
   "org_type": "public",
   "data_types": [
@@ -3522,6 +3618,7 @@
   "country": "PE",
   "date": "2025-06-03",
   "organization": "Movistar Perú (Telefónica)",
+  "domain": "movistar.com.pe",
   "sector": "Telecoms",
   "org_type": "private",
   "data_types": [
@@ -3584,6 +3681,7 @@
   "country": "PE",
   "date": "2025-04-04",
   "organization": "RENIEC / Ministerio del Interior (MININTER)",
+  "domain": "reniec.gob.pe",
   "sector": "National ID registry",
   "org_type": "public",
   "data_types": [
@@ -3620,6 +3718,7 @@
   "country": "PE",
   "date": "2025-02-27",
   "organization": "Inkafarma (Intercorp)",
+  "domain": "inkafarma.pe",
   "sector": "Pharmacy retail",
   "org_type": "private",
   "data_types": [
@@ -3652,6 +3751,7 @@
   "country": "ES",
   "date": "2025-01-24",
   "organization": "Ministerio de Defensa (campus virtual)",
+  "domain": "defensa.gob.es",
   "sector": "Defence",
   "org_type": "public",
   "data_types": [
@@ -3719,6 +3819,7 @@
   "country": "ES",
   "date": "2023-11-27",
   "organization": "Sprinter (JD Sports Fashion)",
+  "domain": "sprintersports.com",
   "sector": "Retail",
   "org_type": "private",
   "data_types": [
@@ -3761,6 +3862,7 @@
   "country": "ES",
   "date": "2023-11-01",
   "organization": "Vodafone España (supplier platform)",
+  "domain": "vodafone.es",
   "sector": "Telecoms",
   "org_type": "private",
   "data_types": [
@@ -3792,6 +3894,7 @@
   "country": "ES",
   "date": "2023-04-30",
   "organization": "Hyundai Motor España",
+  "domain": "hyundai.es",
   "sector": "Automotive",
   "org_type": "private",
   "data_types": [

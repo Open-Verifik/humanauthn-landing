@@ -4,6 +4,7 @@
     "country": "US",
     "date": "2026-12-11",
     "organization": "Abbott Cancer Diagnostics (formerly Exact Sciences)",
+    "domain": "abbott.com",
     "sector": "Healthcare / diagnostics",
     "org_type": "private",
     "data_types": [
@@ -38,6 +39,7 @@
     "country": "US",
     "date": "2026-12-09",
     "organization": "Avant",
+    "domain": "avant.com",
     "sector": "Consumer lending / fintech",
     "org_type": "private",
     "data_types": [
@@ -79,6 +81,7 @@
     "country": "US",
     "date": "2026-11-30",
     "organization": "Osaic Wealth, Inc.",
+    "domain": "osaic.com",
     "sector": "Financial advisory",
     "org_type": "private",
     "data_types": [
@@ -115,6 +118,7 @@
     "country": "US",
     "date": "2026-10-15",
     "organization": "CenterPoint Energy",
+    "domain": "centerpointenergy.com",
     "sector": "Utilities",
     "org_type": "private",
     "data_types": [
@@ -148,6 +152,7 @@
     "country": "US",
     "date": "2026-10-08",
     "organization": "Oracle Health (legacy Cerner systems)",
+    "domain": "oracle.com",
     "sector": "Health IT",
     "org_type": "private",
     "data_types": [
@@ -178,6 +183,7 @@
     "country": "US",
     "date": "2026-10-07",
     "organization": "Arizona court system",
+    "domain": "azcourts.gov",
     "sector": "State judiciary",
     "org_type": "public",
     "data_types": [
@@ -205,6 +211,7 @@
     "country": "US",
     "date": "2026-09-30",
     "organization": "DriveWealth",
+    "domain": "drivewealth.com",
     "sector": "Brokerage infrastructure / fintech",
     "org_type": "private",
     "data_types": [
@@ -237,6 +244,7 @@
     "country": "US",
     "date": "2026-09-28",
     "organization": "IDScan.net",
+    "domain": "idscan.net",
     "sector": "Identity verification",
     "org_type": "private",
     "data_types": [
@@ -304,6 +312,7 @@
     "country": "US",
     "date": "2026-07-23",
     "organization": "DentaQuest",
+    "domain": "dentaquest.com",
     "sector": "Dental benefits administration",
     "org_type": "private",
     "data_types": [
@@ -344,6 +353,7 @@
     "country": "US",
     "date": "2026-07-09",
     "organization": "Centro de Recaudación de Ingresos Municipales (CRIM), Puerto Rico",
+    "domain": "crim.pr.gov",
     "sector": "Property tax agency",
     "org_type": "public",
     "data_types": [
@@ -371,6 +381,7 @@
     "country": "US",
     "date": "2026-06-18",
     "organization": "Texas Parks and Wildlife Department",
+    "domain": "tpwd.texas.gov",
     "sector": "State government",
     "org_type": "public",
     "data_types": [
@@ -407,6 +418,7 @@
     "country": "US",
     "date": "2026-06-05",
     "organization": "Illuminate Education",
+    "domain": "illuminateed.com",
     "sector": "K-12 education software",
     "org_type": "private",
     "data_types": [
@@ -441,6 +453,7 @@
     "country": "US",
     "date": "2026-06-04",
     "organization": "Conduent Business Services",
+    "domain": "conduent.com",
     "sector": "Business process services (health plans, government)",
     "org_type": "private",
     "data_types": [
@@ -482,6 +495,7 @@
     "country": "US",
     "date": "2026-05-28",
     "organization": "Carnival Corporation",
+    "domain": "carnivalcorp.com",
     "sector": "Cruise / travel",
     "org_type": "private",
     "data_types": [
@@ -520,6 +534,7 @@
     "country": "US",
     "date": "2026-05-18",
     "organization": "NYC Health + Hospitals",
+    "domain": "nychealthandhospitals.org",
     "sector": "Public healthcare",
     "org_type": "public",
     "data_types": [
@@ -558,6 +573,7 @@
     "country": "US",
     "date": "2026-05-03",
     "organization": "Instructure (Canvas)",
+    "domain": "instructure.com",
     "sector": "Education technology",
     "org_type": "private",
     "data_types": [
@@ -598,6 +614,7 @@
     "country": "US",
     "date": "2025-08-06",
     "organization": "Change Healthcare (UnitedHealth Group)",
+    "domain": "changehealthcare.com",
     "sector": "Healthcare payments / clearinghouse",
     "org_type": "private",
     "data_types": [

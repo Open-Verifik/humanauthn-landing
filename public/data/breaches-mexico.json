@@ -4,6 +4,7 @@
     "country": "MX",
     "date": "2026-12-13",
     "organization": "KIO Networks (alleged)",
+    "domain": "kionetworks.com",
     "sector": "Data centres / IT services",
     "org_type": "private",
     "data_types": [
@@ -31,6 +32,7 @@
     "country": "MX",
     "date": "2026-11-15",
     "organization": "Diri Telecomunicaciones (Diri Móvil, PilloFon, Newww, TurboCel)",
+    "domain": "diri.com.mx",
     "sector": "Mobile telecoms (MVNO)",
     "org_type": "private",
     "data_types": [
@@ -101,6 +103,7 @@
     "country": "MX",
     "date": "2026-09-21",
     "organization": "Aeroméxico",
+    "domain": "aeromexico.com",
     "sector": "Airlines",
     "org_type": "private",
     "data_types": [
@@ -166,6 +169,7 @@
     "country": "MX",
     "date": "2026-05-30",
     "organization": "Coordinación de Programas para el Bienestar",
+    "domain": "programasparaelbienestar.gob.mx",
     "sector": "Federal social programmes",
     "org_type": "public",
     "data_types": [
@@ -233,6 +237,7 @@
     "country": "MX",
     "date": "2026-02-09",
     "organization": "Comisión Nacional de Seguros y Fianzas (CNSF)",
+    "domain": "cnsf.gob.mx",
     "sector": "Insurance regulator",
     "org_type": "public",
     "data_types": [
@@ -295,6 +300,7 @@
     "country": "MX",
     "date": "2025-10-08",
     "organization": "IMSS",
+    "domain": "imss.gob.mx",
     "sector": "Social security / health",
     "org_type": "public",
     "data_types": [
