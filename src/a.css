@@ -584,6 +584,36 @@ body.va:not(.page-product) .va-nav.is-stuck .va-lang__btn {
 	gap: 12px;
 }
 
+body.va .va-nav .va-attack {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	min-height: 36px;
+	padding: 0 12px;
+	border-radius: 999px;
+	border: 1px solid rgba(220, 38, 38, 0.45);
+	background: transparent;
+	color: #dc2626;
+	font: 600 14px/1 Inter, var(--font-body), sans-serif;
+	text-decoration: none;
+	white-space: nowrap;
+}
+
+body.va .va-nav .va-attack:hover {
+	background: rgba(220, 38, 38, 0.08);
+	color: #b91c1c;
+}
+
+html[data-variant="b"] body.va .va-nav .va-attack {
+	color: #f87171;
+	border-color: rgba(248, 113, 113, 0.7);
+	background: rgba(255, 255, 255, 0.06);
+}
+
+body.va .va-nav__mobile .va-attack {
+	justify-content: center;
+}
+
 .va-nav__burger {
 	display: none;
 	border: 0;

@@ -63,10 +63,15 @@ export function eyebrow(text, tone = "light") {
 	return `<p class="va-eyebrow va-eyebrow--${tone}">${IA.arrow}<span>${esc(text)}</span></p>`;
 }
 
+const attackIcon = `<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 7.5v6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="16.4" r="1" fill="currentColor"/></svg>`;
+
 export function nav(t, lang, links, cta = { label: t.nav.demo, href: "#demo", track: "demo_nav" }, options = {}) {
 	const logoHref = options.logoHref || "#top";
 	const current = options.current || "";
 	const navLabel = lang === "es" ? "Principal" : "Main";
+	const attackHref = lang === "es" ? "/es/bajo-ataque/" : "/under-attack/";
+	const attackLabel = lang === "es" ? "¿Bajo ataque?" : "Under attack?";
+	const attack = `<a class="va-attack" href="${attackHref}">${attackIcon}<span>${attackLabel}</span></a>`;
 	return `
 	<header class="va-nav mega-host" id="top">
 		<div class="va-container va-nav__inner">
@@ -81,7 +86,7 @@ export function nav(t, lang, links, cta = { label: t.nav.demo, href: "#demo", tr
 					</div>
 				</div>
 				<a class="va-btn va-btn--outline va-btn--sm va-hide-sm" href="${links.login}" data-track="login">${esc(t.nav.login)}</a>
-				<a class="va-btn va-btn--violet va-btn--sm va-hide-xs" href="${cta.href}" data-track="${cta.track}">${esc(cta.label)} ${IA.circleChevron}</a>
+				${attack}
 				<button type="button" class="va-nav__burger" aria-label="${esc(t.nav.menu)}" aria-expanded="false" data-menu>${IA.menu}</button>
 			</div>
 		</div>
@@ -90,7 +95,7 @@ export function nav(t, lang, links, cta = { label: t.nav.demo, href: "#demo", tr
 			${megaMobile(lang, { current })}
 			<div class="va-nav__mobile-ctas">
 				<a class="va-btn va-btn--outline" href="${links.login}" data-track="login">${esc(t.nav.login)}</a>
-				<a class="va-btn va-btn--violet" href="${cta.href}" data-track="${cta.track}">${esc(cta.label)}</a>
+				${attack}
 			</div>
 		</div>
 	</header>`;
