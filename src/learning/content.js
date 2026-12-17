@@ -82,7 +82,7 @@ export const learningEn = {
 		glossaryFeatureTitle: "Identity standards and cryptography",
 		glossaryFeatureBody:
 			"Definitions for the protocols, certifications, and cryptographic terms teams use when they evaluate HumanAuthn.",
-		glossaryCount: "{n} terms",
+		glossaryCount: "{n} Terms",
 		comingSoon: "Articles coming soon",
 		comingSoonStatus: "Coming soon",
 		comingSoonLead: "Guides for these topics are being written. The glossary is the reference they will use.",

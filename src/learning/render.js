@@ -473,9 +473,18 @@ function featuredCard(bundle) {
 	</div>`;
 }
 
+/** Terms listed on the glossary index. Unpublished entries are omitted. */
+function glossaryTermCount(bundle) {
+	return bundle.glossary.filter((term) => term.publish !== false).length;
+}
+
+function glossaryCountLabel(bundle) {
+	return bundle.ui.glossaryCount.replace("{n}", String(glossaryTermCount(bundle)));
+}
+
 function emptyHub(bundle) {
 	const { ui } = bundle;
-	const countLabel = ui.glossaryCount.replace("{n}", String(bundle.glossary.length));
+	const countLabel = glossaryCountLabel(bundle);
 	const terms = bundle.glossary
 		.map((term) => `<li><a href="${esc(term.href)}"><span>${esc(term.term)}</span>${arrow()}</a></li>`)
 		.join("");
@@ -525,7 +534,7 @@ function emptyHub(bundle) {
 			<div class="ln-glossary-teaser">
 				<div>
 					<p class="ln-kicker">${esc(ui.glossaryKicker)}</p>
-					<h2 id="glossary-teaser-title">${esc(ui.glossaryTitle)}</h2>
+					<h2 id="glossary-teaser-title">${esc(glossaryCountLabel(bundle))}</h2>
 					<p>${esc(ui.glossaryTeaser)}</p>
 					<a class="ln-textlink" href="${esc(glossaryIndexPath(bundle))}">${esc(ui.glossaryBrowse)} ${arrow()}</a>
 				</div>
@@ -603,7 +612,7 @@ function hub(bundle) {
 			<div class="ln-glossary-teaser">
 				<div>
 					<p class="ln-kicker">${esc(ui.glossaryKicker)}</p>
-					<h2 id="glossary-teaser-title">${esc(ui.glossaryTitle)}</h2>
+					<h2 id="glossary-teaser-title">${esc(glossaryCountLabel(bundle))}</h2>
 					<p>${esc(ui.glossaryTeaser)}</p>
 					<a class="ln-textlink" href="${esc(glossaryIndexPath(bundle))}">${esc(ui.glossaryBrowse)} ${arrow()}</a>
 				</div>
