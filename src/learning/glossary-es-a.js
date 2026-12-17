@@ -479,7 +479,7 @@ export const glossaryPartA = [
 		title: "¿Qué es X25519MLKEM768? TLS híbrido | HumanAuthn",
 		description:
 			"Comprenda X25519MLKEM768, un mecanismo híbrido de acuerdo de claves de TLS 1.3 que combina X25519 y ML-KEM-768, y qué cubre su protección.",
-		topic: "Criptografía",
+		topic: "Criptografía y seguridad",
 		definition:
 			"X25519MLKEM768 es un mecanismo híbrido de acuerdo de claves para TLS 1.3 que combina el intercambio de claves tradicional X25519 con el mecanismo poscuántico ML-KEM-768.",
 		sections: [

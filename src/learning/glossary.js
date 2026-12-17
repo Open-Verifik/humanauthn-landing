@@ -11,6 +11,7 @@
  * Account Recovery, Proof of Humanity, Proof of Presence, and Proof of Authenticity.
  */
 
+import { glossaryOAuthTerms } from "./glossary-oauth.js";
 import { glossaryTerms18 } from "./glossary-terms-18.js";
 
 export const glossaryEntries = [
@@ -726,7 +727,7 @@ export const glossaryEntries = [
 		],
 		title: "What Is Phishing? Attacks and Prevention | HumanAuthn",
 		description: "Learn what phishing is, how attackers steal credentials, and how authentication controls help protect accounts from deceptive login requests.",
-		topic: "Authentication Security",
+		topic: "Authentication and Threat Protection",
 		definition: "Phishing is a social engineering attack that uses deceptive messages or websites to persuade someone to disclose sensitive information, approve a fraudulent request, or open malicious content.",
 		sections: [
 			{
@@ -875,7 +876,7 @@ export const glossaryEntries = [
 		],
 		title: "What Is a Bot? Automated Activity Explained | HumanAuthn",
 		description: "Learn what bots are, how automated activity affects online services, and how human verification differs from account authentication and bot detection.",
-		topic: "Human Verification and Automated Abuse",
+		topic: "Authentication and Threat Protection",
 		definition: "A bot is a software application that performs tasks automatically, often by interacting with websites, APIs, or other online services.",
 		sections: [
 			{
@@ -953,7 +954,7 @@ export const glossaryEntries = [
 		],
 		title: "What Is Encryption? Data Protection Explained | HumanAuthn",
 		description: "Learn what encryption is, how keys protect data, and how encryption differs from hashing, digital signatures, and identity verification.",
-		topic: "Cryptography and Data Protection",
+		topic: "Cryptography and Security",
 		definition: "Encryption is a cryptographic process that transforms readable data, called plaintext, into ciphertext that can be recovered using the appropriate decryption key.",
 		sections: [
 			{
@@ -1110,7 +1111,7 @@ export const glossaryEntries = [
 		],
 		title: "What Is Zero Trust? Identity and Access | HumanAuthn",
 		description: "Learn what Zero Trust means, how access decisions use identity and context, and where human verification fits into a wider security architecture.",
-		topic: "Security Architecture and Access Control",
+		topic: "Authentication and Threat Protection",
 		definition: "Zero Trust is a security approach that grants no implicit trust solely because a user or device is on a particular network or belongs to an organization. Access depends on explicit policy decisions.",
 		sections: [
 			{
@@ -1189,7 +1190,7 @@ export const glossaryEntries = [
 		aliases: ["2FA", "Two-Factor Authentication"],
 		title: "What Is Two-Factor Authentication (2FA)? | HumanAuthn",
 		description: "Learn what two-factor authentication is, how independent factors protect accounts, and how 2FA differs from two-step verification and broader MFA.",
-		topic: "Authentication Methods and Assurance",
+		topic: "Authentication and Threat Protection",
 		definition: "Two-factor authentication (2FA) is an authentication process that requires evidence from two different factor categories to verify access to an account.",
 		sections: [
 			{
@@ -3060,7 +3061,7 @@ export const glossaryEntries = [
 		title: "What Is a Passkey? Passwordless Sign-In | HumanAuthn",
 		description:
 			"Learn how passkeys enable phishing-resistant sign-in, how synced and device-bound passkeys differ, and where biometric verification fits.",
-		topic: "Cybersecurity and IAM",
+		topic: "Authentication and Threat Protection",
 		definition:
 			"A passkey is a passwordless FIDO credential that uses public-key cryptography to authenticate a user to a specific service, typically with approval through a biometric check or PIN.",
 		sections: [
@@ -3137,7 +3138,7 @@ export const glossaryEntries = [
 		title: "What Is WebAuthn? Web Authentication Explained | HumanAuthn",
 		description:
 			"Learn what WebAuthn is, how it enables public-key authentication, and how it relates to passkeys, biometric verification, and HumanAuthn.",
-		topic: "Cybersecurity and IAM",
+		topic: "Authentication and Threat Protection",
 		definition:
 			"WebAuthn is a web standard that allows applications to register and authenticate users with public-key credentials through supported browsers and authenticators.",
 		sections: [
@@ -3209,4 +3210,5 @@ export const glossaryEntries = [
 		],
 	},
 	...glossaryTerms18,
+	...glossaryOAuthTerms,
 ];

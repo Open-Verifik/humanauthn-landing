@@ -5,6 +5,7 @@ import { glossaryPartA } from "./glossary-es-a.js";
 import { glossaryPartB } from "./glossary-es-b.js";
 import { glossaryPartC } from "./glossary-es-c.js";
 import { glossaryPartD } from "./glossary-es-d.js";
+import { glossaryEsOAuthTerms } from "./glossary-oauth-es.js";
 import { glossaryEsTerms18 } from "./glossary-es-terms-18.js";
 import { rsa2048ArticleEs } from "./rsa-article.es.js";
 
@@ -13,7 +14,7 @@ import { rsa2048ArticleEs } from "./rsa-article.es.js";
  * Every glossary term is published at /es/aprendizaje/glosario/<slug>/.
  */
 const glossaryEsById = new Map(
-	[...glossaryEntriesEs, ...glossaryPartA, ...glossaryPartB, ...glossaryPartC, ...glossaryPartD, ...glossaryEsTerms18].map((term) => [term.id, term]),
+	[...glossaryEntriesEs, ...glossaryPartA, ...glossaryPartB, ...glossaryPartC, ...glossaryPartD, ...glossaryEsTerms18, ...glossaryEsOAuthTerms].map((term) => [term.id, term]),
 );
 
 function spanishGlossary() {
@@ -64,9 +65,9 @@ export const learningEs = {
 		crumbHome: "Inicio",
 		crumbLearning: "Aprendizaje",
 		kicker: "Centro de aprendizaje",
-		heroTitle: "Un lenguaje más claro para la identidad.",
+		heroTitle: "La identidad digital, explicada sin tecnicismos.",
 		heroLead:
-			"Glosario y guías en español sobre identidad, passkeys, criptografía y la divulgación fronteriza de 2026: por qué cifrar los registros no bastó.",
+			"Un glosario y guías a fondo sobre autenticación, criptografía y los protocolos que deciden quién entra. Entiende qué significa cada uno y por qué importa para tu seguridad.",
 		searchLabel: "Buscar guías",
 		searchPlaceholder: "Buscar guías",
 		filterLabel: "Filtrar por categoría",
@@ -84,7 +85,6 @@ export const learningEs = {
 			"Definiciones en español de identidad, acceso, passkeys, protocolos y criptografía, incluidos WebAuthn, SSO, PKI y cifrado poscuántico.",
 		glossaryTeaser:
 			"El glosario completo está en español: identidad y acceso, passkeys, protocolos, certificación y criptografía.",
-		glossarySubtitle: "Estándares de identidad y criptografía",
 		relatedTerms: "Términos relacionados",
 		referencesTitle: "Referencias principales",
 		glossaryBrowse: "Ver el glosario",
@@ -130,7 +130,7 @@ export const learningEs = {
 			"Face ID es una marca de Apple Inc. Okta y Auth0 son marcas de Okta, Inc. HumanAuthn no está afiliado con ninguna de las dos.",
 		metaHubTitle: "Aprendizaje | HumanAuthn",
 		metaHubDescription:
-			"Centro de aprendizaje de HumanAuthn en español: guías de identidad y ciberseguridad, y un glosario de passkeys, SSO, PKI y criptografía.",
+			"Un glosario y guías a fondo sobre autenticación, criptografía y los protocolos que deciden quién entra. Entiende qué significa cada uno y por qué importa para tu seguridad.",
 		metaGlossaryTitle: "Glosario | HumanAuthn",
 		metaGlossaryDescription:
 			"Glosario en español de autenticación, autorización, passkeys, WebAuthn, SSO, PKI y criptografía poscuántica.",

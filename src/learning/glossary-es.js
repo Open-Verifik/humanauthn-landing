@@ -539,7 +539,7 @@ export const glossaryEntriesEs = [
 		title: "¿Qué es una passkey? Inicio de sesión sin contraseña | HumanAuthn",
 		description:
 			"Aprenda cómo las passkeys permiten un inicio de sesión resistente al phishing, en qué se diferencian las passkeys sincronizadas y las vinculadas al dispositivo, y dónde encaja la verificación biométrica.",
-		topic: "Ciberseguridad e IAM",
+		topic: "Autenticación y protección contra amenazas",
 		definition:
 			"Una passkey es una credencial FIDO sin contraseña que usa criptografía de clave pública para autenticar a un usuario ante un servicio específico, por lo general con una aprobación mediante un control biométrico o un PIN.",
 		sections: [
@@ -616,7 +616,7 @@ export const glossaryEntriesEs = [
 		title: "¿Qué es WebAuthn? Autenticación web | HumanAuthn",
 		description:
 			"Aprenda qué es WebAuthn, cómo permite la autenticación de clave pública y cómo se relaciona con las passkeys, la verificación biométrica y HumanAuthn.",
-		topic: "Ciberseguridad e IAM",
+		topic: "Autenticación y protección contra amenazas",
 		definition:
 			"WebAuthn es un estándar web que permite a las aplicaciones registrar y autenticar usuarios con credenciales de clave pública mediante navegadores y autenticadores compatibles.",
 		sections: [

@@ -473,9 +473,18 @@ function featuredCard(bundle) {
 	</div>`;
 }
 
+/** Terms listed on the glossary index. Unpublished entries are omitted. */
+function glossaryTermCount(bundle) {
+	return bundle.glossary.filter((term) => term.publish !== false).length;
+}
+
+function glossaryCountLabel(bundle) {
+	return bundle.ui.glossaryCount.replace("{n}", String(glossaryTermCount(bundle)));
+}
+
 function emptyHub(bundle) {
 	const { ui } = bundle;
-	const countLabel = ui.glossaryCount.replace("{n}", String(bundle.glossary.length));
+	const countLabel = glossaryCountLabel(bundle);
 	const terms = bundle.glossary
 		.map((term) => `<li><a href="${esc(term.href)}"><span>${esc(term.term)}</span>${arrow()}</a></li>`)
 		.join("");
@@ -525,7 +534,7 @@ function emptyHub(bundle) {
 			<div class="ln-glossary-teaser">
 				<div>
 					<p class="ln-kicker">${esc(ui.glossaryKicker)}</p>
-					<h2 id="glossary-teaser-title">${esc(ui.glossaryTitle)}</h2>
+					<h2 id="glossary-teaser-title">${esc(glossaryCountLabel(bundle))}</h2>
 					<p>${esc(ui.glossaryTeaser)}</p>
 					<a class="ln-textlink" href="${esc(glossaryIndexPath(bundle))}">${esc(ui.glossaryBrowse)} ${arrow()}</a>
 				</div>
@@ -603,7 +612,7 @@ function hub(bundle) {
 			<div class="ln-glossary-teaser">
 				<div>
 					<p class="ln-kicker">${esc(ui.glossaryKicker)}</p>
-					<h2 id="glossary-teaser-title">${esc(ui.glossaryTitle)}</h2>
+					<h2 id="glossary-teaser-title">${esc(glossaryCountLabel(bundle))}</h2>
 					<p>${esc(ui.glossaryTeaser)}</p>
 					<a class="ln-textlink" href="${esc(glossaryIndexPath(bundle))}">${esc(ui.glossaryBrowse)} ${arrow()}</a>
 				</div>
@@ -661,7 +670,6 @@ function glossaryPage(bundle) {
 				{ name: ui.crumbLearning, href: `${bundle.basePath}/` },
 				{ name: ui.glossaryTitle },
 			])}
-			<p class="ln-kicker">${esc(ui.glossarySubtitle)}</p>
 			<h1 class="ln-display ln-display--page">${esc(ui.glossaryTitle)}</h1>
 			<p class="ln-lead ln-lead--left">${esc(ui.glossaryLead)}</p>
 			<form class="ln-search ln-search--left" role="search" data-glossary-form>
@@ -1046,6 +1054,7 @@ function glossaryDocument(bundle, alternates) {
 					description: term.definition,
 					url: abs(bundle, term.href),
 					inDefinedTermSet: canonical,
+					about: { "@type": "Thing", name: term.topic },
 					...(term.aliases?.length ? { alternateName: term.aliases } : {}),
 				})),
 			},
@@ -1165,6 +1174,7 @@ function termDocument(bundle, term, alternates) {
 				url: canonical,
 				...(bundle.htmlLang === "es" ? { inLanguage: "es" } : {}),
 				inDefinedTermSet: abs(bundle, glossaryIndexPath(bundle)),
+				about: { "@type": "Thing", name: term.topic },
 				...(term.aliases?.length ? { alternateName: term.aliases } : {}),
 			},
 		]),
