@@ -440,10 +440,10 @@
 		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/learning/glossary/zero-trust/"/>
 	</url>
 	<url>
-		<loc>https://humanauthn.com/es/products/customer-iam/</loc>
-		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/products/customer-iam/"/>
-		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/products/customer-iam/"/>
-		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/products/customer-iam/"/>
+		<loc>https://humanauthn.com/es/solutions/customer-iam/</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/solutions/customer-iam/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/solutions/customer-iam/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/solutions/customer-iam/"/>
 	</url>
 	<url>
 		<loc>https://humanauthn.com/es/products/data-encryption/</loc>
@@ -914,10 +914,10 @@
 		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/learning/glossary/zero-trust/"/>
 	</url>
 	<url>
-		<loc>https://humanauthn.com/products/customer-iam/</loc>
-		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/products/customer-iam/"/>
-		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/products/customer-iam/"/>
-		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/products/customer-iam/"/>
+		<loc>https://humanauthn.com/solutions/customer-iam/</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/solutions/customer-iam/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/solutions/customer-iam/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/solutions/customer-iam/"/>
 	</url>
 	<url>
 		<loc>https://humanauthn.com/products/data-encryption/</loc>

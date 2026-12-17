@@ -174,8 +174,8 @@ export function ciamDocumentEs() {
 
 	return productDocument({
 		locale: "es",
-		path: "/es/products/customer-iam/",
-		url: "https://humanauthn.com/es/products/customer-iam/",
+		path: "/es/solutions/customer-iam/",
+		url: "https://humanauthn.com/es/solutions/customer-iam/",
 		title: "Solución de IAM de clientes (CIAM) con verificación facial | HumanAuthn",
 		description:
 			"Solución de IAM de clientes con inicio de sesión sin contraseña, SSO por SAML y OpenID Connect, y una verificación facial 1:1 en vivo. Sin rostro almacenado. Solicita una demo.",

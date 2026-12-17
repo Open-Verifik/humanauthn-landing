@@ -263,6 +263,34 @@
 	font-weight: 400;
 }
 
+.va-nav .va-logo {
+	display: inline-flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 4px;
+	width: auto;
+	overflow: visible;
+	line-height: 1;
+}
+
+.va-logo__by {
+	display: block;
+	font-family: Inter, var(--font-body), sans-serif;
+	font-weight: 500;
+	font-size: 12px;
+	line-height: 1;
+	letter-spacing: 0.14em;
+	color: inherit;
+	opacity: 0.62;
+	white-space: nowrap;
+}
+
+/* The collapsing wordmark uses a negative margin so its crop doesn't add height.
+   Give that margin back so the byline sits just under the glyphs. */
+.va-nav .va-logo--play + .va-logo__by {
+	margin-top: 8px;
+}
+
 /* Collapse plays on copies of the original wordmark, so the resting logo is unchanged.
    5s full, ~0.56s collapse, 2s on H/, ~0.56s expand. Vertical padding keeps the
    glyphs from being cropped while the width clips the wordmark down to H/. */
@@ -2567,6 +2595,17 @@ body.va .va-nav__mobile .va-attack {
 		display: inline-flex;
 	}
 
+	body.va .va-nav__actions > .va-attack {
+		display: none;
+	}
+
+	.va-nav__mobile-ctas .va-btn {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		text-align: center;
+	}
+
 	.va-foot__inner {
 		grid-template-columns: 1fr;
 	}
@@ -2655,6 +2694,15 @@ body.va .va-nav__mobile .va-attack {
 
 	.va-nav__inner {
 		height: 64px;
+	}
+
+	.va-nav .va-logo {
+		gap: 2px;
+	}
+
+	.va-logo__by {
+		font-size: 10.5px;
+		letter-spacing: 0.12em;
 	}
 
 	.va-hide-sm,

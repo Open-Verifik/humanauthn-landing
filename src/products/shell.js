@@ -9,7 +9,7 @@ export const SSO = "/products/passwordless-sso/";
 export const FACE = "/products/face-authentication/";
 export const DIGITAL = "/products/digital-id-platform/";
 export const VC = "/products/verifiable-credentials/";
-export const CIAM = "/products/customer-iam/";
+export const CIAM = "/solutions/customer-iam/";
 export const ENCRYPT = "/products/data-encryption/";
 export const PKI = "/products/public-key-infrastructure/";
 
@@ -279,7 +279,7 @@ export function finalBand({ title, lead, cta }) {
 
 function productLocales(page) {
 	const origin = "https://humanauthn.com";
-	const enPath = page.path.startsWith("/es/products/") ? page.path.slice(3) : page.path;
+	const enPath = page.path.startsWith("/es/") ? page.path.slice(3) : page.path;
 	return {
 		en: `${origin}${enPath}`,
 		es: `${origin}/es${enPath}`,

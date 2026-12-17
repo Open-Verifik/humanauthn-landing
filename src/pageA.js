@@ -96,7 +96,10 @@ export function nav(t, lang, links, cta = { label: t.nav.demo, href: "#demo", tr
 	return `
 	<header class="va-nav mega-host" id="top">
 		<div class="va-container va-nav__inner">
-			<a class="va-logo${options.playLogo ? " va-logo--play" : ""}" href="${esc(logoHref)}" aria-label="HumanAuthn">${logo}</a>
+			<a class="va-logo" href="${esc(logoHref)}" aria-label="HumanAuthn">
+				<span class="va-logo__word${options.playLogo ? " va-logo--play" : ""}">${logo}</span>
+				<span class="va-logo__by">By Verifik</span>
+			</a>
 			<nav class="mega-nav" aria-label="${navLabel}">${megaTriggers(lang, { current })}</nav>
 			<div class="va-nav__actions">
 				${attack}
