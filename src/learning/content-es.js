@@ -65,9 +65,9 @@ export const learningEs = {
 		crumbHome: "Inicio",
 		crumbLearning: "Aprendizaje",
 		kicker: "Centro de aprendizaje",
-		heroTitle: "Un lenguaje más claro para la identidad.",
+		heroTitle: "La identidad digital, explicada sin tecnicismos.",
 		heroLead:
-			"Glosario y guías en español sobre identidad, passkeys, criptografía y la divulgación fronteriza de 2026: por qué cifrar los registros no bastó.",
+			"{count} términos y guías a fondo sobre autenticación, criptografía y los protocolos que deciden quién entra. Entiende qué significa cada uno y por qué importa para tu seguridad.",
 		searchLabel: "Buscar guías",
 		searchPlaceholder: "Buscar guías",
 		filterLabel: "Filtrar por categoría",
@@ -131,7 +131,7 @@ export const learningEs = {
 			"Face ID es una marca de Apple Inc. Okta y Auth0 son marcas de Okta, Inc. HumanAuthn no está afiliado con ninguna de las dos.",
 		metaHubTitle: "Aprendizaje | HumanAuthn",
 		metaHubDescription:
-			"Centro de aprendizaje de HumanAuthn en español: guías de identidad y ciberseguridad, y un glosario de passkeys, SSO, PKI y criptografía.",
+			"{count} términos y guías a fondo sobre autenticación, criptografía y los protocolos que deciden quién entra. Entiende qué significa cada uno y por qué importa para tu seguridad.",
 		metaGlossaryTitle: "Glosario | HumanAuthn",
 		metaGlossaryDescription:
 			"Glosario en español de autenticación, autorización, passkeys, WebAuthn, SSO, PKI y criptografía poscuántica.",

@@ -54,9 +54,9 @@ export const learningEn = {
 		crumbHome: "Home",
 		crumbLearning: "Learning",
 		kicker: "Learning Center",
-		heroTitle: "A clearer language for identity.",
+		heroTitle: "Identity, explained without the jargon.",
 		heroLead:
-			"The glossary is published: identity protocols, certification, cryptography, and authentication. The featured guide explains what an RSA-2048 break would change. Another guide looks at a December 2026 border-system disclosure, and why encryption did not stop it.",
+			"{count} terms and in-depth guides on authentication, cryptography, and the protocols that decide who gets in. Learn what each one means and why it matters for your security.",
 		searchLabel: "Search guides",
 		searchPlaceholder: "Search guides",
 		filterLabel: "Filter by category",
@@ -119,7 +119,7 @@ export const learningEn = {
 			"Face ID is a trademark of Apple Inc. Okta and Auth0 are trademarks of Okta, Inc. HumanAuthn is not affiliated with either company.",
 		metaHubTitle: "Learning | HumanAuthn",
 		metaHubDescription:
-			"Glossary of identity, cryptography, and authentication, plus guides on an RSA-2048 break and a 2026 border-system disclosure.",
+			"{count} terms and in-depth guides on authentication, cryptography, and the protocols that decide who gets in. Learn what each one means and why it matters for your security.",
 		metaGlossaryTitle: "HumanAuthn Glossary",
 		metaGlossaryDescription:
 			"Glossary entries for HumanAuthn Insights covering identity protocols, certification, post-quantum cryptography, authentication, identity systems, automated activity, and cryptography.",

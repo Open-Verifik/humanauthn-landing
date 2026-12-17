@@ -482,6 +482,10 @@ function glossaryCountLabel(bundle) {
 	return bundle.ui.glossaryCount.replace("{n}", String(glossaryTermCount(bundle)));
 }
 
+function withGlossaryCount(bundle, template) {
+	return String(template).replaceAll("{count}", String(glossaryTermCount(bundle)));
+}
+
 function emptyHub(bundle) {
 	const { ui } = bundle;
 	const countLabel = glossaryCountLabel(bundle);
@@ -504,7 +508,7 @@ function emptyHub(bundle) {
 			<div class="ln-hero__copy">
 				<p class="ln-kicker">${esc(ui.kicker)}</p>
 				<h1 class="ln-display">${esc(ui.heroTitle)}</h1>
-				<p class="ln-lead">${esc(ui.heroLead)}</p>
+				<p class="ln-lead">${esc(withGlossaryCount(bundle, ui.heroLead))}</p>
 				<div class="ln-hero__actions">
 					<a class="va-btn va-btn--violet va-btn--lg" href="${esc(glossaryIndexPath(bundle))}">${esc(ui.glossaryBrowse)} ${IA.circleChevron}</a>
 				</div>
@@ -577,7 +581,7 @@ function hub(bundle) {
 			<div class="ln-hero__copy">
 				<p class="ln-kicker">${esc(ui.kicker)}</p>
 				<h1 class="ln-display">${esc(ui.heroTitle)}</h1>
-				<p class="ln-lead">${esc(ui.heroLead)}</p>
+				<p class="ln-lead">${esc(withGlossaryCount(bundle, ui.heroLead))}</p>
 				<form class="ln-search" role="search" data-learning-form>
 					<label class="ln-sr" for="ln-q">${esc(ui.searchLabel)}</label>
 					<svg class="ln-search__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M16 16.5L20 20.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
@@ -1007,7 +1011,7 @@ function hubDocument(bundle, alternates) {
 	const { ui } = bundle;
 	return documentPage(bundle, {
 		title: ui.metaHubTitle,
-		description: ui.metaHubDescription,
+		description: withGlossaryCount(bundle, ui.metaHubDescription),
 		canonical,
 		path,
 		page: "hub",
