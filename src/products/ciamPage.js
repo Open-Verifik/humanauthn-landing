@@ -172,8 +172,8 @@ export function ciamDocument() {
 	].join("");
 
 	return productDocument({
-		path: "/products/customer-iam/",
-		url: "https://humanauthn.com/products/customer-iam/",
+		path: "/solutions/customer-iam/",
+		url: "https://humanauthn.com/solutions/customer-iam/",
 		title: "Customer IAM (CIAM) Solution With Face Checks | HumanAuthn",
 		description:
 			"A customer IAM solution with passwordless login, SSO over SAML and OpenID Connect, and a live 1:1 face check. No face stored. Request a demo.",

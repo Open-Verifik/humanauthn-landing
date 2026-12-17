@@ -26,7 +26,7 @@ const PAGES = [
 	["products/face-authentication/index.html", faceDocument],
 	["products/digital-id-platform/index.html", digitalIdDocument],
 	["products/verifiable-credentials/index.html", vcDocument],
-	["products/customer-iam/index.html", ciamDocument],
+	["solutions/customer-iam/index.html", ciamDocument],
 	["products/data-encryption/index.html", encryptionDocument],
 	["products/public-key-infrastructure/index.html", pkiDocument],
 	["es/products/passwordless-login/index.html", passwordlessDocumentEs],
@@ -34,7 +34,7 @@ const PAGES = [
 	["es/products/face-authentication/index.html", faceDocumentEs],
 	["es/products/digital-id-platform/index.html", digitalIdDocumentEs],
 	["es/products/verifiable-credentials/index.html", vcDocumentEs],
-	["es/products/customer-iam/index.html", ciamDocumentEs],
+	["es/solutions/customer-iam/index.html", ciamDocumentEs],
 	["es/products/data-encryption/index.html", encryptionDocumentEs],
 	["es/products/public-key-infrastructure/index.html", pkiDocumentEs],
 ];
