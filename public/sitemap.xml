@@ -32,6 +32,12 @@
 		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/learning/cybersecurity/if-rsa-2048-were-broken/"/>
 	</url>
 	<url>
+		<loc>https://humanauthn.com/es/aprendizaje/identity/multi-factor-authentication/</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/learning/identity/multi-factor-authentication/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/aprendizaje/identity/multi-factor-authentication/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/learning/identity/multi-factor-authentication/"/>
+	</url>
+	<url>
 		<loc>https://humanauthn.com/es/aprendizaje/identity/security-token/</loc>
 		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/learning/identity/security-token/"/>
 		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/aprendizaje/identity/security-token/"/>
@@ -558,6 +564,12 @@
 		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/learning/cybersecurity/if-rsa-2048-were-broken/"/>
 		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/aprendizaje/cybersecurity/if-rsa-2048-were-broken/"/>
 		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/learning/cybersecurity/if-rsa-2048-were-broken/"/>
+	</url>
+	<url>
+		<loc>https://humanauthn.com/learning/identity/multi-factor-authentication/</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/learning/identity/multi-factor-authentication/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/aprendizaje/identity/multi-factor-authentication/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/learning/identity/multi-factor-authentication/"/>
 	</url>
 	<url>
 		<loc>https://humanauthn.com/learning/identity/security-token/</loc>

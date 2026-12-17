@@ -281,8 +281,67 @@ function flowText(value) {
 }
 
 function flowArrow(direction) {
-	const rotate = direction === "left" ? ' transform="rotate(180 12 12)"' : direction === "down" ? ' transform="rotate(90 12 12)"' : "";
+	const rotate =
+		direction === "left" ? ' transform="rotate(180 12 12)"' : direction === "down" ? ' transform="rotate(90 12 12)"' : direction === "up" ? ' transform="rotate(-90 12 12)"' : "";
 	return `<svg class="ln-flow__svg" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path${rotate} d="M4 12h14M13 6l6 6-6 6" fill="none" stroke="#0d0b4a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+}
+
+const LIFECYCLE = {
+	en: {
+		enroll: ["Enrollment", "Establish the account; bind credentials"],
+		auth: ["Authentication", "Validate required factor evidence"],
+		session: ["Application session", "Enforce permissions and session policy"],
+		replace: ["Authorized replacement", "Register replacement; remove old access"],
+		recovery: ["Recovery", "Evaluate sufficient recovery evidence"],
+		sensitive: ["Sensitive action", "Require fresh checks when policy calls for them"],
+		lost: "Access lost",
+		stepup: "Step-up required",
+	},
+	es: {
+		enroll: ["Enrolamiento", "Establece la cuenta; vincula las credenciales"],
+		auth: ["Autenticación", "Valida la evidencia de factores exigida"],
+		session: ["Sesión de la aplicación", "Aplica los permisos y la política de sesión"],
+		replace: ["Reemplazo autorizado", "Registra el reemplazo; retira el acceso anterior"],
+		recovery: ["Recuperación", "Evalúa evidencia de recuperación suficiente"],
+		sensitive: ["Acción sensible", "Exige controles recientes cuando la política lo pide"],
+		lost: "Acceso perdido",
+		stepup: "Se exige un refuerzo",
+	},
+};
+
+function lifeStep(key, copy) {
+	const [name, detail] = copy[key];
+	return `<div class="ln-flow__step ln-life__step ln-life__step--${key}" role="listitem">
+		<p class="ln-flow__name">${flowText(name)}</p>
+		<p class="ln-flow__text">${flowText(detail)}</p>
+	</div>`;
+}
+
+function lifeGo(id, direction, label = "") {
+	const text = label ? `<span class="ln-life__label">${flowText(label)}</span>` : "";
+	return `<span class="ln-life__go ln-life__go--${id} ln-life__go--${direction}">${text}${flowArrow(direction)}</span>`;
+}
+
+/** Account-lifecycle diagram for the MFA guide. */
+function mfaLifecycle(lang = "en") {
+	const copy = LIFECYCLE[lang] || LIFECYCLE.en;
+	return `
+<figure class="ln-fig ln-lifefig" id="figure-1">
+	<div class="ln-life" role="list">
+		${lifeStep("enroll", copy)}
+		${lifeGo("to-auth", "right")}
+		${lifeStep("auth", copy)}
+		${lifeGo("to-session", "right")}
+		${lifeStep("session", copy)}
+		${lifeGo("stepup", "down", copy.stepup)}
+		${lifeStep("sensitive", copy)}
+		${lifeGo("lost", "down", copy.lost)}
+		${lifeStep("recovery", copy)}
+		${lifeGo("back", "left")}
+		${lifeStep("replace", copy)}
+		${lifeGo("up", "up")}
+	</div>
+</figure>`;
 }
 
 /** Six-step OpenID Connect authorization-code flow. Row 2 reads right to left. */
@@ -318,6 +377,7 @@ const FIGURES = {
 	"priority-matrix": priorityMatrix,
 	"key-roles": rolesDiagram,
 	"oidc-code-flow": oidcCodeFlow,
+	"mfa-lifecycle": mfaLifecycle,
 };
 
 export function articleFigure(id, lang = "en") {

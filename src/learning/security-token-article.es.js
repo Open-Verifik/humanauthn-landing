@@ -10,7 +10,7 @@ export const securityTokenArticleEs = {
 		"Aprenda cómo funcionan los tokens de seguridad, compare llaves de seguridad, passkeys y tokens de OAuth, y entienda el robo de tokens, el acceso a API, la recuperación y la verificación de la persona.",
 	summary:
 		"Un token de seguridad ayuda a un sistema a evaluar un inicio de sesión o una solicitud de acceso. Entender qué tipo de token interviene —y qué verifica realmente el sistema— es esencial para proteger la cuenta que está detrás.",
-	related: ["if-rsa-2048-were-broken"],
+	related: ["if-rsa-2048-were-broken", "multi-factor-authentication"],
 	glossaryTerms: [
 		"access-token",
 		"authentication",
@@ -94,7 +94,7 @@ export const securityTokenArticleEs = {
 					p: "Una aplicación de OTP o un dispositivo de hardware genera un código corto a partir de un secreto compartido protegido y de una entrada que cambia. [[x:https://www.rfc-editor.org/rfc/rfc4226.html|HOTP]] usa un contador; [[x:https://www.rfc-editor.org/rfc/rfc6238.html|TOTP]] usa el tiempo. El verificador comprueba el resultado esperado y aplica reglas de aceptación y de repetición.",
 				},
 				{
-					p: "Escribes el código que aparece, pero teclearlo no convierte el mecanismo en un factor de contraseña memorizada. Demuestra el acceso al generador correspondiente. Si además se exige una contraseña, la combinación puede aportar [[g:two-factor-authentication|autenticación de dos factores]].",
+					p: "Escribes el código que aparece, pero teclearlo no convierte el mecanismo en un factor de contraseña memorizada. Demuestra el acceso al generador correspondiente. Si además se exige una contraseña, la [[a:multi-factor-authentication|combinación]] puede aportar [[g:two-factor-authentication|autenticación de dos factores]].",
 				},
 				{
 					p: "Una validez corta ayuda a limitar la reutilización, pero un atacante todavía puede retransmitir un código capturado durante su ventana de aceptación. Por eso, las OTP no deben tratarse como intercambiables con la autenticación de clave pública resistente al phishing.",
@@ -437,7 +437,7 @@ export const securityTokenArticleEs = {
 				},
 				{ h3: "¿Un token de seguridad puede aportar MFA?" },
 				{
-					p: "Sí, según el mecanismo y el despliegue. Un autenticador basado en la posesión puede combinarse con otro factor, y algunos autenticadores exigen un PIN o una activación biométrica. Dos pantallas, o dos credenciales de la misma categoría de factor, no establecen MFA de forma automática.",
+					p: "Sí, según el mecanismo y el despliegue. Un autenticador basado en la posesión puede combinarse con otro factor, y algunos autenticadores exigen un PIN o una activación biométrica. Dos pantallas, o dos credenciales de la misma categoría de factor, no establecen [[a:multi-factor-authentication|MFA]] de forma automática.",
 				},
 				{ h3: "¿DPoP demuestra que una persona aprobó un pago?" },
 				{

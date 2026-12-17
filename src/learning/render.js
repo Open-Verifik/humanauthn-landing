@@ -139,11 +139,12 @@ export function prepare(bundle = learningEn) {
 		if (!category) throw new Error(`Article ${article.slug} uses unknown category ${article.category}`);
 		const ids = new Set();
 		const sections = article.sections.map((section) => {
-			let id = slugify(plainText(section.heading));
+			const base = section.faq ? "faq" : slugify(plainText(section.heading));
+			let id = base;
 			let n = 2;
-			while (ids.has(id)) id = `${slugify(section.heading)}-${n++}`;
+			while (ids.has(id)) id = `${base}-${n++}`;
 			ids.add(id);
-			return { ...section, id };
+			return { ...section, id, faqItems: faqItems(section) };
 		});
 		if (article.references?.length) {
 			sections.push({
@@ -767,31 +768,73 @@ function renderBlock(bundle, block, ids) {
 	throw new Error("Unknown article block");
 }
 
+function answerText(block) {
+	if (block.p) return plainText(block.p);
+	if (block.note) return plainText(block.note);
+	if (block.ul) return block.ul.map((item) => plainText(item)).join(" ");
+	return "";
+}
+
+/** Question and answer blocks for a guide section marked `faq: true`. */
+function faqItems(section) {
+	if (!section?.faq) return [];
+	const items = [];
+	const used = new Set();
+	const blocks = section.blocks || [];
+	for (let index = 0; index < blocks.length; index += 1) {
+		if (!blocks[index].h3) continue;
+		const answers = [];
+		let next = index + 1;
+		while (next < blocks.length && !blocks[next].h3) {
+			if (answerText(blocks[next])) answers.push(blocks[next]);
+			next += 1;
+		}
+		if (!answers.length) continue;
+		const base = `faq-${slugify(plainText(blocks[index].h3))}`;
+		let id = base;
+		let n = 2;
+		while (used.has(id)) id = `${base}-${n++}`;
+		used.add(id);
+		items.push({ id, question: blocks[index].h3, blocks: answers });
+	}
+	return items;
+}
+
 function faqEntities(article) {
 	const entities = [];
 	for (const section of article.sections) {
-		if (!section.faq) continue;
-		const blocks = section.blocks || [];
-		for (let index = 0; index < blocks.length; index += 1) {
-			if (!blocks[index].h3) continue;
-			const answers = [];
-			let next = index + 1;
-			while (next < blocks.length && !blocks[next].h3) {
-				if (blocks[next].p) answers.push(plainText(blocks[next].p));
-				next += 1;
-			}
-			if (!answers.length) continue;
+		for (const item of section.faqItems || []) {
+			const text = item.blocks.map(answerText).filter(Boolean).join(" ");
+			if (!text) continue;
 			entities.push({
 				"@type": "Question",
-				name: plainText(blocks[index].h3),
-				acceptedAnswer: { "@type": "Answer", text: answers.join(" ") },
+				name: plainText(item.question),
+				acceptedAnswer: { "@type": "Answer", text },
 			});
 		}
 	}
 	return entities;
 }
 
+function renderFaqSection(bundle, section) {
+	const ids = new Set(section.faqItems.map((item) => item.id));
+	const cards = section.faqItems
+		.map((item, index) => {
+			const answer = item.blocks.map((block) => renderBlock(bundle, block, ids)).join("");
+			return `<details class="ln-faq__item" id="${esc(item.id)}"${index < 2 ? " open" : ""}>
+				<summary>
+					<h3>${richText(bundle, item.question)}</h3>
+					<span class="ln-faq__icon" aria-hidden="true"><span class="ln-faq__plus">+</span><span class="ln-faq__times">×</span></span>
+				</summary>
+				<div class="ln-faq__answer">${answer}</div>
+			</details>`;
+		})
+		.join("");
+	return `<section id="${esc(section.id)}"><h2>${richText(bundle, section.heading)}</h2><div class="ln-faq">${cards}</div></section>`;
+}
+
 function renderArticleSection(bundle, article, section) {
+	if (section.faq && section.faqItems?.length) return renderFaqSection(bundle, section);
 	if (section.references) {
 		const note = article.referencesNote ? `<p>${richText(bundle, article.referencesNote)}</p>` : "";
 		return `<section><h2 id="${esc(section.id)}">${esc(section.heading)}</h2>${note}${referenceList(article.references)}</section>`;
@@ -805,11 +848,25 @@ function renderArticleSection(bundle, article, section) {
 	return `<section><h2 id="${esc(section.id)}">${richText(bundle, section.heading)}</h2>${blocks.map((block) => renderBlock(bundle, block, ids)).join("")}</section>`;
 }
 
+function tocEntry(section) {
+	const label = esc(plainText(section.heading));
+	if (!section.faqItems?.length) return `<li><a href="#${esc(section.id)}">${label}</a></li>`;
+	const nested = section.faqItems
+		.map((item) => `<li><a href="#${esc(item.id)}">${esc(plainText(item.question))}</a></li>`)
+		.join("");
+	const listId = `ln-toc-${section.id}`;
+	return `<li class="ln-toc__branch">
+		<div class="ln-toc__branch-row">
+			<a href="#${esc(section.id)}">${label}</a>
+			<button type="button" class="ln-toc__branch-toggle" aria-expanded="true" aria-controls="${esc(listId)}" aria-label="${label}"></button>
+		</div>
+		<ol id="${esc(listId)}">${nested}</ol>
+	</li>`;
+}
+
 function articlePage(bundle, article) {
 	const { ui } = bundle;
-	const toc = article.sections
-		.map((section) => `<li><a href="#${esc(section.id)}">${esc(plainText(section.heading))}</a></li>`)
-		.join("");
+	const toc = article.sections.map((section) => tocEntry(section)).join("");
 	const intro = (article.intro || []).length
 		? `<div class="ln-prose__intro">${article.intro.map((paragraph) => `<p>${richText(bundle, paragraph)}</p>`).join("")}</div>`
 		: "";

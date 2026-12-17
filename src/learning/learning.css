@@ -1138,10 +1138,69 @@
 	padding: 0;
 	display: grid;
 	gap: 8px;
+}
+
+.ln-toc > ol {
 	max-height: calc(100vh - var(--ln-header) - 72px);
 	overflow-y: auto;
 	overscroll-behavior: contain;
 	scrollbar-width: thin;
+}
+
+.ln-toc__branch-row {
+	display: flex;
+	align-items: flex-start;
+	gap: 2px;
+}
+
+.ln-toc__branch-row > a {
+	flex: 1;
+	min-width: 0;
+}
+
+.ln-toc__branch-toggle {
+	flex: none;
+	width: 28px;
+	height: 28px;
+	margin-top: 2px;
+	padding: 0;
+	border: 0;
+	border-radius: 8px;
+	background: transparent;
+	color: var(--ln-muted);
+	cursor: pointer;
+}
+
+.ln-toc__branch-toggle::before {
+	content: "";
+	display: block;
+	width: 7px;
+	height: 7px;
+	margin: 0 auto 2px;
+	border-right: 1.6px solid currentColor;
+	border-bottom: 1.6px solid currentColor;
+	transform: rotate(45deg);
+}
+
+.ln-toc__branch.is-collapsed > .ln-toc__branch-toggle::before,
+.ln-toc__branch.is-collapsed > .ln-toc__branch-row .ln-toc__branch-toggle::before {
+	margin-bottom: 0;
+	transform: rotate(-45deg);
+}
+
+.ln-toc__branch > ol {
+	gap: 2px;
+	margin: 2px 0 6px;
+	padding-left: 8px;
+}
+
+.ln-toc__branch > ol a {
+	padding: 5px 0 5px 12px;
+	font-size: 13.5px;
+}
+
+.ln-toc__branch.is-collapsed > ol {
+	display: none;
 }
 
 .ln-toc a {
@@ -1386,11 +1445,11 @@
 		justify-content: space-between;
 	}
 
-	.ln-toc.is-collapsed ol {
+	.ln-toc.is-collapsed > ol {
 		display: none;
 	}
 
-	.ln-toc ol {
+	.ln-toc > ol {
 		max-height: min(50vh, 320px);
 	}
 }
@@ -1717,6 +1776,123 @@
 	color: var(--ln-body);
 }
 
+.ln-faq {
+	display: grid;
+	gap: 12px;
+	max-width: 68ch;
+	margin: 8px 0 1.6em;
+}
+
+.ln-faq__item {
+	border: 1px solid rgba(13, 11, 74, 0.14);
+	border-radius: 12px;
+	background: #fff;
+	overflow: hidden;
+	scroll-margin-top: calc(var(--ln-header) + 16px);
+}
+
+.ln-faq__item summary {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	padding: 16px 18px;
+	list-style: none;
+	cursor: pointer;
+}
+
+.ln-faq__item summary::-webkit-details-marker {
+	display: none;
+}
+
+.ln-faq__item summary h3 {
+	margin: 0;
+	color: var(--ln-ink);
+	font: 600 1.02rem/1.35 var(--font-display);
+	letter-spacing: -0.02em;
+}
+
+.ln-faq__item[open] summary {
+	background: #f3f3f5;
+}
+
+.ln-faq__icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex: none;
+	width: 1.25rem;
+	color: var(--ln-ink);
+	font: 400 1.35rem/1 var(--font-body);
+}
+
+.ln-faq__times {
+	display: none;
+}
+
+.ln-faq__item[open] .ln-faq__plus {
+	display: none;
+}
+
+.ln-faq__item[open] .ln-faq__times {
+	display: inline;
+}
+
+.ln-faq__answer {
+	padding: 4px 18px 16px;
+}
+
+.ln-faq__answer p:last-child {
+	margin-bottom: 0;
+}
+
+#faq {
+	scroll-margin-top: calc(var(--ln-header) + 16px);
+}
+
+.ln-life {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) 36px minmax(0, 1fr) 36px minmax(0, 1fr);
+	grid-template-rows: auto auto auto;
+	gap: 12px 0;
+	align-items: stretch;
+}
+
+.ln-life__step--enroll { grid-area: 1 / 1; }
+.ln-life__go--to-auth { grid-area: 1 / 2; }
+.ln-life__step--auth { grid-area: 1 / 3; }
+.ln-life__go--to-session { grid-area: 1 / 4; }
+.ln-life__step--session { grid-area: 1 / 5; }
+.ln-life__go--up { grid-area: 2 / 1; }
+.ln-life__go--lost { grid-area: 2 / 3; }
+.ln-life__go--stepup { grid-area: 2 / 5; }
+.ln-life__step--replace { grid-area: 3 / 1; }
+.ln-life__go--back { grid-area: 3 / 2; }
+.ln-life__step--recovery { grid-area: 3 / 3; }
+.ln-life__step--sensitive { grid-area: 3 / 5; }
+
+.ln-life__go {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	min-height: 28px;
+}
+
+.ln-life__go--down,
+.ln-life__go--up {
+	flex-direction: column;
+	gap: 4px;
+}
+
+.ln-life__label {
+	color: var(--ln-muted);
+	font: 600 11px/1.3 var(--font-display);
+	letter-spacing: 0.04em;
+	text-align: center;
+	text-transform: uppercase;
+}
+
 .ln-matrixwrap {
 	overflow-x: auto;
 }
@@ -1909,6 +2085,27 @@
 	}
 
 	.ln-flow__go--left .ln-flow__svg {
+		transform: rotate(-90deg);
+	}
+
+	.ln-life {
+		grid-template-columns: minmax(0, 1fr);
+		grid-template-rows: none;
+		gap: 0;
+	}
+
+	.ln-life__step,
+	.ln-life__go {
+		grid-area: auto;
+		grid-column: 1;
+		grid-row: auto;
+	}
+
+	.ln-life__go--right .ln-flow__svg {
+		transform: rotate(90deg);
+	}
+
+	.ln-life__go--left .ln-flow__svg {
 		transform: rotate(-90deg);
 	}
 

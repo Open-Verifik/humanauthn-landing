@@ -209,7 +209,15 @@ if (glossarySearch && termNodes.length) {
 }
 
 const toc = document.querySelector(".ln-toc");
-const tocToggle = toc?.querySelector(".ln-toc__toggle");
+const tocToggle = toc?.querySelector(":scope > .ln-toc__toggle");
+for (const button of document.querySelectorAll(".ln-toc__branch-toggle")) {
+	button.addEventListener("click", () => {
+		const branch = button.closest(".ln-toc__branch");
+		if (!branch) return;
+		const collapsed = branch.classList.toggle("is-collapsed");
+		button.setAttribute("aria-expanded", String(!collapsed));
+	});
+}
 const tocLinks = [...document.querySelectorAll(".ln-toc a")];
 if (toc && tocToggle) {
 	const mq = window.matchMedia("(max-width: 860px)");
@@ -237,7 +245,8 @@ if (tocLinks.length) {
 			if (!href.startsWith("#")) return null;
 			const target = document.getElementById(decodeURIComponent(href.slice(1)));
 			if (!target) return null;
-			return { link, target, section: target.closest("section") || target };
+			const section = target.tagName === "DETAILS" ? target : target.closest("section") || target;
+			return { link, target, section };
 		})
 		.filter(Boolean);
 	const list = toc.querySelector("ol");
@@ -311,10 +320,21 @@ if (tocLinks.length) {
 
 	observe();
 	window.addEventListener("resize", observe);
+	const openFaq = (id) => {
+		const target = id ? document.getElementById(id) : null;
+		if (target instanceof HTMLDetailsElement) target.open = true;
+	};
+
 	toc.addEventListener("click", (event) => {
 		const link = event.target.closest("a[href^='#']");
 		if (!link || !toc.contains(link)) return;
-		setActive(link.getAttribute("href"));
+		const href = link.getAttribute("href") || "";
+		openFaq(decodeURIComponent(href.slice(1)));
+		setActive(href);
+	});
+	openFaq(decodeURIComponent(window.location.hash.replace(/^#/, "")));
+	window.addEventListener("hashchange", () => {
+		openFaq(decodeURIComponent(window.location.hash.replace(/^#/, "")));
 	});
 	tocToggle?.addEventListener("click", () => {
 		if (!toc.classList.contains("is-collapsed")) {

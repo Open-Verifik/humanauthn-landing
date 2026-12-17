@@ -10,7 +10,7 @@ export const securityTokenArticle = {
 		"Learn how security tokens work, compare security keys, passkeys and OAuth tokens, and understand token theft, API access, recovery and person verification.",
 	summary:
 		"A security token helps a system evaluate a sign-in or access request. Understanding what kind of token is involved—and what the system actually verifies—is essential to protecting the account behind it.",
-	related: ["if-rsa-2048-were-broken"],
+	related: ["if-rsa-2048-were-broken", "multi-factor-authentication"],
 	glossaryTerms: [
 		"access-token",
 		"authentication",
@@ -94,7 +94,7 @@ export const securityTokenArticle = {
 					p: "An OTP application or hardware device generates a short code from a protected shared secret and a changing input. [[x:https://www.rfc-editor.org/rfc/rfc4226.html|HOTP]] uses a counter; [[x:https://www.rfc-editor.org/rfc/rfc6238.html|TOTP]] uses time. The verifier checks the expected result and applies acceptance and replay rules.",
 				},
 				{
-					p: "You enter the displayed code, but typing it does not turn the mechanism into a memorized-password factor. It demonstrates access to the relevant generator. If a password is also required, the combination can provide [[g:two-factor-authentication|two-factor authentication]].",
+					p: "You enter the displayed code, but typing it does not turn the mechanism into a memorized-password factor. It demonstrates access to the relevant generator. If a password is also required, the [[a:multi-factor-authentication|combination]] can provide [[g:two-factor-authentication|two-factor authentication]].",
 				},
 				{
 					p: "Short validity helps limit reuse, but an attacker can still relay a captured code during its acceptance window. OTPs therefore should not be treated as interchangeable with phishing-resistant public-key authentication.",
@@ -437,7 +437,7 @@ export const securityTokenArticle = {
 				},
 				{ h3: "Can a security token provide MFA?" },
 				{
-					p: "Yes, depending on the mechanism and deployment. A possession-based authenticator can be combined with another factor, and some authenticators require a PIN or biometric activation. Two screens or two credentials from the same factor category do not automatically establish MFA.",
+					p: "Yes, depending on the mechanism and deployment. A possession-based authenticator can be combined with another factor, and some authenticators require a PIN or biometric activation. Two screens or two credentials from the same factor category do not automatically establish [[a:multi-factor-authentication|MFA]].",
 				},
 				{ h3: "Does DPoP prove that a person approved a payment?" },
 				{
