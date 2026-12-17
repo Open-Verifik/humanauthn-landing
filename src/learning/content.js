@@ -1,6 +1,7 @@
 import { borderArticle } from "./border-article.js";
 import { glossaryEntries } from "./glossary.js";
 import { rsa2048Article } from "./rsa-article.js";
+import { securityTokenArticle } from "./security-token-article.js";
 
 /**
  * Learning library content.
@@ -141,7 +142,7 @@ export const learningEn = {
 			blurb: "Protocols and roles that connect an application to an identity provider.",
 		},
 	],
-	articles: [rsa2048Article, borderArticle],
+	articles: [rsa2048Article, borderArticle, securityTokenArticle],
 	glossary: glossaryEntries,
 };
 

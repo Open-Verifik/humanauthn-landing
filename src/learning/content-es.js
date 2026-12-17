@@ -8,6 +8,7 @@ import { glossaryPartD } from "./glossary-es-d.js";
 import { glossaryEsOAuthTerms } from "./glossary-oauth-es.js";
 import { glossaryEsTerms18 } from "./glossary-es-terms-18.js";
 import { rsa2048ArticleEs } from "./rsa-article.es.js";
+import { securityTokenArticleEs } from "./security-token-article.es.js";
 
 /**
  * Spanish learning bundle. Article slugs and glossary ids stay in English.
@@ -153,6 +154,6 @@ export const learningEs = {
 			blurb: "Protocolos y roles que conectan una aplicación con un proveedor de identidad.",
 		},
 	],
-	articles: [rsa2048ArticleEs, borderArticleEs],
+	articles: [rsa2048ArticleEs, borderArticleEs, securityTokenArticleEs],
 	glossary: spanishGlossary(),
 };

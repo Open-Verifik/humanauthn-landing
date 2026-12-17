@@ -257,9 +257,67 @@ function keyIcon(x, y) {
 	return `${iconOpen(x, y)}<circle cx="8" cy="14" r="3.2"/><path d="M10.8 12.4L18 6"/><path d="M15.2 6H19v2.8"/><path d="M13 19h2.4M17.6 19H20"/></g>`;
 }
 
+const FLOW = {
+	en: [
+		["1. Client", "Starts authorization with PKCE challenge"],
+		["2. Identity provider", "Authenticates the user; applies policy"],
+		["3. Client backend", "Receives the code; sends the verifier"],
+		["4. Authorization server", "Validates the exchange; issues tokens"],
+		["5. Client", "Presents the access token; adds proof if bound"],
+		["6. API", "Validates the token; enforces access rules"],
+	],
+	es: [
+		["1. Cliente", "Inicia la autorización con el desafío de PKCE"],
+		["2. Proveedor de identidad", "Autentica al usuario; aplica la política"],
+		["3. Backend del cliente", "Recibe el código; envía el verificador"],
+		["4. Servidor de autorización", "Valida el intercambio; emite los tokens"],
+		["5. Cliente", "Presenta el token de acceso; añade la prueba si está vinculado"],
+		["6. API", "Valida el token; aplica las reglas de acceso"],
+	],
+};
+
+function flowText(value) {
+	return String(value).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+function flowArrow(direction) {
+	const rotate = direction === "left" ? ' transform="rotate(180 12 12)"' : direction === "down" ? ' transform="rotate(90 12 12)"' : "";
+	return `<svg class="ln-flow__svg" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path${rotate} d="M4 12h14M13 6l6 6-6 6" fill="none" stroke="#0d0b4a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+}
+
+/** Six-step OpenID Connect authorization-code flow. Row 2 reads right to left. */
+function oidcCodeFlow(lang = "en") {
+	const steps = FLOW[lang] || FLOW.en;
+	const arrows = [
+		["12", "right"],
+		["23", "right"],
+		["34", "down"],
+		["45", "left"],
+		["56", "left"],
+	];
+	const parts = [];
+	steps.forEach(([name, detail], index) => {
+		parts.push(`<div class="ln-flow__step ln-flow__step--${index + 1}" role="listitem">
+			<p class="ln-flow__name">${flowText(name)}</p>
+			<p class="ln-flow__text">${flowText(detail)}</p>
+		</div>`);
+		if (arrows[index]) {
+			const [id, direction] = arrows[index];
+			parts.push(`<span class="ln-flow__go ln-flow__go--${id} ln-flow__go--${direction}">${flowArrow(direction)}</span>`);
+		}
+	});
+	return `
+<figure class="ln-fig ln-flowfig" id="figure-1">
+	<div class="ln-flow" role="list">
+		${parts.join("")}
+	</div>
+</figure>`;
+}
+
 const FIGURES = {
 	"priority-matrix": priorityMatrix,
 	"key-roles": rolesDiagram,
+	"oidc-code-flow": oidcCodeFlow,
 };
 
 export function articleFigure(id, lang = "en") {

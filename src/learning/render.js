@@ -90,17 +90,24 @@ function glossaryIndexPath(bundle) {
 
 function plainText(value) {
 	return String(value)
-		.replace(/\[\[g:[a-z0-9-]+\|([^\]]+)\]\]/g, "$1")
+		.replace(/\[\[g:[a-z0-9-]+(?:#[a-z0-9-]+)?\|([^\]]+)\]\]/g, "$1")
+		.replace(/\[\[a:[a-z0-9-]+\|([^\]]+)\]\]/g, "$1")
+		.replace(/\[\[u:[^\]|]+\|([^\]]+)\]\]/g, "$1")
+		.replace(/\[\[x:[^\]|]+\|([^\]]+)\]\]/g, "$1")
 		.replace(/\[\[c:[^\]]+\]\]/g, "");
+}
+
+function blockParts(block) {
+	const parts = [block.p || "", block.h3 || "", block.note || "", ...(block.ul || [])];
+	if (block.table) parts.push(...block.table.headers, ...block.table.rows.flat());
+	return parts;
 }
 
 function wordsOf(article) {
 	const parts = [article.summary, article.description, ...(article.intro || []), ...(article.takeaways || []), article.referencesNote || ""];
 	for (const section of article.sections) {
-		parts.push(section.heading, ...(section.paragraphs || []), ...(section.bullets || []), section.note || "");
-		for (const block of section.blocks || []) {
-			parts.push(block.p || "", block.h3 || "", block.note || "", ...(block.ul || []));
-		}
+		parts.push(plainText(section.heading), ...(section.paragraphs || []), ...(section.bullets || []), section.note || "");
+		for (const block of section.blocks || []) parts.push(...blockParts(block));
 	}
 	for (const ref of article.references || []) parts.push(ref.label);
 	return plainText(parts.join(" ")).trim().split(/\s+/).filter(Boolean).length;
@@ -132,7 +139,7 @@ export function prepare(bundle = learningEn) {
 		if (!category) throw new Error(`Article ${article.slug} uses unknown category ${article.category}`);
 		const ids = new Set();
 		const sections = article.sections.map((section) => {
-			let id = slugify(section.heading);
+			let id = slugify(plainText(section.heading));
 			let n = 2;
 			while (ids.has(id)) id = `${slugify(section.heading)}-${n++}`;
 			ids.add(id);
@@ -232,18 +239,22 @@ export function prepare(bundle = learningEn) {
 		const linked = new Set();
 		const texts = [...(article.intro || []), ...(article.takeaways || []), article.referencesNote || ""];
 		for (const section of article.sections) {
+			texts.push(section.heading || "");
 			for (const block of section.blocks || []) {
-				texts.push(block.p || "", block.h3 || "", block.note || "", ...(block.ul || []));
-				if (block.figure) articleFigure(block.figure);
+				texts.push(...blockParts(block));
+				if (block.figure) articleFigure(block.figure, bundle.htmlLang);
 			}
 		}
 		for (const text of texts) {
-			for (const match of String(text).matchAll(/\[\[g:([a-z0-9-]+)\|/g)) linked.add(match[1]);
+			for (const match of String(text).matchAll(/\[\[g:([a-z0-9-]+)(?:#[a-z0-9-]+)?\|/g)) linked.add(match[1]);
 			for (const match of String(text).matchAll(/\[\[a:([a-z0-9-]+)\|/g)) {
 				if (!seenSlugs.has(match[1])) throw new Error(`Article ${article.slug} links a missing article: ${match[1]}`);
 			}
 			for (const match of String(text).matchAll(/\[\[u:([^\]|]+)\|/g)) {
-				if (!/^\/[a-z0-9/-]+\/$/.test(match[1])) throw new Error(`Article ${article.slug} has a bad page link: ${match[1]}`);
+				if (!/^\/[a-z0-9/-]+\/(?:#[a-z0-9-]+)?$/.test(match[1])) throw new Error(`Article ${article.slug} has a bad page link: ${match[1]}`);
+			}
+			for (const match of String(text).matchAll(/\[\[x:([^\]|]+)\|/g)) {
+				if (!/^https:\/\/\S+$/.test(match[1])) throw new Error(`Article ${article.slug} has a bad external link: ${match[1]}`);
 			}
 			for (const match of String(text).matchAll(/\[\[c:([0-9,\-]+)\]\]/g)) {
 				const nums = match[1].split(",").flatMap((part) => {
@@ -699,25 +710,44 @@ function citeHtml(token) {
 
 function richText(bundle, value) {
 	const text = String(value ?? "");
-	const re = /\[\[(?:g:([a-z0-9-]+)\|([^\]]+)|a:([a-z0-9-]+)\|([^\]]+)|u:(\/[a-z0-9/-]+\/)\|([^\]]+)|c:([0-9,\-]+))\]\]/g;
+	const re = /\[\[(?:g:([a-z0-9-]+)(?:#([a-z0-9-]+))?\|([^\]]+)|a:([a-z0-9-]+)\|([^\]]+)|u:(\/[a-z0-9/-]+\/(?:#[a-z0-9-]+)?)\|([^\]]+)|x:(https:\/\/[^\]|]+)\|([^\]]+)|c:([0-9,\-]+))\]\]/g;
 	let out = "";
 	let last = 0;
 	for (const match of text.matchAll(re)) {
 		out += esc(text.slice(last, match.index));
 		if (match[1]) {
 			const term = bundle.glossary.find((item) => item.id === match[1]);
-			const href = term?.href || `${glossaryIndexPath(bundle)}${match[1]}/`;
-			out += `<a class="ln-termref" href="${esc(href)}">${esc(match[2])}</a>`;
-		}
-		else if (match[3]) {
-			const target = bundle.articles.find((item) => item.slug === match[3]);
-			if (!target) throw new Error(`Missing article link: ${match[3]}`);
-			out += `<a href="${esc(target.href)}">${esc(match[4])}</a>`;
-		} else if (match[5]) out += `<a href="${esc(match[5])}">${esc(match[6])}</a>`;
-		else if (match[7]) out += citeHtml(match[7]);
+			const href = `${term?.href || `${glossaryIndexPath(bundle)}${match[1]}/`}${match[2] ? `#${match[2]}` : ""}`;
+			out += `<a class="ln-termref" href="${esc(href)}">${esc(match[3])}</a>`;
+		} else if (match[4]) {
+			const target = bundle.articles.find((item) => item.slug === match[4]);
+			if (!target) throw new Error(`Missing article link: ${match[4]}`);
+			out += `<a class="ln-termref" href="${esc(target.href)}">${esc(match[5])}</a>`;
+		} else if (match[6]) out += `<a class="ln-termref" href="${esc(match[6])}">${esc(match[7])}</a>`;
+		else if (match[8]) out += `<a class="ln-termref" href="${esc(match[8])}" rel="noopener noreferrer">${esc(match[9])}</a>`;
+		else if (match[10]) out += citeHtml(match[10]);
 		last = match.index + match[0].length;
 	}
 	return out + esc(text.slice(last));
+}
+
+function renderTable(bundle, table) {
+	if (!table.headers?.length || !table.rows?.length) throw new Error("Article table is missing headers or rows");
+	const head = table.headers.map((header) => `<th scope="col">${richText(bundle, header)}</th>`).join("");
+	const body = table.rows
+		.map((row) => {
+			if (row.length !== table.headers.length) throw new Error("Article table row does not match the header count");
+			const cells = row
+				.map((cell, index) => {
+					const label = esc(plainText(table.headers[index]));
+					if (index === 0) return `<th scope="row">${richText(bundle, cell)}</th>`;
+					return `<td data-col="${label}">${richText(bundle, cell)}</td>`;
+				})
+				.join("");
+			return `<tr>${cells}</tr>`;
+		})
+		.join("");
+	return `<div class="ln-tablewrap"><table class="ln-table"><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>`;
 }
 
 function renderBlock(bundle, block, ids) {
@@ -733,7 +763,32 @@ function renderBlock(bundle, block, ids) {
 	}
 	if (block.ul) return `<ul>${block.ul.map((item) => `<li>${richText(bundle, item)}</li>`).join("")}</ul>`;
 	if (block.figure) return articleFigure(block.figure, bundle.htmlLang);
+	if (block.table) return renderTable(bundle, block.table);
 	throw new Error("Unknown article block");
+}
+
+function faqEntities(article) {
+	const entities = [];
+	for (const section of article.sections) {
+		if (!section.faq) continue;
+		const blocks = section.blocks || [];
+		for (let index = 0; index < blocks.length; index += 1) {
+			if (!blocks[index].h3) continue;
+			const answers = [];
+			let next = index + 1;
+			while (next < blocks.length && !blocks[next].h3) {
+				if (blocks[next].p) answers.push(plainText(blocks[next].p));
+				next += 1;
+			}
+			if (!answers.length) continue;
+			entities.push({
+				"@type": "Question",
+				name: plainText(blocks[index].h3),
+				acceptedAnswer: { "@type": "Answer", text: answers.join(" ") },
+			});
+		}
+	}
+	return entities;
 }
 
 function renderArticleSection(bundle, article, section) {
@@ -747,13 +802,13 @@ function renderArticleSection(bundle, article, section) {
 		...(section.bullets?.length ? [{ ul: section.bullets }] : []),
 		...(section.note ? [{ note: section.note }] : []),
 	];
-	return `<section><h2 id="${esc(section.id)}">${esc(section.heading)}</h2>${blocks.map((block) => renderBlock(bundle, block, ids)).join("")}</section>`;
+	return `<section><h2 id="${esc(section.id)}">${richText(bundle, section.heading)}</h2>${blocks.map((block) => renderBlock(bundle, block, ids)).join("")}</section>`;
 }
 
 function articlePage(bundle, article) {
 	const { ui } = bundle;
 	const toc = article.sections
-		.map((section) => `<li><a href="#${esc(section.id)}">${esc(section.heading)}</a></li>`)
+		.map((section) => `<li><a href="#${esc(section.id)}">${esc(plainText(section.heading))}</a></li>`)
 		.join("");
 	const intro = (article.intro || []).length
 		? `<div class="ln-prose__intro">${article.intro.map((paragraph) => `<p>${richText(bundle, paragraph)}</p>`).join("")}</div>`
@@ -1068,6 +1123,7 @@ function articleDocument(bundle, article, alternates) {
 	const draft = Boolean(bundle.draft);
 	const description = draft ? `Draft. ${article.description}` : article.description;
 	const title = article.metaTitle || `${article.title} | ${ui.metaTitleSuffix}`;
+	const faq = faqEntities(article);
 	return documentPage(bundle, {
 		title,
 		description,
@@ -1098,6 +1154,7 @@ function articleDocument(bundle, article, alternates) {
 				publisher: { "@type": "Organization", name: "HumanAuthn", url: `${bundle.origin}/` },
 				mainEntityOfPage: canonical,
 			},
+			...(faq.length ? [{ "@type": "FAQPage", mainEntity: faq }] : []),
 		]),
 	});
 }
