@@ -11,7 +11,7 @@ export const glossaryPartD = [
 		title: "¿Qué es el secreto hacia adelante? Sesiones anteriores | HumanAuthn",
 		description:
 			"Comprenda cómo el secreto hacia adelante protege las claves de sesión anteriores frente al compromiso posterior de una clave de largo plazo, y dónde empieza y termina esa protección.",
-		topic: "Criptografía",
+		topic: "Criptografía y seguridad",
 		definition:
 			"El secreto hacia adelante es una propiedad de un protocolo criptográfico que protege las claves de sesión ya establecidas frente al compromiso posterior de claves de largo plazo determinadas, conforme a los supuestos del protocolo.",
 		sections: [
@@ -96,7 +96,7 @@ export const glossaryPartD = [
 		title: "¿Qué es cosechar ahora, descifrar después? | HumanAuthn",
 		description:
 			"Aprenda por qué un atacante puede recopilar información cifrada para descifrarla en el futuro, cómo queda expuesta la información de larga vida y por qué la migración debe empezar antes de una ruptura.",
-		topic: "Criptografía",
+		topic: "Criptografía y seguridad",
 		definition:
 			"Cosechar ahora, descifrar después es una amenaza en la que un adversario recopila hoy información cifrada con la expectativa de que capacidades futuras permitan descifrarla.",
 		sections: [
@@ -175,7 +175,7 @@ export const glossaryPartD = [
 		title: "¿Qué es el intercambio de claves Diffie–Hellman? | HumanAuthn",
 		description:
 			"Aprenda cómo Diffie–Hellman establece un secreto compartido, por qué la autenticación es indispensable y cómo las claves efímeras respaldan el secreto hacia adelante en las conexiones seguras.",
-		topic: "Criptografía",
+		topic: "Criptografía y seguridad",
 		definition:
 			"El intercambio de claves Diffie–Hellman es un método que permite a dos partes establecer material secreto compartido por un canal público sin transmitir ese secreto de forma directa.",
 		sections: [
@@ -254,7 +254,7 @@ export const glossaryPartD = [
 		title: "¿Qué es la criptografía de curva elíptica? | HumanAuthn",
 		description:
 			"Comprenda la criptografía de curva elíptica, sus aplicaciones de acuerdo de claves y de firma, y por qué una ruptura específica de RSA es distinta de una amenaza cuántica más amplia.",
-		topic: "Criptografía",
+		topic: "Criptografía y seguridad",
 		definition:
 			"La criptografía de curva elíptica es una familia de técnicas de clave pública que usa operaciones matemáticas sobre grupos de curvas elípticas para aplicaciones como el acuerdo de claves y las firmas digitales.",
 		sections: [
@@ -334,7 +334,7 @@ export const glossaryPartD = [
 		title: "¿Qué es ECDH? Acuerdo de claves de curva elíptica | HumanAuthn",
 		description:
 			"Aprenda cómo ECDH establece secretos compartidos, cómo encaja X25519 en la familia y por qué la autenticación, las claves efímeras y la derivación de claves siguen siendo indispensables.",
-		topic: "Criptografía",
+		topic: "Criptografía y seguridad",
 		definition:
 			"ECDH es un método de acuerdo de clave pública que usa operaciones de curva elíptica para que dos partes deriven material secreto compartido coincidente.",
 		sections: [
@@ -418,7 +418,7 @@ export const glossaryPartD = [
 		title: "¿Qué es ECDSA? Firmas digitales | HumanAuthn",
 		description:
 			"Aprenda cómo ECDSA crea firmas digitales, por qué importa el manejo del nonce y en qué se diferencian P-256 y secp256k1 de RSA y de los algoritmos de firma poscuánticos.",
-		topic: "Criptografía",
+		topic: "Criptografía y seguridad",
 		definition:
 			"ECDSA es un esquema de firma de clave pública que usa matemáticas de curva elíptica para respaldar la verificación de la integridad de un mensaje y de su asociación con una clave de firma.",
 		sections: [
@@ -496,7 +496,7 @@ export const glossaryPartD = [
 		title: "¿Qué es EdDSA? Firmas Ed25519 | HumanAuthn",
 		description:
 			"Comprenda las firmas EdDSA, la función de Ed25519, la firma determinista y por qué la verificación de la firma sigue dependiendo de claves de confianza y de las reglas de la aplicación.",
-		topic: "Criptografía",
+		topic: "Criptografía y seguridad",
 		definition:
 			"EdDSA es una familia de esquemas de firma de curva elíptica, que incluye Ed25519 y Ed448, para crear y verificar firmas digitales.",
 		sections: [
@@ -577,7 +577,7 @@ export const glossaryPartD = [
 		title: "¿Qué es ChaCha20-Poly1305? Cifrado autenticado | HumanAuthn",
 		description:
 			"Aprenda cómo ChaCha20-Poly1305 combina cifrado y autenticación, dónde se usa y por qué el manejo del nonce y el establecimiento de claves siguen siendo indispensables.",
-		topic: "Criptografía",
+		topic: "Criptografía y seguridad",
 		definition:
 			"ChaCha20-Poly1305 es una construcción de cifrado autenticado que combina el cifrado de flujo ChaCha20 con el autenticador Poly1305 para proteger la confidencialidad y detectar una modificación no autorizada.",
 		sections: [
@@ -659,7 +659,7 @@ export const glossaryPartD = [
 		title: "¿Qué es SHA-256? Hash e integridad | HumanAuthn",
 		description:
 			"Aprenda qué produce SHA-256, cómo el hash respalda la integridad y las firmas, y por qué un hash es distinto del cifrado, de un hash de contraseñas o de una prueba de origen.",
-		topic: "Criptografía",
+		topic: "Criptografía y seguridad",
 		definition:
 			"SHA-256 es una función hash criptográfica de la familia SHA-2 que asigna una entrada a un resumen fijo de 256 bits para usos como la comprobación de integridad y otras construcciones criptográficas.",
 		sections: [
@@ -734,7 +734,7 @@ export const glossaryPartD = [
 		title: "¿Qué es un mecanismo de encapsulación de claves? | HumanAuthn",
 		description:
 			"Comprenda cómo un mecanismo de encapsulación de claves establece un secreto compartido mediante la generación de claves, la encapsulación y la desencapsulación, y en qué se diferencia del cifrado y de las firmas.",
-		topic: "Criptografía",
+		topic: "Criptografía y seguridad",
 		definition:
 			"Un mecanismo de encapsulación de claves es un conjunto de algoritmos que permite a las partes establecer material secreto compartido mediante una clave pública de encapsulación, un texto cifrado de encapsulación y una clave privada de desencapsulación.",
 		sections: [
@@ -810,7 +810,7 @@ export const glossaryPartD = [
 		title: "¿Qué es ML-DSA? Firmas poscuánticas | HumanAuthn",
 		description:
 			"Aprenda cómo ML-DSA crea firmas digitales poscuánticas, en qué se diferencian sus conjuntos de parámetros y qué necesitan los firmantes y quienes verifican para una migración completa.",
-		topic: "Criptografía",
+		topic: "Criptografía y seguridad",
 		definition:
 			"ML-DSA es el algoritmo de firma digital basado en retículos de módulos, estandarizado en NIST FIPS 204, para firmas diseñadas para resistir los ataques clásicos y cuánticos conocidos.",
 		sections: [
@@ -885,7 +885,7 @@ export const glossaryPartD = [
 		title: "¿Qué es SLH-DSA? Firmas basadas en hash | HumanAuthn",
 		description:
 			"Comprenda SLH-DSA, el estándar de firmas sin estado basado en hash del NIST, sus supuestos distintos de los de los esquemas de retículos y las compensaciones del despliegue.",
-		topic: "Criptografía",
+		topic: "Criptografía y seguridad",
 		definition:
 			"SLH-DSA es el algoritmo de firma digital sin estado basado en hash, estandarizado en NIST FIPS 205, que usa una construcción basada en hash diseñada para resistir los ataques clásicos y cuánticos conocidos.",
 		sections: [
@@ -961,7 +961,7 @@ export const glossaryPartD = [
 		title: "¿Qué es la criptoagilidad? Migración criptográfica | HumanAuthn",
 		description:
 			"Aprenda cómo la criptoagilidad ayuda a las organizaciones a reemplazar algoritmos, claves y protocolos criptográficos, y al mismo tiempo a gestionar dependencias, compatibilidad y retroceso.",
-		topic: "Criptografía",
+		topic: "Criptografía y seguridad",
 		definition:
 			"La criptoagilidad es la capacidad de reemplazar y adaptar algoritmos criptográficos y componentes relacionados en los sistemas, y al mismo tiempo conservar la seguridad y el comportamiento operativo exigidos.",
 		sections: [
@@ -1037,7 +1037,7 @@ export const glossaryPartD = [
 		title: "¿Qué es el establecimiento híbrido de claves? | HumanAuthn",
 		description:
 			"Aprenda cómo el establecimiento híbrido de claves combina contribuciones tradicionales y poscuánticas, qué protege el combinador y por qué la autenticación permanece separada.",
-		topic: "Criptografía",
+		topic: "Criptografía y seguridad",
 		definition:
 			"El establecimiento híbrido de claves combina contribuciones de varios mecanismos de establecimiento de claves, conforme a una construcción especificada, para derivar claves compartidas con propiedades de seguridad definidas.",
 		sections: [

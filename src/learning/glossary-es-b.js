@@ -12,7 +12,7 @@ export const glossaryPartB = [
 		title: "¿Qué es la criptografía poscuántica (PQC)? | HumanAuthn",
 		description:
 			"Aprenda cómo la criptografía poscuántica responde a las amenazas cuánticas futuras, en qué se diferencia el establecimiento de claves de las firmas y qué exige una migración completa.",
-		topic: "Criptografía",
+		topic: "Criptografía y seguridad",
 		definition:
 			"La criptografía poscuántica (PQC) se refiere a algoritmos criptográficos diseñados para resistir ataques conocidos, tanto de computadoras clásicas como de computadoras cuánticas con capacidad suficiente.",
 		sections: [
@@ -88,7 +88,7 @@ export const glossaryPartB = [
 		title: "¿Qué es ML-KEM? Establecimiento de claves poscuántico | HumanAuthn",
 		description:
 			"Aprenda cómo ML-KEM establece secretos compartidos, qué significan sus conjuntos de parámetros y cómo la autenticación, la derivación de claves y los protocolos híbridos completan el diseño.",
-		topic: "Criptografía",
+		topic: "Criptografía y seguridad",
 		definition:
 			"ML-KEM es el mecanismo de encapsulación de claves basado en retículos de módulos estandarizado en NIST FIPS 203 para establecer material de secreto compartido, mediante una construcción diseñada para resistir ataques clásicos y cuánticos conocidos.",
 		sections: [
@@ -165,7 +165,7 @@ export const glossaryPartB = [
 		title: "¿Qué es el phishing? Ataques y prevención | HumanAuthn",
 		description:
 			"Aprenda qué es el phishing, cómo los atacantes roban credenciales y cómo los controles de autenticación ayudan a proteger las cuentas frente a solicitudes de inicio de sesión engañosas.",
-		topic: "Gestión de identidad y acceso",
+		topic: "Autenticación y protección contra amenazas",
 		definition:
 			"El phishing es un ataque de ingeniería social que usa mensajes o sitios web engañosos para persuadir a alguien de revelar información sensible, aprobar una solicitud fraudulenta o abrir contenido malicioso.",
 		sections: [
@@ -327,7 +327,7 @@ export const glossaryPartB = [
 		title: "¿Qué es un bot? La actividad automatizada | HumanAuthn",
 		description:
 			"Aprenda qué son los bots, cómo la actividad automatizada afecta a los servicios en línea y en qué se diferencia la verificación humana de la autenticación de la cuenta y de la detección de bots.",
-		topic: "Gestión de identidad y acceso",
+		topic: "Autenticación y protección contra amenazas",
 		definition:
 			"Un bot es una aplicación de software que realiza tareas de forma automática, a menudo al interactuar con sitios web, API u otros servicios en línea.",
 		sections: [
@@ -411,7 +411,7 @@ export const glossaryPartB = [
 		title: "¿Qué es el cifrado? Protección de datos | HumanAuthn",
 		description:
 			"Aprenda qué es el cifrado, cómo las claves protegen los datos y en qué se diferencia el cifrado de las funciones hash, de las firmas digitales y de la verificación de identidad.",
-		topic: "Criptografía",
+		topic: "Criptografía y seguridad",
 		definition:
 			"El cifrado es un proceso criptográfico que transforma datos legibles, llamados texto en claro, en texto cifrado que puede recuperarse con la clave de descifrado adecuada.",
 		sections: [

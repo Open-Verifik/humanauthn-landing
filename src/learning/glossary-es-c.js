@@ -12,7 +12,7 @@ export const glossaryPartC = [
 		title: "¿Qué es la confianza cero? Identidad y acceso | HumanAuthn",
 		description:
 			"Aprenda qué significa la confianza cero, cómo las decisiones de acceso usan la identidad y el contexto, y dónde encaja la verificación humana en una arquitectura de seguridad más amplia.",
-		topic: "Arquitectura de seguridad y control de acceso",
+		topic: "Autenticación y protección contra amenazas",
 		definition:
 			"La confianza cero es un enfoque de seguridad que no concede confianza implícita solo porque un usuario o un dispositivo esté en una red determinada o pertenezca a una organización. El acceso depende de decisiones explícitas de política.",
 		sections: [
@@ -97,7 +97,7 @@ export const glossaryPartC = [
 		title: "¿Qué es la autenticación de dos factores (2FA)? | HumanAuthn",
 		description:
 			"Aprenda qué es la autenticación de dos factores, cómo los factores independientes protegen las cuentas y en qué se diferencia la 2FA de la verificación en dos pasos y de la autenticación multifactor.",
-		topic: "Métodos de autenticación y garantía",
+		topic: "Autenticación y protección contra amenazas",
 		definition:
 			"La autenticación de dos factores (2FA) es un proceso de autenticación que exige evidencia de dos categorías distintas de factores para verificar el acceso a una cuenta.",
 		sections: [
