@@ -2567,6 +2567,17 @@ body.va .va-nav__mobile .va-attack {
 		display: inline-flex;
 	}
 
+	body.va .va-nav__actions > .va-attack {
+		display: none;
+	}
+
+	.va-nav__mobile-ctas .va-btn {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		text-align: center;
+	}
+
 	.va-foot__inner {
 		grid-template-columns: 1fr;
 	}
