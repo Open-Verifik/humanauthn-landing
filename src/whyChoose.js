@@ -72,8 +72,10 @@ export function whyChoose(lang) {
 			const dur = solo ? 14 : [16, 22, 18, 25][lane];
 			const phase = ([0.05, 0.22, 0.34, 0.46][lane] + slot * 0.5) % 1;
 			const rest = [0.06, 0.55, 0.22, 0.82][lane];
+			const mobileDur = i % 2 === 0 ? 18 : 21;
+			const mobilePhase = i % 2 === 0 ? (i / 2) * 0.25 : 0.12 + ((i - 1) / 2) * (1 / 3);
 			return `
-			<div class="wc-lane${solo ? " wc-lane--solo" : ""}" style="--i:${i};--lane:${lane};--slot:${slot};--shift:${shift};--dur:${dur}s;--delay:${-(phase * dur).toFixed(3)}s;--rest:${rest}">
+			<div class="wc-lane${solo ? " wc-lane--solo" : ""}" style="--i:${i};--lane:${lane};--slot:${slot};--shift:${shift};--dur:${dur}s;--delay:${-(phase * dur).toFixed(3)}s;--rest:${rest};--m-dur:${mobileDur}s;--m-delay:${-(mobilePhase * mobileDur).toFixed(3)}s">
 				<article class="wc-card">
 					<div class="wc-card__top">
 						<strong>${esc(item.title)}</strong>
