@@ -101,10 +101,10 @@
 		}
 	],
 	"redirects": [
-		{ "source": "/products/customer-iam", "destination": "/solutions/customer-iam/", "permanent": true },
-		{ "source": "/products/customer-iam/", "destination": "/solutions/customer-iam/", "permanent": true },
-		{ "source": "/es/products/customer-iam", "destination": "/es/solutions/customer-iam/", "permanent": true },
-		{ "source": "/es/products/customer-iam/", "destination": "/es/solutions/customer-iam/", "permanent": true },
+		{ "source": "/products/customer-iam", "destination": "/solutions/customer-iam/", "statusCode": 301 },
+		{ "source": "/products/customer-iam/", "destination": "/solutions/customer-iam/", "statusCode": 301 },
+		{ "source": "/es/products/customer-iam", "destination": "/es/solutions/customer-iam/", "statusCode": 301 },
+		{ "source": "/es/products/customer-iam/", "destination": "/es/solutions/customer-iam/", "statusCode": 301 },
 		{ "source": "/learning/glossary/biometrics-and-trust", "destination": "/learning/glossary/", "permanent": true },
 		{ "source": "/learning/glossary/biometrics-and-trust/", "destination": "/learning/glossary/", "permanent": true },
 		{ "source": "/learning/glossary/cryptographic-foundations", "destination": "/learning/glossary/", "permanent": true },
