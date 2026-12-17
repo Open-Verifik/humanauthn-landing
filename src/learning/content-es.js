@@ -85,7 +85,6 @@ export const learningEs = {
 			"Definiciones en español de identidad, acceso, passkeys, protocolos y criptografía, incluidos WebAuthn, SSO, PKI y cifrado poscuántico.",
 		glossaryTeaser:
 			"El glosario completo está en español: identidad y acceso, passkeys, protocolos, certificación y criptografía.",
-		glossarySubtitle: "Estándares de identidad y criptografía",
 		relatedTerms: "Términos relacionados",
 		referencesTitle: "Referencias principales",
 		glossaryBrowse: "Ver el glosario",

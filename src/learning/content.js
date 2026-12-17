@@ -74,7 +74,6 @@ export const learningEn = {
 			"Glossary entries for HumanAuthn Insights covering identity protocols, certification, post-quantum cryptography, authentication, identity systems, automated activity, and cryptography.",
 		glossaryTeaser:
 			"Glossary entries for HumanAuthn Insights covering identity protocols, certification, post-quantum cryptography, authentication, identity systems, automated activity, and cryptography.",
-		glossarySubtitle: "Identity Standards and Cryptography",
 		relatedTerms: "Related terms",
 		referencesTitle: "Primary references",
 		glossaryBrowse: "Browse the glossary",

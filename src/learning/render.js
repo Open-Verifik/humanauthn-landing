@@ -670,7 +670,6 @@ function glossaryPage(bundle) {
 				{ name: ui.crumbLearning, href: `${bundle.basePath}/` },
 				{ name: ui.glossaryTitle },
 			])}
-			<p class="ln-kicker">${esc(ui.glossarySubtitle)}</p>
 			<h1 class="ln-display ln-display--page">${esc(ui.glossaryTitle)}</h1>
 			<p class="ln-lead ln-lead--left">${esc(ui.glossaryLead)}</p>
 			<form class="ln-search ln-search--left" role="search" data-glossary-form>
