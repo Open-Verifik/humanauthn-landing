@@ -56,7 +56,7 @@ export const learningEn = {
 		kicker: "Learning Center",
 		heroTitle: "Identity, explained without the jargon.",
 		heroLead:
-			"{count} terms and in-depth guides on authentication, cryptography, and the protocols that decide who gets in. Learn what each one means and why it matters for your security.",
+			"A glossary and in-depth guides on authentication, cryptography, and the protocols that decide who gets in. Learn what each one means and why it matters for your security.",
 		searchLabel: "Search guides",
 		searchPlaceholder: "Search guides",
 		filterLabel: "Filter by category",
@@ -119,7 +119,7 @@ export const learningEn = {
 			"Face ID is a trademark of Apple Inc. Okta and Auth0 are trademarks of Okta, Inc. HumanAuthn is not affiliated with either company.",
 		metaHubTitle: "Learning | HumanAuthn",
 		metaHubDescription:
-			"{count} terms and in-depth guides on authentication, cryptography, and the protocols that decide who gets in. Learn what each one means and why it matters for your security.",
+			"A glossary and in-depth guides on authentication, cryptography, and the protocols that decide who gets in. Learn what each one means and why it matters for your security.",
 		metaGlossaryTitle: "HumanAuthn Glossary",
 		metaGlossaryDescription:
 			"Glossary entries for HumanAuthn Insights covering identity protocols, certification, post-quantum cryptography, authentication, identity systems, automated activity, and cryptography.",
