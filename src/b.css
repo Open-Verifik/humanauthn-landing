@@ -1912,22 +1912,19 @@ body:not(.no-scroll) .page-product .vb-mock__fields li:hover .vb-mock__ok {
 	.vb-hero__avatar--r {
 		width: 72px;
 		height: 72px;
-		right: 10px;
-		top: -104px;
+		right: 14px;
+		top: -81px;
 	}
 
 	.vb-hero__avatar--l {
 		width: 72px;
 		height: 72px;
-		left: 4px;
+		left: 50px;
 		top: -86px;
 	}
 
 	.vb-hero__avatar--br {
-		width: 72px;
-		height: 72px;
-		right: 12px;
-		bottom: 88px;
+		display: none;
 	}
 
 	.vb-logos__set {
