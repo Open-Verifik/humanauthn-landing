@@ -11,6 +11,7 @@
  * Account Recovery, Proof of Humanity, Proof of Presence, and Proof of Authenticity.
  */
 
+import { glossaryOAuthTerms } from "./glossary-oauth.js";
 import { glossaryTerms18 } from "./glossary-terms-18.js";
 
 export const glossaryEntries = [
@@ -3209,4 +3210,5 @@ export const glossaryEntries = [
 		],
 	},
 	...glossaryTerms18,
+	...glossaryOAuthTerms,
 ];
