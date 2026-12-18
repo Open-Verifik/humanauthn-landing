@@ -257,9 +257,127 @@ function keyIcon(x, y) {
 	return `${iconOpen(x, y)}<circle cx="8" cy="14" r="3.2"/><path d="M10.8 12.4L18 6"/><path d="M15.2 6H19v2.8"/><path d="M13 19h2.4M17.6 19H20"/></g>`;
 }
 
+const FLOW = {
+	en: [
+		["1. Client", "Starts authorization with PKCE challenge"],
+		["2. Identity provider", "Authenticates the user; applies policy"],
+		["3. Client backend", "Receives the code; sends the verifier"],
+		["4. Authorization server", "Validates the exchange; issues tokens"],
+		["5. Client", "Presents the access token; adds proof if bound"],
+		["6. API", "Validates the token; enforces access rules"],
+	],
+	es: [
+		["1. Cliente", "Inicia la autorización con el desafío de PKCE"],
+		["2. Proveedor de identidad", "Autentica al usuario; aplica la política"],
+		["3. Backend del cliente", "Recibe el código; envía el verificador"],
+		["4. Servidor de autorización", "Valida el intercambio; emite los tokens"],
+		["5. Cliente", "Presenta el token de acceso; añade la prueba si está vinculado"],
+		["6. API", "Valida el token; aplica las reglas de acceso"],
+	],
+};
+
+function flowText(value) {
+	return String(value).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+function flowArrow(direction) {
+	const rotate =
+		direction === "left" ? ' transform="rotate(180 12 12)"' : direction === "down" ? ' transform="rotate(90 12 12)"' : direction === "up" ? ' transform="rotate(-90 12 12)"' : "";
+	return `<svg class="ln-flow__svg" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path${rotate} d="M4 12h14M13 6l6 6-6 6" fill="none" stroke="#0d0b4a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+}
+
+const LIFECYCLE = {
+	en: {
+		enroll: ["Enrollment", "Establish the account; bind credentials"],
+		auth: ["Authentication", "Validate required factor evidence"],
+		session: ["Application session", "Enforce permissions and session policy"],
+		replace: ["Authorized replacement", "Register replacement; remove old access"],
+		recovery: ["Recovery", "Evaluate sufficient recovery evidence"],
+		sensitive: ["Sensitive action", "Require fresh checks when policy calls for them"],
+		lost: "Access lost",
+		stepup: "Step-up required",
+	},
+	es: {
+		enroll: ["Enrolamiento", "Establece la cuenta; vincula las credenciales"],
+		auth: ["Autenticación", "Valida la evidencia de factores exigida"],
+		session: ["Sesión de la aplicación", "Aplica los permisos y la política de sesión"],
+		replace: ["Reemplazo autorizado", "Registra el reemplazo; retira el acceso anterior"],
+		recovery: ["Recuperación", "Evalúa evidencia de recuperación suficiente"],
+		sensitive: ["Acción sensible", "Exige controles recientes cuando la política lo pide"],
+		lost: "Acceso perdido",
+		stepup: "Se exige un refuerzo",
+	},
+};
+
+function lifeStep(key, copy) {
+	const [name, detail] = copy[key];
+	return `<div class="ln-flow__step ln-life__step ln-life__step--${key}" role="listitem">
+		<p class="ln-flow__name">${flowText(name)}</p>
+		<p class="ln-flow__text">${flowText(detail)}</p>
+	</div>`;
+}
+
+function lifeGo(id, direction, label = "") {
+	const text = label ? `<span class="ln-life__label">${flowText(label)}</span>` : "";
+	return `<span class="ln-life__go ln-life__go--${id} ln-life__go--${direction}">${text}${flowArrow(direction)}</span>`;
+}
+
+/** Account-lifecycle diagram for the MFA guide. */
+function mfaLifecycle(lang = "en") {
+	const copy = LIFECYCLE[lang] || LIFECYCLE.en;
+	return `
+<figure class="ln-fig ln-lifefig" id="figure-1">
+	<div class="ln-life" role="list">
+		${lifeStep("enroll", copy)}
+		${lifeGo("to-auth", "right")}
+		${lifeStep("auth", copy)}
+		${lifeGo("to-session", "right")}
+		${lifeStep("session", copy)}
+		${lifeGo("stepup", "down", copy.stepup)}
+		${lifeStep("sensitive", copy)}
+		${lifeGo("lost", "down", copy.lost)}
+		${lifeStep("recovery", copy)}
+		${lifeGo("back", "left")}
+		${lifeStep("replace", copy)}
+		${lifeGo("up", "up")}
+	</div>
+</figure>`;
+}
+
+/** Six-step OpenID Connect authorization-code flow. Row 2 reads right to left. */
+function oidcCodeFlow(lang = "en") {
+	const steps = FLOW[lang] || FLOW.en;
+	const arrows = [
+		["12", "right"],
+		["23", "right"],
+		["34", "down"],
+		["45", "left"],
+		["56", "left"],
+	];
+	const parts = [];
+	steps.forEach(([name, detail], index) => {
+		parts.push(`<div class="ln-flow__step ln-flow__step--${index + 1}" role="listitem">
+			<p class="ln-flow__name">${flowText(name)}</p>
+			<p class="ln-flow__text">${flowText(detail)}</p>
+		</div>`);
+		if (arrows[index]) {
+			const [id, direction] = arrows[index];
+			parts.push(`<span class="ln-flow__go ln-flow__go--${id} ln-flow__go--${direction}">${flowArrow(direction)}</span>`);
+		}
+	});
+	return `
+<figure class="ln-fig ln-flowfig" id="figure-1">
+	<div class="ln-flow" role="list">
+		${parts.join("")}
+	</div>
+</figure>`;
+}
+
 const FIGURES = {
 	"priority-matrix": priorityMatrix,
 	"key-roles": rolesDiagram,
+	"oidc-code-flow": oidcCodeFlow,
+	"mfa-lifecycle": mfaLifecycle,
 };
 
 export function articleFigure(id, lang = "en") {
