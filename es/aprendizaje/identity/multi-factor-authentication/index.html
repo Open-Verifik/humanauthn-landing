@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="es">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>¿Qué es la MFA? Métodos, passkeys y recuperación — HumanAuthn</title>
+	<meta name="description" content="Aprenda cómo funciona la autenticación multifactor, compare los métodos de MFA y las passkeys, y entienda la resistencia al phishing, la biometría, las sesiones y la recuperación de cuenta." />
+	<meta name="robots" content="index, follow" />
+	<link rel="canonical" href="https://humanauthn.com/es/aprendizaje/identity/multi-factor-authentication/" />
+	<link rel="alternate" hreflang="en" href="https://humanauthn.com/learning/identity/multi-factor-authentication/" />
+	<link rel="alternate" hreflang="es" href="https://humanauthn.com/es/aprendizaje/identity/multi-factor-authentication/" />
+	<link rel="alternate" hreflang="x-default" href="https://humanauthn.com/learning/identity/multi-factor-authentication/" />
+	<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+	<meta name="theme-color" content="#ffffff" />
+	<meta property="og:site_name" content="HumanAuthn" />
+	<meta property="og:type" content="article" />
+	<meta property="og:url" content="https://humanauthn.com/es/aprendizaje/identity/multi-factor-authentication/" />
+	<meta property="og:title" content="¿Qué es la MFA? Métodos, passkeys y recuperación — HumanAuthn" />
+	<meta property="og:description" content="Aprenda cómo funciona la autenticación multifactor, compare los métodos de MFA y las passkeys, y entienda la resistencia al phishing, la biometría, las sesiones y la recuperación de cuenta." />
+	<meta property="og:image" content="https://humanauthn.com/og/og-humanauthn.png" />
+	<meta property="og:image:width" content="1200" />
+	<meta property="og:image:height" content="630" />
+	<meta property="og:image:type" content="image/png" />
+	<meta property="og:image:alt" content="HumanAuthn: Know it&#39;s your customer, on any device, without storing their face." />
+	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:site" content="@humanauthn" />
+	<meta name="twitter:title" content="¿Qué es la MFA? Métodos, passkeys y recuperación — HumanAuthn" />
+	<meta name="twitter:description" content="Aprenda cómo funciona la autenticación multifactor, compare los métodos de MFA y las passkeys, y entienda la resistencia al phishing, la biometría, las sesiones y la recuperación de cuenta." />
+	<meta name="twitter:image" content="https://humanauthn.com/og/og-humanauthn.png" />
+	<meta name="twitter:image:alt" content="HumanAuthn: Know it&#39;s your customer, on any device, without storing their face." />
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap" rel="stylesheet" />
+	<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://humanauthn.com/es/"},{"@type":"ListItem","position":2,"name":"Aprendizaje","item":"https://humanauthn.com/es/aprendizaje/"},{"@type":"ListItem","position":3,"name":"Identidad","item":"https://humanauthn.com/es/aprendizaje/?category=identity"},{"@type":"ListItem","position":4,"name":"¿Qué es la autenticación multifactor (MFA) y cómo funciona?","item":"https://humanauthn.com/es/aprendizaje/identity/multi-factor-authentication/"}]},{"@type":"Article","headline":"¿Qué es la autenticación multifactor (MFA) y cómo funciona?","description":"Aprenda cómo funciona la autenticación multifactor, compare los métodos de MFA y las passkeys, y entienda la resistencia al phishing, la biometría, las sesiones y la recuperación de cuenta.","datePublished":"2026-12-17","dateModified":"2026-12-17","inLanguage":"es","creativeWorkStatus":"Published","author":{"@type":"Organization","name":"HumanAuthn","url":"https://humanauthn.com/"},"publisher":{"@type":"Organization","name":"HumanAuthn","url":"https://humanauthn.com/"},"mainEntityOfPage":"https://humanauthn.com/es/aprendizaje/identity/multi-factor-authentication/"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Necesito dos dispositivos para la MFA?","acceptedAnswer":{"@type":"Answer","text":"No. Un autenticador multifactor puede combinar el control de una clave con un PIN o una activación biométrica locales exigidos en un solo dispositivo. Las categorías de factores y la implementación protegida importan más que contar dispositivos físicos."}},{"@type":"Question","name":"¿Tocar una llave de seguridad aporta dos factores?","acceptedAnswer":{"@type":"Answer","text":"No por sí solo. Un toque puede demostrar la presencia del usuario. Un PIN o una activación biométrica exigidos y validados pueden aportar otro factor bajo el diseño elegido."}},{"@type":"Question","name":"¿La MFA es lo mismo que la autenticación sin contraseña?","acceptedAnswer":{"@type":"Answer","text":"No. Sin contraseña describe la ausencia de una contraseña del servicio. La MFA describe la combinación exigida de categorías de factores. Un flujo de passkey compatible puede aportar las dos propiedades."}},{"@type":"Question","name":"¿La verificación facial aporta MFA de forma automática?","acceptedAnswer":{"@type":"Answer","text":"No. Puede aportar un control biométrico, pero el flujo completo debe establecer la combinación exigida de factores aceptados. La calidad de la captura, la vida, el vínculo de la credencial y la política de la aplicación son partes separadas de esa evaluación."}},{"@type":"Question","name":"¿La MFA demuestra que la persona aprobó una transacción?","acceptedAnswer":{"@type":"Answer","text":"No de forma automática. Un inicio de sesión correcto establece evidencia bajo su protocolo de autenticación. La aprobación de un monto, un destinatario o un cambio de cuenta concretos necesita una relación adecuada entre la operación mostrada y la evidencia aceptada."}},{"@type":"Question","name":"¿Qué ocurre si la persona pierde todos los autenticadores?","acceptedAnswer":{"@type":"Answer","text":"El servicio sigue su proceso de recuperación definido. Ese proceso debe restaurar la relación legítima con la cuenta mediante evidencia suficiente y un reemplazo controlado, con el tratamiento adecuado de las credenciales y las sesiones anteriores."}}]}]}</script>
+</head>
+<body class="va page-learning" data-page="article" data-draft="false">
+	<!-- Generated from src/learning/content.js. -->
+	<a class="ln-skip" href="#main">Saltar al contenido</a>
+	
+	<header class="ln-header mega-host">
+		<div class="va-container ln-header__inner">
+			<a class="va-logo va-logo--play" href="/es/" aria-label="Inicio de HumanAuthn"><span class="va-logo__text">Human<span class="va-logo__lambda">Λ</span>uthn</span></a>
+			<nav class="mega-nav mega-nav--light" aria-label="Principal"><button type="button" class="mega-trigger" id="mega-trigger-products" aria-expanded="false" aria-controls="mega-panel-products" aria-haspopup="true" data-mega-trigger>Productos<span class="mega-chevron" aria-hidden="true">
+		<img class="mega-chevron__right mega-chevron__right--dark" src="/menu/nav-trigger-chevron-16.svg" alt="" width="16" height="16.6667" />
+		<img class="mega-chevron__down mega-chevron__down--dark" src="/menu/nav-trigger-chevron-active-16.svg" alt="" width="16" height="16.6667" />
+		<img class="mega-chevron__right mega-chevron__right--light" src="/menu/nav-trigger-chevron-active-16.svg" alt="" width="16" height="16.6667" />
+		<img class="mega-chevron__down mega-chevron__down--light" src="/menu/nav-trigger-chevron-16.svg" alt="" width="16" height="16.6667" />
+	</span></button><button type="button" class="mega-trigger" id="mega-trigger-solutions" aria-expanded="false" aria-controls="mega-panel-solutions" aria-haspopup="true" data-mega-trigger>Soluciones<span class="mega-chevron" aria-hidden="true">
+		<img class="mega-chevron__right mega-chevron__right--dark" src="/menu/nav-trigger-chevron-16.svg" alt="" width="16" height="16.6667" />
+		<img class="mega-chevron__down mega-chevron__down--dark" src="/menu/nav-trigger-chevron-active-16.svg" alt="" width="16" height="16.6667" />
+		<img class="mega-chevron__right mega-chevron__right--light" src="/menu/nav-trigger-chevron-active-16.svg" alt="" width="16" height="16.6667" />
+		<img class="mega-chevron__down mega-chevron__down--light" src="/menu/nav-trigger-chevron-16.svg" alt="" width="16" height="16.6667" />
+	</span></button><button type="button" class="mega-trigger" id="mega-trigger-resources" aria-expanded="false" aria-controls="mega-panel-resources" aria-haspopup="true" data-mega-trigger>Recursos<span class="mega-chevron" aria-hidden="true">
+		<img class="mega-chevron__right mega-chevron__right--dark" src="/menu/nav-trigger-chevron-16.svg" alt="" width="16" height="16.6667" />
+		<img class="mega-chevron__down mega-chevron__down--dark" src="/menu/nav-trigger-chevron-active-16.svg" alt="" width="16" height="16.6667" />
+		<img class="mega-chevron__right mega-chevron__right--light" src="/menu/nav-trigger-chevron-active-16.svg" alt="" width="16" height="16.6667" />
+		<img class="mega-chevron__down mega-chevron__down--light" src="/menu/nav-trigger-chevron-16.svg" alt="" width="16" height="16.6667" />
+	</span></button><button type="button" class="mega-trigger" id="mega-trigger-company" aria-expanded="false" aria-controls="mega-panel-company" aria-haspopup="true" data-mega-trigger>Compañía<span class="mega-chevron" aria-hidden="true">
+		<img class="mega-chevron__right mega-chevron__right--dark" src="/menu/nav-trigger-chevron-16.svg" alt="" width="16" height="16.6667" />
+		<img class="mega-chevron__down mega-chevron__down--dark" src="/menu/nav-trigger-chevron-active-16.svg" alt="" width="16" height="16.6667" />
+		<img class="mega-chevron__right mega-chevron__right--light" src="/menu/nav-trigger-chevron-active-16.svg" alt="" width="16" height="16.6667" />
+		<img class="mega-chevron__down mega-chevron__down--light" src="/menu/nav-trigger-chevron-16.svg" alt="" width="16" height="16.6667" />
+	</span></button></nav>
+			<div class="ln-header__actions"><div class="va-lang">
+		<button type="button" class="va-lang__btn" aria-label="Idioma" aria-expanded="false" aria-haspopup="true" data-dropdown><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span class="va-lang__code">ES</span></button>
+		<div class="va-nav__menu va-nav__menu--right">
+			<button type="button" data-lang="es" class="is-active" hreflang="es" lang="es">Español</button>
+			<button type="button" data-lang="en" data-lang-href="/learning/identity/multi-factor-authentication/" hreflang="en" lang="en">English</button>
+		</div>
+	</div>
+				<a class="va-btn va-btn--violet va-btn--sm ln-book" href="/es/book-meeting/">Agenda una reunión</a>
+				<button type="button" class="ln-burger" aria-expanded="false" aria-controls="ln-mobile" data-menu data-label-open="Abrir menú" data-label-close="Cerrar menú">
+					<span class="ln-sr">Abrir menú</span>
+					<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+				</button>
+			</div>
+		</div>
+		<div class="mega-slot"><div class="va-container mega-slot__inner"><div class="mega-panel mega-panel--wide" id="mega-panel-products" role="region" aria-labelledby="mega-trigger-products" inert>
+		<div class="mega-panel__card"><div class="mega-cols"><div class="mega-col">
+				<div class="mega-col__head"><img src="/menu/menu-icon-products-identity-access.svg" alt="" width="16" height="16" /><span class="mega-col__label mega-col__label--stack">IDENTIDAD Y ACCESO<br />GESTIÓN</span></div>
+				<div class="mega-col__items"><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><a class="mega-link" href="/es/products/passwordless-login/">Inicio de sesión sin contraseña</a></div><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><a class="mega-link" href="/es/products/passwordless-sso/">Inicio de sesión único (SSO)</a></div><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><a class="mega-link" href="/es/products/face-authentication/">Autenticación facial</a></div><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><a class="mega-link" href="/es/products/digital-id-platform/">Identidad digital</a></div></div>
+			</div><div class="mega-col">
+				<div class="mega-col__head"><img src="/menu/menu-icon-lock-security-usecase.svg" alt="" width="16" height="16" /><span class="mega-col__label">SEGURIDAD</span></div>
+				<div class="mega-col__items"><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><a class="mega-link" href="/es/products/data-encryption/">Cifrado de datos</a></div><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><a class="mega-link" href="/es/products/public-key-infrastructure/">Infraestructura de clave pública (PKI)</a></div></div>
+			</div><div class="mega-col">
+				<div class="mega-col__head"><img src="/menu/menu-icon-products-capabilities.svg" alt="" width="16" height="16" /><span class="mega-col__label">CAPACIDADES</span></div>
+				<div class="mega-col__items"><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><a class="mega-link" href="/es/products/verifiable-credentials/">Credenciales verificables</a></div><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">Prueba de humanidad</span></div></div>
+			</div><div class="mega-feature">
+		<div class="mega-feature__head">
+			<span class="mega-feature__label">DESTACADO</span>
+			<span class="mega-feature__slot" aria-hidden="true"></span>
+		</div>
+		<div class="mega-feature__body">
+			<div class="mega-card">
+				<div class="mega-card__copy">
+					<p class="mega-card__eyebrow">Descubre Human Authn</p>
+					<p class="mega-card__title"><span>Protege cada</span><span>interacción digital.</span></p>
+				</div>
+				<span class="mega-card__btn" aria-disabled="true"><img class="mega-card__glow" src="/menu/menu-featured-button-glow.svg" alt="" width="163" height="45" /><span>Explorar solución</span><img class="mega-card__arrow" src="/menu/menu-featured-button-arrow-16.svg" alt="" width="16" height="16" /></span>
+			</div>
+			<p class="mega-card__caption">Explora identidad, seguridad y autenticación en un solo lugar.</p>
+		</div>
+	</div></div><div class="mega-foot">
+		<p class="mega-foot__note">Identidad · Autenticación · Seguridad de datos</p>
+		<span class="mega-foot__docs" aria-disabled="true"><span class="mega-foot__docs-label">Documentación para desarrolladores </span><span class="mega-foot__arrow" aria-hidden="true">↗</span></span>
+	</div></div>
+	</div><div class="mega-panel mega-panel--wide" id="mega-panel-solutions" role="region" aria-labelledby="mega-trigger-solutions" inert>
+		<div class="mega-panel__card"><div class="mega-cols"><div class="mega-col">
+				<div class="mega-col__head"><img src="/menu/menu-icon-solutions-identity-type.svg" alt="" width="16" height="16" /><span class="mega-col__label">POR TIPO DE IDENTIDAD</span></div>
+				<div class="mega-col__items"><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><a class="mega-link" href="/es/solutions/customer-iam/">IAM de clientes</a></div><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">IAM de empleados</span></div></div>
+			</div><div class="mega-col">
+				<div class="mega-col__head"><img src="/menu/menu-icon-lock-security-usecase.svg" alt="" width="16" height="16" /><span class="mega-col__label">POR CASO DE USO</span></div>
+				<div class="mega-col__items"><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">eKYC reutilizable</span></div><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">Recuperación de cuenta</span></div><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">Prevención de fraude</span></div></div>
+			</div><div class="mega-col">
+				<div class="mega-col__head"><img src="/menu/menu-icon-solutions-industry.svg" alt="" width="16" height="16" /><span class="mega-col__label">POR INDUSTRIA</span></div>
+				<div class="mega-col__items"><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">Banca</span></div><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">Fintech</span></div><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">Boletería</span></div><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">Comercio electrónico</span></div><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">eGaming y casinos</span></div><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">Cripto y Web3</span></div></div>
+			</div><div class="mega-feature">
+		<div class="mega-feature__head">
+			<span class="mega-feature__label">DESTACADO</span>
+			<span class="mega-feature__slot" aria-hidden="true"></span>
+		</div>
+		<div class="mega-feature__body">
+			<div class="mega-card">
+				<div class="mega-card__copy">
+					<p class="mega-card__eyebrow">Descubre Human Authn</p>
+					<p class="mega-card__title"><span>Protege cada</span><span>interacción digital.</span></p>
+				</div>
+				<a class="mega-card__btn" href="/es/products/digital-id-platform/"><img class="mega-card__glow" src="/menu/menu-featured-button-glow.svg" alt="" width="163" height="45" /><span>Identidad digital</span><img class="mega-card__arrow" src="/menu/menu-featured-button-arrow-16.svg" alt="" width="16" height="16" /></a>
+			</div>
+			<p class="mega-card__caption">Explora identidad, seguridad y autenticación en un solo lugar.</p>
+		</div>
+	</div></div><div class="mega-foot">
+		<p class="mega-foot__note">Identidad · Autenticación · Seguridad de datos</p>
+		<span class="mega-foot__docs" aria-disabled="true"><span class="mega-foot__docs-label">Documentación para desarrolladores </span><span class="mega-foot__arrow" aria-hidden="true">↗</span></span>
+	</div></div>
+	</div><div class="mega-panel mega-panel--narrow" id="mega-panel-resources" role="region" aria-labelledby="mega-trigger-resources" inert>
+		<div class="mega-panel__card"><div class="mega-cols mega-cols--narrow">
+		<div class="mega-col mega-col--links">
+			<div class="mega-col__spacer" aria-hidden="true"></div>
+			<div class="mega-col__items mega-col__items--narrow"><div class="mega-linkwrap mega-linkwrap--narrow"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">Blog</span></div><div class="mega-linkwrap mega-linkwrap--narrow"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><a class="mega-link" href="/es/aprendizaje/">Centro de aprendizaje</a></div><div class="mega-linkwrap mega-linkwrap--narrow"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><a class="mega-link" href="/es/generador-de-firmas/">Generador de firmas</a></div><div class="mega-linkwrap mega-linkwrap--narrow"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><a class="mega-link" href="/es/brechas/">Brechas</a></div><div class="mega-linkwrap mega-linkwrap--narrow"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">Documentación</span></div><div class="mega-linkwrap mega-linkwrap--narrow"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">Comparación</span></div><div class="mega-linkwrap mega-linkwrap--narrow"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">Casos de estudio</span></div><div class="mega-linkwrap mega-linkwrap--narrow"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">Seguridad</span></div></div>
+		</div>
+		<div class="mega-feature">
+		<div class="mega-feature__head">
+			<span class="mega-feature__label">DESTACADO</span>
+			<span class="mega-feature__slot" aria-hidden="true"></span>
+		</div>
+		<div class="mega-feature__body">
+			<div class="mega-card">
+				<div class="mega-card__copy">
+					<p class="mega-card__eyebrow">Descubre Human Authn</p>
+					<p class="mega-card__title"><span>Protege cada</span><span>interacción digital.</span></p>
+				</div>
+				<span class="mega-card__btn" aria-disabled="true"><img class="mega-card__glow" src="/menu/menu-featured-button-glow.svg" alt="" width="163" height="45" /><span>Explorar solución</span><img class="mega-card__arrow" src="/menu/menu-featured-button-arrow-16.svg" alt="" width="16" height="16" /></span>
+			</div>
+			<p class="mega-card__caption">Explora identidad, seguridad y autenticación en un solo lugar.</p>
+		</div>
+	</div>
+	</div><div class="mega-foot">
+		<p class="mega-foot__note">Identidad · Autenticación · Seguridad de datos</p>
+		<span class="mega-foot__docs" aria-disabled="true"><span class="mega-foot__docs-label">Documentación para desarrolladores </span><span class="mega-foot__arrow" aria-hidden="true">↗</span></span>
+	</div></div>
+	</div><div class="mega-panel mega-panel--narrow" id="mega-panel-company" role="region" aria-labelledby="mega-trigger-company" inert>
+		<div class="mega-panel__card"><div class="mega-cols mega-cols--narrow">
+		<div class="mega-col mega-col--links">
+			<div class="mega-col__spacer" aria-hidden="true"></div>
+			<div class="mega-col__items mega-col__items--narrow"><div class="mega-linkwrap mega-linkwrap--narrow"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">Sobre nosotros</span></div><div class="mega-linkwrap mega-linkwrap--narrow"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">Contacto</span></div><div class="mega-linkwrap mega-linkwrap--narrow"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">Solicitar demo</span></div></div>
+		</div>
+		<div class="mega-feature">
+		<div class="mega-feature__head">
+			<span class="mega-feature__label">DESTACADO</span>
+			<span class="mega-feature__slot" aria-hidden="true"></span>
+		</div>
+		<div class="mega-feature__body">
+			<div class="mega-card">
+				<div class="mega-card__copy">
+					<p class="mega-card__eyebrow">Descubre Human Authn</p>
+					<p class="mega-card__title"><span>Protege cada</span><span>interacción digital.</span></p>
+				</div>
+				<span class="mega-card__btn" aria-disabled="true"><img class="mega-card__glow" src="/menu/menu-featured-button-glow.svg" alt="" width="163" height="45" /><span>Explorar solución</span><img class="mega-card__arrow" src="/menu/menu-featured-button-arrow-16.svg" alt="" width="16" height="16" /></span>
+			</div>
+			<p class="mega-card__caption">Explora identidad, seguridad y autenticación en un solo lugar.</p>
+		</div>
+	</div>
+	</div><div class="mega-foot">
+		<p class="mega-foot__note">Identidad · Autenticación · Seguridad de datos</p>
+		<span class="mega-foot__docs" aria-disabled="true"><span class="mega-foot__docs-label">Documentación para desarrolladores </span><span class="mega-foot__arrow" aria-hidden="true">↗</span></span>
+	</div></div>
+	</div></div></div>
+		<div class="ln-mobile" id="ln-mobile" data-mobile-menu hidden>
+			<div class="mega-acc">
+			<button type="button" class="mega-acc__trigger" aria-expanded="false" aria-controls="mega-acc-products" data-mega-acc>Productos<img class="mega-acc__chev" src="/menu/nav-trigger-chevron-active-16.svg" alt="" width="16" height="16.6667" /></button>
+			<div class="mega-acc__panel" id="mega-acc-products" hidden>
+				<p class="mega-acc__label">IDENTIDAD Y ACCESO GESTIÓN</p><a class="mega-link" href="/es/products/passwordless-login/">Inicio de sesión sin contraseña</a><a class="mega-link" href="/es/products/passwordless-sso/">Inicio de sesión único (SSO)</a><a class="mega-link" href="/es/products/face-authentication/">Autenticación facial</a><a class="mega-link" href="/es/products/digital-id-platform/">Identidad digital</a><p class="mega-acc__label">SEGURIDAD</p><a class="mega-link" href="/es/products/data-encryption/">Cifrado de datos</a><a class="mega-link" href="/es/products/public-key-infrastructure/">Infraestructura de clave pública (PKI)</a><p class="mega-acc__label">CAPACIDADES</p><a class="mega-link" href="/es/products/verifiable-credentials/">Credenciales verificables</a><span class="mega-link" aria-disabled="true">Prueba de humanidad</span>
+				<p class="mega-acc__label">DESTACADO</p>
+				<span class="mega-link" aria-disabled="true">Explorar solución</span>
+				<span class="mega-link" aria-disabled="true">Documentación para desarrolladores</span>
+			</div>
+		</div><div class="mega-acc">
+			<button type="button" class="mega-acc__trigger" aria-expanded="false" aria-controls="mega-acc-solutions" data-mega-acc>Soluciones<img class="mega-acc__chev" src="/menu/nav-trigger-chevron-active-16.svg" alt="" width="16" height="16.6667" /></button>
+			<div class="mega-acc__panel" id="mega-acc-solutions" hidden>
+				<p class="mega-acc__label">POR TIPO DE IDENTIDAD</p><a class="mega-link" href="/es/solutions/customer-iam/">IAM de clientes</a><span class="mega-link" aria-disabled="true">IAM de empleados</span><p class="mega-acc__label">POR CASO DE USO</p><span class="mega-link" aria-disabled="true">eKYC reutilizable</span><span class="mega-link" aria-disabled="true">Recuperación de cuenta</span><span class="mega-link" aria-disabled="true">Prevención de fraude</span><p class="mega-acc__label">POR INDUSTRIA</p><span class="mega-link" aria-disabled="true">Banca</span><span class="mega-link" aria-disabled="true">Fintech</span><span class="mega-link" aria-disabled="true">Boletería</span><span class="mega-link" aria-disabled="true">Comercio electrónico</span><span class="mega-link" aria-disabled="true">eGaming y casinos</span><span class="mega-link" aria-disabled="true">Cripto y Web3</span>
+				<p class="mega-acc__label">DESTACADO</p>
+				<a class="mega-link" href="/es/products/digital-id-platform/">Identidad digital</a>
+				<span class="mega-link" aria-disabled="true">Documentación para desarrolladores</span>
+			</div>
+		</div><div class="mega-acc">
+			<button type="button" class="mega-acc__trigger" aria-expanded="false" aria-controls="mega-acc-resources" data-mega-acc>Recursos<img class="mega-acc__chev" src="/menu/nav-trigger-chevron-active-16.svg" alt="" width="16" height="16.6667" /></button>
+			<div class="mega-acc__panel" id="mega-acc-resources" hidden>
+				<span class="mega-link" aria-disabled="true">Blog</span><a class="mega-link" href="/es/aprendizaje/">Centro de aprendizaje</a><a class="mega-link" href="/es/generador-de-firmas/">Generador de firmas</a><a class="mega-link" href="/es/brechas/">Brechas</a><span class="mega-link" aria-disabled="true">Documentación</span><span class="mega-link" aria-disabled="true">Comparación</span><span class="mega-link" aria-disabled="true">Casos de estudio</span><span class="mega-link" aria-disabled="true">Seguridad</span>
+				<p class="mega-acc__label">DESTACADO</p>
+				<span class="mega-link" aria-disabled="true">Explorar solución</span>
+				<span class="mega-link" aria-disabled="true">Documentación para desarrolladores</span>
+			</div>
+		</div><div class="mega-acc">
+			<button type="button" class="mega-acc__trigger" aria-expanded="false" aria-controls="mega-acc-company" data-mega-acc>Compañía<img class="mega-acc__chev" src="/menu/nav-trigger-chevron-active-16.svg" alt="" width="16" height="16.6667" /></button>
+			<div class="mega-acc__panel" id="mega-acc-company" hidden>
+				<span class="mega-link" aria-disabled="true">Sobre nosotros</span><span class="mega-link" aria-disabled="true">Contacto</span><span class="mega-link" aria-disabled="true">Solicitar demo</span>
+				<p class="mega-acc__label">DESTACADO</p>
+				<span class="mega-link" aria-disabled="true">Explorar solución</span>
+				<span class="mega-link" aria-disabled="true">Documentación para desarrolladores</span>
+			</div>
+		</div>
+			<div class="va-lang">
+		<button type="button" class="va-lang__btn" aria-label="Idioma" aria-expanded="false" aria-haspopup="true" data-dropdown><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span class="va-lang__code">ES</span></button>
+		<div class="va-nav__menu va-nav__menu--right">
+			<button type="button" data-lang="es" class="is-active" hreflang="es" lang="es">Español</button>
+			<button type="button" data-lang="en" data-lang-href="/learning/identity/multi-factor-authentication/" hreflang="en" lang="en">English</button>
+		</div>
+	</div>
+			<a class="va-btn va-btn--violet" href="/es/book-meeting/">Agenda una reunión</a>
+		</div>
+	</header>
+	<div class="ln-progress" aria-hidden="true"><span data-progress></span></div>
+	<main id="main">
+		
+		
+	<article class="ln-entry">
+		<header class="ln-entry__head">
+			<div class="va-container ln-entry__intro">
+				
+	<nav class="ln-crumbs" aria-label="Ruta de navegación">
+		<ol>
+			<li><a href="/es/">Inicio</a></li><li><a href="/es/aprendizaje/">Aprendizaje</a></li><li><a href="/es/aprendizaje/?category=identity">Identidad</a></li><li aria-current="page">¿Qué es la autenticación multifactor (MFA) y cómo funciona?</li>
+		</ol>
+	</nav>
+				<p class="ln-kicker"><a href="/es/aprendizaje/?category=identity">Identidad</a></p>
+				<h1>¿Qué es la autenticación multifactor (MFA) y cómo funciona?</h1>
+				<p class="ln-byline">
+					
+					<time datetime="2026-12-17">17 de diciembre de 2026</time>
+					<span>18 min de lectura</span>
+					<a rel="author" href="/es/">HumanAuthn</a>
+				</p>
+				<p class="ln-definition">La autenticación multifactor combina distintos tipos de evidencia de autenticación para proteger una cuenta. Su eficacia depende de los factores, del protocolo y de cómo se manejan el enrolamiento, las sesiones y la recuperación.</p>
+			</div>
+		</header>
+		<div class="va-container ln-entry__grid">
+			<nav class="ln-toc" aria-label="En esta página">
+				<p class="ln-toc__label">En esta página</p>
+				<button type="button" class="ln-toc__toggle" aria-expanded="true" aria-controls="ln-toc-list">En esta página</button>
+				<ol id="ln-toc-list"><li><a href="#que-es-la-autenticacion-multifactor-mfa">¿Qué es la autenticación multifactor (MFA)?</a></li><li><a href="#por-que-importa-la-mfa">¿Por qué importa la MFA?</a></li><li><a href="#cuales-son-los-tres-factores-de-autenticacion">¿Cuáles son los tres factores de autenticación?</a></li><li><a href="#como-funciona-la-mfa">¿Cómo funciona la MFA?</a></li><li><a href="#en-que-se-diferencian-la-mfa-la-2fa-la-verificacion-en-dos-pasos-y-el-sso">¿En qué se diferencian la MFA, la 2FA, la verificación en dos pasos y el SSO?</a></li><li><a href="#que-metodos-de-mfa-hay">¿Qué métodos de MFA hay?</a></li><li><a href="#las-passkeys-pueden-aportar-autenticacion-multifactor">¿Las passkeys pueden aportar autenticación multifactor?</a></li><li><a href="#que-papel-tienen-la-biometria-y-la-deteccion-de-vida">¿Qué papel tienen la biometría y la detección de vida?</a></li><li><a href="#se-puede-eludir-la-mfa">¿Se puede eludir la MFA?</a></li><li><a href="#la-autenticacion-adaptativa-es-otro-factor">¿La autenticación adaptativa es otro factor?</a></li><li><a href="#que-ocurre-despues-de-que-la-mfa-tiene-exito">¿Qué ocurre después de que la MFA tiene éxito?</a></li><li><a href="#como-deben-las-organizaciones-implementar-la-mfa">¿Cómo deben las organizaciones implementar la MFA?</a></li><li><a href="#como-se-ve-la-mfa-en-la-practica">¿Cómo se ve la MFA en la práctica?</a></li><li class="ln-toc__branch">
+		<div class="ln-toc__branch-row">
+			<a href="#faq">Preguntas frecuentes</a>
+			<button type="button" class="ln-toc__branch-toggle" aria-expanded="true" aria-controls="ln-toc-faq" aria-label="Preguntas frecuentes"></button>
+		</div>
+		<ol id="ln-toc-faq"><li><a href="#faq-necesito-dos-dispositivos-para-la-mfa">¿Necesito dos dispositivos para la MFA?</a></li><li><a href="#faq-tocar-una-llave-de-seguridad-aporta-dos-factores">¿Tocar una llave de seguridad aporta dos factores?</a></li><li><a href="#faq-la-mfa-es-lo-mismo-que-la-autenticacion-sin-contrasena">¿La MFA es lo mismo que la autenticación sin contraseña?</a></li><li><a href="#faq-la-verificacion-facial-aporta-mfa-de-forma-automatica">¿La verificación facial aporta MFA de forma automática?</a></li><li><a href="#faq-la-mfa-demuestra-que-la-persona-aprobo-una-transaccion">¿La MFA demuestra que la persona aprobó una transacción?</a></li><li><a href="#faq-que-ocurre-si-la-persona-pierde-todos-los-autenticadores">¿Qué ocurre si la persona pierde todos los autenticadores?</a></li></ol>
+	</li><li><a href="#construye-la-mfa-alrededor-del-recorrido-completo-de-la-cuenta">Construye la MFA alrededor del recorrido completo de la cuenta</a></li></ol>
+			</nav>
+			<div class="ln-prose"><div class="ln-prose__intro"><p>Una contraseña seguida de un código de autenticador es un ejemplo conocido. Una passkey activada con un PIN o una comprobación biométrica exigidos puede ofrecer otro patrón, sin pedir al cliente que escriba una contraseña aparte.</p><p>Entender esas diferencias ayuda a las organizaciones a elegir una autenticación que encaje tanto con la persona como con la operación que se protege.</p></div><section><h2 id="que-es-la-autenticacion-multifactor-mfa">¿Qué es la autenticación multifactor (MFA)?</h2><p>La autenticación multifactor es un proceso de <a class="ln-termref" href="/es/aprendizaje/glosario/authentication/">autenticación</a> que exige evidencia de al menos dos categorías de factores distintas: algo que sabes, algo que tienes o algo que eres.</p><p>El propósito es que una contraseña robada, u otro factor comprometido, no baste por sí solo. El sistema debe validar de verdad la combinación exigida; mostrar otro aviso no establece la MFA.</p><p>La MFA también tiene un alcance definido. Autentica una cuenta con el método elegido. No establece de forma automática una identidad legal, no determina todos los permisos ni demuestra la aprobación de un pago concreto.</p><p>Por ejemplo, un empleado puede completar la MFA con éxito y aun así no tener permiso para aprobar una factura. El resultado del inicio de sesión y la decisión de negocio responden preguntas distintas.</p></section><section><h2 id="por-que-importa-la-mfa">¿Por qué importa la MFA?</h2><p>Las contraseñas se reutilizan, se revelan mediante phishing o quedan expuestas en la brecha de otro servicio. Un segundo factor, protegido por separado, puede hacer que esa contraseña no baste para un inicio de sesión correcto.</p><p>Para los clientes, esto puede proteger el acceso a registros personales y a la configuración de la cuenta. Para los empleados, puede proteger sistemas de negocio compartidos y herramientas de administración. El beneficio depende de qué ataques resiste la combinación elegida.</p><p><a class="ln-termref" href="https://content.govdelivery.com/accounts/USDHSCISA/bulletins/3355d59" rel="noopener noreferrer">CISA recomienda la MFA resistente al phishing</a> y la distingue de mejoras interinas como la coincidencia de números. Las organizaciones deben, por lo tanto, evaluar el método, y no solo si está marcada una casilla de MFA.</p></section><section><h2 id="cuales-son-los-tres-factores-de-autenticacion">¿Cuáles son los tres factores de autenticación?</h2><p>Un factor describe el tipo de evidencia que se comprueba. Un método describe cómo se produce y se verifica esa evidencia.</p><div class="ln-tablewrap"><table class="ln-table"><thead><tr><th scope="col">Categoría de factor</th><th scope="col">Qué establece</th><th scope="col">Ejemplos</th></tr></thead><tbody><tr><th scope="row">Conocimiento: algo que sabes</th><td data-col="Qué establece">Conocimiento de un secreto aceptado</td><td data-col="Ejemplos">Una contraseña de la cuenta o un PIN de activación del autenticador</td></tr><tr><th scope="row">Posesión: algo que tienes</th><td data-col="Qué establece">Control de un autenticador aceptado</td><td data-col="Ejemplos">Una llave de seguridad, un autenticador de teléfono registrado o una credencial de passkey</td></tr><tr><th scope="row">Inherencia: algo que eres</th><td data-col="Qué establece">Una comparación biométrica bajo un método definido</td><td data-col="Ejemplos">Verificación de huella o facial dentro de un diseño de autenticación aceptado</td></tr></tbody></table></div><p>La <a class="ln-termref" href="https://cheatsheetseries.owasp.org/cheatsheets/Multifactor_Authentication_Cheat_Sheet.html" rel="noopener noreferrer">guía de MFA de OWASP</a> explica la distinción entre los tipos de factor y los métodos usados para combinarlos. Dos contraseñas siguen siendo dos secretos de conocimiento. No se convierten en MFA solo porque se escriban en pantallas distintas.</p><p>Una contraseña de un solo uso generada es otra distinción importante. Escribir un código de autenticador demuestra el acceso al generador correspondiente; teclear el código no lo convierte en un factor de secreto memorizado.</p><p>La separación de factores importa porque un solo compromiso puede exponer varias comprobaciones aparentes. Si un atacante controla el mismo entorno de aplicación que guarda y libera cada credencial exigida, contar esas credenciales dice poco sobre la protección resultante.</p></section><section><h2 id="como-funciona-la-mfa">¿Cómo funciona la MFA?</h2><p>Un flujo completo de MFA empieza antes del primer inicio de sesión y continúa después de que la persona obtiene acceso.</p><p>Establece la relación con la cuenta. El servicio crea una cuenta y aplica su política de enrolamiento. Cuando hace falta una garantía sobre una identidad declarada, la <a class="ln-termref" href="/es/aprendizaje/glosario/identity-proofing/">verificación de identidad</a> aporta la evidencia pertinente. La <a class="ln-termref" href="https://pages.nist.gov/800-63-4/sp800-63a.html" rel="noopener noreferrer">guía de verificación del NIST</a> trata esto como un proceso distinto de la autenticación posterior.</p><p>Vincula los autenticadores aceptados. El servicio registra las credenciales o los mecanismos que la cuenta puede usar. Agregar un autenticador nuevo es una operación sensible de la cuenta, no una preferencia de perfil sin restricciones.</p><p>Solicita la evidencia exigida. En el inicio de sesión, el servicio desafía a la persona mediante los métodos compatibles. Un autenticador de clave pública puede exigir un PIN o una activación biométrica locales antes de poder responder.</p><p>Valida la combinación. El verificador comprueba los secretos o las respuestas criptográficas pertinentes, su relación con la cuenta y las condiciones de frescura y de solicitud del protocolo.</p><p>Establece un acceso controlado. La aplicación crea una sesión adecuada y aplica los permisos. Las operaciones posteriores pueden exigir una autenticación más fuerte o más reciente, según su política.</p><p>Un <a class="ln-termref" href="/es/aprendizaje/glosario/identity-provider/">proveedor de identidad</a> puede hacer la autenticación para las aplicaciones conectadas. La <a class="ln-termref" href="https://pages.nist.gov/800-63-4/sp800-63c.html" rel="noopener noreferrer">guía de federación del NIST</a> describe cómo las partes de confianza reciben y evalúan las aserciones de esos proveedores.</p><p>Ese arreglo no quita la responsabilidad de la aplicación. La aplicación debe validar el resultado, asignarlo a la <a class="ln-termref" href="/es/aprendizaje/glosario/digital-identity/">identidad digital</a> correcta y decidir a qué recursos puede acceder la cuenta.</p></section><section><h2 id="en-que-se-diferencian-la-mfa-la-2fa-la-verificacion-en-dos-pasos-y-el-sso">¿En qué se diferencian la MFA, la 2FA, la verificación en dos pasos y el SSO?</h2><p>Estos términos describen aspectos distintos de una experiencia de acceso.</p><div class="ln-tablewrap"><table class="ln-table"><thead><tr><th scope="col">Término</th><th scope="col">Qué describe</th><th scope="col">Distinción importante</th></tr></thead><tbody><tr><th scope="row">Autenticación multifactor</th><td data-col="Qué describe">Autenticación con al menos dos categorías de factores</td><td data-col="Distinción importante">Las categorías de factores importan más que el número de pantallas</td></tr><tr><th scope="row">Autenticación de dos factores</th><td data-col="Qué describe">MFA que usa exactamente dos categorías de factores</td><td data-col="Distinción importante">La 2FA es un subconjunto de la MFA</td></tr><tr><th scope="row">Verificación en dos pasos</th><td data-col="Qué describe">Una interacción que se completa en dos pasos</td><td data-col="Distinción importante">La etiqueta por sí sola no especifica categorías de factores independientes</td></tr><tr><th scope="row">Autenticación sin contraseña</th><td data-col="Qué describe">Autenticación sin una contraseña del servicio</td><td data-col="Distinción importante">Puede ser de un solo factor o multifactor</td></tr><tr><th scope="row">Inicio de sesión único</th><td data-col="Qué describe">Reutilización de un inicio de sesión aceptado en aplicaciones conectadas</td><td data-col="Distinción importante">No especifica la fortaleza de la autenticación original</td></tr></tbody></table></div><p>La <a class="ln-termref" href="/es/aprendizaje/glosario/two-factor-authentication/">autenticación de dos factores</a> puede usar una contraseña y un código basado en la posesión. Un autenticador multifactor puede, en cambio, combinar la posesión con una activación local exigida en una sola interacción coordinada.</p><p>El <a class="ln-termref" href="/es/aprendizaje/glosario/single-sign-on/">inicio de sesión único</a> puede apoyarse en la MFA del proveedor de identidad. Protocolos como <a class="ln-termref" href="/es/aprendizaje/glosario/openid-connect/">OpenID Connect</a> y <a class="ln-termref" href="/es/aprendizaje/glosario/saml/">SAML</a> transportan los resultados de autenticación en formatos distintos. No eligen, por sí solos, los factores que el proveedor debe usar.</p><p>Una pantalla conocida de SSO no debe confundirse, por lo tanto, con evidencia de que se aplicó una política concreta de MFA.</p></section><section><h2 id="que-metodos-de-mfa-hay">¿Qué métodos de MFA hay?</h2><p>Los métodos difieren en la exposición al phishing, la interacción de la persona, la gestión de credenciales y la recuperación. La tabla supone que el servicio implementa y valida de forma correcta el método elegido.</p><div class="ln-tablewrap"><table class="ln-table"><thead><tr><th scope="col">Método</th><th scope="col">Combinación típica de factores</th><th scope="col">Protección frente al phishing</th><th scope="col">Consideración principal</th></tr></thead><tbody><tr><th scope="row">Contraseña y código SMS</th><td data-col="Combinación típica de factores">Evidencia de conocimiento y de posesión</td><td data-col="Protección frente al phishing">Los códigos se pueden retransmitir; no es resistente al phishing</td><td data-col="Consideración principal">Toma del número de teléfono y dependencia de las telecomunicaciones</td></tr><tr><th scope="row">Contraseña y OTP de una app autenticadora</th><td data-col="Combinación típica de factores">Conocimiento y posesión</td><td data-col="Protección frente al phishing">Los códigos se pueden retransmitir; no es resistente al phishing</td><td data-col="Consideración principal">Proteger el secreto de la OTP y su ruta de recuperación</td></tr><tr><th scope="row">Contraseña y aprobación push básica</th><td data-col="Combinación típica de factores">Conocimiento y posesión</td><td data-col="Protección frente al phishing">La aprobación se puede manipular; no es inherentemente resistente al phishing</td><td data-col="Consideración principal">Evitar aprobaciones a ciegas y el abuso de avisos repetidos</td></tr><tr><th scope="row">Llave de seguridad FIDO</th><td data-col="Combinación típica de factores">Posesión; agrega conocimiento o inherencia cuando se exige</td><td data-col="Protección frente al phishing">FIDO/WebAuthn aporta mecanismos resistentes al phishing</td><td data-col="Consideración principal">Un toque por sí solo no es un segundo factor</td></tr><tr><th scope="row">Passkey con verificación de usuario exigida</th><td data-col="Combinación típica de factores">Posesión más un PIN local o un factor biométrico aceptados</td><td data-col="Protección frente al phishing">Usa la autenticación de FIDO vinculada al servicio</td><td data-col="Consideración principal">Exigir la verificación del usuario y evaluar todo el despliegue</td></tr></tbody></table></div><h3 id="codigos-otp-y-aprobaciones-push">Códigos OTP y aprobaciones push</h3><p>Una aplicación autenticadora puede generar códigos basados en el tiempo con <a class="ln-termref" href="https://www.rfc-editor.org/rfc/rfc6238.html" rel="noopener noreferrer">TOTP</a>. El servicio comprueba el código según sus reglas de validación. Como la persona puede escribirlo en una página engañosa, un código de vida corta todavía se puede retransmitir al servicio real.</p><p>La aprobación push pide a la persona que responda a una solicitud de inicio de sesión desde una aplicación registrada. Los avisos no solicitados y repetidos pueden presionar a alguien para que apruebe un ataque. La <a class="ln-termref" href="https://www.cisa.gov/sites/default/files/publications/fact-sheet-implement-number-matching-in-mfa-applications-508c.pdf" rel="noopener noreferrer">guía de coincidencia de números de CISA</a> describe una mejora de esa interacción y la distingue de la MFA resistente al phishing.</p><p>La <a class="ln-termref" href="https://www.cisa.gov/sites/default/files/publications/fact-sheet-implementing-phishing-resistant-mfa-508c.pdf" rel="noopener noreferrer">guía de MFA resistente al phishing de CISA</a> explica el papel de FIDO/WebAuthn y de los enfoques basados en certificados. La protección pertinente vincula la autenticación a un servicio o canal aceptados, en lugar de depender solo de que la persona reconozca un aviso convincente.</p></section><section><h2 id="las-passkeys-pueden-aportar-autenticacion-multifactor">¿Las passkeys pueden aportar autenticación multifactor?</h2><p>Una <a class="ln-termref" href="/es/aprendizaje/glosario/passkey/">passkey</a> es una credencial de clave pública de FIDO. La <a class="ln-termref" href="https://fidoalliance.org/passkeys/" rel="noopener noreferrer">guía de passkeys de FIDO</a> describe la autenticación con credenciales criptográficas en lugar de una contraseña compartida del servicio.</p><p>El componente de posesión es el control de la clave de autenticación de la credencial. Un PIN local exigido puede aportar conocimiento; una activación biométrica aceptada puede aportar inherencia. El <a class="ln-termref" href="https://pages.nist.gov/800-63-4/sp800-63b.html" rel="noopener noreferrer">marco de autenticación del NIST</a> reconoce autenticadores criptográficos multifactor que exigen un segundo factor para activar el uso de la clave.</p><p>Esto no significa que todo despliegue califique solo porque use la palabra passkey. Importan las capacidades del autenticador, la verificación de usuario exigida, la verificación del resultado devuelto y el perfil de garantía aplicable.</p><p>En la web, <a class="ln-termref" href="/es/aprendizaje/glosario/webauthn/">WebAuthn</a> coordina el registro y la autenticación. El servicio guarda una <a class="ln-termref" href="/es/aprendizaje/glosario/public-key/">clave pública</a> y comprueba las respuestas creadas con la <a class="ln-termref" href="/es/aprendizaje/glosario/private-key/">clave privada</a> correspondiente.</p><p>Este uso de la <a class="ln-termref" href="/es/aprendizaje/glosario/public-key-cryptography/">criptografía de clave pública</a> produce una <a class="ln-termref" href="/es/aprendizaje/glosario/digital-signature/">firma digital</a> sobre información definida por el protocolo. La parte de confianza debe validar el desafío, el origen, la relación con la parte de confianza y los indicadores de autenticación exigidos.</p><p>La <a class="ln-termref" href="https://www.w3.org/TR/webauthn-3/" rel="noopener noreferrer">especificación de WebAuthn</a> también distingue la presencia del usuario de la verificación del usuario. Tocar una llave puede demostrar una interacción con el autenticador; no hace por sí misma una comparación biométrica ni establece la identidad legal de la persona.</p><h3 id="credenciales-sincronizadas-y-vinculadas-al-dispositivo">Credenciales sincronizadas y vinculadas al dispositivo</h3><p>Algunas passkeys se sincronizan mediante un proveedor de credenciales; otras permanecen vinculadas a un autenticador concreto. Las <a class="ln-termref" href="https://fidoalliance.org/passkeys-2/" rel="noopener noreferrer">preguntas frecuentes de passkeys de FIDO</a> tratan estos arreglos y el uso entre dispositivos compatible.</p><p>La elección cambia la portabilidad, la copia de respaldo y la recuperación. Una <a class="ln-termref" href="/es/aprendizaje/glosario/hardware-root-of-trust/">raíz de confianza de hardware</a> puede proteger operaciones definidas del dispositivo, mientras un arreglo sincronizado crea dependencias distintas. Ninguna etiqueta por sí sola describe la seguridad de la cuenta completa.</p></section><section><h2 id="que-papel-tienen-la-biometria-y-la-deteccion-de-vida">¿Qué papel tienen la biometría y la detección de vida?</h2><p>Los controles biométricos pueden servir a propósitos distintos dentro de un diseño de autenticación. Uno es la activación local de una credencial. Otro es una comparación configurada a distancia contra la persona inscrita para una cuenta.</p><p>En WebAuthn, el reconocimiento biométrico usado para la verificación local del usuario permanece dentro del límite lógico de seguridad del autenticador. El sitio de confianza recibe una respuesta criptográfica y los indicadores pertinentes, no la muestra biométrica de esa comprobación local.</p><p>Un control remoto de la persona inscrita tiene otra ruta de evidencia. Su diseño debe atender la captura, la comparación, la integridad del resultado, el vínculo con la cuenta y la política de aceptación.</p><p>La <a class="ln-termref" href="/es/aprendizaje/glosario/liveness-detection/">detección de vida</a> evalúa la evidencia de que una captura proviene de una persona viva. La <a class="ln-termref" href="/es/aprendizaje/glosario/presentation-attack-detection/">detección de ataques de presentación</a> atiende intentos hechos a través de la interfaz de captura biométrica. <a class="ln-termref" href="https://www.iso.org/standard/79520.html" rel="noopener noreferrer">ISO/IEC 30107-3</a> define las pruebas y el informe de PAD dentro de su alcance declarado.</p><p>Los controles para una fotografía o una máscara en un sensor no atienden de forma automática un medio sustituido que se inyecta en otro punto del proceso de captura. El límite protegido debe estar claro.</p><h3 id="como-se-relaciona-esto-con-humanauthn">Cómo se relaciona esto con HumanAuthn</h3><p>La <a class="ln-termref" href="/es/aprendizaje/glosario/passkey/#como-funcionan-las-passkeys-con-humanauthn">explicación publicada de las passkeys</a> de HumanAuthn describe un patrón complementario: las passkeys autentican la credencial, mientras un control configurado de HumanAuthn aporta la verificación de la persona inscrita.</p><p>Un servicio puede conservar las passkeys para el acceso habitual y pedir una verificación reciente de la persona antes de reemplazar un método de recuperación. Los dos resultados deben conectarse con la misma cuenta y con la acción prevista. Agregar otro control con nombre no establece de forma automática otro factor de autenticación independiente.</p><p>La <a class="ln-termref" href="/es/aprendizaje/glosario/proof-of-humanity/">prueba de humanidad</a> y la <a class="ln-termref" href="/es/aprendizaje/glosario/proof-of-presence/">prueba de presencia</a> se ocupan de la participación humana bajo supuestos definidos. La <a class="ln-termref" href="/es/aprendizaje/glosario/proof-of-authenticity/">prueba de autenticidad</a> se ocupa del origen y de la integridad de la evidencia. Un resultado correcto para una pregunta no debe responder en silencio las tres.</p><p>Las representaciones biométricas también necesitan protección. Una <a class="ln-termref" href="/es/aprendizaje/glosario/biometric-template/">plantilla biométrica</a> y una construcción que usa <a class="ln-termref" href="/es/aprendizaje/glosario/biometric-tokenization/">tokenización biométrica</a> plantean preguntas distintas de almacenamiento y de procesamiento. <a class="ln-termref" href="https://www.iso.org/standard/75302.html" rel="noopener noreferrer">ISO/IEC 24745</a> trata la protección de la información biométrica.</p><p>Una <a class="ln-termref" href="/es/aprendizaje/glosario/biometric-root-of-trust/">raíz de confianza biométrica</a> es un concepto de arquitectura. Evaluarla exige el diseño real de alta, criptografía, captura y recuperación.</p></section><section><h2 id="se-puede-eludir-la-mfa">¿Se puede eludir la MFA?</h2><p>La MFA reduce rutas concretas de compromiso de la cuenta. Los atacantes todavía pueden dirigirse a partes del recorrido de la cuenta que no les exigen vencer la combinación original de factores.</p><p>Phishing y retransmisión. Un sitio engañoso puede recoger una contraseña y un código escrito a mano, y luego retransmitirlos al servicio genuino. La resistencia al <a class="ln-termref" href="/es/aprendizaje/glosario/phishing/">phishing</a> depende de las protecciones del protocolo, no solo de agregar otro campo.</p><p>Fatiga de aprobación. Un atacante puede disparar avisos repetidos y esperar que alguien acepte uno. Importan un contexto claro y los controles adecuados sobre los intentos.</p><p>Sesiones robadas. Después de una autenticación correcta, un atacante puede robar o usar de forma indebida la credencial de sesión de la aplicación. La <a class="ln-termref" href="https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html" rel="noopener noreferrer">guía de sesiones de OWASP</a> trata esa credencial y su ciclo de vida como una responsabilidad de seguridad aparte.</p><p>Extremos comprometidos. Un programa malicioso puede operar dentro de un entorno de aplicación legítimo. Impedir la exportación de la clave no impide necesariamente todo uso no autorizado de una interfaz de clave disponible.</p><p>Reemplazo o recuperación débiles. Un atacante puede hacerse pasar por el cliente ante un proceso de soporte, o registrar un autenticador de reemplazo mediante un flujo mal protegido.</p><p>La <a class="ln-termref" href="/es/aprendizaje/glosario/account-recovery/">recuperación de cuenta</a> pertenece, por lo tanto, al diseño de la autenticación. La <a class="ln-termref" href="https://cheatsheetseries.owasp.org/cheatsheets/Forgot_Password_Cheat_Sheet.html" rel="noopener noreferrer">guía de recuperación de OWASP</a> trata los mecanismos de recuperación protegidos y el manejo de las sesiones existentes.</p></section><section><h2 id="la-autenticacion-adaptativa-es-otro-factor">¿La autenticación adaptativa es otro factor?</h2><p>La autenticación adaptativa cambia la respuesta a una solicitud según el riesgo evaluado. Una ubicación desconocida, una hora inusual o un dispositivo inesperado pueden disparar una comprobación adicional o un rechazo.</p><p>Esas observaciones deben distinguirse de las categorías de factores. Bajo el marco del NIST, los indicadores de fraude no sustituyen un factor de autenticación ni elevan por sí solos el nivel de garantía de la transacción.</p><p>Por ejemplo, un servicio podría pedir una autenticación reciente después de que un cliente cambia de dispositivo. Reconocer un dispositivo familiar en la visita siguiente no establece que toda acción posible deba seguir autorizada de forma indefinida.</p><p>Un enfoque de <a class="ln-termref" href="/es/aprendizaje/glosario/zero-trust/">confianza cero</a> evalúa el acceso bajo una política explícita, en lugar de suponer que un evento correcto o una ubicación de red aportan una confianza permanente.</p></section><section><h2 id="que-ocurre-despues-de-que-la-mfa-tiene-exito">¿Qué ocurre después de que la MFA tiene éxito?</h2><p>La aplicación establece una sesión y hace cumplir la <a class="ln-termref" href="/es/aprendizaje/glosario/authorization/">autorización</a>. La MFA no quita los controles de titularidad del recurso, de límites de la organización ni de acciones permitidas.</p><p>En una aplicación federada, <a class="ln-termref" href="https://openid.net/specs/openid-connect-core-1_0.html" rel="noopener noreferrer">OpenID Connect Core</a> define afirmaciones como el contexto de autenticación, los métodos y el momento de la autenticación. La aplicación debe validar el emisor y la respuesta antes de apoyarse en ellos.</p><p>Las <a class="ln-termref" href="https://www.rfc-editor.org/rfc/rfc8176.html" rel="noopener noreferrer">referencias de método de autenticación</a>, transportadas en amr, describen los métodos informados. El contexto de autenticación mediante acr exige un significado acordado. La afirmación auth_time se refiere al evento de autenticación; no debe confundirse con el momento en que se emitió un token nuevo.</p><p><a class="ln-termref" href="/es/aprendizaje/glosario/oauth-2/">OAuth 2.0</a> rige el acceso de la aplicación bajo una concesión de autorización. Recibir un <a class="ln-termref" href="/es/aprendizaje/glosario/access-token/">token de acceso</a> de reemplazo no significa necesariamente que la persona haya completado un evento de autenticación nuevo.</p><p>Una acción sensible puede exigir una autenticación más fuerte o más reciente. El <a class="ln-termref" href="https://www.rfc-editor.org/rfc/rfc9470.html" rel="noopener noreferrer">RFC 9470</a> define un protocolo de desafío de refuerzo de OAuth para comunicar esos requisitos.</p><p>La <a class="ln-termref" href="/es/aprendizaje/identity/security-token/">presentación del token</a> tiene sus propias protecciones. <a class="ln-termref" href="/es/aprendizaje/glosario/dpop/">DPoP</a> puede restringir el uso aceptado del token a una clave criptográfica según el <a class="ln-termref" href="https://www.rfc-editor.org/rfc/rfc9449.html" rel="noopener noreferrer">RFC 9449</a>. La posesión de la clave y la participación humana actual siguen siendo preguntas distintas.</p></section><section><h2 id="como-deben-las-organizaciones-implementar-la-mfa">¿Cómo deben las organizaciones implementar la MFA?</h2><p>Empieza por las operaciones que el servicio necesita proteger y por las personas que deben usarlo. Un diseño debe sostener el acceso habitual, las acciones de mayor riesgo, el reemplazo del dispositivo y la recuperación.</p>
+<figure class="ln-fig ln-lifefig" id="figure-1">
+	<div class="ln-life" role="list">
+		<div class="ln-flow__step ln-life__step ln-life__step--enroll" role="listitem">
+		<p class="ln-flow__name">Enrolamiento</p>
+		<p class="ln-flow__text">Establece la cuenta; vincula las credenciales</p>
+	</div>
+		<span class="ln-life__go ln-life__go--to-auth ln-life__go--right"><svg class="ln-flow__svg" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 12h14M13 6l6 6-6 6" fill="none" stroke="#0d0b4a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+		<div class="ln-flow__step ln-life__step ln-life__step--auth" role="listitem">
+		<p class="ln-flow__name">Autenticación</p>
+		<p class="ln-flow__text">Valida la evidencia de factores exigida</p>
+	</div>
+		<span class="ln-life__go ln-life__go--to-session ln-life__go--right"><svg class="ln-flow__svg" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 12h14M13 6l6 6-6 6" fill="none" stroke="#0d0b4a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+		<div class="ln-flow__step ln-life__step ln-life__step--session" role="listitem">
+		<p class="ln-flow__name">Sesión de la aplicación</p>
+		<p class="ln-flow__text">Aplica los permisos y la política de sesión</p>
+	</div>
+		<span class="ln-life__go ln-life__go--stepup ln-life__go--down"><span class="ln-life__label">Se exige un refuerzo</span><svg class="ln-flow__svg" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path transform="rotate(90 12 12)" d="M4 12h14M13 6l6 6-6 6" fill="none" stroke="#0d0b4a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+		<div class="ln-flow__step ln-life__step ln-life__step--sensitive" role="listitem">
+		<p class="ln-flow__name">Acción sensible</p>
+		<p class="ln-flow__text">Exige controles recientes cuando la política lo pide</p>
+	</div>
+		<span class="ln-life__go ln-life__go--lost ln-life__go--down"><span class="ln-life__label">Acceso perdido</span><svg class="ln-flow__svg" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path transform="rotate(90 12 12)" d="M4 12h14M13 6l6 6-6 6" fill="none" stroke="#0d0b4a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+		<div class="ln-flow__step ln-life__step ln-life__step--recovery" role="listitem">
+		<p class="ln-flow__name">Recuperación</p>
+		<p class="ln-flow__text">Evalúa evidencia de recuperación suficiente</p>
+	</div>
+		<span class="ln-life__go ln-life__go--back ln-life__go--left"><svg class="ln-flow__svg" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path transform="rotate(180 12 12)" d="M4 12h14M13 6l6 6-6 6" fill="none" stroke="#0d0b4a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+		<div class="ln-flow__step ln-life__step ln-life__step--replace" role="listitem">
+		<p class="ln-flow__name">Reemplazo autorizado</p>
+		<p class="ln-flow__text">Registra el reemplazo; retira el acceso anterior</p>
+	</div>
+		<span class="ln-life__go ln-life__go--up ln-life__go--up"><svg class="ln-flow__svg" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path transform="rotate(-90 12 12)" d="M4 12h14M13 6l6 6-6 6" fill="none" stroke="#0d0b4a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+	</div>
+</figure><p>Figura 1. La autenticación a lo largo del ciclo de vida de una cuenta. La recuperación es una rama excepcional; las acciones sensibles pueden exigir controles recientes. El diagrama no prescribe un número universal de factores ni una secuencia obligatoria para cada visita.</p><p>Define la evidencia exigida. Identifica qué combinaciones de factores y qué protocolos acepta la aplicación. Haz explícitas las condiciones, en lugar de apoyarte en un ajuste de producto llamado MFA.</p><p>Protege el enrolamiento y los cambios. Verifica que las credenciales nuevas queden unidas a la cuenta correcta mediante un proceso autorizado. Avisa al cliente de forma adecuada cuando cambian arreglos de acceso sensibles.</p><p>Ofrece métodos fuertes y usables. Admite opciones resistentes al phishing cuando convenga y explica las alternativas disponibles. Ten en cuenta la tecnología de asistencia, los dispositivos compartidos, la conectividad y a las personas que no pueden usar una modalidad biométrica concreta.</p><p>Controla el respaldo. Documenta cuándo se puede usar un método alternativo y qué permite. Un método principal fuerte pierde valor si un atacante puede cambiar con libertad a una ruta de reemplazo mal protegida.</p><p>Protege la comunicación. <a class="ln-termref" href="/es/aprendizaje/glosario/tls/">TLS</a>, la seguridad de la capa de transporte, protege la comunicación entre extremos. Complementa la validación de factores y no hace confiable una aplicación engañosa ni un permiso incorrecto.</p><p>Administra todo el ciclo de vida de la cuenta. En los sistemas de personal, <a class="ln-termref" href="/es/aprendizaje/glosario/scim/">SCIM</a> puede sostener el aprovisionamiento y el desaprovisionamiento. La organización sigue teniendo que determinar cómo un cambio de rol o una salida afectan las sesiones activas y los autenticadores.</p><p>Evalúa la experiencia completa del cliente. Un sistema de <a class="ln-termref" href="/es/aprendizaje/glosario/customer-identity-and-access-management/">CIAM</a> coordina el registro, el inicio de sesión, la recuperación y el acceso del cliente. Revisa tanto los flujos correctos como las excepciones, incluida una verificación fallida, los dispositivos perdidos y los cambios de cuenta en disputa.</p></section><section><h2 id="como-se-ve-la-mfa-en-la-practica">¿Cómo se ve la MFA en la práctica?</h2><h3 id="banca-y-fintech">Banca y fintech</h3><p>Un cliente usa un método multifactor aceptado para iniciar sesión y ver una cuenta. Registrar un método de recuperación nuevo exige evidencia reciente y un cambio controlado de la credencial. Un pago exige, además, los controles de la aplicación sobre el monto, el destinatario, la autoridad y cualquier aprobación requerida.</p><h3 id="aplicaciones-de-la-fuerza-de-trabajo">Aplicaciones de la fuerza de trabajo</h3><p>Un empleado se autentica mediante un proveedor de identidad con una credencial FIDO y la verificación exigida. Las aplicaciones conectadas validan el resultado del inicio de sesión y aplican roles locales. La baja debe atender esas sesiones de aplicación y también la cuenta del proveedor de identidad.</p><h3 id="cuentas-de-clientes-y-comercio-electronico">Cuentas de clientes y comercio electrónico</h3><p>Un cliente puede revisar el historial de pedidos bajo una sesión establecida, mientras un cambio del destino de un reembolso dispara una verificación adicional. El resultado debe aplicarse al destino que realmente se cambia, y no a una bandera genérica de éxito de otra interacción.</p><p>Estos ejemplos comparten un principio: la evidencia exigida sigue a la operación. Un evento de autenticación no debe convertirse en silencio en la aprobación de toda solicitud posterior.</p></section><section id="faq"><h2>Preguntas frecuentes</h2><div class="ln-faq"><details class="ln-faq__item" id="faq-necesito-dos-dispositivos-para-la-mfa" open>
+				<summary>
+					<h3>¿Necesito dos dispositivos para la MFA?</h3>
+					<span class="ln-faq__icon" aria-hidden="true"><span class="ln-faq__plus">+</span><span class="ln-faq__times">×</span></span>
+				</summary>
+				<div class="ln-faq__answer"><p>No. Un autenticador multifactor puede combinar el control de una clave con un PIN o una activación biométrica locales exigidos en un solo dispositivo. Las categorías de factores y la implementación protegida importan más que contar dispositivos físicos.</p></div>
+			</details><details class="ln-faq__item" id="faq-tocar-una-llave-de-seguridad-aporta-dos-factores" open>
+				<summary>
+					<h3>¿Tocar una llave de seguridad aporta dos factores?</h3>
+					<span class="ln-faq__icon" aria-hidden="true"><span class="ln-faq__plus">+</span><span class="ln-faq__times">×</span></span>
+				</summary>
+				<div class="ln-faq__answer"><p>No por sí solo. Un toque puede demostrar la presencia del usuario. Un PIN o una activación biométrica exigidos y validados pueden aportar otro factor bajo el diseño elegido.</p></div>
+			</details><details class="ln-faq__item" id="faq-la-mfa-es-lo-mismo-que-la-autenticacion-sin-contrasena">
+				<summary>
+					<h3>¿La MFA es lo mismo que la autenticación sin contraseña?</h3>
+					<span class="ln-faq__icon" aria-hidden="true"><span class="ln-faq__plus">+</span><span class="ln-faq__times">×</span></span>
+				</summary>
+				<div class="ln-faq__answer"><p>No. Sin contraseña describe la ausencia de una contraseña del servicio. La MFA describe la combinación exigida de categorías de factores. Un flujo de passkey compatible puede aportar las dos propiedades.</p></div>
+			</details><details class="ln-faq__item" id="faq-la-verificacion-facial-aporta-mfa-de-forma-automatica">
+				<summary>
+					<h3>¿La verificación facial aporta MFA de forma automática?</h3>
+					<span class="ln-faq__icon" aria-hidden="true"><span class="ln-faq__plus">+</span><span class="ln-faq__times">×</span></span>
+				</summary>
+				<div class="ln-faq__answer"><p>No. Puede aportar un control biométrico, pero el flujo completo debe establecer la combinación exigida de factores aceptados. La calidad de la captura, la vida, el vínculo de la credencial y la política de la aplicación son partes separadas de esa evaluación.</p></div>
+			</details><details class="ln-faq__item" id="faq-la-mfa-demuestra-que-la-persona-aprobo-una-transaccion">
+				<summary>
+					<h3>¿La MFA demuestra que la persona aprobó una transacción?</h3>
+					<span class="ln-faq__icon" aria-hidden="true"><span class="ln-faq__plus">+</span><span class="ln-faq__times">×</span></span>
+				</summary>
+				<div class="ln-faq__answer"><p>No de forma automática. Un inicio de sesión correcto establece evidencia bajo su protocolo de autenticación. La aprobación de un monto, un destinatario o un cambio de cuenta concretos necesita una relación adecuada entre la operación mostrada y la evidencia aceptada.</p></div>
+			</details><details class="ln-faq__item" id="faq-que-ocurre-si-la-persona-pierde-todos-los-autenticadores">
+				<summary>
+					<h3>¿Qué ocurre si la persona pierde todos los autenticadores?</h3>
+					<span class="ln-faq__icon" aria-hidden="true"><span class="ln-faq__plus">+</span><span class="ln-faq__times">×</span></span>
+				</summary>
+				<div class="ln-faq__answer"><p>El servicio sigue su proceso de recuperación definido. Ese proceso debe restaurar la relación legítima con la cuenta mediante evidencia suficiente y un reemplazo controlado, con el tratamiento adecuado de las credenciales y las sesiones anteriores.</p></div>
+			</details></div></section><section><h2 id="construye-la-mfa-alrededor-del-recorrido-completo-de-la-cuenta">Construye la MFA alrededor del recorrido completo de la cuenta</h2><p>Una MFA eficaz combina la evidencia de factores adecuada con un enrolamiento confiable, la validación del protocolo, el manejo de la sesión, la recuperación y las decisiones de acceso.</p><p>HumanAuthn puede complementar credenciales ya establecidas con verificación de la persona inscrita en pasos seleccionados. <a class="ln-termref" href="/es/book-meeting/">Explora un flujo de verificación de HumanAuthn</a> para evaluar cómo esos controles se conectan con tus políticas de inicio de sesión, de recuperación y de acciones sensibles.</p></section></div>
+		</div>
+		<div class="va-container ln-entry__after">
+			<section class="ln-rel" aria-labelledby="terms-title"><h2 id="terms-title">Términos de esta guía</h2><ul class="ln-pills"><li><a href="/es/aprendizaje/glosario/authentication/">Autenticación</a></li><li><a href="/es/aprendizaje/glosario/identity-proofing/">Verificación de identidad</a></li><li><a href="/es/aprendizaje/glosario/identity-provider/">Proveedor de identidad</a></li><li><a href="/es/aprendizaje/glosario/digital-identity/">Identidad digital</a></li><li><a href="/es/aprendizaje/glosario/two-factor-authentication/">Autenticación de dos factores</a></li><li><a href="/es/aprendizaje/glosario/single-sign-on/">Inicio de sesión único</a></li><li><a href="/es/aprendizaje/glosario/openid-connect/">OpenID Connect</a></li><li><a href="/es/aprendizaje/glosario/saml/">SAML</a></li><li><a href="/es/aprendizaje/glosario/passkey/">Passkey (llave de acceso)</a></li><li><a href="/es/aprendizaje/glosario/webauthn/">WebAuthn</a></li><li><a href="/es/aprendizaje/glosario/public-key/">Clave pública</a></li><li><a href="/es/aprendizaje/glosario/private-key/">Clave privada</a></li><li><a href="/es/aprendizaje/glosario/public-key-cryptography/">Criptografía de clave pública</a></li><li><a href="/es/aprendizaje/glosario/digital-signature/">Firma digital</a></li><li><a href="/es/aprendizaje/glosario/hardware-root-of-trust/">Raíz de confianza de hardware</a></li><li><a href="/es/aprendizaje/glosario/liveness-detection/">Detección de vida</a></li><li><a href="/es/aprendizaje/glosario/presentation-attack-detection/">Detección de ataques de presentación</a></li><li><a href="/es/aprendizaje/glosario/proof-of-humanity/">Prueba de humanidad</a></li><li><a href="/es/aprendizaje/glosario/proof-of-presence/">Prueba de presencia</a></li><li><a href="/es/aprendizaje/glosario/proof-of-authenticity/">Prueba de autenticidad</a></li><li><a href="/es/aprendizaje/glosario/biometric-template/">Plantilla biométrica</a></li><li><a href="/es/aprendizaje/glosario/biometric-tokenization/">Tokenización biométrica</a></li><li><a href="/es/aprendizaje/glosario/biometric-root-of-trust/">Raíz de confianza biométrica</a></li><li><a href="/es/aprendizaje/glosario/phishing/">Phishing</a></li><li><a href="/es/aprendizaje/glosario/account-recovery/">Recuperación de cuenta</a></li><li><a href="/es/aprendizaje/glosario/zero-trust/">Confianza cero</a></li><li><a href="/es/aprendizaje/glosario/authorization/">Autorización</a></li><li><a href="/es/aprendizaje/glosario/oauth-2/">OAuth 2.0</a></li><li><a href="/es/aprendizaje/glosario/access-token/">Token de acceso</a></li><li><a href="/es/aprendizaje/glosario/dpop/">DPoP</a></li><li><a href="/es/aprendizaje/glosario/tls/">TLS</a></li><li><a href="/es/aprendizaje/glosario/scim/">SCIM</a></li><li><a href="/es/aprendizaje/glosario/customer-identity-and-access-management/">Gestión de identidad y acceso de clientes (CIAM)</a></li></ul></section>
+			
+	<section class="ln-rel" aria-labelledby="related-title">
+		<h2 id="related-title">Guías relacionadas</h2>
+		<div class="ln-grid ln-grid--related">
+	<a class="ln-card" href="/es/aprendizaje/identity/security-token/" data-article-card data-category="identity" data-search="¿qué es un token de seguridad y cómo funciona? un token de seguridad ayuda a un sistema a evaluar un inicio de sesión o una solicitud de acceso. entender qué tipo de token interviene —y qué verifica realmente el sistema— es esencial para proteger la cuenta que está detrás. identidad identity">
+		<span class="ln-card__index" aria-hidden="true">03</span>
+		<span class="ln-kicker">Identidad</span>
+		<h3>¿Qué es un token de seguridad y cómo funciona?</h3>
+		<p>Un token de seguridad ayuda a un sistema a evaluar un inicio de sesión o una solicitud de acceso. Entender qué tipo de token interviene —y qué verifica realmente el sistema— es esencial para proteger la cuenta que está detrás.</p>
+		<span class="ln-card__meta"><span>19 min de lectura</span><span class="ln-arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+	</a></div>
+	</section>
+		</div>
+	</article>
+	
+	<section class="ln-cta" aria-labelledby="ln-cta-title">
+		<div class="va-container">
+			<div class="ln-cta__panel">
+				<div>
+					<p class="ln-kicker">Siguiente paso</p>
+					<h2 id="ln-cta-title">Recorre un flujo de verificación real.</h2>
+					<p>Agenda una reunión y revisamos el producto contigo.</p>
+				</div>
+				<a class="va-btn va-btn--violet va-btn--lg" href="/es/book-meeting/">Agenda una reunión <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10.5 8.5L14 12l-3.5 3.5"/></svg></a>
+			</div>
+		</div>
+	</section>
+	</main>
+	
+	<footer class="va-foot" id="footer">
+		<div class="va-container va-foot__inner">
+			<div class="va-foot__brand">
+				<a class="va-logo va-logo--lg" href="/es/" aria-label="Inicio de HumanAuthn"><span class="va-logo__text">Human<span class="va-logo__lambda">Λ</span>uthn</span></a>
+				<p>Autenticación que comprueba a la persona, no al dispositivo. Hecho por Verifik.</p>
+				<div class="va-foot__social"><a href="https://www.linkedin.com/company/humanauthn/" target="_blank" rel="noopener noreferrer" aria-label="HumanAuthn en LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM3.3 9h3.4v11.5H3.3zM9 9h3.3v1.6c.5-.9 1.7-1.9 3.5-1.9 3.6 0 4.3 2.4 4.3 5.4v6.4h-3.4v-5.7c0-1.4 0-3.1-1.9-3.1s-2.2 1.5-2.2 3v5.8H9z"/></svg></a><a href="https://www.youtube.com/channel/UCVe8WbruOzlGur3UJNiwxPg" target="_blank" rel="noopener noreferrer" aria-label="HumanAuthn en YouTube"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.6 2.6 0 0 0 2.4 7.2 27 27 0 0 0 2 12a27 27 0 0 0 .4 4.8 2.6 2.6 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.6 2.6 0 0 0 1.8-1.8A27 27 0 0 0 22 12a27 27 0 0 0-.4-4.8zM10 15V9l5.2 3z"/></svg></a><a href="https://x.com/humanauthn" target="_blank" rel="noopener noreferrer" aria-label="HumanAuthn en X"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.727-8.835L1.254 2.25H8.08l4.253 5.622L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a></div>
+			</div>
+			<div class="va-foot__cols">
+				<div class="va-foot__col">
+					<h4>Aprendizaje</h4>
+					<a href="/es/aprendizaje/?category=identity">Identidad</a><a href="/es/aprendizaje/?category=cybersecurity">Ciberseguridad</a><a href="/es/aprendizaje/?category=technology">Tecnología</a>
+					<a href="/es/aprendizaje/glosario/">Glosario</a>
+				</div>
+				<div class="va-foot__col">
+					<h4>Producto</h4>
+					<a href="/es/">Inicio</a>
+					<a href="/es/book-meeting/">Agenda una reunión</a>
+					<a href="https://docs.verifik.co/" target="_blank" rel="noopener">Documentación</a>
+					<a href="https://verifik.co/en/" target="_blank" rel="noopener">Sobre Verifik</a>
+					<a href="https://ai.verifik.co/human-authn">Entrar</a>
+					<h4 class="va-foot__follow">Herramientas gratuitas</h4>
+					<a href="https://sign.humanauthn.com/" target="_blank" rel="noopener">Firma de documentos</a>
+					<a href="/es/generador-de-firmas/">Generador de firmas</a>
+					<a href="/es/brechas/">Brechas</a>
+				</div>
+			</div>
+		</div>
+		<div class="va-foot__bar">
+			<div class="va-container va-foot__bar-inner">
+				<span>© 2026 HumanAuthn. Todos los derechos reservados.</span>
+				<span>Face ID es una marca de Apple Inc. Okta y Auth0 son marcas de Okta, Inc. HumanAuthn no está afiliado con ninguna de las dos.</span>
+			</div>
+		</div>
+	</footer>
+	<script type="module" src="/src/learning/ui.js"></script>
+</body>
+</html>
