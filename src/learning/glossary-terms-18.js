@@ -717,7 +717,7 @@ export const glossaryTerms18 = [
 		term: "Digital Identity",
 		aliases: [],
 		title: "What Is Digital Identity? — HumanAuthn",
-		description: "Learn how identifiers, attributes, credentials, and authentication represent a subject online, and why digital identity depends on the service and trust context.",
+		description: "Learn how identifiers, attributes, credentials, and authentication represent a subject online, and why digital identity depends on service and trust context.",
 		topic: "Identity and Access Management",
 		definition: "Digital identity is the context-specific digital representation of a person or other entity, expressed through identifiers, attributes, and claims used by a service or system.",
 		sections: [

@@ -4,6 +4,7 @@ import { fileURLToPath } from "node:url";
 import { COPY_A } from "../copyA.js";
 import { LINKS } from "../i18n.js";
 import { IA, footer, logo } from "../pageA.js";
+import { orgRef, pageGraph, websiteRef } from "../seo/schema.js";
 import { breachCopy } from "./copy.js";
 import { COUNTRIES, countryByCode, indexPath, pagePath } from "./countries.js";
 
@@ -166,43 +167,39 @@ function jsonLd(copy, url, code, downloads) {
 		"@type": "Place",
 		name: country[copy.lang],
 	}));
-	const data = {
-		"@context": "https://schema.org",
-		"@graph": [
-			{
-				"@type": "Dataset",
-				name: code ? copy.countryTitle(countryByCode(code)[copy.lang]).replace(" | HumanAuthn", "") : copy.name,
-				description: copy.description,
-				url,
-				inLanguage: copy.lang,
-				dateModified: "2026-12-16",
-				creator: { "@type": "Organization", name: "HumanAuthn", url: `${SITE}/` },
-				isAccessibleForFree: true,
-				spatialCoverage: places,
-				distribution: [
-					{
-						"@type": "DataDownload",
-						encodingFormat: "text/csv",
-						contentUrl: `${SITE}${downloads.csv}`,
-					},
-					{
-						"@type": "DataDownload",
-						encodingFormat: "application/json",
-						contentUrl: `${SITE}${downloads.json}`,
-					},
-				],
-				isPartOf: { "@type": "WebSite", name: "HumanAuthn", url: `${SITE}/` },
-			},
-			{
-				"@type": "WebPage",
-				name: code ? copy.countryTitle(countryByCode(code)[copy.lang]) : copy.title,
-				url,
-				inLanguage: copy.lang,
-				isPartOf: { "@type": "WebSite", name: "HumanAuthn", url: `${SITE}/` },
-			},
-		],
-	};
-	return JSON.stringify(data).replace(/</g, "\\u003c");
+	return pageGraph([
+		{
+			"@type": "Dataset",
+			name: code ? copy.countryTitle(countryByCode(code)[copy.lang]).replace(" | HumanAuthn", "") : copy.name,
+			description: copy.description,
+			url,
+			inLanguage: copy.lang,
+			dateModified: "2026-12-16",
+			creator: orgRef(),
+			isAccessibleForFree: true,
+			spatialCoverage: places,
+			distribution: [
+				{
+					"@type": "DataDownload",
+					encodingFormat: "text/csv",
+					contentUrl: `${SITE}${downloads.csv}`,
+				},
+				{
+					"@type": "DataDownload",
+					encodingFormat: "application/json",
+					contentUrl: `${SITE}${downloads.json}`,
+				},
+			],
+			isPartOf: websiteRef(),
+		},
+		{
+			"@type": "WebPage",
+			name: code ? copy.countryTitle(countryByCode(code)[copy.lang]) : copy.title,
+			url,
+			inLanguage: copy.lang,
+			isPartOf: websiteRef(),
+		},
+	]);
 }
 
 function downloadsFor(code) {

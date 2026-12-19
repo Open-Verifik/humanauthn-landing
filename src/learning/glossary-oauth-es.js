@@ -8,9 +8,9 @@ export const glossaryEsOAuthTerms = [
 		id: "pkce",
 		term: "PKCE",
 		aliases: ["Proof Key for Code Exchange"],
-		title: "¿Qué es PKCE? Protección del código de OAuth 2.0 | HumanAuthn",
+		title: "¿Qué es PKCE? | HumanAuthn",
 		description:
-			"Aprenda cómo PKCE protege el flujo de código de autorización de OAuth 2.0 con un verificador y un desafío de código, y en qué se diferencia de la vinculación de tokens.",
+			"Aprenda cómo PKCE protege el flujo de código de autorización de OAuth 2.0 con un verificador y un desafío de código.",
 		topic: "Estándares y protocolos de identidad",
 		definition:
 			"PKCE, sigla de Proof Key for Code Exchange, es una extensión de OAuth 2.0 que vincula un código de autorización a un secreto propio de la transacción y ayuda a impedir que quien intercepte el código lo canjee por tokens.",
@@ -152,7 +152,7 @@ export const glossaryEsOAuthTerms = [
 		aliases: ["JWK", "JSON Web Key", "JSON Web Key (JWK)"],
 		title: "¿Qué es una JWK? Claves web JSON | HumanAuthn",
 		description:
-			"Aprenda cómo las claves web JSON representan claves criptográficas, cómo los conjuntos JWK respaldan la verificación de tokens y por qué publicar claves exige una configuración de confianza.",
+			"Aprenda cómo las claves web JSON representan claves criptográficas, cómo los conjuntos JWK respaldan la verificación de tokens.",
 		topic: "Estándares y protocolos de identidad",
 		definition:
 			"Una clave web JSON, o JWK, es una representación JSON de una clave criptográfica y de sus parámetros asociados. Un conjunto JWK agrupa varias de esas representaciones en un mismo documento JSON.",
@@ -220,9 +220,9 @@ export const glossaryEsOAuthTerms = [
 		id: "access-token",
 		term: "Token de acceso",
 		aliases: ["Access Token"],
-		title: "¿Qué es un token de acceso? Acceso a API con OAuth | HumanAuthn",
+		title: "¿Qué es un token de acceso? | HumanAuthn",
 		description:
-			"Comprenda cómo los tokens de acceso autorizan solicitudes a una API, cómo el alcance y la audiencia limitan su uso y en qué se diferencian de los tokens de ID y de actualización.",
+			"Comprenda cómo los tokens de acceso autorizan solicitudes a una API, cómo el alcance y la audiencia limitan su uso.",
 		topic: "Estándares y protocolos de identidad",
 		definition:
 			"Un token de acceso es una credencial emitida a un cliente para solicitar acceso a recursos protegidos dentro de un contexto de autorización, como un alcance permitido, una API prevista y un periodo de validez.",
@@ -292,9 +292,9 @@ export const glossaryEsOAuthTerms = [
 		id: "refresh-token",
 		term: "Token de actualización",
 		aliases: ["Refresh Token"],
-		title: "¿Qué es un token de actualización? Sesiones de OAuth | HumanAuthn",
+		title: "¿Qué es un token de actualización? | HumanAuthn",
 		description:
-			"Aprenda cómo los tokens de actualización obtienen nuevos tokens de acceso, por qué importan la rotación y la restricción al emisor, y en qué se diferencia la actualización de una nueva autenticación.",
+			"Aprenda cómo los tokens de actualización obtienen nuevos tokens de acceso, por qué importan la rotación y la restricción al emisor.",
 		topic: "Estándares y protocolos de identidad",
 		definition:
 			"Un token de actualización es una credencial que un cliente presenta a un servidor de autorización para obtener nuevos tokens de acceso bajo una concesión de autorización existente, cuando la política del servidor permite continuar el acceso.",
@@ -364,9 +364,9 @@ export const glossaryEsOAuthTerms = [
 		id: "bearer-token",
 		term: "Token de portador",
 		aliases: ["Bearer Token"],
-		title: "¿Qué es un token de portador? Seguridad de tokens de API | HumanAuthn",
+		title: "¿Qué es un token de portador? | HumanAuthn",
 		description:
-			"Comprenda el acceso con token de portador, por qué un token robado puede repetirse y en qué se diferencia el uso al portador del formato JWT y de los tokens restringidos al emisor.",
+			"Comprenda el acceso con token de portador, por qué un token robado puede repetirse y en qué se diferencia el uso al portador del formato JWT.",
 		topic: "Estándares y protocolos de identidad",
 		definition:
 			"Un token de portador es un token cuyo uso no exige que quien lo presenta demuestre la posesión de una clave criptográfica aparte. Quien obtenga un token válido puede estar en condiciones de ejercer la autoridad asociada.",
@@ -437,7 +437,7 @@ export const glossaryEsOAuthTerms = [
 		aliases: ["Sender-Constrained Token"],
 		title: "¿Qué es un token restringido al emisor? | HumanAuthn",
 		description:
-			"Aprenda cómo los tokens restringidos al emisor vinculan credenciales de OAuth a una clave, en qué se diferencian DPoP y el TLS mutuo, y qué establece y qué no establece la vinculación de tokens.",
+			"Aprenda cómo los tokens restringidos al emisor vinculan credenciales de OAuth a una clave, en qué se diferencian DPoP y el TLS mutuo, y qué establece.",
 		topic: "Estándares y protocolos de identidad",
 		definition:
 			"Un token restringido al emisor es un token cuyo uso aceptado exige una prueba asociada a una clave criptográfica concreta, de modo que obtener solo el valor del token no basta para una solicitud válida bajo el mecanismo elegido.",
@@ -511,7 +511,7 @@ export const glossaryEsOAuthTerms = [
 		aliases: ["mTLS", "Mutual TLS"],
 		title: "¿Qué es el TLS mutuo (mTLS)? | HumanAuthn",
 		description:
-			"Aprenda cómo el TLS mutuo autentica ambos lados de una conexión con certificados y cómo OAuth usa mTLS para la autenticación del cliente y la vinculación de tokens.",
+			"Aprenda cómo el TLS mutuo autentica ambos lados de una conexión con certificados y cómo OAuth usa mTLS para la autenticación del cliente.",
 		topic: "Estándares y protocolos de identidad",
 		definition:
 			"El TLS mutuo, o mTLS, es una configuración de TLS en la que tanto el servidor como el cliente se autentican mediante mecanismos basados en certificados, en lugar de que solo el servidor presente su identidad al cliente.",

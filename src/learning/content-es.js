@@ -132,7 +132,7 @@ export const learningEs = {
 			"Face ID es una marca de Apple Inc. Okta y Auth0 son marcas de Okta, Inc. HumanAuthn no está afiliado con ninguna de las dos.",
 		metaHubTitle: "Aprendizaje | HumanAuthn",
 		metaHubDescription:
-			"Un glosario y guías a fondo sobre autenticación, criptografía y los protocolos que deciden quién entra. Entiende qué significa cada uno y por qué importa para tu seguridad.",
+			"Un glosario y guías a fondo sobre autenticación, criptografía y los protocolos que deciden quién entra. Entiende qué significa cada uno y por qué importa.",
 		metaGlossaryTitle: "Glosario | HumanAuthn",
 		metaGlossaryDescription:
 			"Glosario en español de autenticación, autorización, passkeys, WebAuthn, SSO, PKI y criptografía poscuántica.",

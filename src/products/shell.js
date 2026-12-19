@@ -1,6 +1,7 @@
 import { COPY_B } from "../copyB.js";
 import { LINKS } from "../i18n.js";
 import { IA, esc, footer, nav } from "../pageA.js";
+import { breadcrumbList, pageGraph, websiteRef } from "../seo/schema.js";
 
 export const DEMO = "/en/book-meeting/";
 export const DOCS = LINKS.en.docs;
@@ -287,28 +288,31 @@ function productLocales(page) {
 }
 
 function jsonLd(page, locale) {
-	const data = {
-		"@context": "https://schema.org",
-		"@graph": [
-			{
-				"@type": "WebPage",
-				name: page.title,
-				description: page.description,
-				url: page.url,
-				inLanguage: locale,
-				isPartOf: { "@type": "WebSite", name: "HumanAuthn", url: "https://humanauthn.com/" },
-			},
-			{
-				"@type": "FAQPage",
-				mainEntity: page.faq.map((item) => ({
-					"@type": "Question",
-					name: item.q,
-					acceptedAnswer: { "@type": "Answer", text: item.a },
-				})),
-			},
-		],
-	};
-	return JSON.stringify(data).replace(/</g, "\\u003c");
+	const homeUrl = locale === "es" ? "https://humanauthn.com/es/" : "https://humanauthn.com/";
+	const homeName = locale === "es" ? "Inicio" : "Home";
+	const crumbName = page.crumb || page.title.replace(/\s*[|—].*$/, "").trim();
+	return pageGraph([
+		breadcrumbList([
+			{ name: homeName, url: homeUrl },
+			{ name: crumbName, url: page.url },
+		]),
+		{
+			"@type": "WebPage",
+			name: page.title,
+			description: page.description,
+			url: page.url,
+			inLanguage: locale,
+			isPartOf: websiteRef(),
+		},
+		{
+			"@type": "FAQPage",
+			mainEntity: page.faq.map((item) => ({
+				"@type": "Question",
+				name: item.q,
+				acceptedAnswer: { "@type": "Answer", text: item.a },
+			})),
+		},
+	]);
 }
 
 export function productDocument(page) {

@@ -1,6 +1,7 @@
 import { COPY_A } from "../copyA.js";
 import { LINKS } from "../i18n.js";
 import { attackPill, footer, logo } from "../pageA.js";
+import { pageGraph, websiteRef } from "../seo/schema.js";
 import { attackCopy } from "./copy.js";
 
 const FONT_HREF =
@@ -17,16 +18,16 @@ const icons = [
 ];
 
 function jsonLd(copy) {
-	const data = {
-		"@context": "https://schema.org",
-		"@type": "WebPage",
-		name: copy.title,
-		description: copy.description,
-		url: copy.url,
-		inLanguage: copy.lang,
-		isPartOf: { "@type": "WebSite", name: "HumanAuthn", url: "https://humanauthn.com/" },
-	};
-	return JSON.stringify(data).replace(/</g, "\\u003c");
+	return pageGraph([
+		{
+			"@type": "WebPage",
+			name: copy.title,
+			description: copy.description,
+			url: copy.url,
+			inLanguage: copy.lang,
+			isPartOf: websiteRef(),
+		},
+	]);
 }
 
 export function attackDocument(lang) {

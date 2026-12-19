@@ -5,9 +5,9 @@ export const mfaArticleEs = {
 	category: "identity",
 	date: "2026-12-17",
 	title: "¿Qué es la autenticación multifactor (MFA) y cómo funciona?",
-	metaTitle: "¿Qué es la MFA? Métodos, passkeys y recuperación — HumanAuthn",
+	metaTitle: "¿Qué es la MFA? Métodos y passkeys — HumanAuthn",
 	description:
-		"Aprenda cómo funciona la autenticación multifactor, compare los métodos de MFA y las passkeys, y entienda la resistencia al phishing, la biometría, las sesiones y la recuperación de cuenta.",
+		"Aprenda cómo funciona la MFA, compare métodos y passkeys, y entienda el phishing, la biometría, las sesiones y la recuperación de cuenta.",
 	summary:
 		"La autenticación multifactor combina distintos tipos de evidencia de autenticación para proteger una cuenta. Su eficacia depende de los factores, del protocolo y de cómo se manejan el enrolamiento, las sesiones y la recuperación.",
 	related: ["security-token"],

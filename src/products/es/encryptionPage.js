@@ -172,7 +172,7 @@ export function encryptionDocumentEs() {
 		url: "https://humanauthn.com/es/products/data-encryption/",
 		title: "Solución de cifrado de datos personales | HumanAuthn",
 		description:
-			"Cifra los datos personales para su titular. Los registros se abren solo tras una verificación facial 1:1 en vivo, así que los datos robados siguen ilegibles. Sin rostro almacenado. Solicita una demo.",
+			"Cifra los datos personales para su titular. Se abren solo tras una verificación facial 1:1 en vivo, así los datos robados siguen ilegibles. Solicita una demo.",
 		faq: FAQ,
 		main,
 	});

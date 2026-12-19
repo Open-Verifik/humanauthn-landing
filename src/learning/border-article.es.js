@@ -6,9 +6,9 @@ export const borderArticleEs = {
 	featured: false,
 	date: "2026-12-12",
 	title: "God Mode en la frontera: por qué falló el cifrado, y cómo lo cambian las claves ligadas a la persona",
-	metaTitle: "God Mode en la frontera: por qué falló el cifrado | HumanAuthn",
+	metaTitle: "God Mode en la frontera: falló el cifrado | HumanAuthn",
 	description:
-		"Cómo fallaron los controles de acceso en los pasaportes de seis países, y qué cambia liberar la clave de un solo registro tras una verificación facial en el servidor.",
+		"Cómo fallaron los controles de acceso en pasaportes de seis países, y qué cambia liberar la clave de un registro tras una verificación facial.",
 	summary:
 		"En diciembre de 2026, Eaton Zveare mostró que los sistemas de pasaportes y visas de seis países devolvían registros de otras personas, a veces sin inicio de sesión. El Border Management Information System de Nigeria cifraba los registros de viajeros con AES, y el JavaScript de esa página igual podía descifrarlos.",
 	glossaryTerms: ["encryption", "aes", "symmetric-encryption", "identity-provider", "tls", "public-key-infrastructure", "zero-trust"],

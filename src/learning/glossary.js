@@ -2803,7 +2803,7 @@ export const glossaryEntries = [
 		id: "authentication",
 		term: "Authentication",
 		aliases: [],
-		title: "What Is Authentication? Account Access Explained | HumanAuthn",
+		title: "What Is Authentication? Access Explained | HumanAuthn",
 		description: "Understand authentication, authenticators, sessions, and step-up checks, plus how account access differs from identity proofing and authorization.",
 		topic: "Identity and Access Management",
 		definition: "Authentication is the process of establishing that a claimant controls one or more accepted authenticators associated with a particular account.",
@@ -2996,7 +2996,7 @@ export const glossaryEntries = [
 		term: "Account Recovery",
 		aliases: [],
 		title: "What Is Account Recovery? Restoring Access | HumanAuthn",
-		description: "Understand secure account recovery, replacement authenticators, recovery codes, identity checks, and why restoring access differs from recovering encrypted data.",
+		description: "Understand secure account recovery, replacement authenticators, recovery codes, identity checks, and why restoring access differs from recovering data.",
 		topic: "Identity and Access Management",
 		definition: "Account recovery is the controlled process of restoring access to an existing account when the account holder cannot use the authenticators normally required to sign in.",
 		sections: [

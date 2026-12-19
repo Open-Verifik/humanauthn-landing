@@ -7,9 +7,9 @@ export const breachCopy = {
 		title: "Data Breaches by country | HumanAuthn",
 		countryTitle: (name) => `Data breaches in ${name} | HumanAuthn`,
 		description:
-			"A public register of cited data breaches in Spain, Brazil, Colombia, Peru, Mexico, the USA and the UK. Dates are the notice or publication date. The list is not exhaustive.",
-		countryDescription: (name, regulator) =>
-			`Cited data breaches in ${name} from the HumanAuthn register, with the ${regulator} notification rule, published figures, and where to report. Not an exhaustive list.`,
+			"A public register of cited data breaches in Spain, Brazil, Colombia, Peru, Mexico, the USA and the UK. Dates are the notice or publication date.",
+		countryDescription: (name) =>
+			`Cited data breaches in ${name} from the HumanAuthn register, with notification rules, published figures, and where to report. Not exhaustive.`,
 		eyebrow: "Free public register",
 		heroLead:
 			"Cited data breaches in Spain, Brazil, Colombia, Peru, Mexico, the USA and the UK. Each row links to its sources.",
@@ -87,9 +87,9 @@ export const breachCopy = {
 		title: "Brechas de datos por país | HumanAuthn",
 		countryTitle: (name) => `Brechas en ${name} | HumanAuthn`,
 		description:
-			"Un registro público de brechas de datos citadas en España, Brasil, Colombia, Perú, México, Estados Unidos y Reino Unido. Las fechas son la del aviso o la publicación. La lista no es exhaustiva.",
-		countryDescription: (name, regulator) =>
-			`Brechas citadas en ${name} del registro de HumanAuthn, con el plazo de notificación de ${regulator}, las cifras publicadas y dónde reportar. No es una lista exhaustiva.`,
+			"Registro público de brechas citadas en España, Brasil, Colombia, Perú, México, Estados Unidos y Reino Unido. Las fechas son las del aviso o la publicación.",
+		countryDescription: (name) =>
+			`Brechas citadas en ${name} del registro de HumanAuthn, con plazos de notificación, cifras publicadas y dónde reportar. No es una lista exhaustiva.`,
 		eyebrow: "Registro público gratuito",
 		heroLead:
 			"Brechas de datos citadas en España, Brasil, Colombia, Perú, México, Estados Unidos y Reino Unido. Cada fila enlaza sus fuentes.",

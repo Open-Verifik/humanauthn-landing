@@ -7,7 +7,7 @@ export const securityTokenArticleEs = {
 	title: "¿Qué es un token de seguridad y cómo funciona?",
 	metaTitle: "¿Qué es un token de seguridad? Tipos y usos — HumanAuthn",
 	description:
-		"Aprenda cómo funcionan los tokens de seguridad, compare llaves de seguridad, passkeys y tokens de OAuth, y entienda el robo de tokens, el acceso a API, la recuperación y la verificación de la persona.",
+		"Cómo funcionan los tokens de seguridad, con llaves, passkeys y tokens de OAuth, y qué implican el robo de tokens, el acceso a API y la recuperación.",
 	summary:
 		"Un token de seguridad ayuda a un sistema a evaluar un inicio de sesión o una solicitud de acceso. Entender qué tipo de token interviene —y qué verifica realmente el sistema— es esencial para proteger la cuenta que está detrás.",
 	related: ["if-rsa-2048-were-broken", "multi-factor-authentication"],

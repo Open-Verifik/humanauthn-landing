@@ -8,6 +8,7 @@
  */
 import { megaMobile, megaPanels, megaTriggers } from "../megaMenu.js";
 import { esc, logo, IA } from "../pageA.js";
+import { OG_IMAGE as SCHEMA_OG_IMAGE, graph as seoGraph, orgRef } from "../seo/schema.js";
 import { learningEn } from "./content.js";
 import { articleFigure } from "./figures.js";
 
@@ -303,7 +304,7 @@ function crumbs(items) {
 }
 
 function graph(nodes) {
-	return { "@context": "https://schema.org", "@graph": nodes };
+	return seoGraph(nodes);
 }
 
 function searchBlob(parts) {
@@ -1203,12 +1204,13 @@ function articleDocument(bundle, article, alternates) {
 				"@type": "Article",
 				headline: article.title,
 				description,
+				image: SCHEMA_OG_IMAGE,
 				datePublished: article.isoDate,
 				dateModified: article.isoDate,
 				inLanguage: bundle.htmlLang,
 				creativeWorkStatus: bundle.draft ? "Draft" : "Published",
-				author: { "@type": "Organization", name: "HumanAuthn", url: `${bundle.origin}/` },
-				publisher: { "@type": "Organization", name: "HumanAuthn", url: `${bundle.origin}/` },
+				author: orgRef(),
+				publisher: orgRef(),
 				mainEntityOfPage: canonical,
 			},
 			...(faq.length ? [{ "@type": "FAQPage", mainEntity: faq }] : []),

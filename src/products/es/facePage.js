@@ -150,9 +150,9 @@ export function faceDocumentEs() {
 		locale: "es",
 		path: "/es/products/face-authentication/",
 		url: "https://humanauthn.com/es/products/face-authentication/",
-		title: "Solución de autenticación facial, sin rostros guardados | HumanAuthn",
+		title: "Autenticación facial, sin rostros guardados | HumanAuthn",
 		description:
-			"Una solución de autenticación facial con coincidencia 1:1 y prueba de vida en cada verificación. Sin imágenes ni plantillas faciales guardadas, lista para API y SDK. Solicita una demo.",
+			"Autenticación facial con coincidencia 1:1 y prueba de vida. Sin imágenes ni plantillas faciales guardadas, lista para API y SDK. Solicita una demo.",
 		faq: FAQ,
 		main,
 	});

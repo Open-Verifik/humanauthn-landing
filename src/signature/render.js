@@ -1,38 +1,35 @@
 import { COPY_A } from "../copyA.js";
 import { LINKS } from "../i18n.js";
 import { IA, footer, logo } from "../pageA.js";
+import { pageGraph, websiteRef } from "../seo/schema.js";
 import { SIGN_FONTS, signCopy } from "./content.js";
 
 const FONT_HREF =
 	"https://fonts.googleapis.com/css2?family=Allura&family=Caveat:wght@500;700&family=Dancing+Script:wght@600;700&family=Great+Vibes&family=Homemade+Apple&family=Inter:wght@400;500;600;700&family=Mr+Dafoe&family=Sacramento&family=Satisfy&family=Sora:wght@500;600;700&display=swap";
 
 function jsonLd(copy) {
-	const data = {
-		"@context": "https://schema.org",
-		"@graph": [
-			{
-				"@type": "WebApplication",
-				name: copy.title,
-				applicationCategory: "UtilitiesApplication",
-				operatingSystem: "Web",
-				offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-				description: copy.description,
-				url: copy.url,
-				inLanguage: copy.lang,
-				browserRequirements: "Requires JavaScript. Runs entirely in the browser.",
-				isPartOf: { "@type": "WebSite", name: "HumanAuthn", url: "https://humanauthn.com/" },
-			},
-			{
-				"@type": "FAQPage",
-				mainEntity: copy.faq.map((item) => ({
-					"@type": "Question",
-					name: item.q,
-					acceptedAnswer: { "@type": "Answer", text: item.a },
-				})),
-			},
-		],
-	};
-	return JSON.stringify(data).replace(/</g, "\\u003c");
+	return pageGraph([
+		{
+			"@type": "WebApplication",
+			name: copy.title,
+			applicationCategory: "UtilitiesApplication",
+			operatingSystem: "Web",
+			offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+			description: copy.description,
+			url: copy.url,
+			inLanguage: copy.lang,
+			browserRequirements: "Requires JavaScript. Runs entirely in the browser.",
+			isPartOf: websiteRef(),
+		},
+		{
+			"@type": "FAQPage",
+			mainEntity: copy.faq.map((item) => ({
+				"@type": "Question",
+				name: item.q,
+				acceptedAnswer: { "@type": "Answer", text: item.a },
+			})),
+		},
+	]);
 }
 
 function modeSwitch(copy) {
