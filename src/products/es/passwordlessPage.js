@@ -1,13 +1,14 @@
 import { COPY_B } from "../../copyB.js";
 import { LINKS } from "../../i18n.js";
 import { IA, esc, footer, nav } from "../../pageA.js";
+import { breadcrumbList, pageGraph, websiteRef } from "../../seo/schema.js";
 
 const PAGE = "https://humanauthn.com/es/products/passwordless-login/";
 const PAGE_EN = "https://humanauthn.com/products/passwordless-login/";
 const DEMO = "/es/book-meeting/";
 const TITLE = "Solución de autenticación sin contraseña | HumanAuthn";
 const DESCRIPTION =
-	"Solución de autenticación sin contraseña que comprueba al cliente, no al dispositivo. Passkey más una verificación facial en vivo, sin rostro almacenado, en cualquier dispositivo. Solicita una demo.";
+	"Autenticación sin contraseña que comprueba al cliente, no al dispositivo. Passkey más una verificación facial en vivo, sin rostro almacenado. Solicita una demo.";
 
 const FAQ = [
 	{
@@ -134,28 +135,28 @@ function rows(items) {
 }
 
 function jsonLd() {
-	const data = {
-		"@context": "https://schema.org",
-		"@graph": [
-			{
-				"@type": "WebPage",
-				name: TITLE,
-				description: DESCRIPTION,
-				url: PAGE,
-				inLanguage: "es",
-				isPartOf: { "@type": "WebSite", name: "HumanAuthn", url: "https://humanauthn.com/" },
-			},
-			{
-				"@type": "FAQPage",
-				mainEntity: FAQ.map((item) => ({
-					"@type": "Question",
-					name: item.q,
-					acceptedAnswer: { "@type": "Answer", text: item.a },
-				})),
-			},
-		],
-	};
-	return JSON.stringify(data).replace(/</g, "\\u003c");
+	return pageGraph([
+		breadcrumbList([
+			{ name: "Inicio", url: "https://humanauthn.com/es/" },
+			{ name: "Solución de autenticación sin contraseña", url: PAGE },
+		]),
+		{
+			"@type": "WebPage",
+			name: TITLE,
+			description: DESCRIPTION,
+			url: PAGE,
+			inLanguage: "es",
+			isPartOf: websiteRef(),
+		},
+		{
+			"@type": "FAQPage",
+			mainEntity: FAQ.map((item) => ({
+				"@type": "Question",
+				name: item.q,
+				acceptedAnswer: { "@type": "Answer", text: item.a },
+			})),
+		},
+	]);
 }
 
 function pageBody() {

@@ -11,7 +11,7 @@ export const glossaryPartC = [
 		aliases: ["Zero Trust"],
 		title: "¿Qué es la confianza cero? Identidad y acceso | HumanAuthn",
 		description:
-			"Aprenda qué significa la confianza cero, cómo las decisiones de acceso usan la identidad y el contexto, y dónde encaja la verificación humana en una arquitectura de seguridad más amplia.",
+			"Aprenda qué significa la confianza cero, cómo las decisiones de acceso usan la identidad y el contexto.",
 		topic: "Autenticación y protección contra amenazas",
 		definition:
 			"La confianza cero es un enfoque de seguridad que no concede confianza implícita solo porque un usuario o un dispositivo esté en una red determinada o pertenezca a una organización. El acceso depende de decisiones explícitas de política.",
@@ -96,7 +96,7 @@ export const glossaryPartC = [
 		aliases: ["2FA", "Two-Factor Authentication", "Two Factor Authentication"],
 		title: "¿Qué es la autenticación de dos factores (2FA)? | HumanAuthn",
 		description:
-			"Aprenda qué es la autenticación de dos factores, cómo los factores independientes protegen las cuentas y en qué se diferencia la 2FA de la verificación en dos pasos y de la autenticación multifactor.",
+			"Aprenda qué es la autenticación de dos factores, cómo los factores independientes protegen las cuentas.",
 		topic: "Autenticación y protección contra amenazas",
 		definition:
 			"La autenticación de dos factores (2FA) es un proceso de autenticación que exige evidencia de dos categorías distintas de factores para verificar el acceso a una cuenta.",
@@ -183,7 +183,7 @@ export const glossaryPartC = [
 		aliases: ["RSA Encryption"],
 		title: "¿Qué es el cifrado RSA? Claves y firmas | HumanAuthn",
 		description:
-			"Aprenda cómo funciona el cifrado RSA, en qué se diferencia de las firmas RSA y por qué el relleno, el tamaño de la clave y la gestión de claves determinan su seguridad práctica.",
+			"Aprenda cómo funciona el cifrado RSA, en qué se diferencia de las firmas RSA y por qué el relleno, el tamaño de la clave.",
 		topic: "Criptografía y seguridad",
 		definition:
 			"RSA es una familia de técnicas criptográficas de clave pública que usa claves públicas y privadas relacionadas para esquemas separados de cifrado y de firma digital.",
@@ -325,9 +325,9 @@ export const glossaryPartC = [
 		id: "integer-factorization",
 		term: "Factorización de enteros",
 		aliases: ["Integer Factorization"],
-		title: "¿Qué es la factorización de enteros? RSA explicado | HumanAuthn",
+		title: "¿Qué es la factorización de enteros? | HumanAuthn",
 		description:
-			"Aprenda qué significa la factorización de enteros, cómo se relaciona con la recuperación de la clave privada RSA y por qué factorizar un módulo es distinto de vulnerar todos los cifrados.",
+			"Aprenda qué significa la factorización de enteros, cómo se relaciona con la recuperación de la clave privada RSA.",
 		topic: "Criptografía y seguridad",
 		definition:
 			"La factorización de enteros es el proceso de expresar un entero positivo como un producto de números primos. Factorizar un módulo RSA puede permitir la recuperación de la clave privada correspondiente.",
@@ -400,7 +400,7 @@ export const glossaryPartC = [
 		aliases: ["Cryptanalysis"],
 		title: "¿Qué es el criptoanálisis? Métodos y evidencia | HumanAuthn",
 		description:
-			"Aprenda cómo el criptoanálisis evalúa la protección criptográfica, qué significan los distintos resultados de un ataque y cómo valorar las afirmaciones de que un algoritmo ha sido vulnerado.",
+			"Aprenda cómo el criptoanálisis evalúa la protección criptográfica, qué significan los distintos resultados de un ataque.",
 		topic: "Criptografía y seguridad",
 		definition:
 			"El criptoanálisis es el estudio de métodos para vencer una protección criptográfica o para poner a prueba su seguridad, incluidos los intentos de recuperar información protegida, derivar claves o producir falsificaciones aceptadas.",
@@ -472,9 +472,9 @@ export const glossaryPartC = [
 		id: "symmetric-encryption",
 		term: "Cifrado simétrico",
 		aliases: ["Symmetric Encryption"],
-		title: "¿Qué es el cifrado simétrico? Claves compartidas | HumanAuthn",
+		title: "¿Qué es el cifrado simétrico? | HumanAuthn",
 		description:
-			"Comprenda cómo el cifrado simétrico protege los datos con un secreto compartido, en qué se diferencia de la criptografía de clave pública y por qué importa la gestión de claves.",
+			"Comprenda cómo el cifrado simétrico protege los datos con un secreto compartido, en qué se diferencia de la criptografía de clave pública.",
 		topic: "Criptografía y seguridad",
 		definition:
 			"El cifrado simétrico protege los datos mediante una clave secreta que las partes autorizadas comparten o poseen en común para el cifrado y el descifrado.",
@@ -624,7 +624,7 @@ export const glossaryPartC = [
 		aliases: ["TLS", "Transport Layer Security (TLS)"],
 		title: "¿Qué es TLS? Conexiones seguras | HumanAuthn",
 		description:
-			"Aprenda cómo TLS combina la autenticación, el establecimiento de claves y el cifrado, y por qué su versión y las opciones de negociación afectan la seguridad de la conexión.",
+			"Aprenda cómo TLS combina la autenticación, el establecimiento de claves y el cifrado, y por qué su versión.",
 		topic: "Criptografía y seguridad",
 		definition:
 			"TLS (Transport Layer Security) es un protocolo que protege la comunicación entre aplicaciones al combinar la autenticación, el establecimiento de claves, el cifrado y la protección de la integridad.",
@@ -700,7 +700,7 @@ export const glossaryPartC = [
 		aliases: ["PKI", "Public Key Infrastructure", "Public Key Infrastructure (PKI)"],
 		title: "¿Qué es la PKI? Certificados y confianza | HumanAuthn",
 		description:
-			"Aprenda cómo la infraestructura de clave pública conecta las claves con las identidades mediante certificados, autoridades de certificación, reglas de validación y gestión del ciclo de vida.",
+			"Aprenda cómo la infraestructura de clave pública conecta las claves con las identidades mediante certificados, autoridades de certificación.",
 		topic: "Criptografía y seguridad",
 		definition:
 			"La infraestructura de clave pública (PKI) es el sistema de roles, políticas, procesos y tecnología que se usa para emitir, validar, gestionar y revocar certificados de clave pública.",

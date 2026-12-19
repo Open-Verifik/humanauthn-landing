@@ -161,9 +161,9 @@ export function digitalIdDocumentEs() {
 		locale: "es",
 		path: "/es/products/digital-id-platform/",
 		url: "https://humanauthn.com/es/products/digital-id-platform/",
-		title: "Plataforma de identidad digital sin base de datos de rostros | HumanAuthn",
+		title: "Identidad digital sin base de rostros | HumanAuthn",
 		description:
-			"Emite identidades digitales firmadas que las personas llevan como un código QR, con respaldo de forma predeterminada y demostradas con una verificación facial 1:1. eKYC reutilizable, sin rostro guardado. Solicita una demo.",
+			"Emite identidades digitales firmadas en un código QR, demostradas con una verificación facial 1:1. eKYC reutilizable, sin rostro guardado. Solicita una demo.",
 		faq: FAQ,
 		main,
 	});

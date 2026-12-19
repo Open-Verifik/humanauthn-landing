@@ -8,7 +8,7 @@ export const glossaryEsTerms18 = [
 		term: "Detección de vida",
 		aliases: [],
 		title: "¿Qué es la detección de vida? | HumanAuthn",
-		description: "Aprenda qué comprueba la detección de vida, en qué se diferencian los métodos activos y pasivos, y cómo respalda la verificación biométrica y el acceso a la cuenta.",
+		description: "Aprenda qué comprueba la detección de vida, en qué se diferencian los métodos activos y pasivos, y cómo respalda la verificación biométrica.",
 		topic: "Gestión de identidad y acceso",
 		definition: "La detección de vida es la evaluación de evidencia biológica o conductual para ayudar a determinar si una captura biométrica proviene de una persona viva presente durante la captura.",
 		sections: [
@@ -64,8 +64,8 @@ export const glossaryEsTerms18 = [
 		id: "presentation-attack-detection",
 		term: "Detección de ataques de presentación",
 		aliases: ["PAD"],
-		title: "¿Qué es la detección de ataques de presentación? | HumanAuthn",
-		description: "Comprenda la detección de ataques de presentación, los intentos de suplantación que aborda y en qué se diferencia de la vida, la comparación y la protección del canal de captura.",
+		title: "¿Qué es la detección de ataques de presentación?",
+		description: "Comprenda la detección de ataques de presentación, los intentos de suplantación que aborda y en qué se diferencia de la vida, la comparación.",
 		topic: "Gestión de identidad y acceso",
 		definition: "La detección de ataques de presentación, o PAD, es la evaluación automatizada de una presentación biométrica para identificar intentos de interferir con el sistema biométrico a través de su interfaz de captura.",
 		sections: [
@@ -111,7 +111,7 @@ export const glossaryEsTerms18 = [
 		term: "Plantilla biométrica",
 		aliases: [],
 		title: "¿Qué es una plantilla biométrica? | HumanAuthn",
-		description: "Aprenda qué contienen las plantillas biométricas, cómo los sistemas de reconocimiento las comparan y por qué el almacenamiento, la comparación y la protección afectan la privacidad y la seguridad.",
+		description: "Aprenda qué contienen las plantillas biométricas, cómo los sistemas de reconocimiento las comparan y por qué el almacenamiento, la comparación.",
 		topic: "Gestión de identidad y acceso",
 		definition: "Una plantilla biométrica es una representación de características extraídas de una muestra biométrica y usada por un sistema de reconocimiento para compararla con otros datos biométricos.",
 		sections: [
@@ -203,7 +203,7 @@ export const glossaryEsTerms18 = [
 		term: "Raíz de confianza de hardware",
 		aliases: [],
 		title: "¿Qué es una raíz de confianza de hardware? | HumanAuthn",
-		description: "Aprenda cómo las raíces de confianza de hardware anclan la seguridad del dispositivo, protegen operaciones seleccionadas y respaldan claves, la verificación de software y la atestación.",
+		description: "Aprenda cómo las raíces de confianza de hardware anclan la seguridad del dispositivo, protegen operaciones seleccionadas y respaldan claves.",
 		topic: "Gestión de identidad y acceso",
 		definition: "Una raíz de confianza de hardware es un componente o un conjunto de funciones basado en hardware del que un sistema depende como punto de partida para garantías de seguridad especificadas.",
 		sections: [
@@ -249,7 +249,7 @@ export const glossaryEsTerms18 = [
 		term: "Raíz de confianza biométrica",
 		aliases: [],
 		title: "¿Qué es una raíz de confianza biométrica? | HumanAuthn",
-		description: "Comprenda cómo la evidencia biométrica puede anclar una relación de identidad y por qué una raíz de confianza biométrica exige una arquitectura y un modelo de amenaza precisos.",
+		description: "Comprenda cómo la evidencia biométrica puede anclar una relación de identidad y por qué una raíz de confianza biométrica exige una arquitectura.",
 		topic: "Gestión de identidad y acceso",
 		definition: "Una raíz de confianza biométrica es un enfoque de arquitectura en el que una relación protegida con las características biométricas de una persona inscrita ayuda a anclar operaciones especificadas de identidad o de credencial.",
 		sections: [
@@ -295,7 +295,7 @@ export const glossaryEsTerms18 = [
 		term: "Criptografía de clave pública",
 		aliases: [],
 		title: "¿Qué es la criptografía de clave pública? | HumanAuthn",
-		description: "Aprenda cómo la criptografía de clave pública usa claves públicas y privadas para firmas y establecimiento de claves, y cómo estos mecanismos respaldan la identidad digital.",
+		description: "Aprenda cómo la criptografía de clave pública usa claves públicas y privadas para firmas y establecimiento de claves.",
 		topic: "Criptografía y seguridad",
 		definition: "La criptografía de clave pública es una familia de técnicas criptográficas que usa claves públicas y privadas relacionadas para operaciones como firmas digitales, cifrado y establecimiento de secretos compartidos.",
 		sections: [
@@ -343,7 +343,7 @@ export const glossaryEsTerms18 = [
 		term: "Clave pública",
 		aliases: [],
 		title: "¿Qué es una clave pública? | HumanAuthn",
-		description: "Comprenda las claves públicas, su relación con el material privado y por qué una distribución confiable importa para la identidad, las firmas y las comunicaciones seguras.",
+		description: "Comprenda las claves públicas, su relación con el material privado y por qué una distribución confiable importa para la identidad, las firmas.",
 		topic: "Criptografía y seguridad",
 		definition: "Una clave pública es el componente compartible de un esquema criptográfico de clave pública, usado para una operación especificada como la verificación de firmas, el cifrado o el establecimiento de claves.",
 		sections: [
@@ -391,7 +391,7 @@ export const glossaryEsTerms18 = [
 		term: "Clave privada",
 		aliases: [],
 		title: "¿Qué es una clave privada? | HumanAuthn",
-		description: "Aprenda qué controlan las claves privadas, cómo las aplicaciones las protegen y las usan, y por qué el reemplazo de claves, la recuperación de datos y la recuperación de cuenta son procesos distintos.",
+		description: "Aprenda qué controlan las claves privadas, cómo las aplicaciones las protegen y las usan, y por qué el reemplazo de claves, la recuperación de datos.",
 		topic: "Criptografía y seguridad",
 		definition: "Una clave privada es material criptográfico de clave protegido que se usa para una operación privada en un esquema de clave pública, como firmar, descifrar o establecer un secreto compartido.",
 		sections: [
@@ -439,7 +439,7 @@ export const glossaryEsTerms18 = [
 		term: "Firma digital",
 		aliases: [],
 		title: "¿Qué es una firma digital? | HumanAuthn",
-		description: "Comprenda cómo las firmas digitales respaldan la integridad y la autenticidad, qué hacen las claves públicas y privadas, y qué controles de confianza permanecen después de la verificación.",
+		description: "Comprenda cómo las firmas digitales respaldan la integridad y la autenticidad, qué hacen las claves públicas y privadas.",
 		topic: "Criptografía y seguridad",
 		definition: "Una firma digital es evidencia criptográfica generada con una clave privada de firma y comprobada con una clave pública correspondiente para respaldar la integridad y una conexión con la clave de firma.",
 		sections: [
@@ -487,7 +487,7 @@ export const glossaryEsTerms18 = [
 		term: "Función hash",
 		aliases: [],
 		title: "¿Qué es una función hash? | HumanAuthn",
-		description: "Aprenda qué producen las funciones hash, cómo los hashes criptográficos respaldan la integridad y por qué aplicar un hash difiere de cifrar, firmar y proteger contraseñas.",
+		description: "Aprenda qué producen las funciones hash, cómo los hashes criptográficos respaldan la integridad y por qué aplicar un hash difiere de cifrar, firmar.",
 		topic: "Criptografía y seguridad",
 		definition: "Una función hash asigna de forma determinista datos de entrada a una salida llamada hash o resumen; una función hash criptográfica está diseñada para cumplir propiedades de seguridad adicionales.",
 		sections: [
@@ -535,7 +535,7 @@ export const glossaryEsTerms18 = [
 		term: "Función de derivación de claves",
 		aliases: ["KDF"],
 		title: "¿Qué es una función de derivación de claves? | HumanAuthn",
-		description: "Comprenda las KDF, los secretos de entrada, las sales y el contexto, y en qué se diferencia la derivación basada en contraseñas de la derivación dentro de protocolos criptográficos.",
+		description: "Comprenda las KDF, los secretos de entrada, las sales y el contexto, y cómo la derivación basada en contraseñas difiere de la usada en protocolos.",
 		topic: "Criptografía y seguridad",
 		definition: "Una función de derivación de claves, o KDF, calcula material criptográfico de clave a partir de entradas y parámetros especificados conforme a una construcción y un modelo de seguridad definidos.",
 		sections: [
@@ -583,7 +583,7 @@ export const glossaryEsTerms18 = [
 		term: "Identidad digital",
 		aliases: [],
 		title: "¿Qué es la identidad digital? | HumanAuthn",
-		description: "Aprenda cómo los identificadores, los atributos, las credenciales y la autenticación representan a un sujeto en línea, y por qué la identidad digital depende del servicio y del contexto de confianza.",
+		description: "Aprenda cómo los identificadores, los atributos, las credenciales y la autenticación representan a un sujeto en línea.",
 		topic: "Gestión de identidad y acceso",
 		definition: "La identidad digital es la representación digital, específica de un contexto, de una persona u otra entidad, expresada mediante identificadores, atributos y afirmaciones que usa un servicio o un sistema.",
 		sections: [
@@ -632,7 +632,7 @@ export const glossaryEsTerms18 = [
 		term: "Identidad electrónica (eID)",
 		aliases: ["eID", "Identidad electrónica"],
 		title: "¿Qué es la identidad electrónica (eID)? | HumanAuthn",
-		description: "Comprenda la identidad electrónica, cómo se emiten y se usan los medios de identidad, y qué deben verificar los servicios antes de aceptar un resultado de identificación electrónica.",
+		description: "Comprenda la identidad electrónica, cómo se emiten y se usan los medios de identidad, y qué deben verificar los servicios antes de aceptarla.",
 		topic: "Gestión de identidad y acceso",
 		definition: "La identidad electrónica, habitualmente llamada eID, es una identidad representada de forma digital que se usa mediante mecanismos de identificación y autenticación electrónicos para acceder a servicios o demostrar atributos de identidad especificados.",
 		sections: [
@@ -680,7 +680,7 @@ export const glossaryEsTerms18 = [
 		term: "Credencial verificable",
 		aliases: [],
 		title: "¿Qué es una credencial verificable? | HumanAuthn",
-		description: "Aprenda cómo las credenciales verificables expresan afirmaciones de un emisor, cómo los titulares las presentan y qué deben comprobar los verificadores más allá de una prueba criptográfica.",
+		description: "Aprenda cómo las credenciales verificables expresan afirmaciones de un emisor, cómo los titulares las presentan.",
 		topic: "Gestión de identidad y acceso",
 		definition: "Una credencial verificable es un conjunto estructurado de afirmaciones hechas por un emisor que puede protegerse y comprobarse mediante un mecanismo de verificación y un modelo de confianza especificados.",
 		sections: [
@@ -728,7 +728,7 @@ export const glossaryEsTerms18 = [
 		term: "Identificador descentralizado (DID)",
 		aliases: ["DID", "Identificador descentralizado"],
 		title: "¿Qué es un identificador descentralizado (DID)? | HumanAuthn",
-		description: "Comprenda los DID, los documentos DID, los métodos y los controladores, y por qué el control de un identificador difiere de la prueba de la identidad real de una persona.",
+		description: "Comprenda los DID, los documentos DID, los métodos y los controladores, y por qué controlar un identificador no prueba la identidad real de una persona.",
 		topic: "Gestión de identidad y acceso",
 		definition: "Un identificador descentralizado, o DID, es un identificador definido por la arquitectura DID del W3C que asocia un sujeto con información específica del método que respalda interacciones verificables.",
 		sections: [
@@ -776,7 +776,7 @@ export const glossaryEsTerms18 = [
 		term: "Identidad autosoberana",
 		aliases: ["SSI"],
 		title: "¿Qué es la identidad autosoberana? | HumanAuthn",
-		description: "Aprenda qué busca dar la SSI a los usuarios, cómo interactúan los papeles de emisor, titular y verificador, y qué preguntas de gobernanza, privacidad y recuperación permanecen.",
+		description: "Aprenda qué busca dar la SSI a los usuarios, cómo interactúan los papeles de emisor, titular y verificador, y qué preguntas de gobernanza, privacidad.",
 		topic: "Gestión de identidad y acceso",
 		definition: "La identidad autosoberana, o SSI, es un enfoque que enfatiza el control y la agencia de un sujeto sobre las relaciones de identidad digital y sobre el uso y la revelación de la información de identidad.",
 		sections: [

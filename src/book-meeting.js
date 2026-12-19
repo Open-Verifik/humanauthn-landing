@@ -140,7 +140,6 @@ export function mountBookMeeting(lang) {
 
 	const robots = document.querySelector('meta[name="robots"]');
 	if (robots && /noindex/i.test(robots.getAttribute("content") || "")) robots.remove();
-	document.querySelector('script[type="application/ld+json"]')?.remove();
 
 	const description = upsertMeta('meta[name="description"]', () => {
 		const meta = document.createElement("meta");

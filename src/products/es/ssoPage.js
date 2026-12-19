@@ -144,9 +144,9 @@ export function ssoDocumentEs() {
 		locale: "es",
 		path: "/es/products/passwordless-sso/",
 		url: "https://humanauthn.com/es/products/passwordless-sso/",
-		title: "Solución de SSO sin contraseña con verificación facial | HumanAuthn",
+		title: "SSO sin contraseña con verificación facial | HumanAuthn",
 		description:
-			"Una solución de SSO sin contraseña sobre SAML y OpenID Connect que confirma a la persona registrada con una verificación facial en vivo. Sin datos faciales guardados. Solicita una demo.",
+			"SSO sin contraseña sobre SAML y OpenID Connect que confirma a la persona registrada con verificación facial. Sin datos faciales guardados. Solicita una demo.",
 		faq: FAQ,
 		main,
 	});

@@ -9,7 +9,7 @@ export const rsa2048ArticleEs = {
 	title: "Si se rompiera RSA-2048, ¿qué pasaría con la seguridad de internet?",
 	metaTitle: "Si se rompiera RSA-2048: seguridad de internet | HumanAuthn",
 	description:
-		"Cómo una ruptura de RSA-2048 podría afectar la banca, el comercio electrónico, la confianza en el software, las bases de datos y los gestores de contraseñas, y qué permanecería aparte.",
+		"Cómo una ruptura de RSA-2048 podría afectar la banca, el comercio electrónico, la confianza en el software, las bases de datos y los gestores de contraseñas.",
 	summary:
 		"Una ruptura práctica de RSA-2048 podría socavar firmas aceptadas y exponer secretos protegidos mediante claves RSA afectadas. Las consecuencias dependerían de la función de cada clave, del protocolo que la rodea y de los sistemas que todavía confían en ella.",
 	takeaways: [

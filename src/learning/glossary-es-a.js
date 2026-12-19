@@ -11,7 +11,7 @@ export const glossaryPartA = [
 		aliases: ["OIDC"],
 		title: "¿Qué es OpenID Connect (OIDC)? | HumanAuthn",
 		description:
-			"Aprenda qué es OpenID Connect, cómo funcionan el inicio de sesión con OIDC y los tokens de ID, y cómo los resultados de autenticación conectan a los proveedores de identidad con las aplicaciones.",
+			"Aprenda qué es OpenID Connect, cómo funcionan el inicio de sesión con OIDC y los tokens de ID.",
 		topic: "Estándares y protocolos de identidad",
 		definition:
 			"OpenID Connect (OIDC) es un protocolo de autenticación construido sobre OAuth 2.0. Permite que una aplicación verifique el inicio de sesión de un usuario y reciba afirmaciones de identidad de un proveedor de identidad de confianza.",
@@ -69,7 +69,7 @@ export const glossaryPartA = [
 		aliases: [],
 		title: "¿Qué es OAuth 2.0? La autorización explicada | HumanAuthn",
 		description:
-			"Comprenda OAuth 2.0, los tokens de acceso, los alcances y los flujos de autorización. Aprenda en qué se diferencia de OpenID Connect y cómo encaja en los sistemas de identidad.",
+			"Comprenda OAuth 2.0, los tokens de acceso, los alcances y los flujos de autorización. Aprenda en qué se diferencia de OpenID Connect.",
 		topic: "Estándares y protocolos de identidad",
 		definition:
 			"OAuth 2.0 es un marco de autorización que permite a una aplicación obtener acceso limitado a recursos protegidos, en nombre de un usuario o en nombre propio.",
@@ -128,7 +128,7 @@ export const glossaryPartA = [
 		aliases: ["DPoP", "Demonstrating Proof of Possession", "Demonstrating Proof of Possession (DPoP)"],
 		title: "¿Qué es DPoP? Protección de tokens en OAuth 2.0 | HumanAuthn",
 		description:
-			"Aprenda cómo DPoP funciona con OAuth 2.0 para vincular los tokens a una clave del cliente, reducir la repetición de tokens y complementar PKCE sin reemplazar la autenticación.",
+			"Aprenda cómo DPoP funciona con OAuth 2.0 para vincular los tokens a una clave del cliente, reducir la repetición de tokens.",
 		topic: "Estándares y protocolos de identidad",
 		definition:
 			"DPoP (Demonstrating Proof of Possession) es una extensión de OAuth 2.0 que vincula los tokens de acceso a la clave pública de un cliente. El cliente envía una prueba firmada con cada solicitud protegida, lo que ayuda a impedir el uso indebido de un token robado cuando no se dispone de la clave privada correspondiente.",
@@ -206,9 +206,9 @@ export const glossaryPartA = [
 		id: "saml",
 		term: "SAML",
 		aliases: ["SAML 2.0"],
-		title: "¿Qué es SAML? SAML 2.0 y el inicio de sesión único | HumanAuthn",
+		title: "¿Qué es SAML? | HumanAuthn",
 		description:
-			"Aprenda qué es SAML, cómo las aserciones de SAML 2.0 permiten el inicio de sesión único y cómo los proveedores de identidad comparten los resultados de autenticación con las aplicaciones de la empresa.",
+			"Aprenda qué es SAML, cómo las aserciones de SAML 2.0 permiten el inicio de sesión único y cómo los proveedores de identidad comparten esos resultados.",
 		topic: "Estándares y protocolos de identidad",
 		definition:
 			"SAML (Security Assertion Markup Language) es un estándar para intercambiar aserciones de seguridad entre sistemas. SAML 2.0 se usa de forma habitual para el inicio de sesión único federado.",
@@ -294,7 +294,7 @@ export const glossaryPartA = [
 		aliases: [],
 		title: "¿Qué es SCIM? Aprovisionamiento de usuarios | HumanAuthn",
 		description:
-			"Aprenda cómo SCIM 2.0 estandariza el aprovisionamiento de usuarios y grupos, apoya la gestión del ciclo de vida de las cuentas y complementa el inicio de sesión único y la autenticación.",
+			"Aprenda cómo SCIM 2.0 estandariza el aprovisionamiento de usuarios y grupos, apoya la gestión del ciclo de vida de las cuentas.",
 		topic: "Estándares y protocolos de identidad",
 		definition:
 			"SCIM (System for Cross-domain Identity Management) es un estándar para intercambiar y administrar información de identidad entre sistemas. Incluye crear, actualizar y desaprovisionar cuentas de usuario.",
@@ -357,7 +357,7 @@ export const glossaryPartA = [
 		aliases: [],
 		title: "¿Qué es FAPI? FAPI 2.0 explicado | HumanAuthn",
 		description:
-			"Aprenda qué es FAPI, cómo sus perfiles de seguridad de OAuth protegen el acceso a API sensibles y qué relación tiene FAPI 2.0 con la banca abierta y la autenticación.",
+			"Aprenda qué es FAPI, cómo sus perfiles de seguridad de OAuth protegen el acceso a API sensibles y qué relación tiene FAPI 2.0 con la banca abierta.",
 		topic: "Estándares y protocolos de identidad",
 		definition:
 			"FAPI es una familia de perfiles de seguridad para API, de la OpenID Foundation, que precisa cómo los sistemas basados en OAuth deben proteger el acceso a recursos de alto valor y sensibles.",
@@ -417,9 +417,9 @@ export const glossaryPartA = [
 		id: "ciba",
 		term: "CIBA",
 		aliases: [],
-		title: "¿Qué es CIBA? Autenticación por canal de retorno | HumanAuthn",
+		title: "¿Qué es CIBA? | HumanAuthn",
 		description:
-			"Aprenda cómo la autenticación por canal de retorno iniciada por el cliente permite que una aplicación solicite una autenticación que el usuario completa en otro dispositivo.",
+			"Aprenda cómo CIBA permite que una aplicación solicite una autenticación que el usuario completa en otro dispositivo.",
 		topic: "Estándares y protocolos de identidad",
 		definition:
 			"CIBA (Client-Initiated Backchannel Authentication) es un flujo de OpenID Connect que permite a una aplicación solicitar la autenticación del usuario mediante comunicación directa con un proveedor de identidad, sin redirigir el navegador de origen.",
@@ -538,7 +538,7 @@ export const glossaryPartA = [
 		aliases: ["OpenID Certification"],
 		title: "¿Qué es la certificación OpenID? | HumanAuthn",
 		description:
-			"Aprenda qué significa la certificación OpenID, cómo funcionan las pruebas de conformidad y cómo evaluar la implementación y los perfiles que respaldan una marca OpenID Certified.",
+			"Aprenda qué significa la certificación OpenID, cómo funcionan las pruebas de conformidad y cómo evaluar la implementación.",
 		topic: "Estándares y protocolos de identidad",
 		definition:
 			"La certificación OpenID es un programa de la OpenID Foundation mediante el cual una entidad declara que una implementación o un despliegue identificados se ajustan a perfiles especificados, con el respaldo de pruebas de conformidad.",

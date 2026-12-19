@@ -176,7 +176,7 @@ export function pkiDocumentEs() {
 		url: "https://humanauthn.com/es/products/public-key-infrastructure/",
 		title: "Solución de PKI ligada a la persona | HumanAuthn",
 		description:
-			"Infraestructura de clave pública donde las claves se reconstruyen con una verificación facial 1:1 en vivo, sin quedar atadas a un dispositivo. Firma, cifra y recupera con el rostro. Solicita una demo.",
+			"PKI con claves reconstruidas por verificación facial 1:1, sin atarse a un dispositivo. Firma, cifra y recupera con el rostro. Solicita una demo.",
 		faq: FAQ,
 		main,
 	});

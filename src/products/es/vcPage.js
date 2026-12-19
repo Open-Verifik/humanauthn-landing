@@ -178,7 +178,7 @@ export function vcDocumentEs() {
 		url: "https://humanauthn.com/es/products/verifiable-credentials/",
 		title: "Plataforma de credenciales verificables | HumanAuthn",
 		description:
-			"Emite credenciales verificables del W3C que las personas llevan como un código QR, con una verificación facial 1:1 en vivo que demuestra al titular. Sin rostro guardado. Solicita una demo.",
+			"Emite credenciales verificables del W3C en un código QR, con verificación facial 1:1 en vivo que demuestra al titular. Sin rostro guardado. Solicita una demo.",
 		faq: FAQ,
 		main,
 	});

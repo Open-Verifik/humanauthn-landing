@@ -1,6 +1,7 @@
 import { COPY_B } from "../copyB.js";
 import { LINKS } from "../i18n.js";
 import { IA, esc, footer, nav } from "../pageA.js";
+import { breadcrumbList, pageGraph, websiteRef } from "../seo/schema.js";
 
 const PAGE = "https://humanauthn.com/products/passwordless-login/";
 const DEMO = "/en/book-meeting/";
@@ -133,28 +134,28 @@ function rows(items) {
 }
 
 function jsonLd() {
-	const data = {
-		"@context": "https://schema.org",
-		"@graph": [
-			{
-				"@type": "WebPage",
-				name: TITLE,
-				description: DESCRIPTION,
-				url: PAGE,
-				inLanguage: "en",
-				isPartOf: { "@type": "WebSite", name: "HumanAuthn", url: "https://humanauthn.com/" },
-			},
-			{
-				"@type": "FAQPage",
-				mainEntity: FAQ.map((item) => ({
-					"@type": "Question",
-					name: item.q,
-					acceptedAnswer: { "@type": "Answer", text: item.a },
-				})),
-			},
-		],
-	};
-	return JSON.stringify(data).replace(/</g, "\\u003c");
+	return pageGraph([
+		breadcrumbList([
+			{ name: "Home", url: "https://humanauthn.com/" },
+			{ name: "Passwordless Authentication Solution", url: PAGE },
+		]),
+		{
+			"@type": "WebPage",
+			name: TITLE,
+			description: DESCRIPTION,
+			url: PAGE,
+			inLanguage: "en",
+			isPartOf: websiteRef(),
+		},
+		{
+			"@type": "FAQPage",
+			mainEntity: FAQ.map((item) => ({
+				"@type": "Question",
+				name: item.q,
+				acceptedAnswer: { "@type": "Answer", text: item.a },
+			})),
+		},
+	]);
 }
 
 function pageBody() {

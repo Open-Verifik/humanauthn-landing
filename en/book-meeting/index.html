@@ -30,9 +30,74 @@
 			href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap"
 			rel="stylesheet"
 		/>
+		<script type="application/ld+json">
+			{
+				"@context": "https://schema.org",
+				"@graph": [
+					{
+						"@type": "Organization",
+						"@id": "https://humanauthn.com/#organization",
+						"name": "HumanAuthn",
+						"url": "https://humanauthn.com/",
+						"logo": "https://humanauthn.com/og/og-humanauthn.png",
+						"parentOrganization": { "@type": "Organization", "name": "Verifik", "url": "https://verifik.co" },
+						"sameAs": [
+							"https://www.linkedin.com/company/humanauthn/",
+							"https://www.youtube.com/channel/UCVe8WbruOzlGur3UJNiwxPg",
+							"https://x.com/humanauthn"
+						],
+						"contactPoint": {
+							"@type": "ContactPoint",
+							"contactType": "sales",
+							"url": "https://humanauthn.com/en/book-meeting/"
+						}
+					},
+					{
+						"@type": "WebSite",
+						"@id": "https://humanauthn.com/#website",
+						"name": "HumanAuthn",
+						"url": "https://humanauthn.com/",
+						"publisher": { "@id": "https://humanauthn.com/#organization" }
+					},
+					{
+						"@type": "WebPage",
+						"name": "Book a meeting | HumanAuthn",
+						"description": "Book a meeting with HumanAuthn. Choose a time and we will send a calendar invitation to your email.",
+						"url": "https://humanauthn.com/en/book-meeting/",
+						"inLanguage": "en",
+						"isPartOf": { "@id": "https://humanauthn.com/#website" }
+					}
+				]
+			}
+		</script>
 	</head>
 	<body class="va page-book">
-		<div id="app"></div>
+		<div id="app">
+			<div class="confirm" data-book-lang="en">
+				<header class="confirm-header">
+					<a class="va-logo" href="/" aria-label="HumanAuthn home"><span class="va-logo__text">Human<span class="va-logo__lambda">Λ</span>uthn</span></a>
+				</header>
+				<main class="confirm-stage">
+					<section class="book-card" aria-labelledby="book-title">
+						<h1 id="book-title">Book a meeting with HumanAuthn</h1>
+						<p class="book-lead">Choose a time that works for you. A calendar invitation will be sent to your email.</p>
+						<p class="book-switch"><a href="/es/book-meeting/">View in Spanish</a></p>
+						<p><a href="https://meetings.hubspot.com/johan-castellanos/linkhuman-general-eng">Open the calendar</a></p>
+						<div class="meetings-iframe-container" data-src="https://meetings.hubspot.com/johan-castellanos/linkhuman-general-eng?embed=true"></div>
+					</section>
+				</main>
+				<footer class="va-foot">
+					<div class="confirm-foot">
+						<div class="confirm-foot__brand">
+							<a class="va-logo" href="/" aria-label="HumanAuthn home"><span class="va-logo__text">Human<span class="va-logo__lambda">Λ</span>uthn</span></a>
+							<address>30 N Gould St Ste 30338, Sheridan, WY 82801</address>
+							<p>© 2026 HumanAuthn. All rights reserved.</p>
+						</div>
+						<p class="confirm-foot__by">Built by <a href="https://verifik.co" target="_blank" rel="noopener">Verifik</a></p>
+					</div>
+				</footer>
+			</div>
+		</div>
 		<noscript>
 			<main style="font-family: sans-serif; padding: 48px 24px; max-width: 640px; margin: 0 auto; text-align: center">
 				<h1>Book a meeting with HumanAuthn</h1>

@@ -84,6 +84,14 @@
 	],
 	"headers": [
 		{
+			"source": "/llms.txt",
+			"headers": [{ "key": "Content-Type", "value": "text/plain; charset=utf-8" }]
+		},
+		{
+			"source": "/.well-known/llms.txt",
+			"headers": [{ "key": "Content-Type", "value": "text/plain; charset=utf-8" }]
+		},
+		{
 			"source": "/en/meeting-confirmed",
 			"headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
 		},

@@ -9,9 +9,9 @@ export const glossaryEntriesEs = [
 		id: "proof-of-humanity",
 		term: "Prueba de humanidad",
 		aliases: [],
-		title: "¿Qué es la prueba de humanidad? Verificación humana | HumanAuthn",
+		title: "¿Qué es la prueba de humanidad? | HumanAuthn",
 		description:
-			"Aprenda cómo la prueba de humanidad establece la participación humana, en qué se diferencia de la verificación de identidad y dónde ayuda a proteger los servicios digitales.",
+			"Aprenda cómo la prueba de humanidad establece la participación humana, en qué se diferencia de la verificación de identidad.",
 		topic: "Gestión de identidad y acceso",
 		definition:
 			"La prueba de humanidad es evidencia de que un ser humano participó en una interacción digital determinada, evaluada con un método de verificación definido y un conjunto de supuestos de seguridad.",
@@ -80,9 +80,9 @@ export const glossaryEntriesEs = [
 		id: "proof-of-presence",
 		term: "Prueba de presencia",
 		aliases: [],
-		title: "¿Qué es la prueba de presencia? Verificación reciente | HumanAuthn",
+		title: "¿Qué es la prueba de presencia? | HumanAuthn",
 		description:
-			"Comprenda la prueba de presencia, su relación con la prueba de vida y la presencia del usuario en WebAuthn, y por qué las solicitudes sensibles pueden necesitar una verificación reciente.",
+			"Comprenda la prueba de presencia, su relación con la prueba de vida y la presencia del usuario en WebAuthn.",
 		topic: "Gestión de identidad y acceso",
 		definition:
 			"La prueba de presencia es evidencia de que una persona participó en una interacción especificada en un momento pertinente, con el significado de presencia determinado por el método de verificación.",
@@ -154,9 +154,9 @@ export const glossaryEntriesEs = [
 		id: "proof-of-authenticity",
 		term: "Prueba de autenticidad",
 		aliases: [],
-		title: "¿Qué es la prueba de autenticidad? Evidencia de confianza | HumanAuthn",
+		title: "¿Qué es la prueba de autenticidad? | HumanAuthn",
 		description:
-			"Aprenda cómo las firmas, los emisores de confianza y la verificación respaldan la prueba de autenticidad, y por qué la evidencia auténtica no establece todas las afirmaciones de identidad.",
+			"Aprenda cómo las firmas, los emisores de confianza y la verificación respaldan la prueba de autenticidad.",
 		topic: "Gestión de identidad y acceso",
 		definition:
 			"La prueba de autenticidad es evidencia que respalda la afirmación de que un mensaje, una credencial u otro objeto digital proviene de su fuente declarada y tiene la integridad que exige el proceso de verificación.",
@@ -230,7 +230,7 @@ export const glossaryEntriesEs = [
 		aliases: [],
 		title: "¿Qué es la autenticación? Acceso a la cuenta | HumanAuthn",
 		description:
-			"Comprenda la autenticación, los autenticadores, las sesiones y los controles reforzados, y en qué se diferencia el acceso a la cuenta de la verificación de identidad y de la autorización.",
+			"Comprenda la autenticación, los autenticadores, las sesiones y los controles reforzados, y cómo el acceso a la cuenta difiere de la verificación de identidad.",
 		topic: "Gestión de identidad y acceso",
 		definition:
 			"La autenticación es el proceso de establecer que un reclamante controla uno o más autenticadores aceptados asociados con una cuenta determinada.",
@@ -308,7 +308,7 @@ export const glossaryEntriesEs = [
 		aliases: [],
 		title: "¿Qué es la autorización? Permisos de acceso | HumanAuthn",
 		description:
-			"Aprenda cómo la autorización controla el acceso a los recursos, en qué se diferencia de la autenticación y cómo los roles, los atributos y las políticas definen los permisos.",
+			"Aprenda cómo la autorización controla el acceso a los recursos, en qué se diferencia de la autenticación y cómo los roles, los atributos.",
 		topic: "Gestión de identidad y acceso",
 		definition:
 			"La autorización es el proceso de decidir si un sujeto puede realizar una acción determinada sobre un recurso según la política de acceso de la aplicación.",
@@ -381,7 +381,7 @@ export const glossaryEntriesEs = [
 		id: "identity-proofing",
 		term: "Verificación de identidad",
 		aliases: [],
-		title: "¿Qué es la verificación de identidad? El enrolamiento | HumanAuthn",
+		title: "¿Qué es la verificación de identidad? | HumanAuthn",
 		description:
 			"Aprenda cómo la verificación de identidad resuelve una identidad, valida la evidencia y verifica al solicitante antes de conectar esa identidad con una cuenta.",
 		topic: "Gestión de identidad y acceso",
@@ -459,9 +459,9 @@ export const glossaryEntriesEs = [
 		id: "account-recovery",
 		term: "Recuperación de cuenta",
 		aliases: [],
-		title: "¿Qué es la recuperación de cuenta? Restaurar el acceso | HumanAuthn",
+		title: "¿Qué es la recuperación de cuenta? | HumanAuthn",
 		description:
-			"Comprenda la recuperación segura de cuentas, los autenticadores de reemplazo, los códigos de recuperación y los controles de identidad, y por qué restaurar el acceso es distinto de recuperar datos cifrados.",
+			"Comprenda la recuperación segura de cuentas, los autenticadores de reemplazo, los códigos de recuperación y los controles de identidad.",
 		topic: "Gestión de identidad y acceso",
 		definition:
 			"La recuperación de cuenta es el proceso controlado de restaurar el acceso a una cuenta existente cuando el titular no puede usar los autenticadores que normalmente se exigen para iniciar sesión.",
@@ -536,9 +536,9 @@ export const glossaryEntriesEs = [
 		id: "passkey",
 		term: "Passkey (llave de acceso)",
 		aliases: ["Passkey"],
-		title: "¿Qué es una passkey? Inicio de sesión sin contraseña | HumanAuthn",
+		title: "¿Qué es una passkey? | HumanAuthn",
 		description:
-			"Aprenda cómo las passkeys permiten un inicio de sesión resistente al phishing, en qué se diferencian las passkeys sincronizadas y las vinculadas al dispositivo, y dónde encaja la verificación biométrica.",
+			"Aprenda cómo las passkeys permiten un inicio de sesión resistente al phishing, en qué se diferencian las passkeys sincronizadas.",
 		topic: "Autenticación y protección contra amenazas",
 		definition:
 			"Una passkey es una credencial FIDO sin contraseña que usa criptografía de clave pública para autenticar a un usuario ante un servicio específico, por lo general con una aprobación mediante un control biométrico o un PIN.",
