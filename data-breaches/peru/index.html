@@ -53,6 +53,7 @@
 				</div>
 			</section>
 		</div>
+		
 		<section class="db-tool" id="incidents" aria-labelledby="db-tool-title">
 			<div class="va-container">
 				<h2 id="db-tool-title" class="db-sr">Data Breaches</h2>
@@ -69,6 +70,7 @@
 					<label>Status
 						<select id="db-status"><option value="all">Any</option><option value="confirmed">Confirmed</option><option value="unconfirmed">Unconfirmed</option></select>
 					</label>
+					<button type="button" class="db-chip db-analysis-filter" id="db-analysis-only" aria-pressed="false">With full analysis</button>
 				</div>
 				<p id="db-count" class="db-count" aria-live="polite">12 incidents</p>
 				<div class="db-head" aria-hidden="true"><span>Date</span><span class="db-head__who"><span>Country</span><span>Organization</span></span><span>Data affected</span><span>Risk</span><span>Status</span></div>

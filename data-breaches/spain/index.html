@@ -53,6 +53,7 @@
 				</div>
 			</section>
 		</div>
+		
 		<section class="db-tool" id="incidents" aria-labelledby="db-tool-title">
 			<div class="va-container">
 				<h2 id="db-tool-title" class="db-sr">Data Breaches</h2>
@@ -69,8 +70,9 @@
 					<label>Status
 						<select id="db-status"><option value="all">Any</option><option value="confirmed">Confirmed</option><option value="unconfirmed">Unconfirmed</option></select>
 					</label>
+					<button type="button" class="db-chip db-analysis-filter" id="db-analysis-only" aria-pressed="false">With full analysis</button>
 				</div>
-				<p id="db-count" class="db-count" aria-live="polite">23 incidents</p>
+				<p id="db-count" class="db-count" aria-live="polite">24 incidents</p>
 				<div class="db-head" aria-hidden="true"><span>Date</span><span class="db-head__who"><span>Country</span><span>Organization</span></span><span>Data affected</span><span>Risk</span><span>Status</span></div>
 				<div class="db-list">
 		<details class="db-row" id="es-redsys-2026-12-14" data-country="ES" data-risk="very_high" data-status="confirmed" data-search="redsys redsys.es payments spain españa redsys, spain&#39;s card-payment platform, said an attack on 30 november (cyber monday) exposed card number, expiry date and cvv for about 500,000 cards typed manually into online shops. it says it contained the incident and notified banks and authorities. redsys, la plataforma española de pagos con tarjeta, reconoció que un ataque el 30 de noviembre (cyber monday) expuso número, caducidad y cvv de unas 500.000 tarjetas introducidas a mano en tiendas en línea. dice que lo contuvo y avisó a los bancos y a las autoridades. payment card data datos de tarjeta de pago">
@@ -471,6 +473,26 @@
 				<p class="db-records"><strong>Records affected.</strong> 80,000. About 80,000 campus accounts per Defence sources quoted by Escudo Digital; sellers claimed ~160,000 records.</p>
 				<h3>Sources</h3>
 				<ul class="db-sources"><li><a href="https://www.escudodigital.com/ciberseguridad/es-grave-filtracion-datos-160000-agentes-personal-fuerzas-cuerpos-seguridad-espana.html" target="_blank" rel="noopener noreferrer">Es grave: filtración de datos de 160.000 agentes</a> <span class="db-publisher">Escudo Digital</span></li><li><a href="https://www.eldiario.es/tecnologia/defensa-guarda-silencio-filtracion-masiva-quejas-militares-guardias-civiles_1_11990625.html" target="_blank" rel="noopener noreferrer">Defensa guarda silencio ante la filtración masiva</a> <span class="db-publisher">elDiario.es</span></li></ul>
+			</div>
+		</details>
+		<details class="db-row" id="es-santander-2024-05-14" data-country="ES" data-risk="medium" data-status="confirmed" data-search="santander santander.com banking spain españa santander said it became aware of unauthorized access to a database hosted by a third-party provider and blocked the compromised access. it confirmed access to certain customer information in chile, spain, and uruguay, plus data on all current and some former group employees. santander dijo que tuvo conocimiento de un acceso no autorizado a una base alojada en un proveedor y bloqueó el acceso comprometido. confirmó el acceso a cierta información de clientes en chile, españa y uruguay, y a datos de todos los empleados actuales y algunos exempleados del grupo. santander personal data (not specified) employment records datos personales (sin detallar) datos laborales" data-company-slug="santander">
+			<summary>
+				<span class="db-date"><span class="db-k">Date</span>2024-05-14</span>
+				<span class="db-who">
+					<span class="db-flag" title="Spain"><span aria-hidden="true">🇪🇸</span><span class="db-sr">Spain</span></span>
+					<span class="db-org"><span class="db-k">Organization</span><span class="db-org__name">Santander</span><a class="db-analysis" href="/data-breach/santander/" onclick="event.stopPropagation()">Full analysis →</a><span class="db-tag">Older incident</span></span>
+				</span>
+				<span class="db-data"><span class="db-k">Data affected</span>Personal data (not specified), Employment records</span>
+				<span class="db-badge db-badge--medium">Medium</span>
+				<span class="db-badge db-badge--confirmed">Confirmed</span>
+			</summary>
+			<div class="db-detail">
+				<h3>Summary</h3>
+				<p>Santander said it became aware of unauthorized access to a database hosted by a third-party provider and blocked the compromised access. It confirmed access to certain customer information in Chile, Spain, and Uruguay, plus data on all current and some former group employees.</p>
+				<p class="db-basis"><strong>What this date refers to.</strong> Santander statement from Madrid, 14 May 2024</p>
+				<p class="db-records"><strong>Records affected.</strong> Not published. Santander did not publish how many customers or employees were affected.</p>
+				<h3>Sources</h3>
+				<ul class="db-sources"><li><a href="https://www.santander.com/content/dam/santander-com/en/documentos/otra-informacion-relevante/2024/05/hr-2024-05-14-statement-unauthorized-access-to-a-santander-database-hosted-by-a-third-party-provider-en.pdf" target="_blank" rel="noopener noreferrer">Statement: unauthorized access to a Santander database hosted by a third-party provider</a> <span class="db-publisher">Santander</span></li><li><a href="https://www.reuters.com/technology/cybersecurity/santander-reports-customer-employee-data-breach-spain-chile-uruguay-2024-05-14/" target="_blank" rel="noopener noreferrer">Santander reports customer, employee data breach in Spain, Chile, Uruguay</a> <span class="db-publisher">Reuters</span></li><li><a href="https://saladecomunicacion.santander.cl/noticias/institucional/detalles/declaracion-publica-de-santander" target="_blank" rel="noopener noreferrer">Declaración pública de Santander</a> <span class="db-publisher">Santander Chile</span></li></ul>
 			</div>
 		</details>
 		<details class="db-row" id="es-sprinter-2023-11-27" data-country="ES" data-risk="very_high" data-status="confirmed" data-search="sprinter (jd sports fashion) sprintersports.com retail spain españa a ransomware attack in october 2023 hit the sports retailer; it reported about 6.38 million possible affected people (4.67 million customers in spain) and notified customers on 27 november 2023. the aepd fined the company in a resolution published in 2025. un ataque de ransomware en octubre de 2023 golpeó a la cadena de deporte, que comunicó unos 6,38 millones de posibles afectados (4,67 millones de clientes en españa) y avisó el 27 de noviembre de 2023. la aepd la sancionó en una resolución publicada en 2025. names government id numbers contact details (phone, address) bank account numbers nombres números de documento de identidad datos de contacto (teléfono, dirección) números de cuenta bancaria o iban">

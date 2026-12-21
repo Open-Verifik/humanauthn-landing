@@ -720,6 +720,51 @@
     "records_note": "About 80,000 campus accounts per Defence sources quoted by Escudo Digital; sellers claimed ~160,000 records."
   },
   {
+    "id": "es-santander-2024-05-14",
+    "country": "ES",
+    "date": "2024-05-14",
+    "organization": "Santander",
+    "domain": "santander.com",
+    "sector": "Banking",
+    "org_type": "private",
+    "data_types": [
+      "Personal data (not specified)",
+      "Employment records"
+    ],
+    "data_types_es": [
+      "Datos personales (sin detallar)",
+      "Datos laborales"
+    ],
+    "records_affected": null,
+    "risk": "medium",
+    "status": "confirmed",
+    "summary_en": "Santander said it became aware of unauthorized access to a database hosted by a third-party provider and blocked the compromised access. It confirmed access to certain customer information in Chile, Spain, and Uruguay, plus data on all current and some former group employees.",
+    "summary_es": "Santander dijo que tuvo conocimiento de un acceso no autorizado a una base alojada en un proveedor y bloqueó el acceso comprometido. Confirmó el acceso a cierta información de clientes en Chile, España y Uruguay, y a datos de todos los empleados actuales y algunos exempleados del grupo.",
+    "sources": [
+      {
+        "title": "Statement: unauthorized access to a Santander database hosted by a third-party provider",
+        "url": "https://www.santander.com/content/dam/santander-com/en/documentos/otra-informacion-relevante/2024/05/hr-2024-05-14-statement-unauthorized-access-to-a-santander-database-hosted-by-a-third-party-provider-en.pdf",
+        "publisher": "Santander"
+      },
+      {
+        "title": "Santander reports customer, employee data breach in Spain, Chile, Uruguay",
+        "url": "https://www.reuters.com/technology/cybersecurity/santander-reports-customer-employee-data-breach-spain-chile-uruguay-2024-05-14/",
+        "publisher": "Reuters"
+      },
+      {
+        "title": "Declaración pública de Santander",
+        "url": "https://saladecomunicacion.santander.cl/noticias/institucional/detalles/declaracion-publica-de-santander",
+        "publisher": "Santander Chile"
+      }
+    ],
+    "records_note": "Santander did not publish how many customers or employees were affected.",
+    "flags": [
+      "older_incident"
+    ],
+    "date_basis": "Santander statement from Madrid, 14 May 2024",
+    "company_slug": "santander"
+  },
+  {
     "id": "es-sprinter-2023-11-27",
     "country": "ES",
     "date": "2023-11-27",

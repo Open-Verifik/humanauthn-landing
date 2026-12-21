@@ -7,7 +7,7 @@ export const breachCopy = {
 		title: "Data Breaches Map & Global Register | HumanAuthn",
 		countryTitle: (name) => `Data breaches in ${name} | HumanAuthn`,
 		description:
-			"Explore the interactive 3D Data Breaches Map covering 590 cited data breaches and IAM hacks across 57 countries, combining HumanAuthn and HIBP records.",
+			"Explore the interactive 3D Data Breaches Map covering 596 cited data breaches and IAM hacks across 57 countries, combining HumanAuthn and HIBP records.",
 		countryDescription: (name) =>
 			`Cited data breaches in ${name} from the HumanAuthn register, with notification rules, published figures, and where to report. Not exhaustive.`,
 		eyebrow: "Free public register",
@@ -24,6 +24,11 @@ export const breachCopy = {
 		all: "All",
 		riskLabel: "Risk",
 		statusLabel: "Status",
+		analysisOnly: "With full analysis",
+		fullAnalysis: "Full analysis →",
+		companyAnalysesTitle: "In-Depth Company Analyses",
+		companyAnalysesLead: "Open a company dossier for the documented incidents, exposed data, and next steps.",
+		companyIncidents: (n) => `${n} incident${n === 1 ? "" : "s"}`,
 		any: "Any",
 		risk: { very_high: "Very high", high: "High", medium: "Medium", low: "Low" },
 		status: { confirmed: "Confirmed", unconfirmed: "Unconfirmed" },
@@ -116,7 +121,7 @@ export const breachCopy = {
 		title: "Mapa de brechas de datos y registro | HumanAuthn",
 		countryTitle: (name) => `Brechas en ${name} | HumanAuthn`,
 		description:
-			"Explora el mapa 3D interactivo de brechas de datos con 590 incidentes y ataques IAM citados en 57 países, combinando el registro de HumanAuthn y HIBP.",
+			"Explora el mapa 3D interactivo de brechas de datos con 596 incidentes y ataques IAM citados en 57 países, combinando el registro de HumanAuthn y HIBP.",
 		countryDescription: (name) =>
 			`Brechas citadas en ${name} del registro de HumanAuthn, con plazos de notificación, cifras publicadas y dónde reportar. No es una lista exhaustiva.`,
 		eyebrow: "Registro público gratuito",
@@ -133,6 +138,11 @@ export const breachCopy = {
 		all: "Todos",
 		riskLabel: "Riesgo",
 		statusLabel: "Estado",
+		analysisOnly: "Solo con análisis completo",
+		fullAnalysis: "Análisis completo →",
+		companyAnalysesTitle: "Análisis completos por empresa",
+		companyAnalysesLead: "Abre el dossier de una empresa con los incidentes documentados, los datos expuestos y los siguientes pasos.",
+		companyIncidents: (n) => `${n} incidente${n === 1 ? "" : "s"}`,
 		any: "Cualquiera",
 		risk: { very_high: "Muy alto", high: "Alto", medium: "Medio", low: "Bajo" },
 		status: { confirmed: "Confirmado", unconfirmed: "No confirmado" },
