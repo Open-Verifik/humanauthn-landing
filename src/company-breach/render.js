@@ -203,11 +203,11 @@ export function companyBreachDocument(company, lang) {
 					<div class="va-container">
 						<h2 id="cb-sources-title">${esc(copy.sourcesTitle)}</h2>
 						<div class="cb-sources__grid">
-							<div>
+							<div class="cb-sources__card">
 								<h3>${esc(copy.sourcesHeading)}</h3>
 								<ul>${sources}</ul>
 							</div>
-							<div>
+							<div class="cb-sources__card">
 								<h3>${esc(copy.relatedHeading)}</h3>
 								<ul>${related}</ul>
 							</div>

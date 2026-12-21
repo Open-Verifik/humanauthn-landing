@@ -555,17 +555,32 @@ body.page-company-breach .cb-secondary {
 body.page-company-breach .cb-sources__grid {
 	display: grid;
 	grid-template-columns: 1.3fr 0.7fr;
-	gap: 24px;
+	gap: 16px;
+	align-items: stretch;
+}
+
+body.page-company-breach .cb-sources__card {
+	padding: 20px;
+	border: 1px solid rgba(19, 10, 61, 0.08);
+	border-radius: 16px;
+	background: #fff;
+	box-shadow: 0 8px 22px rgba(19, 10, 61, 0.05);
 }
 
 body.page-company-breach .cb-sources ul {
-	margin: 0;
-	padding: 0;
+	margin: 4px 0 0;
+	padding: 0 0 0 1.15rem;
 	list-style: none;
 }
 
 body.page-company-breach .cb-sources li {
-	margin-top: 8px;
+	margin: 0 0 12px;
+	padding-left: 0.15rem;
+	line-height: 1.45;
+}
+
+body.page-company-breach .cb-sources li:last-child {
+	margin-bottom: 0;
 }
 
 body.page-company-breach .cb-sources a {
@@ -577,9 +592,11 @@ body.page-company-breach .cb-publisher {
 	font-size: 14px;
 }
 
-body.page-company-breach .cb-disclaimer {
-	margin-top: 18px;
+body.page-company-breach .cb-section p.cb-disclaimer {
+	max-width: 54ch;
+	margin-top: 20px;
 	font-size: 14px;
+	line-height: 1.55;
 }
 
 body.page-company-breach .cb-sources {
