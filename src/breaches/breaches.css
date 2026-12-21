@@ -1,4 +1,5 @@
 body.va.page-breach {
+	overflow-x: clip;
 	--db-corner: radial-gradient(
 		64% 108% at 100% 0%,
 		#6d28d9 0%,
@@ -131,6 +132,35 @@ body.page-breach .db-detail p {
 
 body.page-breach .db-hero p {
 	max-width: 62ch;
+}
+
+body.page-breach .db-globe-hero .db-globe-panel p,
+body.page-breach .db-globe-hero .db-globe-status,
+body.page-breach .db-globe-hero .db-globe-empty {
+	max-width: none;
+	color: #f5f3ff;
+}
+
+body.page-breach .db-row.is-target {
+	box-shadow: 0 0 0 2px #6d28d9, 0 10px 24px rgba(76, 29, 149, 0.16);
+}
+
+body.page-breach .db-globe-hero h1,
+body.page-breach .db-globe-hero .db-globe-hero__copy p {
+	color: #130a3d;
+}
+
+body.page-breach .db-globe-stage .db-globe-status {
+	position: absolute;
+	left: 16px;
+	bottom: 16px;
+	margin: 0;
+	color: #ddd6fe;
+	font: 500 14px/1.45 Inter, var(--font-body), sans-serif;
+}
+
+body.page-breach .db-row.is-pulse {
+	box-shadow: 0 0 0 2px #6d28d9, 0 10px 24px rgba(76, 29, 149, 0.16);
 }
 
 body.page-breach .db-tool,
@@ -380,6 +410,12 @@ body.page-breach .db-sources a,
 body.page-breach .db-context a,
 body.page-breach .db-figs a {
 	color: #6d28d9;
+	overflow-wrap: anywhere;
+}
+
+body.page-breach .db-context p,
+body.page-breach .db-figs li {
+	overflow-wrap: anywhere;
 }
 
 body.page-breach .db-publisher,
@@ -413,6 +449,7 @@ body.page-breach .db-context-grid {
 }
 
 body.page-breach .db-context {
+	min-width: 0;
 	padding: 18px 18px 8px;
 	border: 1px solid #ddd6fe;
 	border-radius: 16px;

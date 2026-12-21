@@ -4,10 +4,10 @@ export const breachCopy = {
 	en: {
 		lang: "en",
 		name: "Data Breaches",
-		title: "Data Breaches by country | HumanAuthn",
+		title: "Data Breaches Map & Global Register | HumanAuthn",
 		countryTitle: (name) => `Data breaches in ${name} | HumanAuthn`,
 		description:
-			"A public register of cited data breaches in Spain, Brazil, Colombia, Peru, Mexico, the USA and the UK. Dates are the notice or publication date.",
+			"Explore the interactive 3D Data Breaches Map covering 590 cited data breaches and IAM hacks across 57 countries, combining HumanAuthn and HIBP records.",
 		countryDescription: (name) =>
 			`Cited data breaches in ${name} from the HumanAuthn register, with notification rules, published figures, and where to report. Not exhaustive.`,
 		eyebrow: "Free public register",
@@ -80,14 +80,43 @@ export const breachCopy = {
 		ctaBody: "Protect passwords, credentials, and personal and sensitive data from being breached.",
 		ctaButton: "Protect my organization",
 		ctaHref: "/products/data-encryption/",
+		globeEyebrow: "Interactive incident globe",
+		globeLead:
+			"Explore cited incidents by country. Click a country to open its list, then open any row for the full register details below.",
+		globeFilterAll: "All",
+		globeFilterBreach: "Data breaches",
+		globeFilterIam: "IAM hacks",
+		globeSummary: (incidents, countries) =>
+			`${incidents} incident${incidents === 1 ? "" : "s"} plotted across ${countries} countr${countries === 1 ? "y" : "ies"}`,
+		globeListTitle: "List of hacks",
+		globeListEmpty: "No incidents match this filter for the selected country.",
+		globeClose: "Close country list",
+		globeFallback: "The interactive globe needs JavaScript and WebGL. The cited register below remains fully available.",
+		globeLoading: "Loading the incident globe…",
+		globeHint: "Drag to rotate. Click a country to see its incidents, newest first.",
+		globeIncidentBreach: "Data breach",
+		globeIncidentIam: "IAM hack",
+		globeSourceRegister: "HumanAuthn register",
+		globeSourceHibp: "Have I Been Pwned",
+		globeAttribution: "Breach data includes Have I Been Pwned (CC BY 4.0)",
+		globeAttributionShort: "Breach data: Have I Been Pwned",
+		globeTooltip: (name, total, breaches, iam) => {
+			if (breaches && iam) return `${name} — ${total} incidents (${breaches} data breaches, ${iam} IAM hacks)`;
+			return `${name} — ${total} incident${total === 1 ? "" : "s"}`;
+		},
+		globeCountryCount: (n) => `${n} incident${n === 1 ? "" : "s"}`,
+		globeHibpTitle: "Have I Been Pwned incident",
+		globePwnCount: "Accounts affected",
+		globeDataClasses: "Exposed data classes",
+		globeOpenHibp: "View on Have I Been Pwned",
 	},
 	es: {
 		lang: "es",
 		name: "Brechas",
-		title: "Brechas de datos por país | HumanAuthn",
+		title: "Mapa de brechas de datos y registro | HumanAuthn",
 		countryTitle: (name) => `Brechas en ${name} | HumanAuthn`,
 		description:
-			"Registro público de brechas citadas en España, Brasil, Colombia, Perú, México, Estados Unidos y Reino Unido. Las fechas son las del aviso o la publicación.",
+			"Explora el mapa 3D interactivo de brechas de datos con 590 incidentes y ataques IAM citados en 57 países, combinando el registro de HumanAuthn y HIBP.",
 		countryDescription: (name) =>
 			`Brechas citadas en ${name} del registro de HumanAuthn, con plazos de notificación, cifras publicadas y dónde reportar. No es una lista exhaustiva.`,
 		eyebrow: "Registro público gratuito",
@@ -160,5 +189,34 @@ export const breachCopy = {
 		ctaBody: "Protege contraseñas, credenciales y datos personales y sensibles para que no queden expuestos.",
 		ctaButton: "Proteger mi organización",
 		ctaHref: "/es/products/data-encryption/",
+		globeEyebrow: "Globo interactivo de incidentes",
+		globeLead:
+			"Explora incidentes citados por país. Haz clic en un país para abrir su lista y luego abre cualquier fila para ver el detalle completo del registro.",
+		globeFilterAll: "Todos",
+		globeFilterBreach: "Brechas de datos",
+		globeFilterIam: "Ataques IAM",
+		globeSummary: (incidents, countries) =>
+			`${incidents} incidente${incidents === 1 ? "" : "s"} en ${countries} país${countries === 1 ? "" : "es"}`,
+		globeListTitle: "Lista de incidentes",
+		globeListEmpty: "Ningún incidente coincide con este filtro en el país seleccionado.",
+		globeClose: "Cerrar lista del país",
+		globeFallback: "El globo interactivo necesita JavaScript y WebGL. El registro citado de abajo sigue disponible.",
+		globeLoading: "Cargando el globo de incidentes…",
+		globeHint: "Arrastra para rotar. Haz clic en un país para ver sus incidentes, del más reciente al más antiguo.",
+		globeIncidentBreach: "Brecha de datos",
+		globeIncidentIam: "Ataque IAM",
+		globeSourceRegister: "Registro HumanAuthn",
+		globeSourceHibp: "Have I Been Pwned",
+		globeAttribution: "Los datos de brechas incluyen Have I Been Pwned (CC BY 4.0)",
+		globeAttributionShort: "Datos de brechas: Have I Been Pwned",
+		globeTooltip: (name, total, breaches, iam) => {
+			if (breaches && iam) return `${name} — ${total} incidentes (${breaches} brechas de datos, ${iam} ataques IAM)`;
+			return `${name} — ${total} incidente${total === 1 ? "" : "s"}`;
+		},
+		globeCountryCount: (n) => `${n} incidente${n === 1 ? "" : "s"}`,
+		globeHibpTitle: "Incidente de Have I Been Pwned",
+		globePwnCount: "Cuentas afectadas",
+		globeDataClasses: "Clases de datos expuestos",
+		globeOpenHibp: "Ver en Have I Been Pwned",
 	},
 };
