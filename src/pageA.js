@@ -362,84 +362,65 @@ export function compare(t) {
 	</section>`;
 }
 
-const priceAnchors = (accent) =>
-	["tl", "tr", "bl", "br"]
-		.map((corner) => `<span class="ha-price__node ha-price__node--${corner}${accent ? " ha-price__node--accent" : ""}" aria-hidden="true"></span>`)
-		.join("");
+const priceCheck = `<svg class="ha-price__check" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+
+const priceAmount = (amount, period) => `<p class="ha-price__amount"><b>${esc(amount)}</b><span>${esc(period)}</span></p>`;
+
+const priceCallout = (title, body) =>
+	`<div class="ha-price__callout"><p class="ha-price__callout-title">${esc(title)}</p><p class="ha-price__callout-body">${esc(body)}</p></div>`;
+
+const priceList = (lines) =>
+	`<ul class="ha-price__lines">${lines.map((line) => `<li>${priceCheck}<span>${esc(line)}</span></li>`).join("")}</ul>`;
 
 const priceCta = (href, label, track, solid) =>
 	`<a class="ha-price__cta${solid ? " ha-price__cta--solid" : ""}" href="${esc(href)}" data-track="${esc(track)}">${esc(label)}</a>`;
 
 export function pricing(t, lang, links) {
 	const p = t.pricing;
-	const g = p.growth;
+	const paid = p.paid;
 	const book = lang === "es" ? "/es/book-meeting/" : "/en/book-meeting/";
-	const startup = g.plans[0];
-	const metricTile = (tile) => `
-		<div class="ha-price__tile">
-			<p class="ha-price__metric">${esc(tile.value)}</p>
-			<p class="ha-price__caption">${esc(tile.label)}</p>
-		</div>`;
-	const featureTile = (text) => `
-		<div class="ha-price__tile">
-			<p class="ha-price__feature">${esc(text)}</p>
-		</div>`;
-	const growthPanel = (plan, active) => `
+	const startup = paid.plans[0];
+	const planBody = (plan) => `
+		${priceAmount(plan.amount, plan.period)}
+		${priceCallout(plan.calloutTitle, plan.calloutBody)}
+		${priceList(plan.lines)}`;
+	const paidPanel = (plan, active) => `
 		<div class="ha-price__panel${active ? " is-active" : ""}" id="pricing-panel-${plan.id}" role="tabpanel" aria-labelledby="pricing-tab-${plan.id}"${active ? "" : ' aria-hidden="true" inert'}>
-			<p class="ha-price__amount"><b>${esc(plan.amount)}</b><span>${esc(plan.period)}</span></p>
-			<div class="ha-price__tile ha-price__tile--accent">
-				<ul class="ha-price__lines">
-					${plan.lines.map((line) => `<li>${esc(line)}</li>`).join("")}
-				</ul>
-			</div>
+			${planBody(plan)}
 		</div>`;
 	return `
 	<section class="va-section ha-price" id="pricing" aria-labelledby="pricing-title">
 		<div class="va-container">
-			<h2 class="ha-price__sr" id="pricing-title">${esc(p.label)}</h2>
+			<h2 class="va-h2 ha-price__heading" id="pricing-title">${esc(p.heading)}</h2>
 			<div class="ha-price__grid">
 				<article class="ha-price__tier">
-					<header class="ha-price__head">
-						<h3 class="ha-price__title">${esc(p.free.title)}</h3>
-						<p class="ha-price__sub">${esc(p.free.subtitle)}</p>
-					</header>
-					<div class="ha-price__frame">
-						${priceAnchors(false)}
-						${p.free.tiles.map(metricTile).join("")}
-						${priceCta(links.trial, p.free.cta, "pricing_get_started", false)}
-					</div>
+					<h3 class="ha-price__title">${esc(p.free.title)}</h3>
+					<p class="ha-price__sub">${esc(p.free.subtitle)}</p>
+					${planBody(p.free)}
+					${priceCta(links.trial, p.free.cta, "pricing_get_started", false)}
 				</article>
-				<article class="ha-price__tier ha-price__tier--accent">
-					<header class="ha-price__head">
-						<h3 class="ha-price__title">${esc(g.title)}</h3>
-						<p class="ha-price__sub">${esc(g.subtitle)}</p>
-					</header>
-					<div class="ha-price__frame ha-price__frame--accent">
-						${priceAnchors(true)}
-						<div class="ha-price__tabs" role="tablist" aria-label="${esc(g.tabsLabel)}" data-price-tabs>
-							${g.plans
-								.map(
-									(plan, i) => `
-							<button type="button" class="ha-price__tab${i === 0 ? " is-active" : ""}" id="pricing-tab-${plan.id}" role="tab" aria-selected="${i === 0}" aria-controls="pricing-panel-${plan.id}" tabindex="${i === 0 ? "0" : "-1"}" data-price-tab data-cta="${esc(plan.cta)}" data-track-cta="pricing_choose_${plan.id}">${esc(plan.tab)}</button>`,
-								)
-								.join("")}
-						</div>
-						<div class="ha-price__panels">
-							${g.plans.map((plan, i) => growthPanel(plan, i === 0)).join("")}
-						</div>
-						${priceCta(book, startup.cta, "pricing_choose_startup", true)}
+				<article class="ha-price__tier ha-price__tier--paid">
+					<p class="ha-price__badge">${esc(paid.badge)}</p>
+					<h3 class="ha-price__title">${esc(paid.title)}</h3>
+					<p class="ha-price__sub">${esc(paid.subtitle)}</p>
+					<div class="ha-price__tabs" role="tablist" aria-label="${esc(paid.tabsLabel)}" data-price-tabs>
+						${paid.plans
+							.map(
+								(plan, i) => `
+						<button type="button" class="ha-price__tab${i === 0 ? " is-active" : ""}" id="pricing-tab-${plan.id}" role="tab" aria-selected="${i === 0}" aria-controls="pricing-panel-${plan.id}" tabindex="${i === 0 ? "0" : "-1"}" data-price-tab data-cta="${esc(plan.cta)}" data-track-cta="pricing_choose_${plan.id}">${esc(plan.tab)}</button>`,
+							)
+							.join("")}
 					</div>
+					<div class="ha-price__panels">
+						${paid.plans.map((plan, i) => paidPanel(plan, i === 0)).join("")}
+					</div>
+					${priceCta(book, startup.cta, "pricing_choose_startup", true)}
 				</article>
 				<article class="ha-price__tier">
-					<header class="ha-price__head">
-						<h3 class="ha-price__title">${esc(p.enterprise.title)}</h3>
-						<p class="ha-price__sub">${esc(p.enterprise.subtitle)}</p>
-					</header>
-					<div class="ha-price__frame">
-						${priceAnchors(false)}
-						${p.enterprise.tiles.map(featureTile).join("")}
-						${priceCta(book, p.enterprise.cta, "pricing_contact_sales", false)}
-					</div>
+					<h3 class="ha-price__title">${esc(p.enterprise.title)}</h3>
+					<p class="ha-price__sub">${esc(p.enterprise.subtitle)}</p>
+					${planBody(p.enterprise)}
+					${priceCta(book, p.enterprise.cta, "pricing_contact_sales", false)}
 				</article>
 			</div>
 		</div>

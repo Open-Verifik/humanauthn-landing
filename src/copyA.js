@@ -239,26 +239,30 @@ export const COPY_A = {
 			cta: "Talk to us about your setup",
 		},
 		pricing: {
-			label: "Pricing",
+			heading: "Choose the best plan for your project.",
 			free: {
 				title: "Free",
 				subtitle: "For Early Adopters",
+				amount: "$0",
+				period: "/month",
+				calloutTitle: "50,000 Passkey calls/month",
+				calloutBody: "1,000 H/ calls/month (no liveness)",
+				lines: ["50,000 Passkey calls per month", "1,000 H/ calls/month (no liveness)"],
 				cta: "Get started",
-				tiles: [
-					{ value: "50,000", label: "Passkey calls per month" },
-					{ value: "1,000", label: "H/ calls/month (no liveness)" },
-				],
 			},
-			growth: {
-				title: "Growth",
+			paid: {
+				title: "Paid",
 				subtitle: "Starts at $99/month",
-				tabsLabel: "Growth plans",
+				badge: "Most popular",
+				tabsLabel: "Paid plans",
 				plans: [
 					{
 						id: "startup",
 						tab: "Start-up",
 						amount: "$99",
 						period: "/month",
+						calloutTitle: "900 H/ calls/month (w/ Liveness)",
+						calloutBody: "Billed monthly",
 						cta: "Choose Start-up",
 						lines: ["Everything in Free plan", "900 H/ calls/month (w/ Liveness)", "Chat & ticket support"],
 					},
@@ -267,6 +271,8 @@ export const COPY_A = {
 						tab: "Business",
 						amount: "$499",
 						period: "/month",
+						calloutTitle: "5,000 H/ calls/month (w/ Liveness)",
+						calloutBody: "Billed monthly",
 						cta: "Choose Business",
 						lines: ["Everything in Free plan", "5,000 H/ calls/month (w/ Liveness)", "Chat & ticket support"],
 					},
@@ -275,8 +281,12 @@ export const COPY_A = {
 			enterprise: {
 				title: "Enterprise",
 				subtitle: "Custom Annual Pricing",
+				amount: "Custom",
+				period: "Annual agreement",
+				calloutTitle: "Custom volume pricing",
+				calloutBody: "Custom Annual Pricing",
+				lines: ["Includes Monthly Active Users", "24/7 support"],
 				cta: "Contact sales",
-				tiles: ["Includes Monthly Active Users", "24/7 support"],
 			},
 		},
 		resources: {
@@ -649,26 +659,30 @@ export const COPY_A = {
 			cta: "Cuéntanos de tu configuración",
 		},
 		pricing: {
-			label: "Precios",
+			heading: "Elige el mejor plan para tu proyecto.",
 			free: {
 				title: "Gratis",
 				subtitle: "Para primeros usuarios",
+				amount: "$0",
+				period: "/mes",
+				calloutTitle: "50,000 llamadas Passkey/mes",
+				calloutBody: "1,000 llamadas H/ al mes (sin liveness)",
+				lines: ["50,000 llamadas Passkey al mes", "1,000 llamadas H/ al mes (sin liveness)"],
 				cta: "Empezar",
-				tiles: [
-					{ value: "50,000", label: "Llamadas Passkey al mes" },
-					{ value: "1,000", label: "Llamadas H/ al mes (sin liveness)" },
-				],
 			},
-			growth: {
-				title: "Growth",
+			paid: {
+				title: "De pago",
 				subtitle: "Desde $99/mes",
-				tabsLabel: "Planes Growth",
+				badge: "Más popular",
+				tabsLabel: "Planes de pago",
 				plans: [
 					{
 						id: "startup",
 						tab: "Start-up",
 						amount: "$99",
 						period: "/mes",
+						calloutTitle: "900 llamadas H/ al mes (con Liveness)",
+						calloutBody: "Facturación mensual",
 						cta: "Elegir Start-up",
 						lines: ["Todo lo del plan Gratis", "900 llamadas H/ al mes (con Liveness)", "Soporte por chat y ticket"],
 					},
@@ -677,6 +691,8 @@ export const COPY_A = {
 						tab: "Business",
 						amount: "$499",
 						period: "/mes",
+						calloutTitle: "5,000 llamadas H/ al mes (con Liveness)",
+						calloutBody: "Facturación mensual",
 						cta: "Elegir Business",
 						lines: ["Todo lo del plan Gratis", "5,000 llamadas H/ al mes (con Liveness)", "Soporte por chat y ticket"],
 					},
@@ -685,8 +701,12 @@ export const COPY_A = {
 			enterprise: {
 				title: "Enterprise",
 				subtitle: "Precio anual personalizado",
+				amount: "Personalizado",
+				period: "Acuerdo anual",
+				calloutTitle: "Precio según tu volumen",
+				calloutBody: "Precio anual personalizado",
+				lines: ["Incluye usuarios activos mensuales", "Soporte 24/7"],
 				cta: "Contactar ventas",
-				tiles: ["Incluye usuarios activos mensuales", "Soporte 24/7"],
 			},
 		},
 		resources: {

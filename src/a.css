@@ -2213,158 +2213,87 @@ body.va .va-nav__mobile .va-attack {
 	line-height: 1.5;
 }
 
-/* ---------- pricing (Cloudflare architectural cards, HumanAuthn purple) ---------- */
+/* ---------- pricing ---------- */
 
 .ha-price {
 	scroll-margin-top: 24px;
 }
 
-.ha-price__sr {
-	position: absolute;
-	width: 1px;
-	height: 1px;
-	padding: 0;
-	margin: -1px;
-	overflow: hidden;
-	clip: rect(0, 0, 0, 0);
-	white-space: nowrap;
-	border: 0;
+.ha-price__heading {
+	max-width: 760px;
+	margin: 0 auto 48px;
+	text-align: center;
 }
 
 .ha-price__grid {
 	display: grid;
 	grid-template-columns: repeat(3, minmax(0, 1fr));
-	gap: 28px;
+	gap: 24px;
 	align-items: stretch;
+	padding-top: 14px;
 }
 
 .ha-price__tier {
+	position: relative;
 	display: flex;
 	flex-direction: column;
+	gap: 16px;
 	min-width: 0;
 	height: 100%;
+	padding: 28px;
+	border: 1px solid #e2e8f0;
+	border-radius: 16px;
+	background: #fff;
 }
 
-.ha-price__head {
-	margin-bottom: 22px;
+.ha-price__tier--paid {
+	border: 1.5px solid #6a2cf5;
+}
+
+.ha-price__badge {
+	position: absolute;
+	top: 0;
+	left: 28px;
+	transform: translateY(-50%);
+	margin: 0;
+	padding: 5px 10px;
+	border-radius: 999px;
+	background: #6a2cf5;
+	color: #fff;
+	font: 600 12px/1.2 var(--font-body);
+	white-space: nowrap;
 }
 
 .ha-price__title {
 	font-family: var(--font-display);
-	font-size: 26px;
-	font-weight: 600;
-	line-height: 1.15;
-	letter-spacing: -0.03em;
-	color: var(--a-ink);
-}
-
-.ha-price__tier--accent .ha-price__title {
-	color: var(--a-violet);
+	font-size: 22px;
+	font-weight: 700;
+	line-height: 1.2;
+	letter-spacing: -0.02em;
+	color: #0b0d17;
 }
 
 .ha-price__sub {
-	margin-top: 6px !important;
+	margin-top: -8px !important;
 	font: 400 14px/1.4 var(--font-body);
-	color: rgba(13, 11, 74, 0.7);
-}
-
-.ha-price__tier--accent .ha-price__sub {
-	color: rgba(106, 44, 245, 0.72);
-}
-
-.ha-price__frame {
-	position: relative;
-	display: flex;
-	flex: 1;
-	flex-direction: column;
-	gap: 14px;
-	min-height: 0;
-	padding: 16px;
-	border: 1px solid #e5e7eb;
-	border-radius: 2px;
-	background: #fff;
-}
-
-.ha-price__frame--accent {
-	border-color: var(--a-violet);
-}
-
-.ha-price__node {
-	position: absolute;
-	z-index: 1;
-	width: 6px;
-	height: 6px;
-	box-sizing: border-box;
-	border: 1px solid #e5e7eb;
-	background: #fff;
-	pointer-events: none;
-}
-
-.ha-price__node--accent {
-	border-color: var(--a-violet);
-}
-
-.ha-price__node--tl {
-	top: -3px;
-	left: -3px;
-}
-
-.ha-price__node--tr {
-	top: -3px;
-	right: -3px;
-}
-
-.ha-price__node--bl {
-	bottom: -3px;
-	left: -3px;
-}
-
-.ha-price__node--br {
-	right: -3px;
-	bottom: -3px;
-}
-
-.ha-price__tile {
-	display: flex;
-	flex-direction: column;
-	align-items: flex-start;
-	gap: 8px;
-	min-width: 0;
-	padding: 16px;
-	border: 1px dashed #e5e7eb;
-	border-radius: 4px;
-	background: transparent;
-}
-
-.ha-price__tile--accent {
-	border-color: rgba(106, 44, 245, 0.55);
-	background: rgba(106, 44, 245, 0.05);
-}
-
-.ha-price__metric {
-	font-family: var(--font-display);
-	font-size: 28px;
-	font-weight: 600;
-	line-height: 1;
-	letter-spacing: -0.03em;
-	color: var(--a-ink);
+	color: #64748b;
 }
 
 .ha-price__tabs {
 	display: grid;
 	grid-template-columns: 1fr 1fr;
-	gap: 3px;
-	padding: 3px;
-	border: 1px solid #e5e7eb;
-	border-radius: 8px;
+	gap: 4px;
+	padding: 4px;
+	border: 1px solid #e2e8f0;
+	border-radius: 10px;
 	background: #fff;
 }
 
 .ha-price__tab {
 	border: 0;
-	border-radius: 6px;
+	border-radius: 8px;
 	background: transparent;
-	color: #5d5a7a;
+	color: #64748b;
 	font: 600 13px/1 var(--font-display);
 	min-height: 36px;
 	padding: 8px 6px;
@@ -2390,7 +2319,7 @@ body.va .va-nav__mobile .va-attack {
 	grid-area: 1 / 1;
 	display: flex;
 	flex-direction: column;
-	gap: 14px;
+	gap: 16px;
 }
 
 .ha-price__panel:not(.is-active) {
@@ -2400,27 +2329,62 @@ body.va .va-nav__mobile .va-attack {
 
 .ha-price__amount {
 	display: flex;
-	align-items: baseline;
+	flex-direction: column;
+	align-items: flex-start;
 	gap: 4px;
-	color: #6a2cf5;
-}
-
-.ha-price__amount b,
-.ha-price__amount span {
-	font-family: var(--font-display);
-	font-weight: 600;
-	letter-spacing: -0.03em;
-	color: #6a2cf5;
 }
 
 .ha-price__amount b {
-	font-size: 40px;
-	line-height: 1;
+	font-family: var(--font-display);
+	font-size: clamp(30px, 2.6vw, 40px);
+	font-weight: 700;
+	line-height: 1.05;
+	letter-spacing: -0.03em;
+	color: #0b0d17;
 }
 
 .ha-price__amount span {
-	font-size: 16px;
-	line-height: 1;
+	font: 400 14px/1.3 var(--font-body);
+	color: #64748b;
+}
+
+.ha-price__callout {
+	padding: 14px 16px;
+	border-radius: 10px;
+	background: #f4f2ff;
+}
+
+.ha-price__callout-title {
+	font: 600 15px/1.35 var(--font-display);
+	color: #0b0d17;
+}
+
+.ha-price__callout-body {
+	margin-top: 4px !important;
+	font: 400 13.5px/1.45 var(--font-body);
+	color: #64748b;
+}
+
+.ha-price__lines {
+	display: grid;
+	gap: 10px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.ha-price__lines li {
+	display: flex;
+	align-items: flex-start;
+	gap: 10px;
+	font: 400 14.5px/1.45 var(--font-body);
+	color: #0b0d17;
+}
+
+.ha-price__check {
+	flex: 0 0 auto;
+	margin-top: 2px;
+	color: #6a2cf5;
 }
 
 .ha-price__cta {
@@ -2428,21 +2392,20 @@ body.va .va-nav__mobile .va-attack {
 	align-items: center;
 	justify-content: center;
 	width: 100%;
-	min-height: 48px;
+	height: 46px;
 	margin-top: auto;
-	padding: 12px 18px;
-	border: 1px solid #e5e7eb;
+	padding: 0 16px;
+	border: 1px solid #d1d5db;
 	border-radius: 10px;
 	background: #fff;
-	color: var(--a-ink);
-	font: 600 15px/1.2 var(--font-display);
+	color: #0b0d17;
+	font: 700 15px/1 var(--font-display);
 	text-align: center;
 	text-decoration: none;
 }
 
 .ha-price__cta:hover {
 	border-color: #6a2cf5;
-	background: rgba(106, 44, 245, 0.05);
 	color: #6a2cf5;
 }
 
@@ -2458,48 +2421,10 @@ body.va .va-nav__mobile .va-attack {
 	color: #fff;
 }
 
-.ha-price__caption {
-	font: 400 14px/1.45 var(--font-body);
-	color: var(--a-text);
-}
-
-.ha-price__feature {
-	font-family: var(--font-display);
-	font-size: 18px;
-	font-weight: 600;
-	line-height: 1.35;
-	letter-spacing: -0.02em;
-	color: var(--a-ink);
-}
-
-.ha-price__lines {
-	display: grid;
-	gap: 6px;
-	margin: 0;
-	padding: 0;
-	list-style: none;
-}
-
-.ha-price__lines li {
-	font: 400 14px/1.45 var(--font-body);
-	color: #4c3d8f;
-}
-
 @media (max-width: 960px) {
 	.ha-price__grid {
 		grid-template-columns: 1fr;
-		gap: 40px;
-	}
-}
-
-@media (max-width: 640px) {
-	.ha-price__title {
-		font-size: 24px;
-	}
-
-	.ha-price__metric,
-	.ha-price__amount b {
-		font-size: 32px;
+		gap: 28px;
 	}
 }
 
