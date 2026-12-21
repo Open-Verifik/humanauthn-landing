@@ -32,6 +32,8 @@ document.addEventListener("click", (event) => {
 });
 
 const rows = [...document.querySelectorAll(".db-row")];
+const moreCountries = document.querySelector("#db-more-countries");
+const REGISTER_COUNTRIES = new Set(["ES", "BR", "CO", "PE", "MX", "US", "GB"]);
 const search = document.querySelector("#db-search");
 const risk = document.querySelector("#db-risk");
 const status = document.querySelector("#db-status");
@@ -55,9 +57,12 @@ function applyFilters() {
 	const riskValue = risk?.value || "all";
 	const statusValue = status?.value || "all";
 	let shown = 0;
+	const globeCountry = country !== "ALL" && !REGISTER_COUNTRIES.has(country);
 	for (const row of rows) {
+		const isGlobe = row.dataset.globeRow === "1";
+		const countryMatch = globeCountry ? isGlobe && row.dataset.country === country : !isGlobe && (country === "ALL" || row.dataset.country === country);
 		const matches =
-			(country === "ALL" || row.dataset.country === country) &&
+			countryMatch &&
 			(riskValue === "all" || row.dataset.risk === riskValue) &&
 			(statusValue === "all" || row.dataset.status === statusValue) &&
 			(!analysisOnly || Boolean(row.dataset.companySlug)) &&
@@ -75,6 +80,27 @@ function setCountryChip(code) {
 		const on = (item.dataset.countryChip || "ALL") === country;
 		item.classList.toggle("is-active", on);
 		item.setAttribute("aria-pressed", on ? "true" : "false");
+	}
+	if (moreCountries) {
+		moreCountries.value = "";
+		moreCountries.classList.remove("is-active");
+	}
+	applyFilters();
+}
+
+function setMoreCountry(code) {
+	if (!code) {
+		setCountryChip("ALL");
+		return;
+	}
+	country = code;
+	for (const item of chips) {
+		item.classList.remove("is-active");
+		item.setAttribute("aria-pressed", "false");
+	}
+	if (moreCountries) {
+		moreCountries.value = code;
+		moreCountries.classList.add("is-active");
 	}
 	applyFilters();
 }
@@ -102,6 +128,8 @@ function setReportChip(code) {
 for (const chip of reportChips) {
 	chip.addEventListener("click", () => setReportChip(chip.dataset.reportChip || "ALL"));
 }
+
+moreCountries?.addEventListener("change", () => setMoreCountry(moreCountries.value));
 
 search?.addEventListener("input", applyFilters);
 risk?.addEventListener("change", applyFilters);
@@ -145,8 +173,10 @@ async function focusIncident(incident) {
 			detail.innerHTML = "";
 		}
 		if (document.body.hasAttribute("data-hub-tabs")) showHubTab("incident-table", { scroll: false, updateHash: true });
-		if (chips.length && incident.country) setCountryChip(incident.country);
-		else applyFilters();
+		if (chips.length && incident.country) {
+			if (REGISTER_COUNTRIES.has(incident.country) || incident.country === "CA" || incident.country === "AU") setCountryChip(incident.country);
+			else setMoreCountry(incident.country);
+		} else applyFilters();
 		const row = document.getElementById(incident.registerId);
 		row.hidden = false;
 		row.open = true;
@@ -161,10 +191,19 @@ async function focusIncident(incident) {
 		const { renderHibpDetail } = await import("./globe.js");
 		await renderHibpDetail(incident, document.documentElement.lang === "es" ? "es" : "en");
 		if (document.body.hasAttribute("data-hub-tabs")) showHubTab("incident-table", { scroll: false, updateHash: true });
-		if (chips.length && ["ES", "BR", "CO", "PE", "MX", "US", "GB"].includes(incident.country)) setCountryChip(incident.country);
-		else if (chips.length) setCountryChip("ALL");
+		if (chips.length && incident.country) {
+			if (REGISTER_COUNTRIES.has(incident.country) || incident.country === "CA" || incident.country === "AU") setCountryChip(incident.country);
+			else setMoreCountry(incident.country);
+		} else if (chips.length) setCountryChip("ALL");
 		else applyFilters();
-		detail.scrollIntoView({ behavior: "smooth", block: "center" });
+		const globeRow = document.getElementById(incident.id);
+		if (globeRow) {
+			globeRow.hidden = false;
+			globeRow.open = true;
+			globeRow.scrollIntoView({ behavior: "smooth", block: "center" });
+		} else {
+			detail.scrollIntoView({ behavior: "smooth", block: "center" });
+		}
 	}
 }
 

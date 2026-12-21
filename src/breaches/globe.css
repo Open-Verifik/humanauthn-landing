@@ -7,12 +7,15 @@ body.page-breach .db-globe-hero__copy {
 	margin-bottom: 18px;
 }
 
-body.page-breach .db-globe-summary {
-	margin: 0 0 8px;
+body.page-breach .db-globe-foot {
+	display: grid;
+	gap: 4px;
+	margin-top: 12px;
 }
 
-body.page-breach .db-globe-hero > .va-container > .db-globe-attr {
-	margin: 0 0 14px;
+body.page-breach .db-globe-summary,
+body.page-breach .db-globe-attr {
+	margin: 0;
 }
 
 body.page-breach .db-globe-filters {
@@ -238,13 +241,6 @@ body.page-breach .db-globe-status {
 	font: 500 14px/1.45 Inter, var(--font-body), sans-serif;
 }
 
-body.page-breach .db-globe-foot {
-	display: flex;
-	flex-wrap: wrap;
-	justify-content: space-between;
-	gap: 8px;
-	margin-top: 10px;
-}
 
 body.page-breach .db-row.is-pulse {
 	animation: db-pulse 1.4s ease;

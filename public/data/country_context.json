@@ -266,6 +266,49 @@
     "en": "ICO publishes fines and reprimands naming organisations (used for several incidents here) but the incident dashboard is anonymous.",
     "es": "La ICO publica multas y amonestaciones con nombres (usadas aquí), pero el panel de incidentes es anónimo."
    }
+  },
+  "CA": {
+   "regulator": {
+    "name": "Office of the Privacy Commissioner of Canada (OPC)",
+    "url": "https://www.priv.gc.ca"
+   },
+   "notification_rule": {
+    "en": "Under PIPEDA, organisations must report to the OPC any breach of security safeguards involving personal information if it is reasonable to believe the breach creates a real risk of significant harm, notify affected individuals, and keep a record of every breach.",
+    "es": "Según la PIPEDA, las organizaciones deben informar a la OPC de toda brecha de salvaguardas de seguridad que afecte a información personal si es razonable creer que crea un riesgo real de daño significativo, avisar a las personas afectadas y conservar un registro de cada brecha.",
+    "source_url": "https://www.priv.gc.ca/en/privacy-topics/privacy-for-businesses/privacy-breaches-at-your-business/gd_pb_201810/"
+   },
+   "statistics": [],
+   "report_or_check": {
+    "url": "https://www.priv.gc.ca/en/report-a-concern/",
+    "en": "OPC page for reporting a concern or filing a privacy complaint. Businesses report a PIPEDA breach at https://www.priv.gc.ca/en/report-a-concern/report-a-privacy-breach-at-your-organization/report-a-privacy-breach-at-your-business/.",
+    "es": "Página de la OPC para informar de una preocupación o presentar una queja de privacidad. Las empresas notifican una brecha PIPEDA en https://www.priv.gc.ca/en/report-a-concern/report-a-privacy-breach-at-your-organization/report-a-privacy-breach-at-your-business/."
+   },
+   "official_incident_list": {
+    "en": "The OPC publishes guidance and investigation findings. This register does not treat that site as a complete named incident list.",
+    "es": "La OPC publica orientación y conclusiones de investigaciones. Este registro no trata ese sitio como una lista completa de incidentes con nombres."
+   }
+  },
+  "AU": {
+   "regulator": {
+    "name": "Office of the Australian Information Commissioner (OAIC)",
+    "url": "https://www.oaic.gov.au"
+   },
+   "notification_rule": {
+    "en": "Under the Notifiable Data Breaches scheme, entities covered by the Privacy Act 1988 must notify affected individuals and the OAIC when a data breach involving personal information is likely to result in serious harm. If a breach is only suspected, the entity must take reasonable steps to complete its assessment within 30 calendar days.",
+    "es": "Según el esquema de Notifiable Data Breaches, las entidades cubiertas por la Privacy Act 1988 deben notificar a las personas afectadas y a la OAIC cuando una brecha de información personal pueda causar un daño grave. Si la brecha solo se sospecha, la entidad debe adoptar medidas razonables para completar la evaluación en 30 días naturales.",
+    "source_url": "https://www.oaic.gov.au/privacy/notifiable-data-breaches",
+    "additional_source_url": "https://www.oaic.gov.au/privacy/notifiable-data-breaches/report-a-data-breach"
+   },
+   "statistics": [],
+   "report_or_check": {
+    "url": "https://www.oaic.gov.au/privacy/notifiable-data-breaches",
+    "en": "OAIC Notifiable Data Breaches scheme overview and reporting path.",
+    "es": "Resumen del esquema de Notifiable Data Breaches de la OAIC y vía de notificación."
+   },
+   "official_incident_list": {
+    "en": "The OAIC publishes NDB statistics and guidance. This register does not treat that site as a complete named incident list.",
+    "es": "La OAIC publica estadísticas y orientación del esquema NDB. Este registro no trata ese sitio como una lista completa de incidentes con nombres."
+   }
   }
  }
 }

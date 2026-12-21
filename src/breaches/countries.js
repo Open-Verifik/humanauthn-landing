@@ -10,8 +10,20 @@ export const COUNTRIES = [
 	{ code: "GB", en: "UK", es: "Reino Unido", slug: { en: "uk", es: "reino-unido" }, flag: "🇬🇧" },
 ];
 
+export const HUB_COUNTRIES = [
+	...COUNTRIES,
+	{ code: "CA", en: "Canada", es: "Canadá", flag: "🇨🇦" },
+	{ code: "AU", en: "Australia", es: "Australia", flag: "🇦🇺" },
+];
+
+export const REGISTER_COUNTRY_CODES = new Set(COUNTRIES.map((country) => country.code));
+
 export function countryByCode(code) {
 	return COUNTRIES.find((country) => country.code === code);
+}
+
+export function hubCountryByCode(code) {
+	return HUB_COUNTRIES.find((country) => country.code === code) || countryByCode(code);
 }
 
 export function indexPath(lang) {

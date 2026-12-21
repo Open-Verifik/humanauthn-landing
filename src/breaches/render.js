@@ -8,7 +8,7 @@ import { orgRef, pageGraph, websiteRef } from "../seo/schema.js";
 import { companyAnalysisCards } from "../company-breach/companies.js";
 import { analysisPath } from "../company-breach/slugs.js";
 import { breachCopy } from "./copy.js";
-import { COUNTRIES, countryByCode, indexPath, pagePath } from "./countries.js";
+import { COUNTRIES, HUB_COUNTRIES, REGISTER_COUNTRY_CODES, countryByCode, hubCountryByCode, indexPath, pagePath } from "./countries.js";
 
 const dataDir = join(dirname(fileURLToPath(import.meta.url)), "../data");
 const SITE = "https://humanauthn.com";
@@ -21,6 +21,31 @@ export function loadBreaches() {
 
 export function loadContext() {
 	return JSON.parse(readFileSync(join(dataDir, "country_context.json"), "utf8"));
+}
+
+function loadGlobePayload() {
+	const publicData = join(dataDir, "../../public/data");
+	return {
+		incidents: JSON.parse(readFileSync(join(publicData, "globe-incidents.json"), "utf8")).incidents || [],
+		details: JSON.parse(readFileSync(join(publicData, "globe-hibp-details.json"), "utf8")),
+		geo: JSON.parse(readFileSync(join(publicData, "countries-110m.geojson"), "utf8")),
+	};
+}
+
+function flagEmoji(code) {
+	if (!code || code.length !== 2) return "";
+	return String.fromCodePoint(...[...code.toUpperCase()].map((char) => 127397 + char.charCodeAt(0)));
+}
+
+function riskFromClasses(classes = []) {
+	const text = classes.join(" ").toLowerCase();
+	if (/(health|medical|genetic|biometric|passport|government|social security|tax file|credit card|password.*credit)/.test(text) && /(health|medical|genetic|biometric|passport|government id|social security|credit card)/.test(text)) {
+		return "very_high";
+	}
+	if (/(health|medical|genetic|biometric|passport|government|social security|credit cards?(?!.*partial))/.test(text)) return "very_high";
+	if (/(bank|password|credential|security question|partial credit|phone.*address|private message)/.test(text)) return "high";
+	if (/(name|address|date of birth|purchase|employer|gender)/.test(text)) return "medium";
+	return "low";
 }
 
 export function loadGlobeSummary() {
@@ -88,7 +113,7 @@ function riskPopover(copy) {
 
 function reportChips(copy) {
 	const all = `<button type="button" class="db-chip is-active" data-report-chip="ALL" aria-pressed="true">${esc(copy.all)}</button>`;
-	const rest = COUNTRIES.map((country) => {
+	const rest = HUB_COUNTRIES.map((country) => {
 		const name = country[copy.lang];
 		return `<button type="button" class="db-chip" data-report-chip="${country.code}" aria-pressed="false"><span aria-hidden="true">${country.flag}</span> ${esc(name)}</button>`;
 	}).join("");
@@ -164,7 +189,7 @@ function rowHtml(row, copy, { riskPop = false } = {}) {
 }
 
 function contextPanel(code, context, copy, { link } = {}) {
-	const country = countryByCode(code);
+	const country = hubCountryByCode(code);
 	const name = country[copy.lang];
 	const block = context.countries[code];
 	const rule = block.notification_rule;
@@ -186,14 +211,14 @@ function contextPanel(code, context, copy, { link } = {}) {
 	return `
 		<article class="db-context" id="country-${esc(code)}" data-country="${esc(code)}">
 			<h3><span aria-hidden="true">${country.flag}</span> ${esc(name)}</h3>
-			${link ? `<p><a href="${esc(pagePath(copy.lang, code))}">${esc(copy.openCountry(name))}</a></p>` : ""}
+			${link && country.slug ? `<p><a href="${esc(pagePath(copy.lang, code))}">${esc(copy.openCountry(name))}</a></p>` : ""}
 			<h4>${esc(copy.regulator)}</h4>
 			<p><a href="${esc(block.regulator.url)}" target="_blank" rel="noopener noreferrer">${esc(block.regulator.name)}</a></p>
 			<h4>${esc(copy.deadline)}</h4>
 			<p>${esc(rule[copy.lang])}</p>
 			<p><a href="${esc(rule.source_url)}" target="_blank" rel="noopener noreferrer">${esc(copy.source)}</a>${extra}</p>
 			<h4>${esc(copy.figures)}</h4>
-			<ul class="db-figs">${figures}</ul>
+			${figures ? `<ul class="db-figs">${figures}</ul>` : `<p>${esc(copy.notPublished)}</p>`}
 			<h4>${esc(copy.where)}</h4>
 			<p>${esc(block.report_or_check[copy.lang])}</p>
 			<p><a href="${esc(block.report_or_check.url)}" target="_blank" rel="noopener noreferrer">${esc(copy.source)}</a></p>
@@ -207,7 +232,8 @@ function chips(copy, activeCode) {
 	const all = activeCode
 		? `<a class="db-chip" href="${esc(indexPath(copy.lang))}">${esc(copy.all)}</a>`
 		: `<button type="button" class="db-chip is-active" data-country-chip="ALL" aria-pressed="true">${esc(copy.all)}</button>`;
-	const rest = COUNTRIES.map((country) => {
+	const pillCountries = activeCode ? COUNTRIES : HUB_COUNTRIES;
+	const rest = pillCountries.map((country) => {
 		const name = country[copy.lang];
 		const label = `<span aria-hidden="true">${country.flag}</span> ${esc(name)}`;
 		if (activeCode) {
@@ -216,7 +242,68 @@ function chips(copy, activeCode) {
 		}
 		return `<button type="button" class="db-chip" data-country-chip="${country.code}" aria-pressed="false">${label}</button>`;
 	}).join("");
-	return `<div class="db-chips" role="group" aria-label="${esc(copy.countryLabel)}">${all}${rest}</div>`;
+	const more = activeCode ? "" : moreCountriesSelect(copy);
+	return `<div class="db-chips" role="group" aria-label="${esc(copy.countryLabel)}">${all}${rest}${more}</div>`;
+}
+
+function moreCountriesSelect(copy) {
+	const { incidents, geo } = loadGlobePayload();
+	const counts = new Map();
+	for (const incident of incidents) {
+		if (!incident.country || REGISTER_COUNTRY_CODES.has(incident.country) || incident.country === "CA" || incident.country === "AU") continue;
+		counts.set(incident.country, (counts.get(incident.country) || 0) + 1);
+	}
+	const names = new Map((geo.features || []).map((feature) => [feature.properties.iso, feature.properties]));
+	const options = [...counts.entries()]
+		.map(([code, count]) => {
+			const props = names.get(code) || {};
+			const name = copy.lang === "es" ? props.name_es || props.name_en || code : props.name_en || code;
+			return { code, count, name, flag: flagEmoji(code) };
+		})
+		.sort((a, b) => a.name.localeCompare(b.name, copy.lang === "es" ? "es" : "en"));
+	const items = options
+		.map((item) => `<option value="${esc(item.code)}">${esc(item.flag)} ${esc(item.name)} (${item.count})</option>`)
+		.join("");
+	return `<label class="db-more"><span class="db-sr">${esc(copy.moreCountries)}</span><select id="db-more-countries"><option value="">${esc(copy.moreCountries)}</option>${items}</select></label>`;
+}
+
+function globeRowHtml(incident, details, copy) {
+	const extra = details[incident.id] || {};
+	const classes = extra.dataClasses || [];
+	const risk = riskFromClasses(classes);
+	const status = "confirmed";
+	const country = hubCountryByCode(incident.country);
+	const geoName = incident.country;
+	const countryName = country ? country[copy.lang] : geoName;
+	const flag = country?.flag || flagEmoji(incident.country);
+	const summary = extra.summary || "";
+	const records = formatValue(extra.pwnCount ?? incident.pwnCount, copy.lang);
+	const sourceUrl = extra.url || "https://haveibeenpwned.com";
+	const slug = incident.cs || "";
+	const pill = slug
+		? `<a class="db-analysis-pill" href="${esc(analysisPath(copy.lang, slug))}" data-analysis-link>${esc(copy.fullAnalysis)}</a>`
+		: "";
+	const search = [incident.org, extra.domain, countryName, summary, ...classes].filter(Boolean).join(" ").toLowerCase();
+	return `
+		<details class="db-row db-row--globe" id="${esc(incident.id)}" data-country="${esc(incident.country)}" data-risk="${esc(risk)}" data-status="${esc(status)}" data-search="${esc(search)}" data-globe-row="1"${slug ? ` data-company-slug="${esc(slug)}"` : ""} hidden>
+			<summary>
+				<span class="db-date"><span class="db-k">${esc(copy.colDate)}</span>${esc(incident.date)}</span>
+				<span class="db-who">
+					<span class="db-flag" title="${esc(countryName)}"><span aria-hidden="true">${flag}</span><span class="db-sr">${esc(countryName)}</span></span>
+					<span class="db-org"><span class="db-k">${esc(copy.colOrg)}</span><span class="db-org__name">${esc(incident.org)}</span>${pill}</span>
+				</span>
+				<span class="db-data"><span class="db-k">${esc(copy.colData)}</span>${esc(classes.join(", "))}</span>
+				<button type="button" class="db-badge db-badge--${esc(risk)}" data-risk-pop aria-describedby="db-risk-pop">${esc(copy.risk[risk] || risk)}</button>
+				<span class="db-badge db-badge--${esc(status)}">${esc(copy.status[status] || status)}</span>
+			</summary>
+			<div class="db-detail">
+				<h3>${esc(copy.summary)}</h3>
+				<p>${esc(summary)}</p>
+				${records ? `<p class="db-records"><strong>${esc(copy.records)}.</strong> ${esc(records)}</p>` : ""}
+				<h3>${esc(copy.sources)}</h3>
+				<ul class="db-sources"><li><a href="${esc(sourceUrl)}" target="_blank" rel="noopener noreferrer">${esc(copy.globeOpenHibp)}</a> <span class="db-publisher">Have I Been Pwned</span></li></ul>
+			</div>
+		</details>`;
 }
 
 function selectOptions(map, anyLabel) {
@@ -292,9 +379,16 @@ export function breachDocument(lang, code = null) {
 		: copy.description(globe.total, globe.countries);
 	const lead = country ? copy.countryLead(name) : copy.heroLead;
 	const files = downloadsFor(code);
-	const panels = (code ? [code] : COUNTRIES.map((item) => item.code))
+	const panels = (code ? [code] : HUB_COUNTRIES.map((item) => item.code))
 		.map((item) => contextPanel(item, context, copy, { link: !code }))
 		.join("");
+	const globeTable = !code ? loadGlobePayload() : null;
+	const extraRows = globeTable
+		? globeTable.incidents
+				.filter((incident) => incident.country && !REGISTER_COUNTRY_CODES.has(incident.country))
+				.map((incident) => globeRowHtml(incident, globeTable.details, copy))
+				.join("")
+		: "";
 	const home = copy.home;
 	const foot = { logoHref: home, hashBase: home, playLogo: true, lang };
 	const hero = code
@@ -320,8 +414,6 @@ export function breachDocument(lang, code = null) {
 						<h2>${esc(copy.globeSectionTitle)}</h2>
 						<p>${esc(copy.globeSectionLead)}</p>
 					</div>
-					<p class="db-globe-summary" data-globe-summary>${esc(copy.globeSummary(globe.total, globe.countries))}</p>
-					<p class="db-globe-attr"><a href="https://haveibeenpwned.com" target="_blank" rel="noopener noreferrer">${esc(copy.globeAttributionShort)}</a> · ${esc(copy.globeAttribution)}</p>
 					<div class="db-globe-stage">
 						<div class="db-globe-filters" role="group" aria-label="${esc(copy.globeFilterAll)}">
 							<button type="button" class="db-globe-filter is-active" data-globe-filter="all" aria-pressed="true">${esc(copy.globeFilterAll)}</button>
@@ -342,7 +434,8 @@ export function breachDocument(lang, code = null) {
 						<p class="db-globe-status" data-globe-status>${esc(copy.globeLoading)}</p>
 					</div>
 					<div class="db-globe-foot">
-						<p class="db-globe-hint">${esc(copy.globeHint)}</p>
+						<p class="db-globe-summary" data-globe-summary>${esc(copy.globeSummary(globe.total, globe.countries))}</p>
+						<p class="db-globe-attr"><a href="https://haveibeenpwned.com" target="_blank" rel="noopener noreferrer">${esc(copy.globeAttributionShort)}</a> · ${esc(copy.globeAttribution)}</p>
 					</div>
 					<noscript><p class="db-globe-fallback">${esc(copy.globeFallback)}</p></noscript>
 				</div>
@@ -418,7 +511,7 @@ export function breachDocument(lang, code = null) {
 						? ""
 						: ` <button type="button" class="db-risk-info" data-risk-pop aria-label="${esc(copy.riskInfoLabel)}">?</button>`
 				}</span><span>${esc(copy.colStatus)}</span></div>
-				<div class="db-list">${rows.map((row) => rowHtml(row, copy, { riskPop: !code })).join("")}</div>
+				<div class="db-list">${rows.map((row) => rowHtml(row, copy, { riskPop: !code })).join("")}${extraRows}</div>
 				<p id="db-empty" class="db-empty" hidden>${esc(copy.empty)}</p>
 				<div class="db-downloads" aria-label="${esc(copy.downloadsLabel)}">
 					<a class="va-btn va-btn--outline-dark" href="${esc(files.csv)}" download>${esc(copy.downloadCsv)}</a>

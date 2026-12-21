@@ -264,6 +264,11 @@ body.page-breach .db-hero__inner {
 	max-width: 760px;
 }
 
+body.page-breach .db-hub-hero .db-hero__inner {
+	max-width: none;
+	margin: 0;
+}
+
 body.page-breach .db-pill {
 	display: inline-flex;
 	margin: 0;
@@ -360,6 +365,35 @@ body.page-breach .db-chip {
 
 body.page-breach .db-chip.is-active,
 body.page-breach .db-chip[aria-current="page"] {
+	background: #6d28d9;
+	border-color: #6d28d9;
+	color: #fff;
+}
+
+body.page-breach .db-tool .db-chips {
+	flex-wrap: nowrap;
+	overflow-x: auto;
+	padding-bottom: 4px;
+}
+
+body.page-breach .db-tool .db-chip,
+body.page-breach .db-more {
+	flex: none;
+}
+
+body.page-breach .db-more select {
+	width: auto;
+	max-width: 220px;
+	min-height: 40px;
+	padding: 0 14px;
+	border: 1px solid rgba(19, 10, 61, 0.14);
+	border-radius: 999px;
+	background: #fff;
+	color: #130a3d;
+	font: 600 14px/1 Inter, var(--font-body), sans-serif;
+}
+
+body.page-breach .db-more select.is-active {
 	background: #6d28d9;
 	border-color: #6d28d9;
 	color: #fff;
@@ -844,7 +878,8 @@ body.page-breach .db-sr {
 	body.page-breach .db-bar__inner {
 		height: 64px;
 		gap: 8px;
-		padding: 0;
+		padding-left: 16px;
+		padding-right: 16px;
 	}
 
 	body.page-breach .db-bar .va-logo {
@@ -891,6 +926,17 @@ body.page-breach .db-sr {
 		display: inline-flex;
 		align-items: center;
 		gap: 6px;
+	}
+}
+
+@media (max-width: 800px) {
+	body.page-breach[data-hub-tabs] .db-disclaimer {
+		padding-bottom: 56px;
+		margin-bottom: 28px;
+	}
+
+	body.page-breach[data-hub-tabs] .va-foot__inner {
+		padding-top: 56px;
 	}
 }
 
