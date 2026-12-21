@@ -6,19 +6,12 @@ import { generateLearningPages } from "./scripts/generate-learning.mjs";
 import { generateProductPage } from "./scripts/generate-product.mjs";
 import { generateAttackPages } from "./scripts/generate-attack.mjs";
 import { generateBreachPages } from "./scripts/generate-breaches.mjs";
+import { generateGlobeIncidents } from "./scripts/generate-globe-incidents.mjs";
 import { generateSignaturePages } from "./scripts/generate-signature.mjs";
 import { generateLlmsTxt } from "./scripts/generate-llms.mjs";
 import { generateSitemap } from "./scripts/generate-sitemap.mjs";
 
 const root = dirname(fileURLToPath(import.meta.url));
-
-generateLearningPages(root);
-generateProductPage(root);
-generateSignaturePages(root);
-generateAttackPages(root);
-generateBreachPages(root);
-generateLlmsTxt(root);
-generateSitemap(root);
 
 function collectHtml(dir, acc = {}) {
 	for (const name of readdirSync(dir)) {
@@ -34,16 +27,27 @@ function collectHtml(dir, acc = {}) {
 	return acc;
 }
 
-export default defineConfig({
-	build: {
-		outDir: "dist",
-		assetsDir: "assets",
-		rollupOptions: {
-			input: collectHtml(root),
+export default defineConfig(async () => {
+	await generateGlobeIncidents(root);
+	generateLearningPages(root);
+	generateProductPage(root);
+	generateSignaturePages(root);
+	generateAttackPages(root);
+	generateBreachPages(root);
+	generateLlmsTxt(root);
+	generateSitemap(root);
+
+	return {
+		build: {
+			outDir: "dist",
+			assetsDir: "assets",
+			rollupOptions: {
+				input: collectHtml(root),
+			},
 		},
-	},
-	publicDir: "public",
-	server: {
-		port: 3100,
-	},
+		publicDir: "public",
+		server: {
+			port: 3100,
+		},
+	};
 });

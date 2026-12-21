@@ -21,6 +21,14 @@ export function loadContext() {
 	return JSON.parse(readFileSync(join(dataDir, "country_context.json"), "utf8"));
 }
 
+export function loadGlobeSummary() {
+	try {
+		return JSON.parse(readFileSync(join(dataDir, "globe-summary.json"), "utf8"));
+	} catch {
+		return { summary: { total: 114, countries: 7, data_breaches: 114, iam_hacks: 0 } };
+	}
+}
+
 const esc = (value) =>
 	String(value ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
@@ -230,6 +238,51 @@ export function breachDocument(lang, code = null) {
 		.join("");
 	const home = copy.home;
 	const foot = { logoHref: home, hashBase: home, playLogo: true, lang };
+	const globe = !code ? loadGlobeSummary().summary : null;
+	const hero = code
+		? `<section class="db-hero">
+				<div class="va-container db-hero__inner">
+					<p class="db-pill">${esc(copy.eyebrow)}</p>
+					<h1>${esc(lang === "es" ? `Brechas en ${name}` : `Data breaches in ${name}`)}</h1>
+					<p>${esc(lead)}</p>
+				</div>
+			</section>`
+		: `<section class="db-hero db-globe-hero" data-globe-hero>
+				<div class="va-container">
+					<div class="db-globe-hero__copy">
+						<p class="db-pill">${esc(copy.globeEyebrow)}</p>
+						<h1>${esc(copy.name)}</h1>
+						<p>${esc(copy.globeLead)}</p>
+					</div>
+					<div class="db-globe-toolbar">
+						<div class="db-globe-filters" role="group" aria-label="${esc(copy.globeFilterAll)}">
+							<button type="button" class="db-globe-filter is-active" data-globe-filter="all" aria-pressed="true">${esc(copy.globeFilterAll)}</button>
+							<button type="button" class="db-globe-filter" data-globe-filter="data_breach" aria-pressed="false">${esc(copy.globeFilterBreach)}</button>
+							<button type="button" class="db-globe-filter" data-globe-filter="iam_hack" aria-pressed="false">${esc(copy.globeFilterIam)}</button>
+						</div>
+						<p class="db-globe-summary" data-globe-summary>${esc(copy.globeSummary(globe.total, globe.countries))}</p>
+					</div>
+					<p class="db-globe-attr"><a href="https://haveibeenpwned.com" target="_blank" rel="noopener noreferrer">${esc(copy.globeAttributionShort)}</a> · ${esc(copy.globeAttribution)}</p>
+					<div class="db-globe-stage">
+						<aside class="db-globe-panel" data-globe-panel hidden>
+							<div class="db-globe-panel__head">
+								<div>
+									<p class="db-globe-panel__title" data-globe-panel-title></p>
+									<p class="db-globe-panel__meta" data-globe-panel-meta></p>
+								</div>
+								<button type="button" class="db-globe-panel__close" data-globe-close aria-label="${esc(copy.globeClose)}">×</button>
+							</div>
+							<div class="db-globe-panel__list" data-globe-panel-list></div>
+						</aside>
+						<div class="db-globe-canvas" data-globe-canvas></div>
+						<p class="db-globe-status" data-globe-status>${esc(copy.globeLoading)}</p>
+					</div>
+					<div class="db-globe-foot">
+						<p class="db-globe-hint">${esc(copy.globeHint)}</p>
+					</div>
+					<noscript><p class="db-globe-fallback">${esc(copy.globeFallback)}</p></noscript>
+				</div>
+			</section>`;
 	const body = `
 	<div class="db-wash" aria-hidden="true"></div>
 	<main>
@@ -249,17 +302,13 @@ export function breachDocument(lang, code = null) {
 					</div>
 				</div>
 			</header>
-			<section class="db-hero">
-				<div class="va-container db-hero__inner">
-					<p class="db-pill">${esc(copy.eyebrow)}</p>
-					<h1>${esc(country ? (lang === "es" ? `Brechas en ${name}` : `Data breaches in ${name}`) : copy.name)}</h1>
-					<p>${esc(lead)}</p>
-				</div>
-			</section>
+			${hero}
 		</div>
-		<section class="db-tool" id="register" aria-labelledby="db-tool-title">
+		<section class="db-tool" id="incidents" aria-labelledby="db-tool-title">
 			<div class="va-container">
 				<h2 id="db-tool-title" class="db-sr">${esc(copy.name)}</h2>
+				<div id="register"></div>
+				${code ? "" : `<div id="globe-incident-detail" class="db-globe-detail" hidden></div>`}
 				${chips(copy, code)}
 				<div class="db-filters">
 					<label class="db-search">${esc(copy.searchLabel)}

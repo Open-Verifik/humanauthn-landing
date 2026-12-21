@@ -45,17 +45,48 @@
 					</div>
 				</div>
 			</header>
-			<section class="db-hero">
-				<div class="va-container db-hero__inner">
-					<p class="db-pill">Free public register</p>
-					<h1>Data Breaches</h1>
-					<p>Cited data breaches in Spain, Brazil, Colombia, Peru, Mexico, the USA and the UK. Each row links to its sources.</p>
+			<section class="db-hero db-globe-hero" data-globe-hero>
+				<div class="va-container">
+					<div class="db-globe-hero__copy">
+						<p class="db-pill">Interactive incident globe</p>
+						<h1>Data Breaches</h1>
+						<p>Explore cited incidents by country. Click a country to open its list, then open any row for the full register details below.</p>
+					</div>
+					<div class="db-globe-toolbar">
+						<div class="db-globe-filters" role="group" aria-label="All">
+							<button type="button" class="db-globe-filter is-active" data-globe-filter="all" aria-pressed="true">All</button>
+							<button type="button" class="db-globe-filter" data-globe-filter="data_breach" aria-pressed="false">Data breaches</button>
+							<button type="button" class="db-globe-filter" data-globe-filter="iam_hack" aria-pressed="false">IAM hacks</button>
+						</div>
+						<p class="db-globe-summary" data-globe-summary>590 incidents plotted across 57 countries</p>
+					</div>
+					<p class="db-globe-attr"><a href="https://haveibeenpwned.com" target="_blank" rel="noopener noreferrer">Breach data: Have I Been Pwned</a> · Breach data includes Have I Been Pwned (CC BY 4.0)</p>
+					<div class="db-globe-stage">
+						<aside class="db-globe-panel" data-globe-panel hidden>
+							<div class="db-globe-panel__head">
+								<div>
+									<p class="db-globe-panel__title" data-globe-panel-title></p>
+									<p class="db-globe-panel__meta" data-globe-panel-meta></p>
+								</div>
+								<button type="button" class="db-globe-panel__close" data-globe-close aria-label="Close country list">×</button>
+							</div>
+							<div class="db-globe-panel__list" data-globe-panel-list></div>
+						</aside>
+						<div class="db-globe-canvas" data-globe-canvas></div>
+						<p class="db-globe-status" data-globe-status>Loading the incident globe…</p>
+					</div>
+					<div class="db-globe-foot">
+						<p class="db-globe-hint">Drag to rotate. Click a country to see its incidents, newest first.</p>
+					</div>
+					<noscript><p class="db-globe-fallback">The interactive globe needs JavaScript and WebGL. The cited register below remains fully available.</p></noscript>
 				</div>
 			</section>
 		</div>
-		<section class="db-tool" id="register" aria-labelledby="db-tool-title">
+		<section class="db-tool" id="incidents" aria-labelledby="db-tool-title">
 			<div class="va-container">
 				<h2 id="db-tool-title" class="db-sr">Data Breaches</h2>
+				<div id="register"></div>
+				<div id="globe-incident-detail" class="db-globe-detail" hidden></div>
 				<div class="db-chips" role="group" aria-label="Country"><button type="button" class="db-chip is-active" data-country-chip="ALL" aria-pressed="true">All</button><button type="button" class="db-chip" data-country-chip="ES" aria-pressed="false"><span aria-hidden="true">🇪🇸</span> Spain</button><button type="button" class="db-chip" data-country-chip="BR" aria-pressed="false"><span aria-hidden="true">🇧🇷</span> Brazil</button><button type="button" class="db-chip" data-country-chip="CO" aria-pressed="false"><span aria-hidden="true">🇨🇴</span> Colombia</button><button type="button" class="db-chip" data-country-chip="PE" aria-pressed="false"><span aria-hidden="true">🇵🇪</span> Peru</button><button type="button" class="db-chip" data-country-chip="MX" aria-pressed="false"><span aria-hidden="true">🇲🇽</span> Mexico</button><button type="button" class="db-chip" data-country-chip="US" aria-pressed="false"><span aria-hidden="true">🇺🇸</span> USA</button><button type="button" class="db-chip" data-country-chip="GB" aria-pressed="false"><span aria-hidden="true">🇬🇧</span> UK</button></div>
 				<div class="db-filters">
 					<label class="db-search">Search incidents

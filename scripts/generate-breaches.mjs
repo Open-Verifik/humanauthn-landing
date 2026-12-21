@@ -61,6 +61,12 @@ export function generateBreachPages(targetRoot = root) {
 	if (!Array.isArray(breaches) || breaches.length !== 114) {
 		throw new Error(`Expected 114 incidents, found ${breaches.length}`);
 	}
+	const globeSummary = join(dataDir, "globe-summary.json");
+	try {
+		readFileSync(globeSummary, "utf8");
+	} catch {
+		throw new Error("Missing src/data/globe-summary.json. Run generate-globe-incidents.mjs first.");
+	}
 	const publicData = join(targetRoot, "public/data");
 	mkdirSync(publicData, { recursive: true });
 	writeFileSync(join(publicData, "breaches.json"), `${JSON.stringify(breaches, null, 2)}\n`);

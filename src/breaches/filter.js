@@ -1,6 +1,7 @@
 import "../styles.css";
 import "../a.css";
 import "./breaches.css";
+import "./globe.css";
 import { bindLangHover } from "../langMenu.js";
 import { bindLogoCollapse } from "../megaMenu.js";
 
@@ -65,15 +66,19 @@ function applyFilters() {
 	}
 }
 
+function setCountryChip(code) {
+	country = code || "ALL";
+	for (const item of chips) {
+		const on = (item.dataset.countryChip || "ALL") === country;
+		item.classList.toggle("is-active", on);
+		item.setAttribute("aria-pressed", on ? "true" : "false");
+	}
+	applyFilters();
+}
+
 for (const chip of chips) {
 	chip.addEventListener("click", () => {
-		country = chip.dataset.countryChip || "ALL";
-		for (const item of chips) {
-			const on = item === chip;
-			item.classList.toggle("is-active", on);
-			item.setAttribute("aria-pressed", on ? "true" : "false");
-		}
-		applyFilters();
+		setCountryChip(chip.dataset.countryChip || "ALL");
 		if (country !== "ALL") document.getElementById(`country-${country}`)?.scrollIntoView({ block: "nearest" });
 	});
 }
@@ -81,3 +86,64 @@ for (const chip of chips) {
 search?.addEventListener("input", applyFilters);
 risk?.addEventListener("change", applyFilters);
 status?.addEventListener("change", applyFilters);
+
+function pulse(row) {
+	for (const item of rows) {
+		item.classList.remove("is-pulse", "is-target");
+	}
+	row.classList.add("is-pulse", "is-target");
+	window.setTimeout(() => row.classList.remove("is-pulse"), 4200);
+}
+
+async function focusIncident(incident) {
+	const register = document.getElementById("incidents") || document.getElementById("register");
+	const detail = document.getElementById("globe-incident-detail");
+	if (search) search.value = "";
+	if (risk) risk.value = "all";
+	if (status) status.value = "all";
+
+	if (incident.source === "humanauthn" && incident.register_id && document.getElementById(incident.register_id)) {
+		if (detail) {
+			detail.hidden = true;
+			detail.innerHTML = "";
+		}
+		if (chips.length && incident.country) setCountryChip(incident.country);
+		else applyFilters();
+		const row = document.getElementById(incident.register_id);
+		row.hidden = false;
+		row.open = true;
+		row.scrollIntoView({ behavior: "smooth", block: "center" });
+		const mark = () => pulse(row);
+		if ("onscrollend" in window) window.addEventListener("scrollend", mark, { once: true });
+		window.setTimeout(mark, 700);
+		return;
+	}
+
+	if (detail) {
+		const { renderHibpDetail } = await import("./globe.js");
+		renderHibpDetail(incident, document.documentElement.lang === "es" ? "es" : "en");
+		if (chips.length && ["ES", "BR", "CO", "PE", "MX", "US", "GB"].includes(incident.country)) setCountryChip(incident.country);
+		else if (chips.length) setCountryChip("ALL");
+		else applyFilters();
+		detail.scrollIntoView({ behavior: "smooth", block: "center" });
+	}
+}
+
+document.addEventListener("ha:focus-incident", (event) => {
+	focusIncident(event.detail);
+});
+
+if (document.querySelector("[data-globe-hero]")) {
+	import("./globe.js")
+		.then(({ mountGlobe }) => mountGlobe())
+		.catch(() => {
+			const statusEl = document.querySelector("[data-globe-status]");
+			if (statusEl) {
+				statusEl.hidden = false;
+				statusEl.textContent =
+					document.documentElement.lang === "es"
+						? "El globo interactivo necesita JavaScript y WebGL. El registro citado de abajo sigue disponible."
+						: "The interactive globe needs JavaScript and WebGL. The cited register below remains fully available.";
+			}
+		});
+}
