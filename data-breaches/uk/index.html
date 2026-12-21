@@ -35,6 +35,7 @@
 					<a class="va-logo va-logo--play" href="/" aria-label="HumanAuthn"><span class="va-logo__text">Human<span class="va-logo__lambda">Λ</span>uthn</span></a>
 					<div class="db-bar__actions">
 						<a class="va-attack" href="/under-attack/"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 7.5v6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="16.4" r="1" fill="currentColor"/></svg><span>Under attack?</span></a>
+						
 						<div class="va-lang">
 							<button type="button" class="va-lang__btn" aria-label="Language" aria-expanded="false" aria-haspopup="true" data-dropdown><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span class="va-lang__code">EN</span></button>
 							<div class="va-nav__menu va-nav__menu--right">
@@ -52,8 +53,10 @@
 					<p>Cited incidents in UK. Each row links to its sources. This is not an exhaustive list.</p>
 				</div>
 			</section>
+			
 		</div>
-		<section class="db-tool" id="incidents" aria-labelledby="db-tool-title">
+		
+		<section class="db-tool db-panel" id="incidents"  aria-labelledby="db-tool-title">
 			<div class="va-container">
 				<h2 id="db-tool-title" class="db-sr">Data Breaches</h2>
 				<div id="register"></div>
@@ -71,9 +74,9 @@
 					</label>
 					
 				</div>
-				<p id="db-count" class="db-count" aria-live="polite">15 incidents</p>
 				
-				<div class="db-head" aria-hidden="true"><span>Date</span><span class="db-head__who"><span>Country</span><span>Organization</span></span><span>Data affected</span><span>Risk</span><span>Status</span></div>
+				<p id="db-count" class="db-count" aria-live="polite">15 incidents</p>
+				<div class="db-head"><span>Date</span><span class="db-head__who"><span>Country</span><span>Organization</span></span><span>Data affected</span><span class="db-head__risk">Risk</span><span>Status</span></div>
 				<div class="db-list">
 		<details class="db-row" id="gb-nhs-dumfries-galloway-2026-12-16" data-country="GB" data-risk="very_high" data-status="confirmed" data-search="nhs dumfries and galloway nhsdg.co.uk nhs health board (scotland) uk reino unido the ico fined nhs dumfries and galloway £102,900 after a 2024 cyber attack in which about 4.7 tb was exfiltrated, belonging to at least 474,741 people, including sensitive patient and staff information and national records of scotland datasets; much of it was published online. la ico multó a nhs dumfries and galloway con 102.900 libras tras un ciberataque de 2024 en el que se extrajeron unos 4,7 tb de al menos 474.741 personas, con información sensible de pacientes y personal y conjuntos de datos de los archivos nacionales de escocia; gran parte se publicó en línea. health / medical records names personal data (not specified) datos de salud e historiales médicos nombres datos personales (sin detallar)">
 			<summary>
@@ -380,12 +383,15 @@
 					<a class="va-btn va-btn--outline-dark" href="/data/breaches-uk.csv" download>Download CSV</a>
 					<a class="va-btn va-btn--outline-dark" href="/data/breaches-uk.json" download>Download JSON</a>
 				</div>
+				
 			</div>
 		</section>
-		<section class="db-contexts" id="regulators">
+		
+		<section class="db-contexts db-panel" id="regulators" >
 			<div class="va-container">
 				<h2>Regulators, figures, and where to report</h2>
 				<p class="db-lead">Figures below are copied from the cited sources, with the period each source covers.</p>
+				
 				<div class="db-context-grid">
 		<article class="db-context" id="country-GB" data-country="GB">
 			<h3><span aria-hidden="true">🇬🇧</span> UK</h3>

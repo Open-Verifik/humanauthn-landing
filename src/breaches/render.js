@@ -76,6 +76,25 @@ function analysisPill(row, copy) {
 	return `<a class="db-analysis-pill" href="${esc(href)}" data-analysis-link>${esc(copy.fullAnalysis)}</a>`;
 }
 
+function riskPopover(copy) {
+	return `
+		<div class="db-risk-pop" id="db-risk-pop" hidden role="dialog" aria-labelledby="db-risk-pop-title">
+			<p class="db-risk-pop__title" id="db-risk-pop-title">${esc(copy.riskTitle)}</p>
+			<p>${esc(copy.riskLead)}</p>
+			<ul>${copy.riskItems.map(([level, text]) => `<li><strong>${esc(level)}.</strong> ${esc(text)}</li>`).join("")}</ul>
+			<p>${esc(copy.riskNote)}</p>
+		</div>`;
+}
+
+function reportChips(copy) {
+	const all = `<button type="button" class="db-chip is-active" data-report-chip="ALL" aria-pressed="true">${esc(copy.all)}</button>`;
+	const rest = COUNTRIES.map((country) => {
+		const name = country[copy.lang];
+		return `<button type="button" class="db-chip" data-report-chip="${country.code}" aria-pressed="false"><span aria-hidden="true">${country.flag}</span> ${esc(name)}</button>`;
+	}).join("");
+	return `<div class="db-chips" role="group" aria-label="${esc(copy.countryLabel)}">${all}${rest}</div>`;
+}
+
 function analysesStrip(copy) {
 	const cards = companyAnalysisCards()
 		.map((card) => {
@@ -89,16 +108,18 @@ function analysesStrip(copy) {
 		})
 		.join("");
 	return `
-		<section class="db-analyses" aria-labelledby="db-analyses-title">
-			<div class="db-analyses__head">
-				<h2 id="db-analyses-title">${esc(copy.analysesTitle)}</h2>
-				<p>${esc(copy.analysesLead)}</p>
+		<section class="db-analyses db-panel" id="company-analyses" data-hub-panel="company-analyses" hidden aria-labelledby="db-analyses-title">
+			<div class="va-container">
+				<div class="db-analyses__head">
+					<h2 id="db-analyses-title">${esc(copy.analysesTitle)}</h2>
+					<p>${esc(copy.analysesLead)}</p>
+				</div>
+				<div class="db-analyses__grid">${cards}</div>
 			</div>
-			<div class="db-analyses__grid">${cards}</div>
 		</section>`;
 }
 
-function rowHtml(row, copy) {
+function rowHtml(row, copy, { riskPop = false } = {}) {
 	const types = dataTypes(row, copy.lang);
 	const summary = copy.lang === "es" ? row.summary_es : row.summary_en;
 	const records = formatValue(row.records_affected, copy.lang);
@@ -120,7 +141,11 @@ function rowHtml(row, copy) {
 					<span class="db-org"><span class="db-k">${esc(copy.colOrg)}</span><span class="db-org__name">${esc(row.organization)}</span>${analysisPill(row, copy)}${tags(row, copy)}</span>
 				</span>
 				<span class="db-data"><span class="db-k">${esc(copy.colData)}</span>${esc(types.join(", "))}</span>
-				<span class="db-badge db-badge--${esc(row.risk)}">${esc(copy.risk[row.risk] || row.risk)}</span>
+				${
+					riskPop
+						? `<button type="button" class="db-badge db-badge--${esc(row.risk)}" data-risk-pop aria-describedby="db-risk-pop">${esc(copy.risk[row.risk] || row.risk)}</button>`
+						: `<span class="db-badge db-badge--${esc(row.risk)}">${esc(copy.risk[row.risk] || row.risk)}</span>`
+				}
 				<span class="db-badge db-badge--${esc(row.status)}">${esc(copy.status[row.status] || row.status)}</span>
 			</summary>
 			<div class="db-detail">
@@ -280,23 +305,29 @@ export function breachDocument(lang, code = null) {
 					<p>${esc(lead)}</p>
 				</div>
 			</section>`
-		: `<section class="db-hero db-globe-hero" data-globe-hero>
+		: `<section class="db-hero db-hub-hero">
+				<div class="va-container db-hero__inner">
+					<p class="db-pill">${esc(copy.eyebrow)}</p>
+					<h1>${esc(copy.name)}</h1>
+					<p>${esc(copy.heroLead)}</p>
+				</div>
+			</section>`;
+	const globeSection = code
+		? ""
+		: `<section class="db-panel db-globe-hero" id="incident-globe" data-globe-hero data-hub-panel="incident-globe">
 				<div class="va-container">
 					<div class="db-globe-hero__copy">
-						<p class="db-pill">${esc(copy.globeEyebrow)}</p>
-						<h1>${esc(copy.name)}</h1>
-						<p>${esc(copy.globeLead)}</p>
+						<h2>${esc(copy.globeSectionTitle)}</h2>
+						<p>${esc(copy.globeSectionLead)}</p>
 					</div>
-					<div class="db-globe-toolbar">
+					<p class="db-globe-summary" data-globe-summary>${esc(copy.globeSummary(globe.total, globe.countries))}</p>
+					<p class="db-globe-attr"><a href="https://haveibeenpwned.com" target="_blank" rel="noopener noreferrer">${esc(copy.globeAttributionShort)}</a> · ${esc(copy.globeAttribution)}</p>
+					<div class="db-globe-stage">
 						<div class="db-globe-filters" role="group" aria-label="${esc(copy.globeFilterAll)}">
 							<button type="button" class="db-globe-filter is-active" data-globe-filter="all" aria-pressed="true">${esc(copy.globeFilterAll)}</button>
 							<button type="button" class="db-globe-filter" data-globe-filter="data_breach" aria-pressed="false">${esc(copy.globeFilterBreach)}</button>
 							<button type="button" class="db-globe-filter" data-globe-filter="iam_hack" aria-pressed="false">${esc(copy.globeFilterIam)}</button>
 						</div>
-						<p class="db-globe-summary" data-globe-summary>${esc(copy.globeSummary(globe.total, globe.countries))}</p>
-					</div>
-					<p class="db-globe-attr"><a href="https://haveibeenpwned.com" target="_blank" rel="noopener noreferrer">${esc(copy.globeAttributionShort)}</a> · ${esc(copy.globeAttribution)}</p>
-					<div class="db-globe-stage">
 						<aside class="db-globe-panel" data-globe-panel hidden>
 							<div class="db-globe-panel__head">
 								<div>
@@ -316,6 +347,16 @@ export function breachDocument(lang, code = null) {
 					<noscript><p class="db-globe-fallback">${esc(copy.globeFallback)}</p></noscript>
 				</div>
 			</section>`;
+	const tabs = code
+		? ""
+		: `<nav class="db-tabs" aria-label="${esc(copy.tabsLabel)}">
+				<div class="va-container db-tabs__row" role="tablist">
+					<a class="db-tab is-active" role="tab" href="#incident-globe" data-hub-tab="incident-globe" aria-selected="true">${esc(copy.tabGlobe)}</a>
+					<a class="db-tab" role="tab" href="#incident-table" data-hub-tab="incident-table" aria-selected="false">${esc(copy.tabTable)}</a>
+					<a class="db-tab" role="tab" href="#company-analyses" data-hub-tab="company-analyses" aria-selected="false">${esc(copy.tabAnalyses)}</a>
+					<a class="db-tab" role="tab" href="#where-to-report" data-hub-tab="where-to-report" aria-selected="false">${esc(copy.tabReport)}</a>
+				</div>
+			</nav>`;
 	const body = `
 	<div class="db-wash" aria-hidden="true"></div>
 	<main>
@@ -325,6 +366,11 @@ export function breachDocument(lang, code = null) {
 					<a class="va-logo va-logo--play" href="${esc(home)}" aria-label="HumanAuthn">${logo}</a>
 					<div class="db-bar__actions">
 						<a class="va-attack" href="${lang === "es" ? "/es/bajo-ataque/" : "/under-attack/"}"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 7.5v6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="16.4" r="1" fill="currentColor"/></svg><span>${lang === "es" ? "¿Bajo ataque?" : "Under attack?"}</span></a>
+						${
+							code
+								? ""
+								: `<a class="va-btn va-btn--violet db-protect" href="${esc(copy.ctaHref)}"><span class="db-protect__full">${esc(copy.ctaButton)}</span><span class="db-protect__short">${lang === "es" ? "Proteger" : "Protect"}</span></a>`
+						}
 						<div class="va-lang">
 							<button type="button" class="va-lang__btn" aria-label="${esc(copy.langLabel)}" aria-expanded="false" aria-haspopup="true" data-dropdown>${IA.globe}<span class="va-lang__code">${lang.toUpperCase()}</span></button>
 							<div class="va-nav__menu va-nav__menu--right">
@@ -336,10 +382,12 @@ export function breachDocument(lang, code = null) {
 				</div>
 			</header>
 			${hero}
+			${tabs}
 		</div>
-		<section class="db-tool" id="incidents" aria-labelledby="db-tool-title">
+		${globeSection}
+		<section class="db-tool db-panel" id="${code ? "incidents" : "incident-table"}" ${code ? "" : `data-hub-panel="incident-table" hidden`} aria-labelledby="db-tool-title">
 			<div class="va-container">
-				<h2 id="db-tool-title" class="db-sr">${esc(copy.name)}</h2>
+				<h2 id="db-tool-title" class="${code ? "db-sr" : ""}">${esc(code ? copy.name : copy.tabTable)}</h2>
 				<div id="register"></div>
 				${code ? "" : `<div id="globe-incident-detail" class="db-globe-detail" hidden></div>`}
 				${chips(copy, code)}
@@ -359,25 +407,45 @@ export function breachDocument(lang, code = null) {
 							: `<button type="button" class="db-chip db-analysis-filter" id="db-analysis" aria-pressed="false">${esc(copy.analysisFilter)}</button>`
 					}
 				</div>
+				${
+					code
+						? ""
+						: `<button type="button" class="db-risk-help" data-risk-pop>${esc(copy.riskInfoLabel)} <span aria-hidden="true">?</span></button>`
+				}
 				<p id="db-count" class="db-count" aria-live="polite">${esc(copy.count(rows.length))}</p>
-				${code ? "" : analysesStrip(copy)}
-				<div class="db-head" aria-hidden="true"><span>${esc(copy.colDate)}</span><span class="db-head__who"><span>${esc(copy.colCountry)}</span><span>${esc(copy.colOrg)}</span></span><span>${esc(copy.colData)}</span><span>${esc(copy.colRisk)}</span><span>${esc(copy.colStatus)}</span></div>
-				<div class="db-list">${rows.map((row) => rowHtml(row, copy)).join("")}</div>
+				<div class="db-head"><span>${esc(copy.colDate)}</span><span class="db-head__who"><span>${esc(copy.colCountry)}</span><span>${esc(copy.colOrg)}</span></span><span>${esc(copy.colData)}</span><span class="db-head__risk">${esc(copy.colRisk)}${
+					code
+						? ""
+						: ` <button type="button" class="db-risk-info" data-risk-pop aria-label="${esc(copy.riskInfoLabel)}">?</button>`
+				}</span><span>${esc(copy.colStatus)}</span></div>
+				<div class="db-list">${rows.map((row) => rowHtml(row, copy, { riskPop: !code })).join("")}</div>
 				<p id="db-empty" class="db-empty" hidden>${esc(copy.empty)}</p>
 				<div class="db-downloads" aria-label="${esc(copy.downloadsLabel)}">
 					<a class="va-btn va-btn--outline-dark" href="${esc(files.csv)}" download>${esc(copy.downloadCsv)}</a>
 					<a class="va-btn va-btn--outline-dark" href="${esc(files.json)}" download>${esc(copy.downloadJson)}</a>
 				</div>
+				${
+					code
+						? ""
+						: `<div class="db-method">
+					<h3>${esc(copy.methodTitle)}</h3>
+					<ul>${copy.method.map((item) => `<li>${esc(item)}</li>`).join("")}</ul>
+				</div>`
+				}
 			</div>
 		</section>
-		<section class="db-contexts" id="regulators">
+		${code ? "" : analysesStrip(copy)}
+		<section class="db-contexts db-panel" id="${code ? "regulators" : "where-to-report"}" ${code ? "" : `data-hub-panel="where-to-report" hidden`}>
 			<div class="va-container">
-				<h2>${esc(copy.regulatorsTitle)}</h2>
+				<h2>${esc(code ? copy.regulatorsTitle : copy.reportTitle)}</h2>
 				<p class="db-lead">${esc(copy.regulatorsLead)}</p>
+				${code ? "" : reportChips(copy)}
 				<div class="db-context-grid">${panels}</div>
 			</div>
 		</section>
-		<section class="db-notes" id="method">
+		${
+			code
+				? `<section class="db-notes" id="method">
 			<div class="va-container db-notes__grid">
 				<div>
 					<h2>${esc(copy.methodTitle)}</h2>
@@ -390,14 +458,18 @@ export function breachDocument(lang, code = null) {
 					<p>${esc(copy.riskNote)}</p>
 				</div>
 			</div>
-		</section>
+		</section>`
+				: ""
+		}
 		<section class="db-disclaimer">
 			<div class="va-container">
 				<h2>${esc(copy.disclaimerTitle)}</h2>
 				<p>${esc(copy.disclaimer)}</p>
 			</div>
 		</section>
-		<section class="db-cta">
+		${
+			code
+				? `<section class="db-cta">
 			<div class="va-container">
 				<h2>${esc(copy.ctaTitle)}</h2>
 				<p>${esc(copy.ctaBody)}</p>
@@ -405,7 +477,9 @@ export function breachDocument(lang, code = null) {
 					<a class="va-btn va-btn--violet" href="${esc(copy.ctaHref)}">${esc(copy.ctaButton)}</a>
 				</div>
 			</div>
-		</section>
+		</section>`
+				: riskPopover(copy)
+		}
 	</main>
 	${footer(t, links, foot)}`;
 
@@ -442,7 +516,7 @@ export function breachDocument(lang, code = null) {
 	}
 	<script type="application/ld+json">${jsonLd(copy, url, code, files, description)}</script>
 </head>
-<body class="va page-breach"${code ? ` data-page-country="${esc(code)}"` : ""}>
+<body class="va page-breach"${code ? ` data-page-country="${esc(code)}"` : " data-hub-tabs"}>
 	${body}
 	<script type="module" src="/src/breaches/filter.js"></script>
 </body>

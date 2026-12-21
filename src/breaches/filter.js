@@ -4,9 +4,11 @@ import "./breaches.css";
 import "./globe.css";
 import { bindLangHover } from "../langMenu.js";
 import { bindLogoCollapse } from "../megaMenu.js";
+import { bindHubTabs, showHubTab } from "./tabs.js";
 
 bindLogoCollapse();
 bindLangHover();
+bindHubTabs();
 
 const bar = document.querySelector(".db-bar");
 const topBand = document.querySelector(".db-top");
@@ -36,6 +38,7 @@ const status = document.querySelector("#db-status");
 const count = document.querySelector("#db-count");
 const empty = document.querySelector("#db-empty");
 const chips = [...document.querySelectorAll("[data-country-chip]")];
+const reportChips = [...document.querySelectorAll("[data-report-chip]")];
 const panels = [...document.querySelectorAll(".db-context")];
 const analysisFilter = document.querySelector("#db-analysis");
 let country = "ALL";
@@ -64,9 +67,6 @@ function applyFilters() {
 	}
 	if (count) count.textContent = labelCount(shown);
 	if (empty) empty.hidden = shown !== 0;
-	for (const panel of panels) {
-		panel.classList.toggle("is-current", country !== "ALL" && panel.dataset.country === country);
-	}
 }
 
 function setCountryChip(code) {
@@ -82,8 +82,25 @@ function setCountryChip(code) {
 for (const chip of chips) {
 	chip.addEventListener("click", () => {
 		setCountryChip(chip.dataset.countryChip || "ALL");
-		if (country !== "ALL") document.getElementById(`country-${country}`)?.scrollIntoView({ block: "nearest" });
 	});
+}
+
+function setReportChip(code) {
+	const reportCountry = code || "ALL";
+	for (const item of reportChips) {
+		const on = (item.dataset.reportChip || "ALL") === reportCountry;
+		item.classList.toggle("is-active", on);
+		item.setAttribute("aria-pressed", on ? "true" : "false");
+	}
+	for (const panel of panels) {
+		const show = reportCountry === "ALL" || panel.dataset.country === reportCountry;
+		panel.hidden = !show;
+		panel.classList.toggle("is-current", reportCountry !== "ALL" && panel.dataset.country === reportCountry);
+	}
+}
+
+for (const chip of reportChips) {
+	chip.addEventListener("click", () => setReportChip(chip.dataset.reportChip || "ALL"));
 }
 
 search?.addEventListener("input", applyFilters);
@@ -127,6 +144,7 @@ async function focusIncident(incident) {
 			detail.hidden = true;
 			detail.innerHTML = "";
 		}
+		if (document.body.hasAttribute("data-hub-tabs")) showHubTab("incident-table", { scroll: false, updateHash: true });
 		if (chips.length && incident.country) setCountryChip(incident.country);
 		else applyFilters();
 		const row = document.getElementById(incident.registerId);
@@ -142,6 +160,7 @@ async function focusIncident(incident) {
 	if (detail) {
 		const { renderHibpDetail } = await import("./globe.js");
 		await renderHibpDetail(incident, document.documentElement.lang === "es" ? "es" : "en");
+		if (document.body.hasAttribute("data-hub-tabs")) showHubTab("incident-table", { scroll: false, updateHash: true });
 		if (chips.length && ["ES", "BR", "CO", "PE", "MX", "US", "GB"].includes(incident.country)) setCountryChip(incident.country);
 		else if (chips.length) setCountryChip("ALL");
 		else applyFilters();
@@ -151,6 +170,67 @@ async function focusIncident(incident) {
 
 document.addEventListener("ha:focus-incident", (event) => {
 	focusIncident(event.detail);
+});
+
+const riskPop = document.querySelector("#db-risk-pop");
+let riskAnchor = null;
+
+function hideRiskPop() {
+	if (!riskPop) return;
+	riskPop.hidden = true;
+	riskAnchor = null;
+}
+
+function placeRiskPop(anchor) {
+	if (!riskPop || !anchor) return;
+	riskPop.hidden = false;
+	const rect = anchor.getBoundingClientRect();
+	const pop = riskPop.getBoundingClientRect();
+	const margin = 12;
+	let left = rect.left;
+	let top = rect.bottom + 8;
+	if (left + pop.width > window.innerWidth - margin) left = window.innerWidth - pop.width - margin;
+	if (left < margin) left = margin;
+	if (top + pop.height > window.innerHeight - margin) top = rect.top - pop.height - 8;
+	if (top < margin) top = margin;
+	riskPop.style.left = `${Math.round(left)}px`;
+	riskPop.style.top = `${Math.round(top)}px`;
+}
+
+function showRiskPop(anchor) {
+	riskAnchor = anchor;
+	placeRiskPop(anchor);
+}
+
+for (const trigger of document.querySelectorAll("[data-risk-pop]")) {
+	trigger.addEventListener("mouseenter", () => showRiskPop(trigger));
+	trigger.addEventListener("focus", () => showRiskPop(trigger));
+	trigger.addEventListener("click", (event) => {
+		event.preventDefault();
+		event.stopPropagation();
+		showRiskPop(trigger);
+	});
+}
+
+riskPop?.addEventListener("mouseleave", hideRiskPop);
+document.addEventListener("mouseover", (event) => {
+	if (!riskPop || riskPop.hidden) return;
+	if (event.target.closest("[data-risk-pop]") || event.target.closest("#db-risk-pop")) return;
+	hideRiskPop();
+});
+document.addEventListener("click", (event) => {
+	if (!riskPop || riskPop.hidden) return;
+	if (event.target.closest("[data-risk-pop]") || event.target.closest("#db-risk-pop")) return;
+	hideRiskPop();
+});
+document.addEventListener("keydown", (event) => {
+	if (event.key === "Escape") hideRiskPop();
+});
+window.addEventListener("scroll", () => {
+	if (riskAnchor && riskPop && !riskPop.hidden) placeRiskPop(riskAnchor);
+}, { passive: true });
+window.addEventListener("resize", () => {
+	if (riskAnchor && riskPop && !riskPop.hidden) placeRiskPop(riskAnchor);
 });
 
 if (document.querySelector("[data-globe-hero]")) {
