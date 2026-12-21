@@ -133,7 +133,7 @@ function comparisonTable(bundle) {
 				<td data-col="${esc(ui.colDate)}">${esc(row.date)}</td>
 				<td data-col="${esc(ui.colScope)}">${badge(bundle, row.badge)} <span class="bl-scope">${esc(row.scope)}</span></td>
 				<td data-col="${esc(ui.colWhat)}">${esc(row.what)}</td>
-				<td data-col="${esc(ui.colDossier)}"><a href="${esc(row.href)}">${esc(ui.dossierCta)}</a></td>
+				<td data-col="${esc(ui.colDossier)}"><a href="${esc(row.href)}">${esc(ui.dossierShort)}</a></td>
 			</tr>`,
 		)
 		.join("");
@@ -171,7 +171,7 @@ function faqHtml(bundle) {
 	</section>`;
 }
 
-function documentShell({ bundle, title, description, canonical, enUrl, esUrl, ogType, jsonLd, main, progress }) {
+function documentShell({ bundle, title, description, canonical, enUrl, esUrl, ogType, jsonLd, main, progress, page = "blog" }) {
 	return `<!doctype html>
 <html lang="${bundle.htmlLang}">
 <head>
@@ -207,7 +207,7 @@ function documentShell({ bundle, title, description, canonical, enUrl, esUrl, og
 	<link href="${FONT_HREF}" rel="stylesheet" />
 	${jsonLdScript(jsonLd)}
 </head>
-<body class="va page-learning page-blog" data-page="blog">
+<body class="va page-learning page-blog" data-page="${esc(page)}">
 	<a class="ln-skip" href="#main">${esc(bundle.ui.skip)}</a>
 	${header(bundle, bundle.lang === "en" ? canonical.replace(SITE, "") : enUrl.replace(SITE, ""), bundle.lang === "es" ? canonical.replace(SITE, "") : esUrl.replace(SITE, ""))}
 	${progress ? '<div class="ln-progress" aria-hidden="true"><span data-progress></span></div>' : ""}
@@ -285,26 +285,19 @@ function postMain(bundle) {
 	const takeaways = `<aside class="ln-takeaways" aria-labelledby="key-takeaways"><h2 id="key-takeaways">${bundle.lang === "es" ? "Conclusiones clave" : "Key takeaways"}</h2><ul>${article.takeaways
 		.map((item) => `<li>${esc(item)}</li>`)
 		.join("")}</ul></aside>`;
-	const comparison = article.sections.find((section) => section.html === "TABLE");
 	const body = article.sections
-		.filter((section) => section.html !== "TABLE")
 		.map((section) => {
-			const inner = `${(section.paragraphs || []).map((paragraph) => `<p>${paragraph}</p>`).join("")}${
-				section.cta
-					? `<p class="bl-cta"><a class="va-btn va-btn--violet" href="${esc(section.cta.href)}">${esc(section.cta.label)}</a></p>`
-					: ""
-			}`;
+			const inner =
+				section.html === "TABLE"
+					? comparisonTable(bundle)
+					: `${(section.paragraphs || []).map((paragraph) => `<p>${paragraph}</p>`).join("")}${
+							section.cta
+								? `<p class="bl-cta"><a class="va-btn va-btn--violet" href="${esc(section.cta.href)}">${esc(section.cta.label)}</a></p>`
+								: ""
+						}`;
 			return `<section><h2 id="${esc(section.id)}">${esc(section.heading)}</h2>${inner}</section>`;
 		})
 		.join("");
-	const compareBlock = comparison
-		? `<section class="bl-compare" aria-labelledby="${esc(comparison.id)}">
-			<div class="va-container">
-				<h2 id="${esc(comparison.id)}">${esc(comparison.heading)}</h2>
-				${comparisonTable(bundle)}
-			</div>
-		</section>`
-		: "";
 	const sources = `<section><h2 id="sources">${esc(ui.sourcesTitle)}</h2><ol class="ln-refs">${article.sources
 		.map((source) => `<li><a href="${esc(source.href)}" rel="noopener noreferrer">${esc(source.label)}</a></li>`)
 		.join("")}</ol></section>`;
@@ -326,9 +319,9 @@ function postMain(bundle) {
 					<time datetime="${PUBLISHED}">${esc(post.dateLabel)}</time>
 					<span>${esc(`${post.minutes} ${ui.readSuffix}`)}</span>
 					<a rel="author" href="${esc(bundle.homeHref)}">${esc(ui.author)}</a>
+					<a class="bl-lang" href="${esc(alt)}" hreflang="${bundle.lang === "es" ? "en" : "es"}">${esc(ui.langToggle)}</a>
 				</p>
 				<p class="ln-definition">${esc(post.summary)}</p>
-				<p class="bl-lang"><a href="${esc(alt)}" hreflang="${bundle.lang === "es" ? "en" : "es"}">${esc(ui.langToggle)}</a></p>
 			</div>
 		</header>
 		<div class="va-container ln-entry__grid">
@@ -337,11 +330,7 @@ function postMain(bundle) {
 				<button type="button" class="ln-toc__toggle" aria-expanded="true" aria-controls="ln-toc-list">${esc(ui.onThisPage)}</button>
 				<ol id="ln-toc-list">${toc}</ol>
 			</nav>
-			<div class="ln-prose">${intro}${takeaways}<p><a href="#${esc(comparison?.id || "comparison")}">${esc(comparison?.heading || "")}</a></p></div>
-		</div>
-		${compareBlock}
-		<div class="va-container ln-entry__grid ln-entry__grid--after">
-			<div class="ln-prose">${body}${faqHtml(bundle)}${sources}</div>
+			<div class="ln-prose">${intro}${takeaways}${body}${faqHtml(bundle)}${sources}</div>
 		</div>
 	</article>
 	<section class="ln-cta" aria-labelledby="ln-cta-title">
@@ -449,6 +438,7 @@ export function blogPages() {
 			jsonLd: postJsonLd(bundle),
 			main: postMain(bundle),
 			progress: true,
+			page: "article",
 		});
 	}
 	return pages;

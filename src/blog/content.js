@@ -58,6 +58,7 @@ export const blogEn = {
 		indexDescription:
 			"HumanAuthn blog with cited breach roundups and company analyses. Compare confirmed counts, HIBP datasets, and unverified claims without mixing the figures.",
 		dossierCta: "Open the full dossier",
+		dossierShort: "Dossier",
 		tableCaption: "Five 2026 incidents in the HumanAuthn register, with each scope figure labeled by source type.",
 		colCompany: "Company",
 		colDate: "2026 incident date",
@@ -138,6 +139,7 @@ export const blogEs = {
 		indexDescription:
 			"Blog de HumanAuthn con resúmenes citados de brechas y análisis por empresa. Compara cifras confirmadas, conjuntos de HIBP y afirmaciones no verificadas.",
 		dossierCta: "Abrir el dossier completo",
+		dossierShort: "Dossier",
 		tableCaption: "Cinco incidentes de 2026 del registro de HumanAuthn, con cada cifra de alcance etiquetada según su tipo de fuente.",
 		colCompany: "Empresa",
 		colDate: "Fecha del incidente en 2026",
