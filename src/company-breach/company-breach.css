@@ -431,8 +431,8 @@ body.page-company-breach .cb-incident__exposed {
 	margin-top: 14px;
 }
 
-body.page-company-breach .cb-incident__exposed-label {
-	margin: 0 0 8px;
+body.page-company-breach .cb-incident p.cb-incident__exposed-label {
+	margin: 0 0 12px;
 	color: #130a3d;
 	font: 700 12px/1.2 Inter, var(--font-body), sans-serif;
 	letter-spacing: 0.04em;
