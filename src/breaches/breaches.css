@@ -381,9 +381,15 @@ body.page-breach .db-more {
 	flex: none;
 }
 
+body.page-breach .db-tool .db-chip {
+	padding: 0 10px;
+	font-size: 13px;
+}
+
 body.page-breach .db-more select {
 	width: auto;
-	max-width: 220px;
+	min-width: 132px;
+	max-width: 180px;
 	min-height: 40px;
 	padding: 0 14px;
 	border: 1px solid rgba(19, 10, 61, 0.14);
