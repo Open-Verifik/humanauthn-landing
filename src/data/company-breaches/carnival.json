@@ -1,0 +1,520 @@
+{
+	"slug": "carnival",
+	"company": "Carnival Corporation",
+	"datePublished": "2026-12-21",
+	"dateModified": "2026-12-21",
+	"paths": {
+		"en": "/data-breach/carnival/",
+		"es": "/es/brechas/carnival/"
+	},
+	"en": {
+		"llmsTitle": "Carnival Corporation data breach",
+		"llmsDescription": "Carnival’s April 2026 social-engineering breach, the HIBP dataset count, and earlier incidents reported to New York DFS.",
+		"title": "Carnival Corporation data breach: what happened | HumanAuthn",
+		"description": "Carnival began notifying people on May 27, 2026 after an April social-engineering incident. BleepingComputer reported 5,995,277 notices. See confirmed data types and earlier incidents.",
+		"h1": "Carnival Corporation data breach: what happened",
+		"summary": "Carnival Corporation said it began notifying affected individuals on May 27, 2026 about an April 2026 cybersecurity incident. An unauthorized actor used social engineering to compromise an employee account, and Carnival later determined that personal information had been copied. The company’s notice listed name, address, email address, phone number, date of birth, and government-issued identification numbers. BleepingComputer reported that Carnival started notifying 5,995,277 customers. Have I Been Pwned separately indexed a leaked dataset with 7,531,359 unique email addresses. Carnival has not attributed the attack; ShinyHunters claimed it.",
+		"facts": [
+			{
+				"label": "2026 notifications began",
+				"value": "May 27, 2026",
+				"note": "Carnival’s notice said individual notifications started that day."
+			},
+			{
+				"label": "2026 notices reported",
+				"value": "5,995,277 customers",
+				"note": "BleepingComputer reported this figure. Carnival’s public notice did not print a headcount."
+			},
+			{
+				"label": "2026 dataset (HIBP)",
+				"value": "7,531,359 unique emails",
+				"note": "Have I Been Pwned dataset count, added April 24, 2026. This is not Carnival’s notice count."
+			},
+			{
+				"label": "2026 vector",
+				"value": "Social engineering of an employee account",
+				"note": "Carnival said an unauthorized actor deceived an employee. An Iowa filing described the contact as a vishing call."
+			},
+			{
+				"label": "Earlier DFS events",
+				"value": "Four events, 2019–2021",
+				"note": "New York DFS described a 2019 email compromise, ransomware in August 2020 and December 2020, and a March 2021 phishing incident. The 2022 penalty was $5 million."
+			}
+		],
+		"timeline": [
+			{
+				"id": "incident-2026",
+				"latest": true,
+				"date": "April 2026",
+				"datePill": "APRIL 2026",
+				"kicker": "Notices began May 27, 2026",
+				"metaPill": "Notices began May 27, 2026",
+				"impact": "5,995,277 notices reported",
+				"title": "Social engineering and copied personal information",
+				"summary": "Carnival said its IT security team identified unauthorized activity involving an employee’s account on April 14, 2026. On April 22 it determined that personal information had been copied. Notices began May 27, 2026.",
+				"body": "Carnival said its IT security team identified unauthorized activity involving an employee’s account on April 14, 2026. On April 22 it determined that personal information had been copied. Notices began May 27, 2026.",
+				"exposed": ["Names", "Addresses", "Email addresses", "Phone numbers", "Dates of birth", "Government-issued ID numbers"]
+			},
+			{
+				"id": "incident-2021",
+				"date": "March 2021",
+				"datePill": "MARCH 2021",
+				"kicker": "Reported to NY DFS March 26, 2021",
+				"metaPill": "Reported to NY DFS Mar 2021",
+				"impact": "Guests, employees, and crew",
+				"title": "Phishing of an employee email account",
+				"summary": "Carnival detected unauthorized access to a limited number of email accounts on March 19, 2021. New York DFS said the incident exposed personal information of guests, employees, and crew.",
+				"body": "Carnival detected unauthorized access to a limited number of email accounts on March 19, 2021. New York DFS said the incident exposed personal information of guests, employees, and crew.",
+				"exposed": ["Names", "Addresses", "Phone numbers", "Passport numbers", "Dates of birth", "Health information"]
+			},
+			{
+				"id": "incident-2020-12",
+				"date": "December 2020",
+				"datePill": "DECEMBER 2020",
+				"kicker": "Reported to NY DFS January 7, 2021",
+				"metaPill": "Reported to NY DFS Jan 2021",
+				"impact": "Costa systems and downloaded files",
+				"title": "Second ransomware attack",
+				"summary": "New York DFS said that on December 25, 2020 Carnival learned a threat actor had deployed malware, encrypted Costa systems and those of another affiliate, and downloaded files containing customer passport numbers and dates of birth and employee credit card numbers.",
+				"body": "New York DFS said that on December 25, 2020 Carnival learned a threat actor had deployed malware, encrypted Costa systems and those of another affiliate, and downloaded files containing customer passport numbers and dates of birth and employee credit card numbers.",
+				"exposed": ["Customer passport numbers", "Customer dates of birth", "Employee credit card numbers"]
+			},
+			{
+				"id": "incident-2020-08",
+				"date": "August 2020",
+				"datePill": "AUGUST 2020",
+				"kicker": "Detected August 15, 2020",
+				"metaPill": "Detected Aug 15, 2020",
+				"impact": "Carnival, Holland America, Seabourn",
+				"title": "Ransomware attack on cruise brands",
+				"summary": "Carnival detected unauthorized access on August 15, 2020. The company said personal information of some guests, employees, and crew at Carnival Cruise Line, Holland America Line, and Seabourn, plus casino operations, had been accessed.",
+				"body": "Carnival detected unauthorized access on August 15, 2020. The company said personal information of some guests, employees, and crew at Carnival Cruise Line, Holland America Line, and Seabourn, plus casino operations, had been accessed.",
+				"exposed": ["Names", "Addresses", "Phone numbers", "Passport numbers", "Dates of birth"]
+			},
+			{
+				"id": "incident-2019",
+				"date": "2019, reported 2020",
+				"datePill": "2019 / 2020",
+				"kicker": "Reported to NY DFS April 20, 2020",
+				"metaPill": "Reported to NY DFS Apr 2020",
+				"impact": "124 employee email accounts",
+				"title": "Employee email compromise",
+				"summary": "New York DFS said unauthorized parties accessed 124 employee email accounts between about April 11 and July 29, 2019. Emails and attachments contained personal information of consumers and employees.",
+				"body": "New York DFS said unauthorized parties accessed 124 employee email accounts between about April 11 and July 29, 2019. Emails and attachments contained personal information of consumers and employees.",
+				"exposed": ["Names", "Addresses", "Passport or driver’s license numbers"]
+			}
+		],
+		"compromised": [
+			{
+				"id": "data-2026",
+				"heading": "2026 incident",
+				"confirmedLabel": "Listed in Carnival’s May 27, 2026 notice",
+				"confirmed": [
+					"Name",
+					"Address",
+					"Email address",
+					"Phone number",
+					"Date of birth",
+					"Government-issued identification number, such as a driver’s license or passport number"
+				],
+				"hibpLabel": "HIBP dataset classes",
+				"hibp": ["Dates of birth", "Email addresses", "Genders", "Geographic locations", "Loyalty program details", "Names", "Salutations"],
+				"hibpNote": "Have I Been Pwned listed 7,531,359 unique email addresses and said the published data related to Holland America’s Mariner Society loyalty program. That is a dataset count, not Carnival’s notice count.",
+				"notConfirmedLabel": "Unverified claims and items Carnival did not list",
+				"notConfirmed": [
+					"ShinyHunters’ claim of more than 8.7 million records is a hacker claim, not a Carnival confirmation",
+					"Carnival has not attributed the attack",
+					"Carnival’s notice did not list passwords, payment card numbers, or Social Security numbers"
+				],
+				"extra": "Carnival said the affected data varies by individual and that its analysis was ongoing. BleepingComputer reported that notices went to 5,995,277 customers. The Iowa notice described the April 10, 2026 contact as a voice-phishing call in which the caller impersonated internal IT security."
+			},
+			{
+				"id": "data-2021",
+				"heading": "March 2021 incident",
+				"confirmedLabel": "Described in Carnival’s 2021 notice and by NY DFS",
+				"confirmed": [
+					"Names",
+					"Addresses",
+					"Phone numbers",
+					"Passport numbers",
+					"Dates of birth",
+					"Health information",
+					"Social Security or national identification numbers in some limited instances"
+				],
+				"hibpLabel": "",
+				"hibp": [],
+				"hibpNote": "",
+				"notConfirmedLabel": "No company-wide headcount on this page",
+				"notConfirmed": ["Carnival’s public notice did not publish a total number of people affected"],
+				"extra": "Carnival said unauthorized third-party access to a limited number of email accounts was detected on March 19, 2021. New York DFS said the event affected Carnival, Holland America, and Princess systems."
+			},
+			{
+				"id": "data-2020-12",
+				"heading": "December 2020 ransomware incident",
+				"confirmedLabel": "Described in the NY DFS consent order",
+				"confirmed": [
+					"Customer passport numbers",
+					"Customer dates of birth",
+					"Employee credit card numbers"
+				],
+				"hibpLabel": "",
+				"hibp": [],
+				"hibpNote": "",
+				"notConfirmedLabel": "No public headcount cited here",
+				"notConfirmed": ["The DFS order does not state how many people were affected"],
+				"extra": "DFS said Carnival reported this ransomware event on January 7, 2021, and that an internal investigation found the malware had been sent by a phishing email."
+			},
+			{
+				"id": "data-2020-08",
+				"heading": "August 2020 ransomware incident",
+				"confirmedLabel": "Described by Carnival and NY DFS",
+				"confirmed": [
+					"Names",
+					"Addresses",
+					"Phone numbers",
+					"Passport numbers",
+					"Dates of birth",
+					"Social Security or national identification numbers, health information, or other personal information in some limited instances"
+				],
+				"hibpLabel": "",
+				"hibp": [],
+				"hibpNote": "",
+				"notConfirmedLabel": "No company-wide headcount on this page",
+				"notConfirmed": ["Carnival’s October 13, 2020 update did not publish a total number of people affected"],
+				"extra": "Carnival said the unauthorized third party gained access to personal information of some guests, employees, and crew at Carnival Cruise Line, Holland America Line, and Seabourn, as well as casino operations. A California sample notice dated December 11, 2020 listed the same core data types."
+			},
+			{
+				"id": "data-2019",
+				"heading": "2019 email compromise",
+				"confirmedLabel": "Described in the NY DFS consent order",
+				"confirmed": [
+					"Names",
+					"Addresses",
+					"Government identification such as passport or driver’s license numbers",
+					"Smaller numbers of Social Security numbers",
+					"Smaller numbers of credit card and financial account information"
+				],
+				"hibpLabel": "",
+				"hibp": [],
+				"hibpNote": "",
+				"notConfirmedLabel": "No company-wide headcount in the DFS order",
+				"notConfirmed": ["DFS said the personal information of consumers, including hundreds of New York residents, was affected"],
+				"extra": "DFS said Carnival became aware of suspicious email activity on May 22, 2019, and reported the event to the department on April 20, 2020. The order said 124 employee email accounts were accessed."
+			}
+		],
+		"sources": [
+			{
+				"title": "Carnival Corporation Notice of Data Breach",
+				"url": "https://www.prnewswire.com/news-releases/carnival-corporation-notice-of-data-breach-302783524.html",
+				"publisher": "Carnival Corporation"
+			},
+			{
+				"title": "Carnival Cruise confirms data breach affecting nearly 6 million people",
+				"url": "https://www.bleepingcomputer.com/news/security/carnival-cruise-confirms-data-breach-affecting-nearly-6-million-people/",
+				"publisher": "BleepingComputer"
+			},
+			{
+				"title": "Have I Been Pwned: Carnival",
+				"url": "https://haveibeenpwned.com/breach/Carnival",
+				"publisher": "Have I Been Pwned"
+			},
+			{
+				"title": "Iowa notice of data security event — Carnival Corporation",
+				"url": "https://www.iowaattorneygeneral.gov/media/cms/5272026_Carnival_Corporation_4826557605487.pdf",
+				"publisher": "Iowa Attorney General"
+			},
+			{
+				"title": "NY DFS consent order: Carnival Corporation and subsidiaries",
+				"url": "https://www.dfs.ny.gov/system/files/documents/2022/06/ea20220623_carnival_co.pdf",
+				"publisher": "New York State Department of Financial Services"
+			},
+			{
+				"title": "DFS announces $5 million penalty on Carnival Corporation",
+				"url": "https://www.dfs.ny.gov/reports_and_publications/press_releases/pr202206241",
+				"publisher": "New York State Department of Financial Services"
+			},
+			{
+				"title": "Carnival Cruise hit by data breach, warns of data misuse risk",
+				"url": "https://www.bleepingcomputer.com/news/security/carnival-cruise-hit-by-data-breach-warns-of-data-misuse-risk/",
+				"publisher": "BleepingComputer"
+			},
+			{
+				"title": "Carnival Corporation & plc Update on Cyber Event",
+				"url": "https://www.prnewswire.com/news-releases/carnival-corporation--plc-update-on-cyber-event-301151284.html",
+				"publisher": "Carnival Corporation & plc"
+			},
+			{
+				"title": "Carnival Cruise Line sample guest notice, December 11, 2020",
+				"url": "https://oag.ca.gov/system/files/Carnival-%20US%20Adult%20Guest%20Sample.pdf",
+				"publisher": "California Attorney General"
+			},
+			{
+				"title": "Seabourn substitute notice of data breach",
+				"url": "https://www.seabourn.com/en/us/legal-privacy/data-breach",
+				"publisher": "Seabourn"
+			}
+		],
+		"related": [
+			{ "href": "/data-breaches/", "label": "Data Breaches register" },
+			{ "href": "/data-breaches/usa/", "label": "Data breaches in the USA" },
+			{ "href": "/learning/identity/multi-factor-authentication/", "label": "Multi-factor authentication" },
+			{ "href": "/under-attack/", "label": "Under attack?" },
+			{ "href": "/solutions/customer-iam/", "label": "Customer IAM" }
+		]
+	},
+	"es": {
+		"llmsTitle": "Brecha de datos de Carnival Corporation",
+		"llmsDescription": "La brecha de Carnival de abril de 2026 por ingeniería social, la cifra del conjunto de HIBP y los incidentes anteriores comunicados al DFS de Nueva York.",
+		"title": "Brecha de Carnival Corporation: qué ocurrió | HumanAuthn",
+		"description": "Carnival empezó a notificar el 27 de mayo de 2026 tras un incidente de ingeniería social en abril. BleepingComputer informó de 5.995.277 avisos. Consulta los datos confirmados y los incidentes anteriores.",
+		"h1": "Brecha de datos de Carnival Corporation: qué ocurrió",
+		"summary": "Carnival Corporation dijo que empezó a notificar a las personas afectadas el 27 de mayo de 2026 por un incidente de ciberseguridad de abril de 2026. Un actor no autorizado usó ingeniería social para comprometer la cuenta de un empleado, y Carnival determinó después que se había copiado información personal. El aviso de la empresa enumeró nombre, dirección, correo, teléfono, fecha de nacimiento y números de identificación oficial. BleepingComputer informó de que Carnival empezó a notificar a 5.995.277 clientes. Have I Been Pwned indexó por separado un conjunto filtrado con 7.531.359 correos únicos. Carnival no ha atribuido el ataque; ShinyHunters lo reivindicó.",
+		"facts": [
+			{
+				"label": "Inicio de las notificaciones de 2026",
+				"value": "27 de mayo de 2026",
+				"note": "El aviso de Carnival dijo que las notificaciones individuales empezaron ese día."
+			},
+			{
+				"label": "Avisos de 2026 reportados",
+				"value": "5.995.277 clientes",
+				"note": "BleepingComputer informó de esta cifra. El aviso público de Carnival no publicó un recuento."
+			},
+			{
+				"label": "Conjunto de 2026 (HIBP)",
+				"value": "7.531.359 correos únicos",
+				"note": "Cifra del conjunto de Have I Been Pwned, añadido el 24 de abril de 2026. No es el recuento de avisos de Carnival."
+			},
+			{
+				"label": "Vector de 2026",
+				"value": "Ingeniería social sobre la cuenta de un empleado",
+				"note": "Carnival dijo que un actor no autorizado engañó a un empleado. Un escrito de Iowa describió el contacto como una llamada de vishing."
+			},
+			{
+				"label": "Eventos anteriores ante el DFS",
+				"value": "Cuatro eventos, 2019–2021",
+				"note": "El DFS de Nueva York describió un compromiso de correo en 2019, ransomware en agosto y diciembre de 2020, y un phishing en marzo de 2021. La sanción de 2022 fue de 5 millones de dólares."
+			}
+		],
+		"timeline": [
+			{
+				"id": "incidente-2026",
+				"latest": true,
+				"date": "Abril 2026",
+				"datePill": "ABRIL 2026",
+				"kicker": "Avisos desde el 27 may 2026",
+				"metaPill": "Avisos desde el 27 may 2026",
+				"impact": "5.995.277 avisos reportados",
+				"title": "Ingeniería social y copia de información personal",
+				"summary": "Carnival dijo que su equipo de seguridad identificó actividad no autorizada en la cuenta de un empleado el 14 de abril de 2026. El 22 de abril determinó que se había copiado información personal. Los avisos empezaron el 27 de mayo de 2026.",
+				"body": "Carnival dijo que su equipo de seguridad identificó actividad no autorizada en la cuenta de un empleado el 14 de abril de 2026. El 22 de abril determinó que se había copiado información personal. Los avisos empezaron el 27 de mayo de 2026.",
+				"exposed": ["Nombres", "Direcciones", "Correos electrónicos", "Teléfonos", "Fechas de nacimiento", "Números de identificación oficial"]
+			},
+			{
+				"id": "incidente-2021",
+				"date": "Marzo 2021",
+				"datePill": "MARZO 2021",
+				"kicker": "Comunicado al DFS el 26 mar 2021",
+				"metaPill": "Comunicado al DFS mar 2021",
+				"impact": "Huéspedes, empleados y tripulación",
+				"title": "Phishing de la cuenta de correo de un empleado",
+				"summary": "Carnival detectó acceso no autorizado a un número limitado de cuentas de correo el 19 de marzo de 2021. El DFS de Nueva York dijo que el incidente expuso información personal de huéspedes, empleados y tripulación.",
+				"body": "Carnival detectó acceso no autorizado a un número limitado de cuentas de correo el 19 de marzo de 2021. El DFS de Nueva York dijo que el incidente expuso información personal de huéspedes, empleados y tripulación.",
+				"exposed": ["Nombres", "Direcciones", "Teléfonos", "Números de pasaporte", "Fechas de nacimiento", "Información de salud"]
+			},
+			{
+				"id": "incidente-2020-12",
+				"date": "Diciembre 2020",
+				"datePill": "DICIEMBRE 2020",
+				"kicker": "Comunicado al DFS el 7 ene 2021",
+				"metaPill": "Comunicado al DFS ene 2021",
+				"impact": "Sistemas de Costa y archivos descargados",
+				"title": "Segundo ataque de ransomware",
+				"summary": "El DFS de Nueva York dijo que el 25 de diciembre de 2020 Carnival supo que un actor había desplegado malware, cifrado sistemas de Costa y de otra filial, y descargado archivos con números de pasaporte y fechas de nacimiento de clientes y números de tarjeta de crédito de empleados.",
+				"body": "El DFS de Nueva York dijo que el 25 de diciembre de 2020 Carnival supo que un actor había desplegado malware, cifrado sistemas de Costa y de otra filial, y descargado archivos con números de pasaporte y fechas de nacimiento de clientes y números de tarjeta de crédito de empleados.",
+				"exposed": ["Números de pasaporte de clientes", "Fechas de nacimiento de clientes", "Números de tarjeta de crédito de empleados"]
+			},
+			{
+				"id": "incidente-2020-08",
+				"date": "Agosto 2020",
+				"datePill": "AGOSTO 2020",
+				"kicker": "Detectado el 15 ago 2020",
+				"metaPill": "Detectado el 15 ago 2020",
+				"impact": "Carnival, Holland America, Seabourn",
+				"title": "Ataque de ransomware a marcas de cruceros",
+				"summary": "Carnival detectó acceso no autorizado el 15 de agosto de 2020. La empresa dijo que se había accedido a información personal de algunos huéspedes, empleados y tripulación de Carnival Cruise Line, Holland America Line y Seabourn, además de operaciones de casino.",
+				"body": "Carnival detectó acceso no autorizado el 15 de agosto de 2020. La empresa dijo que se había accedido a información personal de algunos huéspedes, empleados y tripulación de Carnival Cruise Line, Holland America Line y Seabourn, además de operaciones de casino.",
+				"exposed": ["Nombres", "Direcciones", "Teléfonos", "Números de pasaporte", "Fechas de nacimiento"]
+			},
+			{
+				"id": "incidente-2019",
+				"date": "2019, comunicado en 2020",
+				"datePill": "2019 / 2020",
+				"kicker": "Comunicado al DFS el 20 abr 2020",
+				"metaPill": "Comunicado al DFS abr 2020",
+				"impact": "124 cuentas de correo de empleados",
+				"title": "Compromiso de correo de empleados",
+				"summary": "El DFS de Nueva York dijo que partes no autorizadas accedieron a 124 cuentas de correo de empleados entre aproximadamente el 11 de abril y el 29 de julio de 2019. Los correos y adjuntos contenían información personal de consumidores y empleados.",
+				"body": "El DFS de Nueva York dijo que partes no autorizadas accedieron a 124 cuentas de correo de empleados entre aproximadamente el 11 de abril y el 29 de julio de 2019. Los correos y adjuntos contenían información personal de consumidores y empleados.",
+				"exposed": ["Nombres", "Direcciones", "Números de pasaporte o de licencia de conducir"]
+			}
+		],
+		"compromised": [
+			{
+				"id": "datos-2026",
+				"heading": "Incidente de 2026",
+				"confirmedLabel": "Enumerado en el aviso de Carnival del 27 de mayo de 2026",
+				"confirmed": [
+					"Nombre",
+					"Dirección",
+					"Correo electrónico",
+					"Teléfono",
+					"Fecha de nacimiento",
+					"Número de identificación oficial, como licencia de conducir o pasaporte"
+				],
+				"hibpLabel": "Clases del conjunto de HIBP",
+				"hibp": ["Fechas de nacimiento", "Correos electrónicos", "Género", "Ubicaciones geográficas", "Datos del programa de fidelidad", "Nombres", "Tratamientos"],
+				"hibpNote": "Have I Been Pwned listó 7.531.359 correos únicos y dijo que los datos publicados se referían al programa Mariner Society de Holland America. Es la cifra del conjunto, no el recuento de avisos de Carnival.",
+				"notConfirmedLabel": "Afirmaciones no verificadas y datos que Carnival no enumeró",
+				"notConfirmed": [
+					"La afirmación de ShinyHunters de más de 8,7 millones de registros es una afirmación del atacante, no una confirmación de Carnival",
+					"Carnival no ha atribuido el ataque",
+					"El aviso de Carnival no enumeró contraseñas, números de tarjeta de pago ni números de la Seguridad Social"
+				],
+				"extra": "Carnival dijo que los datos afectados varían según la persona y que el análisis seguía en curso. BleepingComputer informó de que los avisos llegaron a 5.995.277 clientes. El escrito de Iowa describió el contacto del 10 de abril de 2026 como una llamada de phishing de voz en la que quien llamaba se hizo pasar por el equipo interno de seguridad."
+			},
+			{
+				"id": "datos-2021",
+				"heading": "Incidente de marzo de 2021",
+				"confirmedLabel": "Descrito en el aviso de Carnival de 2021 y por el DFS de Nueva York",
+				"confirmed": [
+					"Nombres",
+					"Direcciones",
+					"Teléfonos",
+					"Números de pasaporte",
+					"Fechas de nacimiento",
+					"Información de salud",
+					"Números de la Seguridad Social o de identificación nacional en algunos casos limitados"
+				],
+				"hibpLabel": "",
+				"hibp": [],
+				"hibpNote": "",
+				"notConfirmedLabel": "Sin recuento global de la empresa en esta página",
+				"notConfirmed": ["El aviso público de Carnival no publicó el número total de personas afectadas"],
+				"extra": "Carnival dijo que el 19 de marzo de 2021 detectó acceso no autorizado a un número limitado de cuentas de correo. El DFS de Nueva York dijo que el evento afectó a sistemas de Carnival, Holland America y Princess."
+			},
+			{
+				"id": "datos-2020-12",
+				"heading": "Incidente de ransomware de diciembre de 2020",
+				"confirmedLabel": "Descrito en la orden de consentimiento del DFS de Nueva York",
+				"confirmed": [
+					"Números de pasaporte de clientes",
+					"Fechas de nacimiento de clientes",
+					"Números de tarjeta de crédito de empleados"
+				],
+				"hibpLabel": "",
+				"hibp": [],
+				"hibpNote": "",
+				"notConfirmedLabel": "Sin recuento público citado aquí",
+				"notConfirmed": ["La orden del DFS no indica cuántas personas resultaron afectadas"],
+				"extra": "El DFS dijo que Carnival comunicó este evento de ransomware el 7 de enero de 2021 y que una investigación interna concluyó que el malware se había enviado por un correo de phishing."
+			},
+			{
+				"id": "datos-2020-08",
+				"heading": "Incidente de ransomware de agosto de 2020",
+				"confirmedLabel": "Descrito por Carnival y por el DFS de Nueva York",
+				"confirmed": [
+					"Nombres",
+					"Direcciones",
+					"Teléfonos",
+					"Números de pasaporte",
+					"Fechas de nacimiento",
+					"Números de la Seguridad Social o de identificación nacional, información de salud u otros datos personales en algunos casos limitados"
+				],
+				"hibpLabel": "",
+				"hibp": [],
+				"hibpNote": "",
+				"notConfirmedLabel": "Sin recuento global de la empresa en esta página",
+				"notConfirmed": ["La actualización de Carnival del 13 de octubre de 2020 no publicó el número total de personas afectadas"],
+				"extra": "Carnival dijo que el tercero no autorizado accedió a información personal de algunos huéspedes, empleados y tripulación de Carnival Cruise Line, Holland America Line y Seabourn, además de operaciones de casino. Un aviso de muestra de California fechado el 11 de diciembre de 2020 enumeró los mismos tipos de datos principales."
+			},
+			{
+				"id": "datos-2019",
+				"heading": "Compromiso de correo de 2019",
+				"confirmedLabel": "Descrito en la orden de consentimiento del DFS de Nueva York",
+				"confirmed": [
+					"Nombres",
+					"Direcciones",
+					"Identificación oficial como números de pasaporte o de licencia de conducir",
+					"Un número menor de números de la Seguridad Social",
+					"Un número menor de datos de tarjetas y cuentas financieras"
+				],
+				"hibpLabel": "",
+				"hibp": [],
+				"hibpNote": "",
+				"notConfirmedLabel": "Sin recuento global de la empresa en la orden del DFS",
+				"notConfirmed": ["El DFS dijo que se vio afectada información personal de consumidores, incluidos cientos de residentes de Nueva York"],
+				"extra": "El DFS dijo que Carnival tuvo conocimiento de actividad sospechosa de correo el 22 de mayo de 2019 y comunicó el evento al departamento el 20 de abril de 2020. La orden dijo que se accedió a 124 cuentas de correo de empleados."
+			}
+		],
+		"sources": [
+			{
+				"title": "Carnival Corporation Notice of Data Breach",
+				"url": "https://www.prnewswire.com/news-releases/carnival-corporation-notice-of-data-breach-302783524.html",
+				"publisher": "Carnival Corporation"
+			},
+			{
+				"title": "Carnival Cruise confirma una brecha que afecta a casi 6 millones de personas",
+				"url": "https://www.bleepingcomputer.com/news/security/carnival-cruise-confirms-data-breach-affecting-nearly-6-million-people/",
+				"publisher": "BleepingComputer"
+			},
+			{
+				"title": "Have I Been Pwned: Carnival",
+				"url": "https://haveibeenpwned.com/breach/Carnival",
+				"publisher": "Have I Been Pwned"
+			},
+			{
+				"title": "Aviso de Iowa sobre el evento de seguridad de Carnival Corporation",
+				"url": "https://www.iowaattorneygeneral.gov/media/cms/5272026_Carnival_Corporation_4826557605487.pdf",
+				"publisher": "Fiscal General de Iowa"
+			},
+			{
+				"title": "Orden de consentimiento del DFS: Carnival Corporation y filiales",
+				"url": "https://www.dfs.ny.gov/system/files/documents/2022/06/ea20220623_carnival_co.pdf",
+				"publisher": "Departamento de Servicios Financieros del Estado de Nueva York"
+			},
+			{
+				"title": "El DFS anuncia una sanción de 5 millones de dólares a Carnival Corporation",
+				"url": "https://www.dfs.ny.gov/reports_and_publications/press_releases/pr202206241",
+				"publisher": "Departamento de Servicios Financieros del Estado de Nueva York"
+			},
+			{
+				"title": "Carnival Cruise sufre una brecha y advierte del riesgo de uso indebido",
+				"url": "https://www.bleepingcomputer.com/news/security/carnival-cruise-hit-by-data-breach-warns-of-data-misuse-risk/",
+				"publisher": "BleepingComputer"
+			},
+			{
+				"title": "Carnival Corporation & plc Update on Cyber Event",
+				"url": "https://www.prnewswire.com/news-releases/carnival-corporation--plc-update-on-cyber-event-301151284.html",
+				"publisher": "Carnival Corporation & plc"
+			},
+			{
+				"title": "Aviso de muestra a huéspedes de Carnival Cruise Line, 11 de diciembre de 2020",
+				"url": "https://oag.ca.gov/system/files/Carnival-%20US%20Adult%20Guest%20Sample.pdf",
+				"publisher": "Fiscal General de California"
+			},
+			{
+				"title": "Aviso sustitutivo de brecha de datos de Seabourn",
+				"url": "https://www.seabourn.com/en/us/legal-privacy/data-breach",
+				"publisher": "Seabourn"
+			}
+		],
+		"related": [
+			{ "href": "/es/brechas/", "label": "Registro de brechas de datos" },
+			{ "href": "/es/brechas/estados-unidos/", "label": "Brechas de datos en Estados Unidos" },
+			{ "href": "/es/aprendizaje/identity/multi-factor-authentication/", "label": "Autenticación multifactor" },
+			{ "href": "/es/bajo-ataque/", "label": "¿Bajo ataque?" },
+			{ "href": "/es/solutions/customer-iam/", "label": "IAM de clientes" }
+		]
+	}
+}

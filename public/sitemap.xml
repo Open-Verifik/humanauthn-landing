@@ -1585,6 +1585,48 @@
 		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/data-breach/uber/"/>
 	</url>
 	<url>
+		<loc>https://humanauthn.com/data-breach/booking-com/</loc>
+		<lastmod>2026-12-21</lastmod>
+		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/data-breach/booking-com/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/brechas/booking-com/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/data-breach/booking-com/"/>
+	</url>
+	<url>
+		<loc>https://humanauthn.com/es/brechas/booking-com/</loc>
+		<lastmod>2026-12-21</lastmod>
+		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/data-breach/booking-com/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/brechas/booking-com/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/data-breach/booking-com/"/>
+	</url>
+	<url>
+		<loc>https://humanauthn.com/data-breach/carnival/</loc>
+		<lastmod>2026-12-21</lastmod>
+		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/data-breach/carnival/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/brechas/carnival/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/data-breach/carnival/"/>
+	</url>
+	<url>
+		<loc>https://humanauthn.com/es/brechas/carnival/</loc>
+		<lastmod>2026-12-21</lastmod>
+		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/data-breach/carnival/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/brechas/carnival/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/data-breach/carnival/"/>
+	</url>
+	<url>
+		<loc>https://humanauthn.com/data-breach/instructure/</loc>
+		<lastmod>2026-12-21</lastmod>
+		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/data-breach/instructure/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/brechas/instructure/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/data-breach/instructure/"/>
+	</url>
+	<url>
+		<loc>https://humanauthn.com/es/brechas/instructure/</loc>
+		<lastmod>2026-12-21</lastmod>
+		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/data-breach/instructure/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/brechas/instructure/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/data-breach/instructure/"/>
+	</url>
+	<url>
 		<loc>https://humanauthn.com/blog/</loc>
 		<lastmod>2026-12-21</lastmod>
 		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/blog/"/>

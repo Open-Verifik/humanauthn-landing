@@ -1,0 +1,386 @@
+{
+	"slug": "booking-com",
+	"company": "Booking.com",
+	"datePublished": "2026-12-21",
+	"dateModified": "2026-12-21",
+	"paths": {
+		"en": "/data-breach/booking-com/",
+		"es": "/es/brechas/booking-com/"
+	},
+	"en": {
+		"llmsTitle": "Booking.com data breach",
+		"llmsDescription": "Booking.com’s April 2026 reservation-data incident, the December 2026 identity-verification vendor notice, and the 2018 UAE hotel-account breach.",
+		"title": "Booking.com data breach: what happened | HumanAuthn",
+		"description": "Booking.com notified guests in April 2026 that reservation data was accessed, and in December 2026 warned of a vendor identity-verification incident. No headcount was published.",
+		"h1": "Booking.com data breach: what happened",
+		"summary": "In April 2026 Booking.com told affected guests that unauthorized third parties may have accessed booking information associated with their reservations. The company reset reservation PINs and said financial information was not accessed. It did not publish how many people were affected. In December 2026 Booking.com notified some customers of a separate incident at an independent identity-verification provider and said its own systems were not affected. An earlier verified incident, in December 2018, involved hotel accounts in the United Arab Emirates and 4,109 people, according to the Dutch Data Protection Authority.",
+		"facts": [
+			{
+				"label": "April 2026 disclosure",
+				"value": "April 13, 2026",
+				"note": "Booking.com confirmed the reservation incident to reporters that day after guest emails circulated."
+			},
+			{
+				"label": "April 2026 headcount",
+				"value": "Not disclosed",
+				"note": "Booking.com declined to say how many people were affected."
+			},
+			{
+				"label": "December 2026 incident",
+				"value": "Third-party identity verification",
+				"note": "Booking.com said its own systems were not affected and did not name the provider or a headcount."
+			},
+			{
+				"label": "2018 confirmed count",
+				"value": "4,109 people",
+				"note": "The Dutch DPA said criminals accessed data of 4,109 people who had booked a hotel in the UAE."
+			},
+			{
+				"label": "2018 fine",
+				"value": "€475,000",
+				"note": "The Dutch DPA fined Booking.com for reporting the 2018 breach 22 days late."
+			}
+		],
+		"timeline": [
+			{
+				"id": "incident-2026-12",
+				"latest": true,
+				"date": "December 2026",
+				"datePill": "DECEMBER 2026",
+				"kicker": "Notices reported Dec 16–17, 2026",
+				"metaPill": "Notices reported Dec 2026",
+				"impact": "Headcount not disclosed",
+				"title": "Identity-verification vendor incident",
+				"summary": "Booking.com notified some customers that an unauthorized third party may have accessed identity-verification information held by an independent provider. The notice listed personal information from identification documents, images submitted during verification, and verification results.",
+				"body": "Booking.com notified some customers that an unauthorized third party may have accessed identity-verification information held by an independent provider. The notice listed personal information from identification documents, images submitted during verification, and verification results.",
+				"exposed": ["Information from identification documents", "Images submitted during verification", "Verification results"]
+			},
+			{
+				"id": "incident-2026-04",
+				"date": "April 2026",
+				"datePill": "APRIL 2026",
+				"kicker": "Confirmed April 13, 2026",
+				"metaPill": "Confirmed Apr 13, 2026",
+				"impact": "Headcount not disclosed",
+				"title": "Unauthorized access to reservation information",
+				"summary": "Booking.com said unauthorized third parties may have accessed certain booking information. It updated reservation PINs and notified guests. A spokesperson told The Guardian that financial information was not accessed.",
+				"body": "Booking.com said unauthorized third parties may have accessed certain booking information. It updated reservation PINs and notified guests. A spokesperson told The Guardian that financial information was not accessed.",
+				"exposed": ["Names", "Email addresses", "Phone numbers", "Booking details", "Information shared with the accommodation"]
+			},
+			{
+				"id": "incident-2018",
+				"date": "December 2018",
+				"datePill": "DECEMBER 2018",
+				"kicker": "Fine announced March 31, 2021",
+				"metaPill": "Dutch DPA fine, Mar 2021",
+				"impact": "4,109 people",
+				"title": "Hotel-account phishing in the UAE",
+				"summary": "The Dutch Data Protection Authority said criminals used a telephone scam against 40 hotels in the United Arab Emirates in December 2018 and obtained Booking.com login details. They accessed data of 4,109 people.",
+				"body": "The Dutch Data Protection Authority said criminals used a telephone scam against 40 hotels in the United Arab Emirates in December 2018 and obtained Booking.com login details. They accessed data of 4,109 people.",
+				"exposed": ["Names", "Addresses", "Phone numbers", "Booking details", "Credit card information of 283 people"]
+			}
+		],
+		"compromised": [
+			{
+				"id": "data-2026-12",
+				"heading": "December 2026 vendor incident",
+				"confirmedLabel": "Listed in Booking.com’s customer notice, as reported",
+				"confirmed": [
+					"Personal information from identification documents",
+					"Images submitted during identity verification",
+					"The result of the verification"
+				],
+				"hibpLabel": "",
+				"hibp": [],
+				"hibpNote": "",
+				"notConfirmedLabel": "Not confirmed by Booking.com",
+				"notConfirmed": [
+					"The name of the identity-verification provider",
+					"How many customers were affected",
+					"When the unauthorized access occurred",
+					"Booking.com said its own systems were not affected"
+				],
+				"extra": "BleepingComputer reported the notices on December 17, 2026. Booking.com has not named the provider. Reports that point to a specific vendor are unconfirmed by Booking.com and are not treated here as a company finding."
+			},
+			{
+				"id": "data-2026-04",
+				"heading": "April 2026 reservation incident",
+				"confirmedLabel": "Described by Booking.com to affected guests and reporters",
+				"confirmed": [
+					"Names",
+					"Email addresses",
+					"Phone numbers",
+					"Booking details",
+					"Anything the guest shared with the accommodation"
+				],
+				"hibpLabel": "",
+				"hibp": [],
+				"hibpNote": "",
+				"notConfirmedLabel": "Later company statements and undisclosed items",
+				"notConfirmed": [
+					"Financial information, per Booking.com",
+					"Physical addresses, after Booking.com told reporters an earlier notice had listed them in error",
+					"The number of people affected"
+				],
+				"extra": "The Guardian quoted an initial guest email that listed addresses. TechCrunch later updated its report to note that Booking.com said physical addresses were not taken. elDiario.es reported the same correction. This page follows those later company statements."
+			},
+			{
+				"id": "data-2018",
+				"heading": "December 2018 incident",
+				"confirmedLabel": "Confirmed by the Dutch Data Protection Authority",
+				"confirmed": [
+					"Names",
+					"Addresses",
+					"Phone numbers",
+					"Booking details",
+					"Credit card information of 283 people, including the security code in 97 cases"
+				],
+				"hibpLabel": "",
+				"hibp": [],
+				"hibpNote": "",
+				"notConfirmedLabel": "Scope stated by the regulator",
+				"notConfirmed": [
+					"The DPA figure is 4,109 people who had booked a hotel room in the UAE, not a global Booking.com user count"
+				],
+				"extra": "The DPA said Booking.com was informed of the breach on January 13, 2019, reported it on February 7, 2019, and notified affected customers on February 4, 2019. The fine was €475,000 for late reporting."
+			}
+		],
+		"sources": [
+			{
+				"title": "New Booking.com data breach forces reservation PIN resets",
+				"url": "https://www.bleepingcomputer.com/news/security/new-bookingcom-data-breach-forces-reservation-pin-resets/",
+				"publisher": "BleepingComputer"
+			},
+			{
+				"title": "Booking.com confirms hackers accessed customers’ data",
+				"url": "https://techcrunch.com/2026/04/13/booking-com-confirms-hackers-accessed-customers-data/",
+				"publisher": "TechCrunch"
+			},
+			{
+				"title": "Booking.com warns customers of hack that exposed their data",
+				"url": "https://www.theguardian.com/technology/2026/apr/13/booking-com-customers-hack-exposed-data",
+				"publisher": "The Guardian"
+			},
+			{
+				"title": "Booking.com customers warned of reservation hijack scams after data breach",
+				"url": "https://www.bbc.com/news/articles/cly00jnnxypo",
+				"publisher": "BBC"
+			},
+			{
+				"title": "Booking notifica el robo de los datos de sus reservas y alerta de posibles estafas",
+				"url": "https://www.eldiario.es/tecnologia/booking-alerta-robo-datos-reservas-alerta-posibles-estafas_1_13137776.html",
+				"publisher": "elDiario.es"
+			},
+			{
+				"title": "Booking.com warns of third-party breach exposing ID verification data",
+				"url": "https://www.bleepingcomputer.com/news/security/bookingcom-warns-of-third-party-breach-exposing-id-verification-data/",
+				"publisher": "BleepingComputer"
+			},
+			{
+				"title": "Booking.com discloses second breach this year, customers’ ID verification data exposed",
+				"url": "https://www.helpnetsecurity.com/2026/12/18/booking-com-identity-verification-data-breach/",
+				"publisher": "Help Net Security"
+			},
+			{
+				"title": "Booking.com fined for delay in reporting data breach",
+				"url": "https://autoriteitpersoonsgegevens.nl/en/current/bookingcom-fined-for-delay-in-reporting-data-breach",
+				"publisher": "Dutch Data Protection Authority"
+			}
+		],
+		"related": [
+			{ "href": "/data-breaches/", "label": "Data Breaches register" },
+			{ "href": "/data-breaches/spain/", "label": "Booking.com in the Spain register" },
+			{ "href": "/learning/identity/multi-factor-authentication/", "label": "Multi-factor authentication" },
+			{ "href": "/under-attack/", "label": "Under attack?" },
+			{ "href": "/solutions/customer-iam/", "label": "Customer IAM" }
+		]
+	},
+	"es": {
+		"llmsTitle": "Brecha de datos de Booking.com",
+		"llmsDescription": "El incidente de datos de reservas de Booking.com en abril de 2026, el aviso de diciembre de 2026 sobre un proveedor de verificación de identidad y la brecha de 2018 en cuentas de hoteles de EAU.",
+		"title": "Brecha de Booking.com: qué ocurrió | HumanAuthn",
+		"description": "Booking.com avisó en abril de 2026 de un acceso a datos de reservas y en diciembre de 2026 de un incidente en un proveedor de verificación de identidad. No publicó el número de afectados.",
+		"h1": "Brecha de datos de Booking.com: qué ocurrió",
+		"summary": "En abril de 2026 Booking.com comunicó a huéspedes afectados que terceros no autorizados pudieron acceder a información de sus reservas. La empresa restableció los PIN de las reservas y dijo que no se accedió a información financiera. No publicó cuántas personas resultaron afectadas. En diciembre de 2026 Booking.com notificó a algunos clientes un incidente distinto en un proveedor independiente de verificación de identidad y dijo que sus propios sistemas no se vieron afectados. Un incidente anterior verificado, en diciembre de 2018, afectó a cuentas de hoteles en los Emiratos Árabes Unidos y a 4.109 personas, según la Autoridad de Protección de Datos neerlandesa.",
+		"facts": [
+			{
+				"label": "Revelación de abril de 2026",
+				"value": "13 de abril de 2026",
+				"note": "Booking.com confirmó el incidente de reservas a los medios ese día, después de que circularan correos a huéspedes."
+			},
+			{
+				"label": "Afectados en abril de 2026",
+				"value": "No revelado",
+				"note": "Booking.com no dijo cuántas personas resultaron afectadas."
+			},
+			{
+				"label": "Incidente de diciembre de 2026",
+				"value": "Verificación de identidad de un tercero",
+				"note": "Booking.com dijo que sus propios sistemas no se vieron afectados y no nombró al proveedor ni un recuento."
+			},
+			{
+				"label": "Cifra confirmada de 2018",
+				"value": "4.109 personas",
+				"note": "La autoridad neerlandesa dijo que los delincuentes accedieron a datos de 4.109 personas que habían reservado un hotel en EAU."
+			},
+			{
+				"label": "Multa de 2018",
+				"value": "475.000 €",
+				"note": "La autoridad neerlandesa multó a Booking.com por comunicar la brecha de 2018 con 22 días de retraso."
+			}
+		],
+		"timeline": [
+			{
+				"id": "incidente-2026-12",
+				"latest": true,
+				"date": "Diciembre 2026",
+				"datePill": "DICIEMBRE 2026",
+				"kicker": "Avisos reportados el 16–17 dic 2026",
+				"metaPill": "Avisos reportados dic 2026",
+				"impact": "Recuento no revelado",
+				"title": "Incidente en un proveedor de verificación de identidad",
+				"summary": "Booking.com notificó a algunos clientes que un tercero no autorizado pudo acceder a información de verificación de identidad custodiada por un proveedor independiente. El aviso enumeró información personal de documentos de identificación, imágenes enviadas durante la verificación y el resultado de esa verificación.",
+				"body": "Booking.com notificó a algunos clientes que un tercero no autorizado pudo acceder a información de verificación de identidad custodiada por un proveedor independiente. El aviso enumeró información personal de documentos de identificación, imágenes enviadas durante la verificación y el resultado de esa verificación.",
+				"exposed": ["Información de documentos de identificación", "Imágenes enviadas durante la verificación", "Resultados de la verificación"]
+			},
+			{
+				"id": "incidente-2026-04",
+				"date": "Abril 2026",
+				"datePill": "ABRIL 2026",
+				"kicker": "Confirmado el 13 abr 2026",
+				"metaPill": "Confirmado el 13 abr 2026",
+				"impact": "Recuento no revelado",
+				"title": "Acceso no autorizado a información de reservas",
+				"summary": "Booking.com dijo que terceros no autorizados pudieron acceder a cierta información de reservas. Actualizó los PIN y avisó a los huéspedes. Un portavoz dijo a The Guardian que no se accedió a información financiera.",
+				"body": "Booking.com dijo que terceros no autorizados pudieron acceder a cierta información de reservas. Actualizó los PIN y avisó a los huéspedes. Un portavoz dijo a The Guardian que no se accedió a información financiera.",
+				"exposed": ["Nombres", "Correos electrónicos", "Teléfonos", "Datos de la reserva", "Información compartida con el alojamiento"]
+			},
+			{
+				"id": "incidente-2018",
+				"date": "Diciembre 2018",
+				"datePill": "DICIEMBRE 2018",
+				"kicker": "Multa anunciada el 31 mar 2021",
+				"metaPill": "Multa de la AP neerlandesa, mar 2021",
+				"impact": "4.109 personas",
+				"title": "Phishing a cuentas de hoteles en EAU",
+				"summary": "La Autoridad de Protección de Datos neerlandesa dijo que en diciembre de 2018 unos delincuentes usaron una estafa telefónica contra 40 hoteles en los Emiratos Árabes Unidos y obtuvieron datos de acceso a Booking.com. Accedieron a datos de 4.109 personas.",
+				"body": "La Autoridad de Protección de Datos neerlandesa dijo que en diciembre de 2018 unos delincuentes usaron una estafa telefónica contra 40 hoteles en los Emiratos Árabes Unidos y obtuvieron datos de acceso a Booking.com. Accedieron a datos de 4.109 personas.",
+				"exposed": ["Nombres", "Direcciones", "Teléfonos", "Datos de la reserva", "Información de tarjeta de 283 personas"]
+			}
+		],
+		"compromised": [
+			{
+				"id": "datos-2026-12",
+				"heading": "Incidente del proveedor en diciembre de 2026",
+				"confirmedLabel": "Enumerado en el aviso de Booking.com, según la cobertura",
+				"confirmed": [
+					"Información personal de documentos de identificación",
+					"Imágenes enviadas durante la verificación de identidad",
+					"El resultado de la verificación"
+				],
+				"hibpLabel": "",
+				"hibp": [],
+				"hibpNote": "",
+				"notConfirmedLabel": "No confirmado por Booking.com",
+				"notConfirmed": [
+					"El nombre del proveedor de verificación de identidad",
+					"Cuántos clientes resultaron afectados",
+					"Cuándo ocurrió el acceso no autorizado",
+					"Booking.com dijo que sus propios sistemas no se vieron afectados"
+				],
+				"extra": "BleepingComputer informó de los avisos el 17 de diciembre de 2026. Booking.com no ha nombrado al proveedor. Los informes que señalan a un proveedor concreto no están confirmados por Booking.com y no se tratan aquí como un hallazgo de la empresa."
+			},
+			{
+				"id": "datos-2026-04",
+				"heading": "Incidente de reservas de abril de 2026",
+				"confirmedLabel": "Descrito por Booking.com a huéspedes afectados y a medios",
+				"confirmed": [
+					"Nombres",
+					"Correos electrónicos",
+					"Teléfonos",
+					"Datos de la reserva",
+					"Cualquier información que el huésped compartiera con el alojamiento"
+				],
+				"hibpLabel": "",
+				"hibp": [],
+				"hibpNote": "",
+				"notConfirmedLabel": "Declaraciones posteriores de la empresa y datos no revelados",
+				"notConfirmed": [
+					"Información financiera, según Booking.com",
+					"Direcciones físicas, después de que Booking.com dijera a medios que un aviso anterior las había incluido por error",
+					"El número de personas afectadas"
+				],
+				"extra": "The Guardian citó un correo inicial a huéspedes que enumeraba direcciones. TechCrunch actualizó después su información para indicar que Booking.com dijo que no se tomaron direcciones físicas. elDiario.es informó de la misma corrección. Esta página sigue esas declaraciones posteriores de la empresa."
+			},
+			{
+				"id": "datos-2018",
+				"heading": "Incidente de diciembre de 2018",
+				"confirmedLabel": "Confirmado por la Autoridad de Protección de Datos neerlandesa",
+				"confirmed": [
+					"Nombres",
+					"Direcciones",
+					"Teléfonos",
+					"Datos de la reserva",
+					"Información de tarjeta de 283 personas, incluido el código de seguridad en 97 casos"
+				],
+				"hibpLabel": "",
+				"hibp": [],
+				"hibpNote": "",
+				"notConfirmedLabel": "Alcance indicado por el regulador",
+				"notConfirmed": [
+					"La cifra de la autoridad es de 4.109 personas que habían reservado una habitación en EAU, no un recuento global de usuarios de Booking.com"
+				],
+				"extra": "La autoridad dijo que Booking.com conoció la brecha el 13 de enero de 2019, la comunicó el 7 de febrero de 2019 y avisó a los clientes afectados el 4 de febrero de 2019. La multa fue de 475.000 € por la comunicación tardía."
+			}
+		],
+		"sources": [
+			{
+				"title": "Nueva brecha de Booking.com obliga a restablecer PIN de reservas",
+				"url": "https://www.bleepingcomputer.com/news/security/new-bookingcom-data-breach-forces-reservation-pin-resets/",
+				"publisher": "BleepingComputer"
+			},
+			{
+				"title": "Booking.com confirma que atacantes accedieron a datos de clientes",
+				"url": "https://techcrunch.com/2026/04/13/booking-com-confirms-hackers-accessed-customers-data/",
+				"publisher": "TechCrunch"
+			},
+			{
+				"title": "Booking.com avisa a clientes de un hackeo que expuso sus datos",
+				"url": "https://www.theguardian.com/technology/2026/apr/13/booking-com-customers-hack-exposed-data",
+				"publisher": "The Guardian"
+			},
+			{
+				"title": "Clientes de Booking.com alertados de estafas de secuestro de reservas",
+				"url": "https://www.bbc.com/news/articles/cly00jnnxypo",
+				"publisher": "BBC"
+			},
+			{
+				"title": "Booking notifica el robo de los datos de sus reservas y alerta de posibles estafas",
+				"url": "https://www.eldiario.es/tecnologia/booking-alerta-robo-datos-reservas-alerta-posibles-estafas_1_13137776.html",
+				"publisher": "elDiario.es"
+			},
+			{
+				"title": "Booking.com alerta de una brecha en un tercero que expuso datos de verificación de identidad",
+				"url": "https://www.bleepingcomputer.com/news/security/bookingcom-warns-of-third-party-breach-exposing-id-verification-data/",
+				"publisher": "BleepingComputer"
+			},
+			{
+				"title": "Booking.com revela una segunda brecha este año con datos de verificación de identidad",
+				"url": "https://www.helpnetsecurity.com/2026/12/18/booking-com-identity-verification-data-breach/",
+				"publisher": "Help Net Security"
+			},
+			{
+				"title": "Booking.com multada por retraso al comunicar una brecha de datos",
+				"url": "https://autoriteitpersoonsgegevens.nl/en/current/bookingcom-fined-for-delay-in-reporting-data-breach",
+				"publisher": "Autoridad de Protección de Datos de los Países Bajos"
+			}
+		],
+		"related": [
+			{ "href": "/es/brechas/", "label": "Registro de brechas de datos" },
+			{ "href": "/es/brechas/espana/", "label": "Booking.com en el registro de España" },
+			{ "href": "/es/aprendizaje/identity/multi-factor-authentication/", "label": "Autenticación multifactor" },
+			{ "href": "/es/bajo-ataque/", "label": "¿Bajo ataque?" },
+			{ "href": "/es/solutions/customer-iam/", "label": "IAM de clientes" }
+		]
+	}
+}
