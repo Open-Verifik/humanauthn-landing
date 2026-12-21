@@ -6,6 +6,7 @@ import { LINKS } from "../i18n.js";
 import { IA, footer, logo } from "../pageA.js";
 import { orgRef, pageGraph, websiteRef } from "../seo/schema.js";
 import { companyAnalysisCards } from "../company-breach/companies.js";
+import { companyBreachCopy } from "../company-breach/copy.js";
 import { analysisPath } from "../company-breach/slugs.js";
 import { breachCopy } from "./copy.js";
 import { COUNTRIES, HUB_COUNTRIES, REGISTER_COUNTRY_CODES, countryByCode, hubCountryByCode, indexPath, pagePath } from "./countries.js";
@@ -87,9 +88,9 @@ function searchBlob(row) {
 		.toLowerCase();
 }
 
-function tags(row, copy) {
+function tags(row, copy, { older = true } = {}) {
 	const items = [];
-	if ((row.flags || []).includes("older_incident")) items.push(copy.tagOlder);
+	if (older && (row.flags || []).includes("older_incident")) items.push(copy.tagOlder);
 	if (row.org_type === "public") items.push(copy.tagPublic);
 	if ((row.flags || []).includes("scope_unconfirmed")) items.push(copy.tagScope);
 	return items.map((label) => `<span class="db-tag">${esc(label)}</span>`).join("");
@@ -120,6 +121,40 @@ function reportChips(copy) {
 	return `<div class="db-chips" role="group" aria-label="${esc(copy.countryLabel)}">${all}${rest}</div>`;
 }
 
+function recommendedActions(lang) {
+	const copy = companyBreachCopy[lang];
+	return `
+		<section class="cb-section cb-convert" id="recommended-actions" aria-labelledby="cb-actions-title">
+			<div class="va-container">
+				<h2 id="cb-actions-title">${esc(copy.actionsTitle)}</h2>
+				<p class="cb-convert__lead">${esc(copy.actionsLead)}</p>
+				<div class="cb-actions">
+					<article class="cb-card cb-card--b2b">
+						<p class="cb-badge">${esc(copy.b2bBadge)}</p>
+						<h3>${esc(copy.b2bTitle)}</h3>
+						<p>${esc(copy.b2bBody)}</p>
+						<div class="cb-card__actions">
+							<a class="va-btn va-btn--violet va-btn--lg" href="${esc(copy.b2bCtaHref)}">${esc(copy.b2bCta)}</a>
+							<a class="cb-secondary" href="${esc(copy.b2bSecondaryHref)}">${esc(copy.b2bSecondary)}</a>
+						</div>
+					</article>
+					<article class="cb-card cb-card--sponsor">
+						<div class="cb-card__badges">
+							<p class="cb-badge">${esc(copy.b2cBadge)}</p>
+							<p class="cb-badge cb-badge--sponsor">${esc(copy.sponsorBadge)}</p>
+						</div>
+						<h3>${esc(copy.b2cTitle)}</h3>
+						<p>${esc(copy.b2cBody)}</p>
+						<p class="cb-sponsor-note">${esc(copy.sponsorNote)}</p>
+						<div class="cb-card__actions">
+							<a class="va-btn va-btn--violet va-btn--lg" href="${esc(copy.b2cCtaHref)}" target="_blank" rel="noopener sponsored">${esc(copy.b2cCta)}</a>
+						</div>
+					</article>
+				</div>
+			</div>
+		</section>`;
+}
+
 function analysesStrip(copy) {
 	const cards = companyAnalysisCards()
 		.map((card) => {
@@ -144,7 +179,7 @@ function analysesStrip(copy) {
 		</section>`;
 }
 
-function rowHtml(row, copy, { riskPop = false } = {}) {
+function rowHtml(row, copy, { riskPop = false, older = true } = {}) {
 	const types = dataTypes(row, copy.lang);
 	const summary = copy.lang === "es" ? row.summary_es : row.summary_en;
 	const records = formatValue(row.records_affected, copy.lang);
@@ -163,7 +198,7 @@ function rowHtml(row, copy, { riskPop = false } = {}) {
 				<span class="db-date"><span class="db-k">${esc(copy.colDate)}</span>${esc(row.date)}</span>
 				<span class="db-who">
 					<span class="db-flag" title="${esc(countryName)}"><span aria-hidden="true">${country?.flag || ""}</span><span class="db-sr">${esc(countryName)}</span></span>
-					<span class="db-org"><span class="db-k">${esc(copy.colOrg)}</span><span class="db-org__name">${esc(row.organization)}</span>${analysisPill(row, copy)}${tags(row, copy)}</span>
+					<span class="db-org"><span class="db-k">${esc(copy.colOrg)}</span><span class="db-org__name">${esc(row.organization)}</span>${analysisPill(row, copy)}${tags(row, copy, { older })}</span>
 				</span>
 				<span class="db-data"><span class="db-k">${esc(copy.colData)}</span>${esc(types.join(", "))}</span>
 				${
@@ -511,7 +546,7 @@ export function breachDocument(lang, code = null) {
 						? ""
 						: ` <button type="button" class="db-risk-info" data-risk-pop aria-label="${esc(copy.riskInfoLabel)}">?</button>`
 				}</span><span>${esc(copy.colStatus)}</span></div>
-				<div class="db-list">${rows.map((row) => rowHtml(row, copy, { riskPop: !code })).join("")}${extraRows}</div>
+				<div class="db-list">${rows.map((row) => rowHtml(row, copy, { riskPop: !code, older: Boolean(code) })).join("")}${extraRows}</div>
 				<p id="db-empty" class="db-empty" hidden>${esc(copy.empty)}</p>
 				<div class="db-downloads" aria-label="${esc(copy.downloadsLabel)}">
 					<a class="va-btn va-btn--outline-dark" href="${esc(files.csv)}" download>${esc(copy.downloadCsv)}</a>
@@ -554,6 +589,7 @@ export function breachDocument(lang, code = null) {
 		</section>`
 				: ""
 		}
+		${code ? "" : recommendedActions(lang)}
 		<section class="db-disclaimer">
 			<div class="va-container">
 				<h2>${esc(copy.disclaimerTitle)}</h2>

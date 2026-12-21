@@ -10,11 +10,13 @@ export const COUNTRIES = [
 	{ code: "GB", en: "UK", es: "Reino Unido", slug: { en: "uk", es: "reino-unido" }, flag: "🇬🇧" },
 ];
 
-export const HUB_COUNTRIES = [
-	...COUNTRIES,
-	{ code: "CA", en: "Canada", es: "Canadá", flag: "🇨🇦" },
-	{ code: "AU", en: "Australia", es: "Australia", flag: "🇦🇺" },
-];
+const HUB_COUNTRY_ORDER = ["US", "GB", "CA", "AU", "ES", "BR", "CO", "PE", "MX"];
+
+export const HUB_COUNTRIES = HUB_COUNTRY_ORDER.map((code) => {
+	if (code === "CA") return { code: "CA", en: "Canada", es: "Canadá", flag: "🇨🇦" };
+	if (code === "AU") return { code: "AU", en: "Australia", es: "Australia", flag: "🇦🇺" };
+	return COUNTRIES.find((country) => country.code === code);
+});
 
 export const REGISTER_COUNTRY_CODES = new Set(COUNTRIES.map((country) => country.code));
 
