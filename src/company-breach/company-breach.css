@@ -480,6 +480,18 @@ body.page-company-breach .cb-note {
 	font-size: 14px;
 }
 
+body.page-company-breach .cb-data p.cb-note {
+	max-width: 60ch;
+	margin-top: 16px;
+	margin-left: 14px;
+	padding: 10px 14px;
+	border: 1px solid rgba(19, 10, 61, 0.08);
+	border-radius: 12px;
+	background: #f8f7fc;
+	font-size: 14px;
+	line-height: 1.55;
+}
+
 body.page-company-breach .cb-actions {
 	display: grid;
 	grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -595,6 +607,7 @@ body.page-company-breach .cb-publisher {
 body.page-company-breach .cb-section p.cb-disclaimer {
 	max-width: 54ch;
 	margin-top: 20px;
+	margin-left: calc(1px + 20px + 1.15rem + 0.15rem);
 	font-size: 14px;
 	line-height: 1.55;
 }
@@ -635,6 +648,10 @@ body.page-company-breach .cb-sources {
 
 	body.page-company-breach .cb-incident h3 {
 		font-size: 20px;
+	}
+
+	body.page-company-breach .cb-data p.cb-note {
+		margin-left: 0;
 	}
 
 	body.page-company-breach .cb-incident__meta {
