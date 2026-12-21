@@ -1,4 +1,4 @@
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { learningEn, learningEs } from "../src/learning/content.js";
@@ -6,6 +6,14 @@ import { loadCompanyBreaches } from "../src/company-breach/companies.js";
 
 const defaultRoot = join(dirname(fileURLToPath(import.meta.url)), "..");
 const ORIGIN = "https://humanauthn.com";
+
+function globeSummary(root = defaultRoot) {
+	try {
+		return JSON.parse(readFileSync(join(root, "src/data/globe-summary.json"), "utf8")).summary;
+	} catch {
+		return { total: 590, countries: 57 };
+	}
+}
 
 const PRODUCTS = [
 	{
@@ -82,11 +90,12 @@ function termPath(bundle, term) {
 	return term.href || `${glossaryIndex(bundle)}${term.id}/`;
 }
 
-function renderLlms() {
+function renderLlms(root = defaultRoot) {
 	const enTerms = publishedTerms(learningEn);
 	const esTerms = publishedTerms(learningEs);
 	const enTopics = uniqueTopics(enTerms);
 	const esTopics = uniqueTopics(esTerms);
+	const globe = globeSummary(root);
 	const lines = [
 		"# HumanAuthn",
 		"",
@@ -127,7 +136,7 @@ function renderLlms() {
 		"",
 		"## Tools and registers",
 		"",
-		link("/data-breaches/", "Data Breaches Map", "Interactive 3D Data Breaches Map covering 590 cited data breaches and IAM hacks across 57 countries, combining HumanAuthn and HIBP records."),
+		link("/data-breaches/", "Data Breaches Map", `Interactive 3D Data Breaches Map covering ${globe.total} cited data breaches and IAM hacks across ${globe.countries} countries, combining HumanAuthn and HIBP records.`),
 		...BREACH_COUNTRIES.map((country) =>
 			link(`/data-breaches/${country.en[0]}/`, `Data breaches in ${country.en[1]}`, `Cited data breaches in ${country.en[1]} from the HumanAuthn register.`),
 		),
@@ -167,7 +176,7 @@ function renderLlms() {
 		"",
 		"### Herramientas y registros",
 		"",
-		link("/es/brechas/", "Mapa de brechas de datos", "Mapa 3D interactivo de brechas de datos con 590 incidentes y ataques IAM citados en 57 países, combinando el registro de HumanAuthn y HIBP."),
+		link("/es/brechas/", "Mapa de brechas de datos", `Mapa 3D interactivo de brechas de datos con ${globe.total} incidentes y ataques IAM citados en ${globe.countries} países, combinando el registro de HumanAuthn y HIBP.`),
 		...BREACH_COUNTRIES.map((country) =>
 			link(`/es/brechas/${country.es[0]}/`, `Brechas en ${country.es[1]}`, `Brechas de datos citadas en ${country.es[1]} del registro de HumanAuthn.`),
 		),
@@ -187,7 +196,7 @@ function renderLlms() {
 }
 
 export function generateLlmsTxt(root = defaultRoot) {
-	const markdown = renderLlms();
+	const markdown = renderLlms(root);
 	const targets = [join(root, "public", "llms.txt"), join(root, "public", ".well-known", "llms.txt")];
 	for (const file of targets) {
 		mkdirSync(dirname(file), { recursive: true });

@@ -10,8 +10,22 @@ export const COUNTRIES = [
 	{ code: "GB", en: "UK", es: "Reino Unido", slug: { en: "uk", es: "reino-unido" }, flag: "🇬🇧" },
 ];
 
+const HUB_COUNTRY_ORDER = ["US", "GB", "CA", "AU", "ES", "BR", "CO", "PE", "MX"];
+
+export const HUB_COUNTRIES = HUB_COUNTRY_ORDER.map((code) => {
+	if (code === "CA") return { code: "CA", en: "Canada", es: "Canadá", flag: "🇨🇦" };
+	if (code === "AU") return { code: "AU", en: "Australia", es: "Australia", flag: "🇦🇺" };
+	return COUNTRIES.find((country) => country.code === code);
+});
+
+export const REGISTER_COUNTRY_CODES = new Set(COUNTRIES.map((country) => country.code));
+
 export function countryByCode(code) {
 	return COUNTRIES.find((country) => country.code === code);
+}
+
+export function hubCountryByCode(code) {
+	return HUB_COUNTRIES.find((country) => country.code === code) || countryByCode(code);
 }
 
 export function indexPath(lang) {

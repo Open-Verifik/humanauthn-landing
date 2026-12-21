@@ -33,50 +33,12 @@
     "records_note": "About 500,000 cards (not cardholders), per Redsys."
   },
   {
-    "id": "es-hmhospitales-2026-12-11",
+    "id": "es-ryanair-2026-12-11",
     "country": "ES",
     "date": "2026-12-11",
-    "organization": "HM Hospitales",
-    "domain": "hmhospitales.com",
-    "sector": "Healthcare",
-    "org_type": "private",
-    "data_types": [
-      "Names",
-      "Government ID numbers",
-      "Contact details (phone, address)",
-      "Health / medical records"
-    ],
-    "data_types_es": [
-      "Nombres",
-      "Números de documento de identidad",
-      "Datos de contacto (teléfono, dirección)",
-      "Datos de salud e historiales médicos"
-    ],
-    "records_affected": null,
-    "risk": "very_high",
-    "status": "confirmed",
-    "summary_en": "HM Hospitales learned on 4 December that third parties had published patient information online, including ID numbers and clinical-history details. The number of patients affected has not been disclosed.",
-    "summary_es": "HM Hospitales supo el 4 de diciembre que terceros habían publicado en internet información de sus pacientes, con DNI y datos de la historia clínica. No ha dado la cifra de afectados.",
-    "sources": [
-      {
-        "title": "Comunicado de aviso de seguridad a los pacientes",
-        "url": "https://www.hmhospitales.com/comunicado-aviso-seguridad/",
-        "publisher": "HM Hospitales"
-      },
-      {
-        "title": "HM Hospitales alerta del robo de datos de pacientes y pide extremar la precaución",
-        "url": "https://www.publico.es/sociedad/sanidad/grupo-privado-hm-hospitales-alerta-robo-datos-pacientes-pide-extremar-precaucion.html",
-        "publisher": "Público"
-      }
-    ]
-  },
-  {
-    "id": "es-iberostar-2026-12-11",
-    "country": "ES",
-    "date": "2026-12-11",
-    "organization": "Iberostar",
-    "domain": "iberostar.com",
-    "sector": "Hospitality",
+    "organization": "Ryanair (via payment provider APEXX)",
+    "domain": "ryanair.com",
+    "sector": "Airlines / payments",
     "org_type": "private",
     "data_types": [
       "Names",
@@ -88,61 +50,24 @@
       "Datos de contacto (teléfono, dirección)",
       "Reservas y datos de viaje"
     ],
-    "records_affected": null,
+    "records_affected": 500000,
     "risk": "medium",
     "status": "confirmed",
-    "summary_en": "Iberostar told customers of unauthorised access on 7-8 December to identification, contact and reservation details. It is the chain's second notice in a month and no figure has been given.",
-    "summary_es": "Iberostar avisó a sus clientes de un acceso no autorizado el 7 y 8 de diciembre a datos de identificación, contacto y reservas. Es su segundo aviso en un mes y no ha dado cifras.",
+    "summary_en": "Ryanair confirmed a breach at its external payment processor APEXX affecting about 500,000 passengers' names, contact details and booking references. Ryanair says payment data was not exposed and its own systems were not attacked.",
+    "summary_es": "Ryanair confirmó una brecha en su procesador de pagos externo APEXX que afecta a unos 500.000 pasajeros: nombre, contacto y localizador de reserva. Dice que no se vieron datos de pago y que sus sistemas no fueron atacados.",
     "sources": [
       {
-        "title": "Iberostar sufre un ciberataque que compromete datos personales y detalles de las reservas",
-        "url": "https://bitlifemedia.com/2026/12/iberostar-sufre-un-ciberataque-que-compromete-datos-personales-y-detalles-de-las-reservas-de-sus-clientes/",
-        "publisher": "Bit Life Media"
+        "title": "Ryanair notifica una brecha de seguridad que afecta a datos personales, pero no bancarios, de 500.000 personas",
+        "url": "https://www.pressdigital.es/articulo/economia/2026-12-11/6129363-ryanair-notifica-brecha-seguridad-afecta-datos-personales-pero-no-bancarios-500000-personas",
+        "publisher": "Press Digital"
       },
       {
-        "title": "Iberostar data breach (11 Dec 2026 briefing)",
-        "url": "https://skylancesecurity.com/briefings/global-2026-12-11-iberostar-data-breach",
-        "publisher": "Skylance Security"
-      }
-    ]
-  },
-  {
-    "id": "es-laliga-2026-12-11",
-    "country": "ES",
-    "date": "2026-12-11",
-    "organization": "LaLiga",
-    "domain": "laliga.com",
-    "sector": "Sports / media",
-    "org_type": "private",
-    "data_types": [
-      "Email addresses",
-      "Names",
-      "Government ID numbers",
-      "Phone numbers",
-      "Dates of birth",
-      "Contact details (phone, address)"
-    ],
-    "data_types_es": [
-      "Direcciones de correo electrónico",
-      "Nombres",
-      "Números de documento de identidad",
-      "Números de teléfono",
-      "Fechas de nacimiento",
-      "Datos de contacto (teléfono, dirección)"
-    ],
-    "records_affected": null,
-    "risk": "very_high",
-    "status": "confirmed",
-    "summary_en": "LaLiga said an attacker accessed a fan-services platform between 13 and 16 November and extracted registered users' data (depending on profile: email, name, ID number, phone, birth date, address). It excludes passwords and bank details.",
-    "summary_es": "LaLiga explicó que entre el 13 y el 16 de noviembre un atacante accedió a una plataforma de servicios a aficionados y extrajo datos de usuarios (según el perfil: correo, nombre, DNI, teléfono, fecha de nacimiento y dirección). Excluye contraseñas y datos bancarios.",
-    "sources": [
-      {
-        "title": "LALIGA ha sido víctima de un ciberataque que ha afectado a datos personales de aficionados",
-        "url": "https://www.laliga.com/noticias/laliga-ha-sido-victima-de-un-ciberataque-que-ha-afectado-a-datos-personales-de-aficionados",
-        "publisher": "LaLiga"
+        "title": "Los datos de más de 500.000 pasajeros de Ryanair, Jet2, Wizz Air y Virgin Atlantic quedan expuestos",
+        "url": "https://hosteltur.com/180573_los-datos-de-mas-de-500000-pasajeros-de-ryanair-jet2-wizz-air-y-virgin-atlantic-quedan-expuestos.html",
+        "publisher": "Hosteltur"
       }
     ],
-    "date_basis": "company press note dated 11 Dec 2026"
+    "records_note": "About 500,000 passengers, per press reports of Ryanair's notice; the Spanish share is not published."
   },
   {
     "id": "es-ont-2026-12-11",
@@ -185,12 +110,50 @@
     ]
   },
   {
-    "id": "es-ryanair-2026-12-11",
+    "id": "es-laliga-2026-12-11",
     "country": "ES",
     "date": "2026-12-11",
-    "organization": "Ryanair (via payment provider APEXX)",
-    "domain": "ryanair.com",
-    "sector": "Airlines / payments",
+    "organization": "LaLiga",
+    "domain": "laliga.com",
+    "sector": "Sports / media",
+    "org_type": "private",
+    "data_types": [
+      "Email addresses",
+      "Names",
+      "Government ID numbers",
+      "Phone numbers",
+      "Dates of birth",
+      "Contact details (phone, address)"
+    ],
+    "data_types_es": [
+      "Direcciones de correo electrónico",
+      "Nombres",
+      "Números de documento de identidad",
+      "Números de teléfono",
+      "Fechas de nacimiento",
+      "Datos de contacto (teléfono, dirección)"
+    ],
+    "records_affected": null,
+    "risk": "very_high",
+    "status": "confirmed",
+    "summary_en": "LaLiga said an attacker accessed a fan-services platform between 13 and 16 November and extracted registered users' data (depending on profile: email, name, ID number, phone, birth date, address). It excludes passwords and bank details.",
+    "summary_es": "LaLiga explicó que entre el 13 y el 16 de noviembre un atacante accedió a una plataforma de servicios a aficionados y extrajo datos de usuarios (según el perfil: correo, nombre, DNI, teléfono, fecha de nacimiento y dirección). Excluye contraseñas y datos bancarios.",
+    "sources": [
+      {
+        "title": "LALIGA ha sido víctima de un ciberataque que ha afectado a datos personales de aficionados",
+        "url": "https://www.laliga.com/noticias/laliga-ha-sido-victima-de-un-ciberataque-que-ha-afectado-a-datos-personales-de-aficionados",
+        "publisher": "LaLiga"
+      }
+    ],
+    "date_basis": "company press note dated 11 Dec 2026"
+  },
+  {
+    "id": "es-iberostar-2026-12-11",
+    "country": "ES",
+    "date": "2026-12-11",
+    "organization": "Iberostar",
+    "domain": "iberostar.com",
+    "sector": "Hospitality",
     "org_type": "private",
     "data_types": [
       "Names",
@@ -202,24 +165,61 @@
       "Datos de contacto (teléfono, dirección)",
       "Reservas y datos de viaje"
     ],
-    "records_affected": 500000,
+    "records_affected": null,
     "risk": "medium",
     "status": "confirmed",
-    "summary_en": "Ryanair confirmed a breach at its external payment processor APEXX affecting about 500,000 passengers' names, contact details and booking references. Ryanair says payment data was not exposed and its own systems were not attacked.",
-    "summary_es": "Ryanair confirmó una brecha en su procesador de pagos externo APEXX que afecta a unos 500.000 pasajeros: nombre, contacto y localizador de reserva. Dice que no se vieron datos de pago y que sus sistemas no fueron atacados.",
+    "summary_en": "Iberostar told customers of unauthorised access on 7-8 December to identification, contact and reservation details. It is the chain's second notice in a month and no figure has been given.",
+    "summary_es": "Iberostar avisó a sus clientes de un acceso no autorizado el 7 y 8 de diciembre a datos de identificación, contacto y reservas. Es su segundo aviso en un mes y no ha dado cifras.",
     "sources": [
       {
-        "title": "Ryanair notifica una brecha de seguridad que afecta a datos personales, pero no bancarios, de 500.000 personas",
-        "url": "https://www.pressdigital.es/articulo/economia/2026-12-11/6129363-ryanair-notifica-brecha-seguridad-afecta-datos-personales-pero-no-bancarios-500000-personas",
-        "publisher": "Press Digital"
+        "title": "Iberostar sufre un ciberataque que compromete datos personales y detalles de las reservas",
+        "url": "https://bitlifemedia.com/2026/12/iberostar-sufre-un-ciberataque-que-compromete-datos-personales-y-detalles-de-las-reservas-de-sus-clientes/",
+        "publisher": "Bit Life Media"
       },
       {
-        "title": "Los datos de más de 500.000 pasajeros de Ryanair, Jet2, Wizz Air y Virgin Atlantic quedan expuestos",
-        "url": "https://hosteltur.com/180573_los-datos-de-mas-de-500000-pasajeros-de-ryanair-jet2-wizz-air-y-virgin-atlantic-quedan-expuestos.html",
-        "publisher": "Hosteltur"
+        "title": "Iberostar data breach (11 Dec 2026 briefing)",
+        "url": "https://skylancesecurity.com/briefings/global-2026-12-11-iberostar-data-breach",
+        "publisher": "Skylance Security"
       }
+    ]
+  },
+  {
+    "id": "es-hmhospitales-2026-12-11",
+    "country": "ES",
+    "date": "2026-12-11",
+    "organization": "HM Hospitales",
+    "domain": "hmhospitales.com",
+    "sector": "Healthcare",
+    "org_type": "private",
+    "data_types": [
+      "Names",
+      "Government ID numbers",
+      "Contact details (phone, address)",
+      "Health / medical records"
     ],
-    "records_note": "About 500,000 passengers, per press reports of Ryanair's notice; the Spanish share is not published."
+    "data_types_es": [
+      "Nombres",
+      "Números de documento de identidad",
+      "Datos de contacto (teléfono, dirección)",
+      "Datos de salud e historiales médicos"
+    ],
+    "records_affected": null,
+    "risk": "very_high",
+    "status": "confirmed",
+    "summary_en": "HM Hospitales learned on 4 December that third parties had published patient information online, including ID numbers and clinical-history details. The number of patients affected has not been disclosed.",
+    "summary_es": "HM Hospitales supo el 4 de diciembre que terceros habían publicado en internet información de sus pacientes, con DNI y datos de la historia clínica. No ha dado la cifra de afectados.",
+    "sources": [
+      {
+        "title": "Comunicado de aviso de seguridad a los pacientes",
+        "url": "https://www.hmhospitales.com/comunicado-aviso-seguridad/",
+        "publisher": "HM Hospitales"
+      },
+      {
+        "title": "HM Hospitales alerta del robo de datos de pacientes y pide extremar la precaución",
+        "url": "https://www.publico.es/sociedad/sanidad/grupo-privado-hm-hospitales-alerta-robo-datos-pacientes-pide-extremar-precaucion.html",
+        "publisher": "Público"
+      }
+    ]
   },
   {
     "id": "es-sanitas-2026-12-02",
@@ -718,6 +718,49 @@
       }
     ],
     "records_note": "About 80,000 campus accounts per Defence sources quoted by Escudo Digital; sellers claimed ~160,000 records."
+  },
+  {
+    "id": "es-santander-2024-05-14",
+    "country": "ES",
+    "date": "2024-05-14",
+    "organization": "Santander",
+    "domain": "santander.com",
+    "sector": "Banking",
+    "org_type": "private",
+    "data_types": [
+      "Personal data (not specified)"
+    ],
+    "data_types_es": [
+      "Datos personales (sin detallar)"
+    ],
+    "records_affected": null,
+    "risk": "medium",
+    "status": "confirmed",
+    "summary_en": "Santander said it became aware of unauthorized access to a database hosted by a third-party provider and blocked the compromised access. It confirmed access to certain customer information in Chile, Spain, and Uruguay, plus data on all current and some former group employees.",
+    "summary_es": "Santander dijo que tuvo conocimiento de un acceso no autorizado a una base alojada en un proveedor y bloqueó el acceso comprometido. Confirmó el acceso a cierta información de clientes en Chile, España y Uruguay, y a datos de todos los empleados actuales y algunos exempleados del grupo.",
+    "sources": [
+      {
+        "title": "Statement: unauthorized access to a Santander database hosted by a third-party provider",
+        "url": "https://www.santander.com/content/dam/santander-com/en/documentos/otra-informacion-relevante/2024/05/hr-2024-05-14-statement-unauthorized-access-to-a-santander-database-hosted-by-a-third-party-provider-en.pdf",
+        "publisher": "Santander"
+      },
+      {
+        "title": "Santander reports customer, employee data breach in Spain, Chile, Uruguay",
+        "url": "https://www.reuters.com/technology/cybersecurity/santander-reports-customer-employee-data-breach-spain-chile-uruguay-2024-05-14/",
+        "publisher": "Reuters"
+      },
+      {
+        "title": "Declaración pública de Santander",
+        "url": "https://saladecomunicacion.santander.cl/noticias/institucional/detalles/declaracion-publica-de-santander",
+        "publisher": "Santander Chile"
+      }
+    ],
+    "records_note": "Santander did not publish how many customers or employees were affected. It said the database contained no transactional data and no credentials that would allow transactions, including online banking details and passwords.",
+    "flags": [
+      "older_incident"
+    ],
+    "date_basis": "Santander statement from Madrid, 14 May 2024",
+    "company_slug": "santander"
   },
   {
     "id": "es-sprinter-2023-11-27",

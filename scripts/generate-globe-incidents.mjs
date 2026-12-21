@@ -2,6 +2,7 @@ import { mkdirSync, readFileSync, writeFileSync, existsSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { classifyIncidentType, countryFromDomain, normalizeDomain } from "./hibp-country-map.mjs";
+import { companyBySlugToken, matchCompanySlug } from "../src/company-breach/slugs.js";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const HIBP_URL = "https://haveibeenpwned.com/api/v3/breaches";
@@ -55,6 +56,12 @@ function registerIncident(row) {
 		date: row.date,
 		organization: row.organization,
 		domain: row.domain || "",
+		company_slug:
+			row.company_slug ||
+			matchCompanySlug({
+				organization: row.organization,
+				domain: row.domain,
+			}),
 		incident_type: classifyIncidentType({
 			dataTypes: row.data_types || [],
 			summary,
@@ -91,6 +98,11 @@ function hibpIncident(row, country) {
 		data_classes_es: row.DataClasses || [],
 		summary_en: description,
 		summary_es: description,
+		company_slug: matchCompanySlug({
+			organization: row.Title || row.Name,
+			domain: normalizeDomain(row.Domain),
+			hibpName: row.Name,
+		}),
 		added_date: row.AddedDate || null,
 		modified_date: row.ModifiedDate || null,
 		is_verified: Boolean(row.IsVerified),
@@ -105,6 +117,39 @@ function hibpIncident(row, country) {
 			},
 		],
 	};
+}
+
+function incidentYear(value) {
+	return String(value || "").slice(0, 4);
+}
+
+function hibpTitleKey(row) {
+	return String(row.Title || row.Name || "")
+		.toLowerCase()
+		.replace(/\(\s*(?:19|20)\d{2}\s*\)/g, "")
+		.replace(/[^a-z0-9]+/g, "");
+}
+
+function isDuplicateRegisterIncident(register, hibpRow, domain, companySlug) {
+	const hibpYear = incidentYear(hibpRow.BreachDate || hibpRow.AddedDate);
+	const hibpKey = hibpTitleKey(hibpRow);
+	for (const row of register) {
+		const rowDomain = normalizeDomain(row.domain);
+		if (!rowDomain || rowDomain !== domain) continue;
+		if (!row.company_slug) return true;
+		if (companySlug !== row.company_slug) continue;
+		const orgKey = String(row.organization || "")
+			.toLowerCase()
+			.replace(/[^a-z0-9]+/g, "");
+		if (hibpKey === orgKey || hibpKey.startsWith(orgKey) || orgKey.startsWith(hibpKey)) {
+			const registerYear = incidentYear(row.date);
+			const yearGap = hibpYear && registerYear ? Math.abs(Number(hibpYear) - Number(registerYear)) : 0;
+			if (!hibpYear || yearGap <= 2 || String(hibpRow.Title || "").includes(registerYear)) {
+				return true;
+			}
+		}
+	}
+	return false;
 }
 
 function summarize(incidents) {
@@ -125,11 +170,10 @@ export async function generateGlobeIncidents(targetRoot = root) {
 	mkdirSync(publicData, { recursive: true });
 
 	const register = JSON.parse(readFileSync(join(dataDir, "breaches.json"), "utf8"));
-	if (!Array.isArray(register) || register.length !== 114) {
-		throw new Error(`Expected 114 register incidents, found ${register.length}`);
+	if (!Array.isArray(register) || register.length !== 124) {
+		throw new Error(`Expected 124 register incidents, found ${register.length}`);
 	}
 
-	const registerDomains = new Set(register.map((row) => normalizeDomain(row.domain)).filter(Boolean));
 	const incidents = register.map(registerIncident);
 
 	let hibpRows = [];
@@ -163,15 +207,20 @@ export async function generateGlobeIncidents(targetRoot = root) {
 			continue;
 		}
 		const domain = normalizeDomain(row.Domain);
-		if (!domain) {
+		const companySlug = matchCompanySlug({
+			organization: row.Title || row.Name,
+			domain,
+			hibpName: row.Name,
+		});
+		if (!domain && !companySlug) {
 			skipped.no_domain += 1;
 			continue;
 		}
-		if (registerDomains.has(domain)) {
+		if (domain && isDuplicateRegisterIncident(register, row, domain, companySlug)) {
 			skipped.duplicate_domain += 1;
 			continue;
 		}
-		const country = countryFromDomain(domain);
+		const country = (domain && countryFromDomain(domain)) || companyBySlugToken(companySlug)?.country || null;
 		if (!country) {
 			skipped.unmapped_country += 1;
 			continue;
@@ -201,6 +250,7 @@ export async function generateGlobeIncidents(targetRoot = root) {
 		};
 		if (row.register_id) item.registerId = row.register_id;
 		if (row.source === "hibp" && row.records_affected != null) item.pwnCount = row.records_affected;
+		if (row.company_slug) item.cs = row.company_slug;
 		return item;
 	});
 	const details = {};

@@ -116,7 +116,7 @@ HumanAuthn is a face verification product from Verifik. It checks a live person 
 
 ## Tools and registers
 
-- [Data Breaches Map](https://humanauthn.com/data-breaches/): Interactive 3D Data Breaches Map covering 590 cited data breaches and IAM hacks across 57 countries, combining HumanAuthn and HIBP records.
+- [Data Breaches Map](https://humanauthn.com/data-breaches/): Interactive 3D Data Breaches Map covering 599 cited data breaches and IAM hacks across 57 countries, combining HumanAuthn and HIBP records.
 - [Data breaches in Spain](https://humanauthn.com/data-breaches/spain/): Cited data breaches in Spain from the HumanAuthn register.
 - [Data breaches in Brazil](https://humanauthn.com/data-breaches/brazil/): Cited data breaches in Brazil from the HumanAuthn register.
 - [Data breaches in Colombia](https://humanauthn.com/data-breaches/colombia/): Cited data breaches in Colombia from the HumanAuthn register.
@@ -244,7 +244,7 @@ HumanAuthn is a face verification product from Verifik. It checks a live person 
 
 ### Herramientas y registros
 
-- [Mapa de brechas de datos](https://humanauthn.com/es/brechas/): Mapa 3D interactivo de brechas de datos con 590 incidentes y ataques IAM citados en 57 países, combinando el registro de HumanAuthn y HIBP.
+- [Mapa de brechas de datos](https://humanauthn.com/es/brechas/): Mapa 3D interactivo de brechas de datos con 599 incidentes y ataques IAM citados en 57 países, combinando el registro de HumanAuthn y HIBP.
 - [Brechas en España](https://humanauthn.com/es/brechas/espana/): Brechas de datos citadas en España del registro de HumanAuthn.
 - [Brechas en Brasil](https://humanauthn.com/es/brechas/brasil/): Brechas de datos citadas en Brasil del registro de HumanAuthn.
 - [Brechas en Colombia](https://humanauthn.com/es/brechas/colombia/): Brechas de datos citadas en Colombia del registro de HumanAuthn.

@@ -35,6 +35,7 @@
 					<a class="va-logo va-logo--play" href="/" aria-label="HumanAuthn"><span class="va-logo__text">Human<span class="va-logo__lambda">Λ</span>uthn</span></a>
 					<div class="db-bar__actions">
 						<a class="va-attack" href="/under-attack/"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 7.5v6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="16.4" r="1" fill="currentColor"/></svg><span>Under attack?</span></a>
+						
 						<div class="va-lang">
 							<button type="button" class="va-lang__btn" aria-label="Language" aria-expanded="false" aria-haspopup="true" data-dropdown><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span class="va-lang__code">EN</span></button>
 							<div class="va-nav__menu va-nav__menu--right">
@@ -52,8 +53,10 @@
 					<p>Cited incidents in Brazil. Each row links to its sources. This is not an exhaustive list.</p>
 				</div>
 			</section>
+			
 		</div>
-		<section class="db-tool" id="incidents" aria-labelledby="db-tool-title">
+		
+		<section class="db-tool db-panel" id="incidents"  aria-labelledby="db-tool-title">
 			<div class="va-container">
 				<h2 id="db-tool-title" class="db-sr">Data Breaches</h2>
 				<div id="register"></div>
@@ -69,9 +72,11 @@
 					<label>Status
 						<select id="db-status"><option value="all">Any</option><option value="confirmed">Confirmed</option><option value="unconfirmed">Unconfirmed</option></select>
 					</label>
+					
 				</div>
+				
 				<p id="db-count" class="db-count" aria-live="polite">21 incidents</p>
-				<div class="db-head" aria-hidden="true"><span>Date</span><span class="db-head__who"><span>Country</span><span>Organization</span></span><span>Data affected</span><span>Risk</span><span>Status</span></div>
+				<div class="db-head"><span>Date</span><span class="db-head__who"><span>Country</span><span>Organization</span></span><span>Data affected</span><span class="db-head__risk">Risk</span><span>Status</span></div>
 				<div class="db-list">
 		<details class="db-row" id="br-gol-2026-12-15" data-country="BR" data-risk="very_high" data-status="confirmed" data-search="gol linhas aéreas voegol.com.br airlines brazil brasil gol said unauthorised access to passenger personal data occurred on thursday 10 december, exposing name, cpf tax id, phone, email and booking information. it says passwords and payment data were not compromised and warned of scam risk. gol informó de un acceso no autorizado a datos personales de pasajeros el jueves 10 de diciembre que expuso nombre, cpf, teléfono, correo e información de reservas. dice que no se comprometieron contraseñas ni datos de pago y alertó de riesgo de estafas. names government id numbers phone numbers email addresses booking / travel records nombres números de documento de identidad números de teléfono direcciones de correo electrónico reservas y datos de viaje">
 			<summary>
@@ -293,12 +298,12 @@
 				<ul class="db-sources"><li><a href="https://www.gov.br/anpd/pt-br/assuntos/noticias/anpd-estabelece-medidas-corretivas-a-prefeitura-de-feira-de-santana-pelo-vazamento-de-dados-medicos-de-1-200-pessoas" target="_blank" rel="noopener noreferrer">ANPD estabelece medidas corretivas à Prefeitura de Feira de Santana pelo vazamento de dados médicos de 1.200 pessoas</a> <span class="db-publisher">ANPD</span></li></ul>
 			</div>
 		</details>
-		<details class="db-row" id="br-ticketmaster-2026-10-15" data-country="BR" data-risk="very_high" data-status="confirmed" data-search="ticketmaster brasil ticketmaster.com.br ticketing / entertainment brazil brasil ticketmaster brazil emailed customers who bought tickets in 2025 about an incident exposing names, emails, cpf and ticket-purchase data, tied to an external analytics tool. it notified the anpd. ticketmaster brasil avisó por correo a clientes que compraron entradas en 2025 de un incidente que expuso nombres, correos, cpf y datos de compra, ligado a una herramienta de análisis externa. notificó a la anpd. names email addresses government id numbers purchase / order history nombres direcciones de correo electrónico números de documento de identidad historial de compras o pedidos">
+		<details class="db-row" id="br-ticketmaster-2026-10-15" data-country="BR" data-risk="very_high" data-status="confirmed" data-search="ticketmaster brasil ticketmaster.com.br ticketing / entertainment brazil brasil ticketmaster brazil emailed customers who bought tickets in 2025 about an incident exposing names, emails, cpf and ticket-purchase data, tied to an external analytics tool. it notified the anpd. ticketmaster brasil avisó por correo a clientes que compraron entradas en 2025 de un incidente que expuso nombres, correos, cpf y datos de compra, ligado a una herramienta de análisis externa. notificó a la anpd. names email addresses government id numbers purchase / order history nombres direcciones de correo electrónico números de documento de identidad historial de compras o pedidos" data-company-slug="ticketmaster">
 			<summary>
 				<span class="db-date"><span class="db-k">Date</span>2026-10-15</span>
 				<span class="db-who">
 					<span class="db-flag" title="Brazil"><span aria-hidden="true">🇧🇷</span><span class="db-sr">Brazil</span></span>
-					<span class="db-org"><span class="db-k">Organization</span><span class="db-org__name">Ticketmaster Brasil</span></span>
+					<span class="db-org"><span class="db-k">Organization</span><span class="db-org__name">Ticketmaster Brasil</span><a class="db-analysis-pill" href="/data-breach/ticketmaster/" data-analysis-link>Full analysis →</a></span>
 				</span>
 				<span class="db-data"><span class="db-k">Data affected</span>Names, Email addresses, Government ID numbers, Purchase / order history</span>
 				<span class="db-badge db-badge--very_high">Very high</span>
@@ -498,12 +503,15 @@
 					<a class="va-btn va-btn--outline-dark" href="/data/breaches-brazil.csv" download>Download CSV</a>
 					<a class="va-btn va-btn--outline-dark" href="/data/breaches-brazil.json" download>Download JSON</a>
 				</div>
+				
 			</div>
 		</section>
-		<section class="db-contexts" id="regulators">
+		
+		<section class="db-contexts db-panel" id="regulators" >
 			<div class="va-container">
 				<h2>Regulators, figures, and where to report</h2>
 				<p class="db-lead">Figures below are copied from the cited sources, with the period each source covers.</p>
+				
 				<div class="db-context-grid">
 		<article class="db-context" id="country-BR" data-country="BR">
 			<h3><span aria-hidden="true">🇧🇷</span> Brazil</h3>

@@ -35,6 +35,7 @@
 					<a class="va-logo va-logo--play" href="/es/" aria-label="HumanAuthn"><span class="va-logo__text">Human<span class="va-logo__lambda">Λ</span>uthn</span></a>
 					<div class="db-bar__actions">
 						<a class="va-attack" href="/es/bajo-ataque/"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 7.5v6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="16.4" r="1" fill="currentColor"/></svg><span>¿Bajo ataque?</span></a>
+						
 						<div class="va-lang">
 							<button type="button" class="va-lang__btn" aria-label="Idioma" aria-expanded="false" aria-haspopup="true" data-dropdown><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span class="va-lang__code">ES</span></button>
 							<div class="va-nav__menu va-nav__menu--right">
@@ -52,8 +53,10 @@
 					<p>Incidentes citados en Perú. Cada fila enlaza sus fuentes. No es una lista exhaustiva.</p>
 				</div>
 			</section>
+			
 		</div>
-		<section class="db-tool" id="incidents" aria-labelledby="db-tool-title">
+		
+		<section class="db-tool db-panel" id="incidents"  aria-labelledby="db-tool-title">
 			<div class="va-container">
 				<h2 id="db-tool-title" class="db-sr">Brechas</h2>
 				<div id="register"></div>
@@ -69,9 +72,11 @@
 					<label>Estado
 						<select id="db-status"><option value="all">Cualquiera</option><option value="confirmed">Confirmado</option><option value="unconfirmed">No confirmado</option></select>
 					</label>
+					
 				</div>
+				
 				<p id="db-count" class="db-count" aria-live="polite">12 incidentes</p>
-				<div class="db-head" aria-hidden="true"><span>Fecha</span><span class="db-head__who"><span>País</span><span>Organización</span></span><span>Datos afectados</span><span>Riesgo</span><span>Estado</span></div>
+				<div class="db-head"><span>Fecha</span><span class="db-head__who"><span>País</span><span>Organización</span></span><span>Datos afectados</span><span class="db-head__risk">Riesgo</span><span>Estado</span></div>
 				<div class="db-list">
 		<details class="db-row" id="pe-cineplanet-2026-12-15" data-country="PE" data-risk="very_high" data-status="unconfirmed" data-search="cineplanet perú cineplanet.com.pe cinemas / entertainment peru perú a newly registered user on the darkforums site claims to have a database of more than 2 million cineplanet perú customers (names, dni, emails and bank-card data with cvv). the cited report carries no company confirmation. un usuario recién registrado en el foro darkforums afirma tener una base de más de 2 millones de clientes de cineplanet perú (nombres, dni, correos y datos de tarjetas con cvv). el reporte citado no incluye confirmación de la empresa. names government id numbers email addresses payment card data nombres números de documento de identidad direcciones de correo electrónico datos de tarjeta de pago">
 			<summary>
@@ -318,12 +323,15 @@
 					<a class="va-btn va-btn--outline-dark" href="/data/breaches-peru.csv" download>Descargar CSV</a>
 					<a class="va-btn va-btn--outline-dark" href="/data/breaches-peru.json" download>Descargar JSON</a>
 				</div>
+				
 			</div>
 		</section>
-		<section class="db-contexts" id="regulators">
+		
+		<section class="db-contexts db-panel" id="regulators" >
 			<div class="va-container">
 				<h2>Reguladores, cifras y dónde reportar</h2>
 				<p class="db-lead">Las cifras siguientes están copiadas de las fuentes citadas, con el periodo que cubre cada fuente.</p>
+				
 				<div class="db-context-grid">
 		<article class="db-context" id="country-PE" data-country="PE">
 			<h3><span aria-hidden="true">🇵🇪</span> Perú</h3>

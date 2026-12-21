@@ -77,6 +77,52 @@
     "records_note": "'Nearly 11 million' per SecurityWeek; exact figure as listed by BreachTally from the Texas AG filing."
   },
   {
+    "id": "us-doordash-2026-12-07",
+    "country": "US",
+    "date": "2026-12-07",
+    "organization": "DoorDash",
+    "domain": "doordash.com",
+    "sector": "Food delivery",
+    "org_type": "private",
+    "data_types": [
+      "Names",
+      "Email addresses",
+      "Phone numbers",
+      "Contact details (phone, address)"
+    ],
+    "data_types_es": [
+      "Nombres",
+      "Direcciones de correo electrónico",
+      "Números de teléfono",
+      "Datos de contacto (teléfono, dirección)"
+    ],
+    "records_affected": 273900000,
+    "risk": "medium",
+    "status": "confirmed",
+    "summary_en": "DoorDash disclosed a data breach from an AI-powered cyberattack that it discovered in November 2026. Have I Been Pwned added 273.9 million unique email addresses on December 7, 2026; DoorDash has not confirmed a headcount.",
+    "summary_es": "DoorDash reveló una filtración de datos por un ciberataque impulsado por IA que detectó en noviembre de 2026. Have I Been Pwned añadió 273,9 millones de correos únicos el 7 de diciembre de 2026; DoorDash no ha confirmado el número de afectados.",
+    "sources": [
+      {
+        "title": "Have I Been Pwned: DoorDash (2026)",
+        "url": "https://haveibeenpwned.com/Breach/DoorDash2026",
+        "publisher": "Have I Been Pwned"
+      },
+      {
+        "title": "DoorDash discloses data breach caused by AI-powered cyberattack",
+        "url": "https://www.bleepingcomputer.com/news/security/doordash-discloses-data-breach-caused-by-ai-powered-cyberattack/",
+        "publisher": "BleepingComputer"
+      },
+      {
+        "title": "La filtración de DoorDash expuso a más de 273 millones de clientes, según Have I Been Pwned",
+        "url": "https://flowmag.com/la-filtracion-de-doordash-expuso-a-mas-de-273-millones-de-clientes-segun-have-i-been-pwned/",
+        "publisher": "Flow Magazine"
+      }
+    ],
+    "records_note": "273.9 million unique email addresses per Have I Been Pwned. DoorDash has not confirmed a headcount.",
+    "date_basis": "Have I Been Pwned added the 2026 DoorDash dataset on 7 Dec 2026; DoorDash said it discovered unauthorized activity in November 2026",
+    "company_slug": "doordash"
+  },
+  {
     "id": "us-osaic-2026-11-30",
     "country": "US",
     "date": "2026-11-30",
@@ -610,6 +656,60 @@
     ]
   },
   {
+    "id": "us-discord-2025-10-03",
+    "country": "US",
+    "date": "2025-10-03",
+    "organization": "Discord",
+    "domain": "discord.com",
+    "sector": "Social / communications",
+    "org_type": "private",
+    "data_types": [
+      "Names",
+      "Usernames / handles",
+      "Email addresses",
+      "IP addresses",
+      "Passport / ID document images",
+      "Partial payment card number",
+      "Purchase / order history",
+      "Private messages / communications"
+    ],
+    "data_types_es": [
+      "Nombres",
+      "Alias o nombres de usuario",
+      "Direcciones de correo electrónico",
+      "Direcciones IP",
+      "Pasaportes o imágenes de documentos de identidad",
+      "Número parcial de tarjeta de pago",
+      "Historial de compras o pedidos",
+      "Mensajes y comunicaciones privadas"
+    ],
+    "records_affected": 70000,
+    "risk": "very_high",
+    "status": "confirmed",
+    "summary_en": "Discord said an unauthorized party compromised a third-party customer-service provider and accessed information from a limited number of users who had contacted support. Discord later said about 70,000 users may have had government-ID photos exposed.",
+    "summary_es": "Discord dijo que un tercero no autorizado comprometió a un proveedor de atención al cliente y accedió a información de un número limitado de usuarios que habían contactado con soporte. Discord dijo después que unos 70.000 usuarios pudieron haber tenido expuestas fotos de su documento oficial.",
+    "sources": [
+      {
+        "title": "Update on a security incident involving third-party customer service",
+        "url": "https://discord.com/press-releases/update-on-security-incident-involving-third-party-customer-service",
+        "publisher": "Discord"
+      },
+      {
+        "title": "Discord says 70,000 users may have had their government IDs leaked",
+        "url": "https://www.theverge.com/news/797051/discord-government-ids-leaked-data-breach",
+        "publisher": "The Verge"
+      },
+      {
+        "title": "Discord says hackers stole government IDs of 70,000 users",
+        "url": "https://arstechnica.com/security/2025/10/discord-says-hackers-stole-government-ids-of-70000-users/",
+        "publisher": "Ars Technica"
+      }
+    ],
+    "records_note": "About 70,000 users may have had government-ID photos exposed, per Discord. The incident affected a limited number of users who had contacted Customer Support or Trust & Safety.",
+    "date_basis": "Discord press release, 3 Oct 2025",
+    "company_slug": "discord"
+  },
+  {
     "id": "us-change-healthcare-2025-08-06",
     "country": "US",
     "date": "2025-08-06",
@@ -646,6 +746,352 @@
     "flags": [
       "older_incident"
     ],
-    "date_basis": "final-tally report, Healthcare IT News, 6 Aug 2025; the ransomware attack occurred in February 2024"
+    "date_basis": "final-tally report, Healthcare IT News, 6 Aug 2025; the ransomware attack occurred in February 2024",
+    "company_slug": "change-healthcare"
+  },
+  {
+    "id": "us-coinbase-2025-05-15",
+    "country": "US",
+    "date": "2025-05-15",
+    "organization": "Coinbase",
+    "domain": "coinbase.com",
+    "sector": "Cryptocurrency exchange",
+    "org_type": "private",
+    "data_types": [
+      "Names",
+      "Contact details (phone, address)",
+      "Phone numbers",
+      "Email addresses",
+      "Social security / tax ID numbers",
+      "Bank account numbers",
+      "Passport / ID document images",
+      "Financial records"
+    ],
+    "data_types_es": [
+      "Nombres",
+      "Datos de contacto (teléfono, dirección)",
+      "Números de teléfono",
+      "Direcciones de correo electrónico",
+      "Números de seguridad social o identificación fiscal",
+      "Números de cuenta bancaria o IBAN",
+      "Pasaportes o imágenes de documentos de identidad",
+      "Datos financieros"
+    ],
+    "records_affected": 69461,
+    "risk": "very_high",
+    "status": "confirmed",
+    "summary_en": "Coinbase said criminals recruited overseas support agents to steal account data for a small subset of customers. The company refused a $20 million ransom demand and later said 69,461 customers were affected.",
+    "summary_es": "Coinbase dijo que delincuentes reclutaron a agentes de soporte en el extranjero para robar datos de cuentas de un subconjunto pequeño de clientes. La empresa rechazó una demanda de rescate de 20 millones de dólares y dijo después que 69.461 clientes resultaron afectados.",
+    "sources": [
+      {
+        "title": "Protecting our customers — standing up to extortionists",
+        "url": "https://www.coinbase.com/blog/protecting-our-customers-standing-up-to-extortionists",
+        "publisher": "Coinbase"
+      },
+      {
+        "title": "Coinbase says recent data breach impacts 69,461 customers",
+        "url": "https://www.bleepingcomputer.com/news/security/coinbase-says-recent-data-breach-impacts-69-461-customers/",
+        "publisher": "BleepingComputer"
+      },
+      {
+        "title": "Coinbase warns of up to $400 million hit from cyberattack",
+        "url": "https://www.reuters.com/business/coinbase-says-cyber-criminals-stole-account-data-some-customers-2025-05-15/",
+        "publisher": "Reuters"
+      },
+      {
+        "title": "Coinbase says its data breach affects at least 69,000 customers",
+        "url": "https://techcrunch.com/2025/05/21/coinbase-says-its-data-breach-affects-at-least-69000-customers/",
+        "publisher": "TechCrunch"
+      }
+    ],
+    "date_basis": "Coinbase statement and regulatory filing, 15 May 2025",
+    "company_slug": "coinbase"
+  },
+  {
+    "id": "us-att-2024-07-12",
+    "country": "US",
+    "date": "2024-07-12",
+    "organization": "AT&T",
+    "domain": "att.com",
+    "sector": "Telecommunications",
+    "org_type": "private",
+    "data_types": [
+      "Phone numbers",
+      "Personal data (not specified)"
+    ],
+    "data_types_es": [
+      "Números de teléfono",
+      "Datos personales (sin detallar)"
+    ],
+    "records_affected": 110000000,
+    "risk": "medium",
+    "status": "confirmed",
+    "summary_en": "AT&T said criminals downloaded call and text records for nearly all of its wireless customers from a third-party cloud workspace. The records covered May 1 to October 31, 2022, plus January 2, 2023 for a small number of customers.",
+    "summary_es": "AT&T dijo que delincuentes descargaron registros de llamadas y mensajes de casi todos sus clientes inalámbricos desde un espacio en la nube de un tercero. Los registros cubrían del 1 de mayo al 31 de octubre de 2022, y el 2 de enero de 2023 para un número reducido de clientes.",
+    "sources": [
+      {
+        "title": "Crooks steal phone, SMS records for nearly all AT&T customers",
+        "url": "https://krebsonsecurity.com/2024/07/hackers-steal-phone-sms-records-for-nearly-all-att-customers/",
+        "publisher": "Krebs on Security"
+      },
+      {
+        "title": "AT&T says criminals stole phone records of nearly all customers",
+        "url": "https://techcrunch.com/2024/07/12/att-phone-records-stolen-data-breach/",
+        "publisher": "TechCrunch"
+      },
+      {
+        "title": "AT&T Form 8-K on the call-log incident",
+        "url": "https://www.sec.gov/Archives/edgar/data/732717/000073271724000046/0000732717-24-000046.txt",
+        "publisher": "U.S. Securities and Exchange Commission"
+      }
+    ],
+    "records_note": "AT&T told TechCrunch it would notify about 110 million customers. AT&T said the records did not include the content of calls or texts, customer names, Social Security numbers, or dates of birth.",
+    "flags": [
+      "older_incident"
+    ],
+    "date_basis": "AT&T disclosure, 12 Jul 2024; the downloaded records covered May to October 2022, plus 2 Jan 2023 for a small number of customers",
+    "company_slug": "att"
+  },
+  {
+    "id": "us-23andme-2023-10-06",
+    "country": "US",
+    "date": "2023-10-06",
+    "organization": "23andMe",
+    "domain": "23andme.com",
+    "sector": "Consumer genetics",
+    "org_type": "private",
+    "data_types": [
+      "Names",
+      "Personal data (not specified)"
+    ],
+    "data_types_es": [
+      "Nombres",
+      "Datos personales (sin detallar)"
+    ],
+    "records_affected": 6900000,
+    "risk": "very_high",
+    "status": "confirmed",
+    "summary_en": "Attackers logged into reused 23andMe accounts and used DNA Relatives and Family Tree to view other customers’ profile information. 23andMe confirmed that 6.9 million people were affected.",
+    "summary_es": "Los atacantes entraron en cuentas de 23andMe con contraseñas reutilizadas y usaron DNA Relatives y Family Tree para ver información de perfil de otros clientes. 23andMe confirmó que 6,9 millones de personas resultaron afectadas.",
+    "sources": [
+      {
+        "title": "Addressing data security concerns — action plan",
+        "url": "https://www.23andme.org/blog/articles/addressing-data-security-concerns/",
+        "publisher": "23andMe"
+      },
+      {
+        "title": "23andMe confirms hackers stole ancestry data on 6.9 million users",
+        "url": "https://techcrunch.com/2023/12/04/23andme-confirms-hackers-stole-ancestry-data-on-6-9-million-users/",
+        "publisher": "TechCrunch"
+      },
+      {
+        "title": "23andMe resets user passwords after genetic data posted online",
+        "url": "https://techcrunch.com/2023/10/10/23andme-resets-user-passwords-after-genetic-data-posted-online/",
+        "publisher": "TechCrunch"
+      }
+    ],
+    "records_note": "6.9 million people per 23andMe: about 5.5 million DNA Relatives profiles and 1.4 million Family Tree profiles. About 14,000 accounts were accessed directly.",
+    "flags": [
+      "older_incident"
+    ],
+    "date_basis": "23andMe action plan, 6 Oct 2023; affected totals were later confirmed in December 2023",
+    "company_slug": "23andme"
+  },
+  {
+    "id": "us-tmobile-2023-01-19",
+    "country": "US",
+    "date": "2023-01-19",
+    "organization": "T-Mobile",
+    "domain": "t-mobile.com",
+    "sector": "Telecommunications",
+    "org_type": "private",
+    "data_types": [
+      "Names",
+      "Contact details (phone, address)",
+      "Email addresses",
+      "Phone numbers",
+      "Dates of birth"
+    ],
+    "data_types_es": [
+      "Nombres",
+      "Datos de contacto (teléfono, dirección)",
+      "Direcciones de correo electrónico",
+      "Números de teléfono",
+      "Fechas de nacimiento"
+    ],
+    "records_affected": 37000000,
+    "risk": "medium",
+    "status": "confirmed",
+    "summary_en": "T-Mobile said it identified on January 5, 2023 that a bad actor was obtaining data through a single API without authorization. The company said about 37 million current postpaid and prepaid accounts were involved, though many did not include the full data set.",
+    "summary_es": "T-Mobile dijo que el 5 de enero de 2023 identificó que un atacante obtenía datos sin autorización a través de una sola API. La empresa dijo que estaban implicadas unas 37 millones de cuentas actuales de pospago y prepago, aunque muchas no incluían el conjunto completo.",
+    "sources": [
+      {
+        "title": "T-Mobile says data on 37 million customers stolen",
+        "url": "https://apnews.com/article/technology-politics-business-law-enforcement-87d107f039a2aeb8ad5e4b215c66eead",
+        "publisher": "AP News"
+      },
+      {
+        "title": "T-Mobile Form 8-K on the January 2023 incident",
+        "url": "https://www.sec.gov/Archives/edgar/data/1283699/000119312523010949/d641142d8k.htm",
+        "publisher": "U.S. Securities and Exchange Commission"
+      }
+    ],
+    "records_note": "About 37 million current postpaid and prepaid accounts, T-Mobile’s preliminary figure. T-Mobile said the API did not provide SSNs, government IDs, passwords, PINs, or payment card data.",
+    "flags": [
+      "older_incident"
+    ],
+    "date_basis": "T-Mobile disclosure, 19 Jan 2023",
+    "company_slug": "t-mobile"
+  },
+  {
+    "id": "us-facebook-2021-04-04",
+    "country": "US",
+    "date": "2021-04-04",
+    "organization": "Facebook",
+    "domain": "facebook.com",
+    "sector": "Social network",
+    "org_type": "private",
+    "data_types": [
+      "Phone numbers",
+      "Names",
+      "Dates of birth",
+      "Email addresses"
+    ],
+    "data_types_es": [
+      "Números de teléfono",
+      "Nombres",
+      "Fechas de nacimiento",
+      "Direcciones de correo electrónico"
+    ],
+    "records_affected": 509500000,
+    "risk": "medium",
+    "status": "confirmed",
+    "summary_en": "A large Facebook dataset was made freely available in April 2021 after being collected earlier. Have I Been Pwned indexed 509.5 million records and tied the set to a contact-importer flaw Facebook said it fixed in August 2019.",
+    "summary_es": "Un gran conjunto de datos de Facebook quedó disponible en abril de 2021 tras haberse recopilado antes. Have I Been Pwned indexó 509,5 millones de registros y vinculó el conjunto a un fallo del importador de contactos que Facebook dijo haber corregido en agosto de 2019.",
+    "sources": [
+      {
+        "title": "Have I Been Pwned: Facebook",
+        "url": "https://haveibeenpwned.com/Breach/Facebook",
+        "publisher": "Have I Been Pwned"
+      },
+      {
+        "title": "The Facebook phone numbers are now searchable in Have I Been Pwned",
+        "url": "https://www.troyhunt.com/the-facebook-phone-numbers-are-now-searchable-in-have-i-been-pwned/",
+        "publisher": "Troy Hunt"
+      },
+      {
+        "title": "Have I Been Pwned adds search for leaked Facebook phone numbers",
+        "url": "https://www.bleepingcomputer.com/news/security/have-i-been-pwned-adds-search-for-leaked-facebook-phone-numbers/",
+        "publisher": "BleepingComputer"
+      },
+      {
+        "title": "Tool checks phone numbers from Facebook data breach",
+        "url": "https://www.bbc.com/news/technology-56650387",
+        "publisher": "BBC"
+      }
+    ],
+    "records_note": "509.5 million records per Have I Been Pwned. Contemporary reports of about 533 million users are a separate figure, not the HIBP count.",
+    "flags": [
+      "older_incident"
+    ],
+    "date_basis": "Have I Been Pwned added the dataset on 4 Apr 2021; HIBP said the data was allegedly obtained through a vulnerability Facebook said it rectified in August 2019",
+    "company_slug": "facebook"
+  },
+  {
+    "id": "us-uber-2017-11-21",
+    "country": "US",
+    "date": "2017-11-21",
+    "organization": "Uber",
+    "domain": "uber.com",
+    "sector": "Ride-hailing",
+    "org_type": "private",
+    "data_types": [
+      "Names",
+      "Email addresses",
+      "Phone numbers",
+      "Government ID numbers"
+    ],
+    "data_types_es": [
+      "Nombres",
+      "Direcciones de correo electrónico",
+      "Números de teléfono",
+      "Números de documento de identidad"
+    ],
+    "records_affected": 57000000,
+    "risk": "very_high",
+    "status": "confirmed",
+    "summary_en": "Uber said attackers accessed a third-party cloud service in 2016 and downloaded personal information of 57 million riders and drivers. The company disclosed the incident on November 21, 2017.",
+    "summary_es": "Uber dijo que unos atacantes accedieron en 2016 a un servicio en la nube de un tercero y descargaron información personal de 57 millones de usuarios y conductores. La empresa reveló el incidente el 21 de noviembre de 2017.",
+    "sources": [
+      {
+        "title": "Uber concealed cyberattack that exposed 57 million people’s data",
+        "url": "https://www.bloomberg.com/news/articles/2017-11-21/uber-concealed-cyberattack-that-exposed-57-million-people-s-data",
+        "publisher": "Bloomberg"
+      },
+      {
+        "title": "Uber hack exposes data of 57 million users and drivers",
+        "url": "https://www.cnbc.com/2017/11/21/uber-hack-exposes-data-of-57-million-users-and-drivers-report-says.html",
+        "publisher": "CNBC"
+      }
+    ],
+    "records_note": "57 million riders and drivers, disclosed by Uber on 21 Nov 2017. Uber said names and driver’s license numbers of about 600,000 U.S. drivers were taken.",
+    "flags": [
+      "older_incident"
+    ],
+    "date_basis": "Uber disclosure, 21 Nov 2017; the breach occurred in 2016",
+    "company_slug": "uber"
+  },
+  {
+    "id": "us-equifax-2017-09-07",
+    "country": "US",
+    "date": "2017-09-07",
+    "organization": "Equifax",
+    "domain": "equifax.com",
+    "sector": "Credit reporting",
+    "org_type": "private",
+    "data_types": [
+      "Names",
+      "Contact details (phone, address)",
+      "Social security / tax ID numbers",
+      "Dates of birth",
+      "Government ID numbers",
+      "Payment card data"
+    ],
+    "data_types_es": [
+      "Nombres",
+      "Datos de contacto (teléfono, dirección)",
+      "Números de seguridad social o identificación fiscal",
+      "Fechas de nacimiento",
+      "Números de documento de identidad",
+      "Datos de tarjeta de pago"
+    ],
+    "records_affected": 147000000,
+    "risk": "very_high",
+    "status": "confirmed",
+    "summary_en": "Equifax said criminals exploited a U.S. website application vulnerability and accessed certain files from mid-May through July 2017. Regulators later described the breach as affecting approximately 147 million U.S. consumers.",
+    "summary_es": "Equifax dijo que delincuentes explotaron una vulnerabilidad de una aplicación web en EE. UU. y accedieron a ciertos archivos desde mediados de mayo hasta julio de 2017. Los reguladores describieron después la brecha como afectando a aproximadamente 147 millones de consumidores en EE. UU.",
+    "sources": [
+      {
+        "title": "Equifax announces cybersecurity incident involving consumer information",
+        "url": "https://investor.equifax.com/news-events/press-releases/detail/240/equifax-announces-cybersecurity-incident-involving-consumer",
+        "publisher": "Equifax"
+      },
+      {
+        "title": "CFPB, FTC and states announce settlement with Equifax",
+        "url": "https://www.consumerfinance.gov/archive/newsroom/cfpb-ftc-states-announce-settlement-with-equifax-over-2017-data-breach/",
+        "publisher": "Consumer Financial Protection Bureau"
+      },
+      {
+        "title": "FTC complaint against Equifax",
+        "url": "https://search.ftc.gov/system/files/documents/cases/172_3203_equifax_complaint_7-22-19.pdf",
+        "publisher": "Federal Trade Commission"
+      }
+    ],
+    "records_note": "Approximately 147 million U.S. consumers per the CFPB and FTC. Equifax’s first announcement cited about 143 million.",
+    "flags": [
+      "older_incident"
+    ],
+    "date_basis": "Equifax announcement, 7 Sep 2017; unauthorized access occurred from mid-May through July 2017",
+    "company_slug": "equifax"
   }
 ]
