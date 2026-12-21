@@ -17,11 +17,6 @@ function chips(items, kind) {
 }
 
 function jsonLd(company, locale, copy, url, alternateUrl) {
-	const faq = locale.faq.map((item) => ({
-		"@type": "Question",
-		name: item.question,
-		acceptedAnswer: { "@type": "Answer", text: item.answer },
-	}));
 	return pageGraph([
 		breadcrumbList([
 			{ name: copy.crumbHome, url: `${SITE}${copy.home === "/" ? "/" : copy.home}` },
@@ -40,10 +35,6 @@ function jsonLd(company, locale, copy, url, alternateUrl) {
 			publisher: orgRef(),
 			mainEntityOfPage: url,
 			isPartOf: websiteRef(),
-		},
-		{
-			"@type": "FAQPage",
-			mainEntity: faq,
 		},
 		{
 			"@type": "WebPage",
@@ -110,20 +101,6 @@ export function companyBreachDocument(company, lang) {
 		})
 		.join("");
 
-	const checklist = locale.checklist.map((item) => `<li>${esc(item)}</li>`).join("");
-
-	const faq = locale.faq
-		.map(
-			(item, index) => `<details class="ln-faq__item" id="${esc(item.id)}"${index < 2 ? " open" : ""}>
-				<summary>
-					<h3>${esc(item.question)}</h3>
-					<span class="ln-faq__icon" aria-hidden="true"><span class="ln-faq__plus">+</span><span class="ln-faq__times">×</span></span>
-				</summary>
-				<div class="ln-faq__answer"><p>${esc(item.answer)}</p></div>
-			</details>`,
-		)
-		.join("");
-
 	const sources = locale.sources
 		.map(
 			(source) =>
@@ -135,25 +112,39 @@ export function companyBreachDocument(company, lang) {
 		.map((item) => `<li><a href="${esc(item.href)}">${esc(item.label)}</a></li>`)
 		.join("");
 
+	const tabs = [
+		{ id: "quick-facts", label: copy.factsTitle },
+		{ id: "timeline", label: copy.timelineTab },
+		{ id: "compromised-data", label: copy.compromisedTitle },
+		{ id: "sources", label: copy.sourcesTab },
+	];
+
+	const tabButtons = tabs
+		.map(
+			(tab, index) =>
+				`<button type="button" class="cb-tab${index === 0 ? " is-active" : ""}" role="tab" id="tab-${esc(tab.id)}" aria-controls="${esc(tab.id)}" aria-selected="${index === 0 ? "true" : "false"}" tabindex="${index === 0 ? "0" : "-1"}">${esc(tab.label)}</button>`,
+		)
+		.join("");
+
 	const body = `
 	<div class="cb-wash" aria-hidden="true"></div>
 	<main>
-		<div class="cb-top">
-			<header class="cb-bar">
-				<div class="va-container cb-bar__inner">
-					<a class="va-logo va-logo--play" href="${esc(home)}" aria-label="HumanAuthn">${logo}</a>
-					<div class="cb-bar__actions">
-						<a class="va-attack" href="${esc(copy.underAttackHref)}"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 7.5v6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="16.4" r="1" fill="currentColor"/></svg><span>${esc(copy.underAttack)}</span></a>
-						<div class="va-lang">
-							<button type="button" class="va-lang__btn" aria-label="${esc(copy.langLabel)}" aria-expanded="false" aria-haspopup="true" data-dropdown>${IA.globe}<span class="va-lang__code">${lang.toUpperCase()}</span></button>
-							<div class="va-nav__menu va-nav__menu--right">
-								<button type="button" data-lang="es" data-href="${esc(company.paths.es)}" class="${lang === "es" ? "is-active" : ""}">Español</button>
-								<button type="button" data-lang="en" data-href="${esc(company.paths.en)}" class="${lang === "en" ? "is-active" : ""}">English</button>
-							</div>
+		<header class="cb-bar">
+			<div class="va-container cb-bar__inner">
+				<a class="va-logo va-logo--play" href="${esc(home)}" aria-label="HumanAuthn">${logo}</a>
+				<div class="cb-bar__actions">
+					<a class="va-attack" href="${esc(copy.underAttackHref)}"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 7.5v6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="16.4" r="1" fill="currentColor"/></svg><span>${esc(copy.underAttack)}</span></a>
+					<div class="va-lang">
+						<button type="button" class="va-lang__btn" aria-label="${esc(copy.langLabel)}" aria-expanded="false" aria-haspopup="true" data-dropdown>${IA.globe}<span class="va-lang__code">${lang.toUpperCase()}</span></button>
+						<div class="va-nav__menu va-nav__menu--right">
+							<button type="button" data-lang="es" data-href="${esc(company.paths.es)}" class="${lang === "es" ? "is-active" : ""}">Español</button>
+							<button type="button" data-lang="en" data-href="${esc(company.paths.en)}" class="${lang === "en" ? "is-active" : ""}">English</button>
 						</div>
 					</div>
 				</div>
-			</header>
+			</div>
+		</header>
+		<div class="cb-top">
 			<section class="cb-hero">
 				<div class="va-container cb-hero__inner">
 					<nav class="cb-crumbs" aria-label="${lang === "es" ? "Migas de pan" : "Breadcrumb"}">
@@ -170,44 +161,61 @@ export function companyBreachDocument(company, lang) {
 			</section>
 		</div>
 
-		<section class="cb-section" id="quick-facts" aria-labelledby="cb-facts-title">
-			<div class="va-container">
-				<h2 id="cb-facts-title">${esc(copy.factsTitle)}</h2>
-				<ul class="cb-facts">${facts}</ul>
+		<section class="cb-menu" id="breach-details">
+			<div class="cb-tabs" data-tabs>
+				<div class="va-container">
+					<div class="cb-tabs__list" role="tablist" aria-label="${esc(copy.tabsLabel)}">${tabButtons}</div>
+				</div>
+			</div>
+			<div class="cb-panels">
+				<section class="cb-section cb-panel" id="quick-facts" role="tabpanel" tabindex="0" aria-labelledby="tab-quick-facts" data-panel="quick-facts">
+					<div class="va-container">
+						<h2 id="cb-facts-title">${esc(copy.factsTitle)}</h2>
+						<ul class="cb-facts">${facts}</ul>
+					</div>
+				</section>
+				<section class="cb-section cb-panel" id="timeline" role="tabpanel" tabindex="0" aria-labelledby="tab-timeline" data-panel="timeline" hidden>
+					<div class="va-container">
+						<h2 id="cb-timeline-title">${esc(copy.timelineTitle)}</h2>
+						<div class="cb-timeline">${timeline}</div>
+					</div>
+				</section>
+				<section class="cb-section cb-panel" id="compromised-data" role="tabpanel" tabindex="0" aria-labelledby="tab-compromised-data" data-panel="compromised-data" hidden>
+					<div class="va-container">
+						<h2 id="cb-data-title">${esc(copy.compromisedTitle)}</h2>
+						<div class="cb-data-grid">${compromised}</div>
+					</div>
+				</section>
+				<section class="cb-section cb-panel cb-sources" id="sources" role="tabpanel" tabindex="0" aria-labelledby="tab-sources" data-panel="sources" hidden>
+					<div class="va-container">
+						<h2 id="cb-sources-title">${esc(copy.sourcesTitle)}</h2>
+						<div class="cb-sources__grid">
+							<div>
+								<h3>${esc(copy.sourcesHeading)}</h3>
+								<ul>${sources}</ul>
+							</div>
+							<div>
+								<h3>${esc(copy.relatedHeading)}</h3>
+								<ul>${related}</ul>
+							</div>
+						</div>
+						<p class="cb-disclaimer">${esc(copy.disclaimer)}</p>
+					</div>
+				</section>
 			</div>
 		</section>
 
-		<section class="cb-section" id="timeline" aria-labelledby="cb-timeline-title">
-			<div class="va-container">
-				<h2 id="cb-timeline-title">${esc(copy.timelineTitle)}</h2>
-				<div class="cb-timeline">${timeline}</div>
-			</div>
-		</section>
-
-		<section class="cb-section" id="compromised-data" aria-labelledby="cb-data-title">
-			<div class="va-container">
-				<h2 id="cb-data-title">${esc(copy.compromisedTitle)}</h2>
-				<div class="cb-data-grid">${compromised}</div>
-			</div>
-		</section>
-
-		<section class="cb-section" id="what-to-do" aria-labelledby="cb-todo-title">
-			<div class="va-container">
-				<h2 id="cb-todo-title">${esc(copy.checklistTitle)}</h2>
-				<ol class="cb-checklist">${checklist}</ol>
-			</div>
-		</section>
-
-		<section class="cb-section" id="recommended-actions" aria-labelledby="cb-actions-title">
+		<section class="cb-section cb-convert" id="recommended-actions" aria-labelledby="cb-actions-title">
 			<div class="va-container">
 				<h2 id="cb-actions-title">${esc(copy.actionsTitle)}</h2>
+				<p class="cb-convert__lead">${esc(copy.actionsLead)}</p>
 				<div class="cb-actions">
 					<article class="cb-card cb-card--b2b">
 						<p class="cb-badge">${esc(copy.b2bBadge)}</p>
 						<h3>${esc(copy.b2bTitle)}</h3>
 						<p>${esc(copy.b2bBody)}</p>
 						<div class="cb-card__actions">
-							<a class="va-btn va-btn--violet" href="${esc(copy.b2bCtaHref)}">${esc(copy.b2bCta)}</a>
+							<a class="va-btn va-btn--violet va-btn--lg" href="${esc(copy.b2bCtaHref)}">${esc(copy.b2bCta)}</a>
 							<a class="cb-secondary" href="${esc(copy.b2bSecondaryHref)}">${esc(copy.b2bSecondary)}</a>
 						</div>
 					</article>
@@ -220,34 +228,10 @@ export function companyBreachDocument(company, lang) {
 						<p>${esc(copy.b2cBody)}</p>
 						<p class="cb-sponsor-note">${esc(copy.sponsorNote)}</p>
 						<div class="cb-card__actions">
-							<a class="va-btn va-btn--violet" href="${esc(copy.b2cCtaHref)}" target="_blank" rel="noopener sponsored">${esc(copy.b2cCta)}</a>
+							<a class="va-btn va-btn--violet va-btn--lg" href="${esc(copy.b2cCtaHref)}" target="_blank" rel="noopener sponsored">${esc(copy.b2cCta)}</a>
 						</div>
 					</article>
 				</div>
-			</div>
-		</section>
-
-		<section class="cb-section" id="faq" aria-labelledby="cb-faq-title">
-			<div class="va-container">
-				<h2 id="cb-faq-title">${esc(copy.faqTitle)}</h2>
-				<div class="ln-faq">${faq}</div>
-			</div>
-		</section>
-
-		<section class="cb-section cb-sources" id="sources" aria-labelledby="cb-sources-title">
-			<div class="va-container">
-				<h2 id="cb-sources-title">${esc(copy.sourcesTitle)}</h2>
-				<div class="cb-sources__grid">
-					<div>
-						<h3>${esc(copy.sourcesHeading)}</h3>
-						<ul>${sources}</ul>
-					</div>
-					<div>
-						<h3>${esc(copy.relatedHeading)}</h3>
-						<ul>${related}</ul>
-					</div>
-				</div>
-				<p class="cb-disclaimer">${esc(copy.disclaimer)}</p>
 			</div>
 		</section>
 	</main>
@@ -278,6 +262,12 @@ export function companyBreachDocument(company, lang) {
 	<link rel="preconnect" href="https://fonts.googleapis.com" />
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 	<link href="${FONT_HREF}" rel="stylesheet" />
+	<noscript>
+		<style>
+			.cb-panel[hidden] { display: block !important; }
+			.cb-tabs { display: none; }
+		</style>
+	</noscript>
 	<script type="application/ld+json">${jsonLd(company, locale, copy, url, lang === "en" ? esUrl : enUrl)}</script>
 </head>
 <body class="va page-company-breach">
