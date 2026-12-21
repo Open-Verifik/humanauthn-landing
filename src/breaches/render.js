@@ -173,6 +173,7 @@ function analysesStrip(copy) {
 				<div class="db-analyses__head">
 					<h2 id="db-analyses-title">${esc(copy.analysesTitle)}</h2>
 					<p>${esc(copy.analysesLead)}</p>
+					<p class="db-blog-link">${esc(copy.blogLead)} <a href="${esc(copy.blogHref)}">${esc(copy.blogCta)}</a></p>
 				</div>
 				<div class="db-analyses__grid">${cards}</div>
 			</div>

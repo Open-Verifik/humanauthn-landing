@@ -72,7 +72,34 @@ function contentDates() {
 		dates.set(`${ORIGIN}${company.paths.en}`, modified);
 		dates.set(`${ORIGIN}${company.paths.es}`, modified);
 	}
+	for (const path of [
+		"/blog/",
+		"/blog/biggest-data-breaches-of-2026/",
+		"/es/blog/",
+		"/es/blog/biggest-data-breaches-of-2026/",
+	]) {
+		dates.set(`${ORIGIN}${path}`, "2026-12-21");
+	}
 	return dates;
+}
+
+function blogSitemapEntries() {
+	const pairs = [
+		["/blog/", "/es/blog/"],
+		["/blog/biggest-data-breaches-of-2026/", "/es/blog/biggest-data-breaches-of-2026/"],
+	];
+	return pairs.flatMap(([enPath, esPath]) => {
+		const en = `${ORIGIN}${enPath}`;
+		const es = `${ORIGIN}${esPath}`;
+		const block = (loc) => `	<url>
+		<loc>${loc}</loc>
+		<lastmod>2026-12-21</lastmod>
+		<xhtml:link rel="alternate" hreflang="en" href="${en}"/>
+		<xhtml:link rel="alternate" hreflang="es" href="${es}"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="${en}"/>
+	</url>`;
+		return [block(en), block(es)];
+	});
 }
 
 function companySitemapEntries() {
@@ -110,7 +137,7 @@ export function generateSitemap(root = defaultRoot) {
 	const file = join(root, "public", "sitemap.xml");
 	let xml = readFileSync(file, "utf8");
 	const companies = loadCompanyBreaches();
-	const missing = companySitemapEntries().filter((entry) => {
+	const missing = [...companySitemapEntries(), ...blogSitemapEntries()].filter((entry) => {
 		const loc = entry.match(/<loc>(.*?)<\/loc>/)?.[1];
 		return loc && !xml.includes(`<loc>${loc}</loc>`);
 	});
@@ -119,7 +146,7 @@ export function generateSitemap(root = defaultRoot) {
 	}
 	const known = contentDates();
 	const urls = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => match[1]);
-	const expected = 203 + companies.length * 2;
+	const expected = 207 + companies.length * 2;
 	if (urls.length !== expected) {
 		throw new Error(`Expected ${expected} sitemap URLs, found ${urls.length}`);
 	}

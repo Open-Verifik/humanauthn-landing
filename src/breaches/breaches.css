@@ -473,6 +473,17 @@ body.page-breach .db-analyses__head p {
 	font: 400 14px/1.45 Inter, var(--font-body), sans-serif;
 }
 
+body.page-breach .db-blog-link {
+	margin: 0 0 16px;
+	color: #3a315c;
+	font: 400 14px/1.45 Inter, var(--font-body), sans-serif;
+}
+
+body.page-breach .db-blog-link a {
+	color: #6a2cf5;
+	font-weight: 600;
+}
+
 body.page-breach .db-analyses__grid {
 	display: grid;
 	grid-template-columns: repeat(4, minmax(0, 1fr));

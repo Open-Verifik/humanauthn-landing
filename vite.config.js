@@ -7,6 +7,7 @@ import { generateProductPage } from "./scripts/generate-product.mjs";
 import { generateAttackPages } from "./scripts/generate-attack.mjs";
 import { generateBreachPages } from "./scripts/generate-breaches.mjs";
 import { generateCompanyBreachPages } from "./scripts/generate-company-breach.mjs";
+import { generateBlogPages } from "./scripts/generate-blog.mjs";
 import { generateGlobeIncidents } from "./scripts/generate-globe-incidents.mjs";
 import { generateCountriesGeo } from "./scripts/generate-countries-geo.mjs";
 import { generateSignaturePages } from "./scripts/generate-signature.mjs";
@@ -38,6 +39,7 @@ export default defineConfig(async () => {
 	generateAttackPages(root);
 	generateBreachPages(root);
 	generateCompanyBreachPages(root);
+	generateBlogPages(root);
 	generateLlmsTxt(root);
 	generateSitemap(root);
 
