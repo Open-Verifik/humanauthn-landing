@@ -346,7 +346,7 @@ body.page-company-breach .cb-badge {
 	font: 600 12px/1.2 Inter, var(--font-body), sans-serif;
 }
 
-body.page-company-breach .cb-badge--sponsor {
+body.page-company-breach .cb-card p.cb-badge--sponsor {
 	background: #130a3d;
 	color: #fff;
 }
@@ -372,7 +372,7 @@ body.page-company-breach .cb-secondary {
 body.page-company-breach .ln-faq {
 	display: grid;
 	gap: 12px;
-	max-width: 68ch;
+	max-width: none;
 	margin: 8px 0 1.6em;
 }
 
