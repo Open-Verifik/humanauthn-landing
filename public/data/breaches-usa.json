@@ -573,7 +573,8 @@
         "publisher": "Carnival Corporation (PR Newswire)"
       }
     ],
-    "records_note": "'Nearly 6 million' per BleepingComputer; exact figure as listed by BreachTally."
+    "records_note": "'Nearly 6 million' per BleepingComputer; exact figure as listed by BreachTally.",
+    "company_slug": "carnival"
   },
   {
     "id": "us-nyc-health-hospitals-2026-05-18",
@@ -653,7 +654,8 @@
         "url": "https://www.insidehighered.com/news/tech-innovation/administrative-tech/2026/05/11/instructure-pays-ransom-canvas-hackers",
         "publisher": "Inside Higher Ed"
       }
-    ]
+    ],
+    "company_slug": "instructure"
   },
   {
     "id": "us-discord-2025-10-03",

@@ -1,0 +1,312 @@
+{
+	"slug": "instructure",
+	"company": "Instructure (Canvas)",
+	"datePublished": "2026-12-21",
+	"dateModified": "2026-12-21",
+	"paths": {
+		"en": "/data-breach/instructure/",
+		"es": "/es/brechas/instructure/"
+	},
+	"en": {
+		"llmsTitle": "Instructure Canvas data breach",
+		"llmsDescription": "Instructure’s 2026 Canvas breach, the unverified ShinyHunters headcount claims, and the September 2025 Salesforce incident.",
+		"title": "Instructure Canvas data breach: what happened | HumanAuthn",
+		"description": "Instructure detected unauthorized Canvas activity on April 29, 2026. It confirmed names, emails, student IDs, and messages. The 275 million figure is a ShinyHunters claim.",
+		"h1": "Instructure (Canvas) data breach: what happened",
+		"summary": "Instructure said it detected unauthorized activity in Canvas on April 29, 2026. The company confirmed that identifying information of users at affected institutions was involved, including names, email addresses, and student ID numbers, as well as messages among users. It said it found no evidence that passwords, dates of birth, government identifiers, or financial information were involved, and that core learning data was not compromised. Instructure has not published an affected-person count. ShinyHunters claimed 275 million people and nearly 9,000 schools; those figures are unverified hacker claims. On May 11, 2026 Instructure said it reached an agreement with the unauthorized actor. A separate September 2025 incident involved Instructure’s Salesforce instance.",
+		"facts": [
+			{
+				"label": "Detected",
+				"value": "April 29, 2026",
+				"note": "Instructure said it detected unauthorized activity in Canvas on that date."
+			},
+			{
+				"label": "Confirmed data",
+				"value": "Names, emails, student IDs, messages",
+				"note": "Instructure’s early update listed those classes. A later note also listed usernames, course names, and enrollment information."
+			},
+			{
+				"label": "Company headcount",
+				"value": "Not published",
+				"note": "Instructure has not confirmed how many people or institutions were affected."
+			},
+			{
+				"label": "Unverified hacker claim",
+				"value": "275 million people",
+				"note": "ShinyHunters posted this figure. It is not an Instructure confirmation."
+			},
+			{
+				"label": "May 7, 2026 follow-on",
+				"value": "No additional data taken",
+				"note": "Instructure said the second attack changed some logged-in pages and that no additional data was accessed or exfiltrated."
+			}
+		],
+		"timeline": [
+			{
+				"id": "incident-2026",
+				"latest": true,
+				"date": "April–May 2026",
+				"datePill": "APR–MAY 2026",
+				"kicker": "Detected April 29, 2026",
+				"metaPill": "Detected Apr 29, 2026",
+				"impact": "Headcount not confirmed",
+				"title": "Unauthorized access to Canvas user data",
+				"summary": "Instructure detected unauthorized Canvas activity on April 29, 2026 and later said user identifying information and messages were involved. On May 7 the same actor gained further access and altered some login pages. Instructure said no additional data was taken in that second attack.",
+				"body": "Instructure detected unauthorized Canvas activity on April 29, 2026 and later said user identifying information and messages were involved. On May 7 the same actor gained further access and altered some login pages. Instructure said no additional data was taken in that second attack.",
+				"exposed": ["Names", "Email addresses", "Student ID numbers", "Messages among users"]
+			},
+			{
+				"id": "incident-2025",
+				"date": "September 2025",
+				"datePill": "SEPTEMBER 2025",
+				"kicker": "Instructure update Sep 21, 2025",
+				"metaPill": "Update Sep 21, 2025",
+				"impact": "Business contact data",
+				"title": "Social engineering of a Salesforce instance",
+				"summary": "Instructure said it was targeted in a social engineering attack involving its Salesforce instance. No Instructure products or product data were accessed. The data was largely publicly available business information, such as business names and contact details.",
+				"body": "Instructure said it was targeted in a social engineering attack involving its Salesforce instance. No Instructure products or product data were accessed. The data was largely publicly available business information, such as business names and contact details.",
+				"exposed": ["Business names", "Business contact details"]
+			}
+		],
+		"compromised": [
+			{
+				"id": "data-2026",
+				"heading": "2026 Canvas incident",
+				"confirmedLabel": "Confirmed by Instructure",
+				"confirmed": [
+					"Names",
+					"Email addresses",
+					"Student ID numbers",
+					"Messages among users",
+					"Usernames, course names, and enrollment information, in Instructure’s later incident note"
+				],
+				"hibpLabel": "",
+				"hibp": [],
+				"hibpNote": "",
+				"notConfirmedLabel": "Unverified claims and data Instructure said was not involved",
+				"notConfirmed": [
+					"275 million people is a ShinyHunters claim, not an Instructure confirmation",
+					"Nearly 9,000 schools and 3.65 terabytes are ShinyHunters claims",
+					"A figure of 231 million unique emails was a hacker statement reported by TechCrunch, not a company count",
+					"Passwords, dates of birth, government identifiers, and financial information: Instructure said it found no evidence these were involved",
+					"Course content, submissions, and credentials: Instructure said core learning data was not compromised"
+				],
+				"extra": "Instructure said the unauthorized actor used a Free-for-Teacher account and a support-ticket vulnerability in that environment. On May 11, 2026 the company said it reached an agreement with the unauthorized actor, that the data was returned, and that it received shred logs. Inside Higher Ed reported that Instructure paid a ransom; Instructure’s own statement used the word agreement and did not publish a payment amount. On September 29, 2026 Instructure said its forensic review of the involved data was complete."
+			},
+			{
+				"id": "data-2025",
+				"heading": "September 2025 Salesforce incident",
+				"confirmedLabel": "Confirmed by Instructure",
+				"confirmed": [
+					"Largely publicly available business information",
+					"Business names",
+					"Business contact details"
+				],
+				"hibpLabel": "",
+				"hibp": [],
+				"hibpNote": "",
+				"notConfirmedLabel": "Not accessed, per Instructure",
+				"notConfirmed": [
+					"Instructure products",
+					"Product data"
+				],
+				"extra": "Instructure published this update on September 21, 2025. ShinyHunters claimed the 2025 incident. Instructure’s 2025 statement did not name the actor."
+			}
+		],
+		"sources": [
+			{
+				"title": "Security Incident Update & FAQs",
+				"url": "https://www.instructure.com/incident_update",
+				"publisher": "Instructure"
+			},
+			{
+				"title": "Instructure confirms data breach, ShinyHunters claims attack",
+				"url": "https://www.bleepingcomputer.com/news/security/instructure-confirms-data-breach-shinyhunters-claims-attack/",
+				"publisher": "BleepingComputer"
+			},
+			{
+				"title": "Hackers steal students’ data during breach at education tech giant Instructure",
+				"url": "https://techcrunch.com/2026/05/05/hackers-steal-students-data-during-breach-at-education-tech-giant-instructure/",
+				"publisher": "TechCrunch"
+			},
+			{
+				"title": "Edtech firm Instructure discloses data breach amid hacker leak threats",
+				"url": "https://www.securityweek.com/edtech-firm-instructure-discloses-data-breach/",
+				"publisher": "SecurityWeek"
+			},
+			{
+				"title": "Instructure reaches agreement with ShinyHunters to stop data leak",
+				"url": "https://www.bleepingcomputer.com/news/security/instructure-reaches-agreement-with-shinyhunters-to-stop-data-leak/",
+				"publisher": "BleepingComputer"
+			},
+			{
+				"title": "Instructure Pays Ransom to Canvas Hackers",
+				"url": "https://www.insidehighered.com/news/tech-innovation/administrative-tech/2026/05/11/instructure-pays-ransom-canvas-hackers",
+				"publisher": "Inside Higher Ed"
+			},
+			{
+				"title": "Update on Security Incident",
+				"url": "https://www.instructure.com/resources/blog/security-incident-update",
+				"publisher": "Instructure"
+			}
+		],
+		"related": [
+			{ "href": "/data-breaches/", "label": "Data Breaches register" },
+			{ "href": "/data-breaches/usa/", "label": "Instructure in the USA register" },
+			{ "href": "/learning/identity/multi-factor-authentication/", "label": "Multi-factor authentication" },
+			{ "href": "/under-attack/", "label": "Under attack?" },
+			{ "href": "/solutions/customer-iam/", "label": "Customer IAM" }
+		]
+	},
+	"es": {
+		"llmsTitle": "Brecha de datos de Instructure Canvas",
+		"llmsDescription": "La brecha de Canvas de Instructure en 2026, las cifras no verificadas de ShinyHunters y el incidente de Salesforce de septiembre de 2025.",
+		"title": "Brecha de Instructure Canvas: qué ocurrió | HumanAuthn",
+		"description": "Instructure detectó actividad no autorizada en Canvas el 29 de abril de 2026. Confirmó nombres, correos, identificadores de estudiante y mensajes. La cifra de 275 millones es una afirmación de ShinyHunters.",
+		"h1": "Brecha de datos de Instructure (Canvas): qué ocurrió",
+		"summary": "Instructure dijo que detectó actividad no autorizada en Canvas el 29 de abril de 2026. La empresa confirmó que hubo información identificativa de usuarios de instituciones afectadas, incluidos nombres, correos e identificadores de estudiante, además de mensajes entre usuarios. Dijo que no encontró indicios de que hubiera contraseñas, fechas de nacimiento, identificadores oficiales o información financiera, y que los datos centrales de aprendizaje no se vieron comprometidos. Instructure no ha publicado un recuento de personas afectadas. ShinyHunters afirmó 275 millones de personas y casi 9.000 centros; esas cifras son afirmaciones no verificadas del atacante. El 11 de mayo de 2026 Instructure dijo que alcanzó un acuerdo con el actor no autorizado. Un incidente distinto de septiembre de 2025 afectó a la instancia de Salesforce de Instructure.",
+		"facts": [
+			{
+				"label": "Detectado",
+				"value": "29 de abril de 2026",
+				"note": "Instructure dijo que detectó actividad no autorizada en Canvas ese día."
+			},
+			{
+				"label": "Datos confirmados",
+				"value": "Nombres, correos, ID de estudiante, mensajes",
+				"note": "La primera actualización de Instructure enumeró esas clases. Una nota posterior también citó nombres de usuario, nombres de cursos e información de matrícula."
+			},
+			{
+				"label": "Recuento de la empresa",
+				"value": "No publicado",
+				"note": "Instructure no ha confirmado cuántas personas o instituciones resultaron afectadas."
+			},
+			{
+				"label": "Afirmación no verificada",
+				"value": "275 millones de personas",
+				"note": "ShinyHunters publicó esta cifra. No es una confirmación de Instructure."
+			},
+			{
+				"label": "Seguimiento del 7 de mayo de 2026",
+				"value": "Sin datos adicionales sustraídos",
+				"note": "Instructure dijo que el segundo ataque cambió algunas páginas con sesión iniciada y que no se accedió ni se extrajo información adicional."
+			}
+		],
+		"timeline": [
+			{
+				"id": "incidente-2026",
+				"latest": true,
+				"date": "Abril–mayo 2026",
+				"datePill": "ABR–MAY 2026",
+				"kicker": "Detectado el 29 abr 2026",
+				"metaPill": "Detectado el 29 abr 2026",
+				"impact": "Recuento no confirmado",
+				"title": "Acceso no autorizado a datos de usuarios de Canvas",
+				"summary": "Instructure detectó actividad no autorizada en Canvas el 29 de abril de 2026 y dijo después que hubo información identificativa de usuarios y mensajes. El 7 de mayo el mismo actor obtuvo más acceso y alteró algunas páginas de inicio de sesión. Instructure dijo que en ese segundo ataque no se sustrajeron datos adicionales.",
+				"body": "Instructure detectó actividad no autorizada en Canvas el 29 de abril de 2026 y dijo después que hubo información identificativa de usuarios y mensajes. El 7 de mayo el mismo actor obtuvo más acceso y alteró algunas páginas de inicio de sesión. Instructure dijo que en ese segundo ataque no se sustrajeron datos adicionales.",
+				"exposed": ["Nombres", "Correos electrónicos", "Identificadores de estudiante", "Mensajes entre usuarios"]
+			},
+			{
+				"id": "incidente-2025",
+				"date": "Septiembre 2025",
+				"datePill": "SEPTIEMBRE 2025",
+				"kicker": "Actualización del 21 sep 2025",
+				"metaPill": "Actualización 21 sep 2025",
+				"impact": "Datos de contacto empresarial",
+				"title": "Ingeniería social sobre una instancia de Salesforce",
+				"summary": "Instructure dijo que fue objetivo de un ataque de ingeniería social relacionado con su instancia de Salesforce. No se accedió a productos ni a datos de producto de Instructure. Los datos eran en gran medida información empresarial disponible públicamente, como nombres y datos de contacto.",
+				"body": "Instructure dijo que fue objetivo de un ataque de ingeniería social relacionado con su instancia de Salesforce. No se accedió a productos ni a datos de producto de Instructure. Los datos eran en gran medida información empresarial disponible públicamente, como nombres y datos de contacto.",
+				"exposed": ["Nombres de empresas", "Datos de contacto empresarial"]
+			}
+		],
+		"compromised": [
+			{
+				"id": "datos-2026",
+				"heading": "Incidente de Canvas de 2026",
+				"confirmedLabel": "Confirmado por Instructure",
+				"confirmed": [
+					"Nombres",
+					"Correos electrónicos",
+					"Identificadores de estudiante",
+					"Mensajes entre usuarios",
+					"Nombres de usuario, nombres de cursos e información de matrícula, en la nota posterior de Instructure"
+				],
+				"hibpLabel": "",
+				"hibp": [],
+				"hibpNote": "",
+				"notConfirmedLabel": "Afirmaciones no verificadas y datos que Instructure dijo que no estaban implicados",
+				"notConfirmed": [
+					"275 millones de personas es una afirmación de ShinyHunters, no una confirmación de Instructure",
+					"Casi 9.000 centros y 3,65 terabytes son afirmaciones de ShinyHunters",
+					"La cifra de 231 millones de correos únicos fue una declaración del atacante recogida por TechCrunch, no un recuento de la empresa",
+					"Contraseñas, fechas de nacimiento, identificadores oficiales e información financiera: Instructure dijo que no encontró indicios de que estuvieran implicados",
+					"Contenido de cursos, entregas y credenciales: Instructure dijo que los datos centrales de aprendizaje no se vieron comprometidos"
+				],
+				"extra": "Instructure dijo que el actor no autorizado usó una cuenta Free-for-Teacher y una vulnerabilidad de tickets de soporte en ese entorno. El 11 de mayo de 2026 la empresa dijo que alcanzó un acuerdo con el actor no autorizado, que los datos le fueron devueltos y que recibió registros de destrucción. Inside Higher Ed informó de que Instructure pagó un rescate; la declaración de Instructure usó la palabra acuerdo y no publicó un importe. El 29 de septiembre de 2026 Instructure dijo que había terminado la revisión forense de los datos implicados."
+			},
+			{
+				"id": "datos-2025",
+				"heading": "Incidente de Salesforce de septiembre de 2025",
+				"confirmedLabel": "Confirmado por Instructure",
+				"confirmed": [
+					"Información empresarial en gran medida disponible públicamente",
+					"Nombres de empresas",
+					"Datos de contacto empresarial"
+				],
+				"hibpLabel": "",
+				"hibp": [],
+				"hibpNote": "",
+				"notConfirmedLabel": "No accedido, según Instructure",
+				"notConfirmed": [
+					"Productos de Instructure",
+					"Datos de producto"
+				],
+				"extra": "Instructure publicó esta actualización el 21 de septiembre de 2025. ShinyHunters reivindicó el incidente de 2025. La declaración de Instructure de 2025 no nombró al actor."
+			}
+		],
+		"sources": [
+			{
+				"title": "Actualización del incidente de seguridad y preguntas frecuentes",
+				"url": "https://www.instructure.com/incident_update",
+				"publisher": "Instructure"
+			},
+			{
+				"title": "Instructure confirma una brecha; ShinyHunters reivindica el ataque",
+				"url": "https://www.bleepingcomputer.com/news/security/instructure-confirms-data-breach-shinyhunters-claims-attack/",
+				"publisher": "BleepingComputer"
+			},
+			{
+				"title": "Atacantes sustraen datos de estudiantes en una brecha de Instructure",
+				"url": "https://techcrunch.com/2026/05/05/hackers-steal-students-data-during-breach-at-education-tech-giant-instructure/",
+				"publisher": "TechCrunch"
+			},
+			{
+				"title": "Instructure revela una brecha de datos ante amenazas de filtración",
+				"url": "https://www.securityweek.com/edtech-firm-instructure-discloses-data-breach/",
+				"publisher": "SecurityWeek"
+			},
+			{
+				"title": "Instructure alcanza un acuerdo con ShinyHunters para frenar la filtración",
+				"url": "https://www.bleepingcomputer.com/news/security/instructure-reaches-agreement-with-shinyhunters-to-stop-data-leak/",
+				"publisher": "BleepingComputer"
+			},
+			{
+				"title": "Instructure paga un rescate a los atacantes de Canvas",
+				"url": "https://www.insidehighered.com/news/tech-innovation/administrative-tech/2026/05/11/instructure-pays-ransom-canvas-hackers",
+				"publisher": "Inside Higher Ed"
+			},
+			{
+				"title": "Actualización sobre un incidente de seguridad",
+				"url": "https://www.instructure.com/resources/blog/security-incident-update",
+				"publisher": "Instructure"
+			}
+		],
+		"related": [
+			{ "href": "/es/brechas/", "label": "Registro de brechas de datos" },
+			{ "href": "/es/brechas/estados-unidos/", "label": "Instructure en el registro de Estados Unidos" },
+			{ "href": "/es/aprendizaje/identity/multi-factor-authentication/", "label": "Autenticación multifactor" },
+			{ "href": "/es/bajo-ataque/", "label": "¿Bajo ataque?" },
+			{ "href": "/es/solutions/customer-iam/", "label": "IAM de clientes" }
+		]
+	}
+}

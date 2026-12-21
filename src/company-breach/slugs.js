@@ -1,4 +1,4 @@
-/** Wave 1 company matchers. Keep AT&T exact so names like Wattpad do not match. */
+/** Company analysis matchers. Keep AT&T exact so names like Wattpad do not match. */
 
 export const WAVE1_COMPANIES = [
 	{
@@ -87,6 +87,27 @@ export const WAVE1_COMPANIES = [
 		company: "Uber",
 		names: ["uber"],
 		domains: ["uber.com"],
+		country: "US",
+	},
+	{
+		slug: "booking-com",
+		company: "Booking.com",
+		names: ["bookingcom"],
+		domains: ["booking.com"],
+		country: "NL",
+	},
+	{
+		slug: "carnival",
+		company: "Carnival Corporation",
+		names: ["carnival", "carnivalcorporation"],
+		domains: ["carnivalcorp.com", "carnival.com"],
+		country: "US",
+	},
+	{
+		slug: "instructure",
+		company: "Instructure (Canvas)",
+		names: ["instructure", "instructurecanvas"],
+		domains: ["instructure.com", "canvas.instructure.com"],
 		country: "US",
 	},
 ];
