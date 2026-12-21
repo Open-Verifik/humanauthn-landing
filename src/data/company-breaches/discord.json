@@ -1,0 +1,122 @@
+{
+	"slug": "discord",
+	"company": "Discord",
+	"datePublished": "2026-12-21",
+	"dateModified": "2026-12-21",
+	"paths": {
+		"en": "/data-breach/discord/",
+		"es": "/es/brechas/discord/"
+	},
+	"en": {
+		"llmsTitle": "Discord data breach",
+		"llmsDescription": "What Discord disclosed in October 2025 about a third-party customer-service vendor incident, and what to do next.",
+		"title": "Discord data breach: what happened | HumanAuthn",
+		"description": "Discord disclosed an October 2025 vendor incident affecting some support users. About 70,000 may have had government-ID photos exposed.",
+		"h1": "Discord data breach: what happened and what to do",
+		"summary": "Discord disclosed on October 3, 2025 that an unauthorized party compromised a third-party customer-service vendor, not Discord’s own systems. The incident affected a limited number of users who had contacted Customer Support or Trust & Safety. Discord later said about 70,000 users may have had government-ID photos exposed. Other data that may have been involved included names, usernames, emails, limited billing information, IP addresses, and support messages.",
+		"facts": [
+			{"label": "Disclosed", "value": "October 3, 2025", "note": "Discord published its press release on that date and updated it on October 9, 2025."},
+			{"label": "Who was affected", "value": "Some support contacts", "note": "Discord said the incident impacted a limited number of users who had communicated with Customer Support or Trust & Safety."},
+			{"label": "Government-ID photos", "value": "About 70,000 users", "note": "Discord said about 70,000 users may have had government-ID photos exposed."},
+			{"label": "Vendor", "value": "Third-party support provider", "note": "Discord named the vendor as 5CA and said this was not a breach of Discord itself."},
+			{"label": "Not involved", "value": "Passwords and full card numbers", "note": "Discord said full credit card numbers, CCV codes, passwords, and authentication data were not involved."}
+		],
+		"timeline": [
+			{
+				"id": "incident-2025",
+				"latest": true,
+				"date": "October 2025",
+				"datePill": "OCTOBER 2025",
+				"kicker": "Disclosed October 3, 2025",
+				"metaPill": "Disclosed Oct 3, 2025",
+				"impact": "~70,000 ID photos",
+				"title": "Third-party customer-service vendor incident",
+				"summary": "Discord said an unauthorized party compromised a third-party customer-service provider and accessed information from a limited number of users who had contacted support. Discord revoked the vendor’s access to its ticketing system and began emailing affected users.",
+				"body": "Discord said an unauthorized party compromised a third-party customer-service provider and accessed information from a limited number of users who had contacted support. Discord revoked the vendor’s access to its ticketing system and began emailing affected users.",
+				"exposed": ["Names", "Usernames", "Emails", "Limited billing info", "IP addresses", "Support messages", "Government-ID images"]
+			}
+		],
+		"compromised": [
+			{
+				"id": "data-2025",
+				"heading": "October 2025 incident",
+				"confirmedLabel": "May have been impacted, per Discord",
+				"confirmed": ["Name", "Discord username", "Email and other contact details provided to support", "Limited billing information, such as payment type, last four card digits, and purchase history", "IP addresses", "Messages with customer service agents", "Government-ID images for about 70,000 users"],
+				"hibpLabel": "",
+				"hibp": [],
+				"hibpNote": "",
+				"notConfirmedLabel": "Not involved, per Discord",
+				"notConfirmed": ["Full credit card numbers or CCV codes", "Messages or activity beyond support conversations", "Passwords or authentication data"],
+				"extra": "Hackers claimed a much larger set of ID photos. Discord said those numbers were incorrect and part of an extortion attempt. This page uses Discord’s figure of about 70,000."
+			}
+		],
+		"sources": [
+			{"title": "Update on a security incident involving third-party customer service", "url": "https://discord.com/press-releases/update-on-security-incident-involving-third-party-customer-service", "publisher": "Discord"},
+			{"title": "Discord says 70,000 users may have had their government IDs leaked", "url": "https://www.theverge.com/news/797051/discord-government-ids-leaked-data-breach", "publisher": "The Verge"},
+			{"title": "Discord says hackers stole government IDs of 70,000 users", "url": "https://arstechnica.com/security/2025/10/discord-says-hackers-stole-government-ids-of-70000-users/", "publisher": "Ars Technica"}
+		],
+		"related": [
+			{"href": "/data-breaches/", "label": "Data Breaches register"},
+			{"href": "/learning/identity/multi-factor-authentication/", "label": "Multi-factor authentication"},
+			{"href": "/learning/identity/security-token/", "label": "Security tokens"},
+			{"href": "/under-attack/", "label": "Under attack?"},
+			{"href": "/solutions/customer-iam/", "label": "Customer IAM"}
+		]
+	},
+	"es": {
+		"llmsTitle": "Brecha de datos de Discord",
+		"llmsDescription": "Qué reveló Discord en octubre de 2025 sobre un incidente en un proveedor de atención al cliente y qué hacer a continuación.",
+		"title": "Brecha de Discord: qué ocurrió | HumanAuthn",
+		"description": "Discord reveló en octubre de 2025 un incidente en un proveedor que afectó a algunos usuarios de soporte. Unos 70.000 pudieron ver expuestas fotos de su ID.",
+		"h1": "Brecha de datos de Discord: qué ocurrió y qué hacer",
+		"summary": "Discord reveló el 3 de octubre de 2025 que un tercero no autorizado comprometió a un proveedor de atención al cliente, no los sistemas de Discord. El incidente afectó a un número limitado de usuarios que habían contactado con Atención al cliente o Trust & Safety. Discord dijo después que unos 70.000 usuarios pudieron haber tenido expuestas fotos de su documento oficial. Otros datos que pudieron estar implicados incluían nombres, usuarios, correos, información limitada de facturación, direcciones IP y mensajes de soporte.",
+		"facts": [
+			{"label": "Revelada", "value": "3 de octubre de 2025", "note": "Discord publicó su comunicado en esa fecha y lo actualizó el 9 de octubre de 2025."},
+			{"label": "Quién resultó afectado", "value": "Algunos contactos de soporte", "note": "Discord dijo que el incidente afectó a un número limitado de usuarios que habían hablado con Atención al cliente o Trust & Safety."},
+			{"label": "Fotos de documentos", "value": "Unos 70.000 usuarios", "note": "Discord dijo que unos 70.000 usuarios pudieron haber tenido expuestas fotos de su documento oficial."},
+			{"label": "Proveedor", "value": "Proveedor externo de soporte", "note": "Discord nombró al proveedor como 5CA y dijo que no fue una brecha de Discord."},
+			{"label": "No implicado", "value": "Contraseñas y tarjetas completas", "note": "Discord dijo que no estaban implicados números completos de tarjeta, códigos CCV, contraseñas ni datos de autenticación."}
+		],
+		"timeline": [
+			{
+				"id": "incidente-2025",
+				"latest": true,
+				"date": "Octubre 2025",
+				"datePill": "OCTUBRE 2025",
+				"kicker": "Revelado el 3 oct 2025",
+				"metaPill": "Revelado el 3 oct 2025",
+				"impact": "~70.000 fotos de ID",
+				"title": "Incidente en un proveedor de atención al cliente",
+				"summary": "Discord dijo que un tercero no autorizado comprometió a un proveedor de atención al cliente y accedió a información de un número limitado de usuarios que habían contactado con soporte. Discord revocó el acceso del proveedor a su sistema de tickets y empezó a escribir a los usuarios afectados.",
+				"body": "Discord dijo que un tercero no autorizado comprometió a un proveedor de atención al cliente y accedió a información de un número limitado de usuarios que habían contactado con soporte. Discord revocó el acceso del proveedor a su sistema de tickets y empezó a escribir a los usuarios afectados.",
+				"exposed": ["Nombres", "Nombres de usuario", "Correos", "Facturación limitada", "Direcciones IP", "Mensajes de soporte", "Imágenes de documentos"]
+			}
+		],
+		"compromised": [
+			{
+				"id": "datos-2025",
+				"heading": "Incidente de octubre de 2025",
+				"confirmedLabel": "Pudo verse afectado, según Discord",
+				"confirmed": ["Nombre", "Nombre de usuario de Discord", "Correo y otros datos de contacto facilitados a soporte", "Información limitada de facturación, como tipo de pago, últimos cuatro dígitos e historial de compras", "Direcciones IP", "Mensajes con agentes de atención al cliente", "Imágenes de documentos oficiales de unos 70.000 usuarios"],
+				"hibpLabel": "",
+				"hibp": [],
+				"hibpNote": "",
+				"notConfirmedLabel": "No implicado, según Discord",
+				"notConfirmed": ["Números completos de tarjeta o códigos CCV", "Mensajes o actividad más allá de las conversaciones de soporte", "Contraseñas o datos de autenticación"],
+				"extra": "Los atacantes afirmaron un conjunto mucho mayor de fotos de documentos. Discord dijo que esas cifras eran incorrectas y formaban parte de un intento de extorsión. Esta página usa la cifra de Discord de unos 70.000."
+			}
+		],
+		"sources": [
+			{"title": "Actualización sobre un incidente de seguridad con atención al cliente de un tercero", "url": "https://discord.com/press-releases/update-on-security-incident-involving-third-party-customer-service", "publisher": "Discord"},
+			{"title": "Discord dice que unos 70.000 usuarios pudieron ver filtrados sus documentos", "url": "https://www.theverge.com/news/797051/discord-government-ids-leaked-data-breach", "publisher": "The Verge"},
+			{"title": "Discord dice que se robaron documentos oficiales de 70.000 usuarios", "url": "https://arstechnica.com/security/2025/10/discord-says-hackers-stole-government-ids-of-70000-users/", "publisher": "Ars Technica"}
+		],
+		"related": [
+			{"href": "/es/brechas/", "label": "Registro de brechas de datos"},
+			{"href": "/es/aprendizaje/identity/multi-factor-authentication/", "label": "Autenticación multifactor"},
+			{"href": "/es/aprendizaje/identity/security-token/", "label": "Tokens de seguridad"},
+			{"href": "/es/bajo-ataque/", "label": "¿Bajo ataque?"},
+			{"href": "/es/solutions/customer-iam/", "label": "IAM de clientes"}
+		]
+	}
+}

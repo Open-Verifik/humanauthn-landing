@@ -3,6 +3,7 @@ import { existsSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { learningEn, learningEs } from "../src/learning/content.js";
+import { loadCompanyBreaches } from "../src/company-breach/companies.js";
 
 const defaultRoot = join(dirname(fileURLToPath(import.meta.url)), "..");
 const ORIGIN = "https://humanauthn.com";
@@ -66,7 +67,28 @@ function contentDates() {
 	]) {
 		dates.set(`${ORIGIN}${path}`, "2026-12-16");
 	}
+	for (const company of loadCompanyBreaches()) {
+		const modified = isoDate(company.dateModified) || "2026-12-21";
+		dates.set(`${ORIGIN}${company.paths.en}`, modified);
+		dates.set(`${ORIGIN}${company.paths.es}`, modified);
+	}
 	return dates;
+}
+
+function companySitemapEntries() {
+	return loadCompanyBreaches().flatMap((company) => {
+		const en = `${ORIGIN}${company.paths.en}`;
+		const es = `${ORIGIN}${company.paths.es}`;
+		const modified = isoDate(company.dateModified) || "2026-12-21";
+		const block = (loc) => `	<url>
+		<loc>${loc}</loc>
+		<lastmod>${modified}</lastmod>
+		<xhtml:link rel="alternate" hreflang="en" href="${en}"/>
+		<xhtml:link rel="alternate" hreflang="es" href="${es}"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="${en}"/>
+	</url>`;
+		return [block(en), block(es)];
+	});
 }
 
 function sourceForUrl(url) {
@@ -86,11 +108,20 @@ function lastmodFor(root, url, known) {
 
 export function generateSitemap(root = defaultRoot) {
 	const file = join(root, "public", "sitemap.xml");
-	const xml = readFileSync(file, "utf8");
+	let xml = readFileSync(file, "utf8");
+	const companies = loadCompanyBreaches();
+	const missing = companySitemapEntries().filter((entry) => {
+		const loc = entry.match(/<loc>(.*?)<\/loc>/)?.[1];
+		return loc && !xml.includes(`<loc>${loc}</loc>`);
+	});
+	if (missing.length) {
+		xml = xml.replace("</urlset>", `${missing.join("\n")}\n</urlset>`);
+	}
 	const known = contentDates();
 	const urls = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => match[1]);
-	if (urls.length !== 203) {
-		throw new Error(`Expected 203 sitemap URLs, found ${urls.length}`);
+	const expected = 203 + companies.length * 2;
+	if (urls.length !== expected) {
+		throw new Error(`Expected ${expected} sitemap URLs, found ${urls.length}`);
 	}
 	const next = xml.replace(/<url>([\s\S]*?)<\/url>/g, (block, inner) => {
 		const loc = inner.match(/<loc>(.*?)<\/loc>/)?.[1];

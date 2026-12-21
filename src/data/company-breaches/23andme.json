@@ -1,0 +1,122 @@
+{
+	"slug": "23andme",
+	"company": "23andMe",
+	"datePublished": "2026-12-21",
+	"dateModified": "2026-12-21",
+	"paths": {
+		"en": "/data-breach/23andme/",
+		"es": "/es/brechas/23andme/"
+	},
+	"en": {
+		"llmsTitle": "23andMe data breach",
+		"llmsDescription": "What happened in the 2023 23andMe credential-stuffing incident, and what to do next.",
+		"title": "23andMe data breach: what happened | HumanAuthn",
+		"description": "A 2023 credential-stuffing attack on 23andMe affected 6.9 million people. See what profile and ancestry data was accessed.",
+		"h1": "23andMe data breach: what happened and what to do",
+		"summary": "In October 2023, 23andMe said attackers accessed a select number of accounts through credential stuffing, using passwords reused from other sites. The company later said fewer than 0.1 percent of customers, about 14,000 accounts, were accessed directly. Through DNA Relatives and Family Tree, profile information for about 6.9 million people was accessed, including names, birth year, relationship labels, ancestry reports, and self-reported location.",
+		"facts": [
+			{"label": "Disclosed", "value": "October 2023", "note": "23andMe published its action plan on October 6, 2023 and later updated the affected totals."},
+			{"label": "Accounts accessed directly", "value": "About 14,000", "note": "23andMe said this was less than 0.1 percent of about 14 million customers."},
+			{"label": "People affected", "value": "6.9 million", "note": "23andMe confirmed this total to TechCrunch in December 2023: about 5.5 million DNA Relatives profiles and 1.4 million Family Tree profiles."},
+			{"label": "Attack method", "value": "Credential stuffing", "note": "23andMe said it had no indication that its systems were the source of the reused credentials."},
+			{"label": "Response", "value": "Password reset and 2-step login", "note": "23andMe required every customer to reset a password and later required two-step verification."}
+		],
+		"timeline": [
+			{
+				"id": "incident-2023",
+				"latest": true,
+				"date": "Oct–Dec 2023",
+				"datePill": "OCT–DEC 2023",
+				"kicker": "Totals confirmed Dec 2023",
+				"metaPill": "Totals confirmed Dec 2023",
+				"impact": "6.9M people",
+				"title": "Credential-stuffing attack",
+				"summary": "Attackers logged into reused 23andMe accounts and used DNA Relatives and Family Tree to view other customers’ profile information. 23andMe confirmed that 6.9 million people were affected.",
+				"body": "Attackers logged into reused 23andMe accounts and used DNA Relatives and Family Tree to view other customers’ profile information. 23andMe confirmed that 6.9 million people were affected.",
+				"exposed": ["Names", "Birth year", "Relationship labels", "Ancestry reports", "Self-reported location", "Family Tree profile info"]
+			}
+		],
+		"compromised": [
+			{
+				"id": "data-2023",
+				"heading": "2023 incident",
+				"confirmedLabel": "Confirmed by 23andMe",
+				"confirmed": ["Display names", "Birth year", "Predicted relationships and relationship labels", "Percentage of DNA shared", "Ancestry reports", "Self-reported location", "Family Tree profile information"],
+				"hibpLabel": "",
+				"hibp": [],
+				"hibpNote": "",
+				"notConfirmedLabel": "What 23andMe said about Family Tree",
+				"notConfirmed": ["Family Tree does not include ancestry reports or the percentage of DNA shared"],
+				"extra": "23andMe said the threat actor accessed about 5.5 million DNA Relatives profiles and about 1.4 million Family Tree profiles connected to the compromised accounts."
+			}
+		],
+		"sources": [
+			{"title": "Addressing data security concerns — action plan", "url": "https://www.23andme.org/blog/articles/addressing-data-security-concerns/", "publisher": "23andMe"},
+			{"title": "23andMe confirms hackers stole ancestry data on 6.9 million users", "url": "https://techcrunch.com/2023/12/04/23andme-confirms-hackers-stole-ancestry-data-on-6-9-million-users/", "publisher": "TechCrunch"},
+			{"title": "23andMe resets user passwords after genetic data posted online", "url": "https://techcrunch.com/2023/10/10/23andme-resets-user-passwords-after-genetic-data-posted-online/", "publisher": "TechCrunch"}
+		],
+		"related": [
+			{"href": "/data-breaches/", "label": "Data Breaches register"},
+			{"href": "/learning/identity/multi-factor-authentication/", "label": "Multi-factor authentication"},
+			{"href": "/learning/identity/security-token/", "label": "Security tokens"},
+			{"href": "/under-attack/", "label": "Under attack?"},
+			{"href": "/solutions/customer-iam/", "label": "Customer IAM"}
+		]
+	},
+	"es": {
+		"llmsTitle": "Brecha de datos de 23andMe",
+		"llmsDescription": "Qué ocurrió en el incidente de credential stuffing de 23andMe en 2023 y qué hacer a continuación.",
+		"title": "Brecha de 23andMe: qué ocurrió | HumanAuthn",
+		"description": "Un ataque de credential stuffing en 2023 contra 23andMe afectó a 6,9 millones de personas. Consulta qué datos de perfil y ascendencia se consultaron.",
+		"h1": "Brecha de datos de 23andMe: qué ocurrió y qué hacer",
+		"summary": "En octubre de 2023, 23andMe dijo que unos atacantes accedieron a un número selecto de cuentas mediante credential stuffing, usando contraseñas reutilizadas de otros sitios. La empresa dijo después que se accedió directamente a menos del 0,1 por ciento de los clientes, unas 14.000 cuentas. A través de DNA Relatives y Family Tree se consultó información de perfil de unos 6,9 millones de personas, incluidos nombres, año de nacimiento, etiquetas de parentesco, informes de ascendencia y ubicación autodeclarada.",
+		"facts": [
+			{"label": "Revelada", "value": "Octubre de 2023", "note": "23andMe publicó su plan de acción el 6 de octubre de 2023 y después actualizó los totales de afectados."},
+			{"label": "Cuentas accedidas directamente", "value": "Unas 14.000", "note": "23andMe dijo que era menos del 0,1 por ciento de unos 14 millones de clientes."},
+			{"label": "Personas afectadas", "value": "6,9 millones", "note": "23andMe confirmó este total a TechCrunch en diciembre de 2023: unos 5,5 millones de perfiles de DNA Relatives y 1,4 millones de Family Tree."},
+			{"label": "Método del ataque", "value": "Credential stuffing", "note": "23andMe dijo que no tenía indicios de que sus sistemas fueran el origen de las credenciales reutilizadas."},
+			{"label": "Respuesta", "value": "Cambio de contraseña y acceso en dos pasos", "note": "23andMe exigió a cada cliente cambiar la contraseña y después exigió la verificación en dos pasos."}
+		],
+		"timeline": [
+			{
+				"id": "incidente-2023",
+				"latest": true,
+				"date": "Oct–dic 2023",
+				"datePill": "OCT–DIC 2023",
+				"kicker": "Totales confirmados en dic 2023",
+				"metaPill": "Totales confirmados dic 2023",
+				"impact": "6,9 millones de personas",
+				"title": "Ataque de credential stuffing",
+				"summary": "Los atacantes entraron en cuentas de 23andMe con contraseñas reutilizadas y usaron DNA Relatives y Family Tree para ver información de perfil de otros clientes. 23andMe confirmó que 6,9 millones de personas resultaron afectadas.",
+				"body": "Los atacantes entraron en cuentas de 23andMe con contraseñas reutilizadas y usaron DNA Relatives y Family Tree para ver información de perfil de otros clientes. 23andMe confirmó que 6,9 millones de personas resultaron afectadas.",
+				"exposed": ["Nombres", "Año de nacimiento", "Etiquetas de parentesco", "Informes de ascendencia", "Ubicación autodeclarada", "Perfil de Family Tree"]
+			}
+		],
+		"compromised": [
+			{
+				"id": "datos-2023",
+				"heading": "Incidente de 2023",
+				"confirmedLabel": "Confirmado por 23andMe",
+				"confirmed": ["Nombres visibles", "Año de nacimiento", "Parentescos previstos y etiquetas de relación", "Porcentaje de ADN compartido", "Informes de ascendencia", "Ubicación autodeclarada", "Información de perfil de Family Tree"],
+				"hibpLabel": "",
+				"hibp": [],
+				"hibpNote": "",
+				"notConfirmedLabel": "Lo que 23andMe dijo sobre Family Tree",
+				"notConfirmed": ["Family Tree no incluye informes de ascendencia ni el porcentaje de ADN compartido"],
+				"extra": "23andMe dijo que el atacante accedió a unos 5,5 millones de perfiles de DNA Relatives y a unos 1,4 millones de perfiles de Family Tree conectados a las cuentas comprometidas."
+			}
+		],
+		"sources": [
+			{"title": "Cómo abordar las preocupaciones de seguridad de datos", "url": "https://www.23andme.org/blog/articles/addressing-data-security-concerns/", "publisher": "23andMe"},
+			{"title": "23andMe confirma que se sustrajeron datos de ascendencia de 6,9 millones de usuarios", "url": "https://techcrunch.com/2023/12/04/23andme-confirms-hackers-stole-ancestry-data-on-6-9-million-users/", "publisher": "TechCrunch"},
+			{"title": "23andMe restablece contraseñas tras la publicación de datos genéticos", "url": "https://techcrunch.com/2023/10/10/23andme-resets-user-passwords-after-genetic-data-posted-online/", "publisher": "TechCrunch"}
+		],
+		"related": [
+			{"href": "/es/brechas/", "label": "Registro de brechas de datos"},
+			{"href": "/es/aprendizaje/identity/multi-factor-authentication/", "label": "Autenticación multifactor"},
+			{"href": "/es/aprendizaje/identity/security-token/", "label": "Tokens de seguridad"},
+			{"href": "/es/bajo-ataque/", "label": "¿Bajo ataque?"},
+			{"href": "/es/solutions/customer-iam/", "label": "IAM de clientes"}
+		]
+	}
+}

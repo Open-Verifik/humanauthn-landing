@@ -1,0 +1,172 @@
+{
+	"slug": "ticketmaster",
+	"company": "Ticketmaster",
+	"datePublished": "2026-12-21",
+	"dateModified": "2026-12-21",
+	"paths": {
+		"en": "/data-breach/ticketmaster/",
+		"es": "/es/brechas/ticketmaster/"
+	},
+	"en": {
+		"llmsTitle": "Ticketmaster data breach",
+		"llmsDescription": "What happened in the Ticketmaster incidents of 2024 and 2026, and what to do next.",
+		"title": "Ticketmaster breach: what happened | HumanAuthn",
+		"description": "Ticketmaster Brasil disclosed a 2026 incident, and Live Nation confirmed a 2024 Ticketmaster breach. See confirmed facts and the unconfirmed 560M claim.",
+		"h1": "Ticketmaster data breach: what happened and what to do",
+		"summary": "Two Ticketmaster incidents are documented here. In October 2026, Ticketmaster Brasil notified customers who bought tickets in 2025 that names, emails, CPF, and purchase data were exposed; it did not publish a headcount. In May 2024, Live Nation confirmed unauthorized activity in a third-party cloud database containing primarily Ticketmaster data and did not publish a customer count. Hackers claimed 560 million customers; that figure is an unconfirmed claim, not a Live Nation confirmation.",
+		"facts": [
+			{"label": "Documented incidents", "value": "2 (2024 and 2026)", "note": "A May 2024 Live Nation disclosure and an October 2026 Ticketmaster Brasil notice."},
+			{"label": "2026 Brasil headcount", "value": "Not published", "note": "Ticketmaster Brasil did not publish how many customers were affected."},
+			{"label": "2024 Live Nation count", "value": "Not published", "note": "Live Nation confirmed the breach without publishing a customer count."},
+			{"label": "2024 hacker claim", "value": "560 million customers", "note": "Unconfirmed claim by hackers. Live Nation did not confirm this number."},
+			{"label": "Primary vectors", "value": "Third-party analytics tool; third-party cloud database", "note": "Ticketmaster said the 2026 incident involved a third-party data-analysis tool. Live Nation said the 2024 data sat in a third-party cloud database."}
+		],
+		"timeline": [
+			{
+				"id": "incident-2026-brasil",
+				"latest": true,
+				"date": "October 2026",
+				"datePill": "OCTOBER 2026",
+				"kicker": "Ticketmaster Brasil notice",
+				"metaPill": "Ticketmaster Brasil notice",
+				"impact": "Headcount not published",
+				"title": "Ticketmaster Brasil customer notice",
+				"summary": "Ticketmaster Brasil emailed customers who bought tickets in 2025 about a security incident tied to a third-party data-analysis tool. The company notified Brazil’s data-protection authority and did not publish a headcount.",
+				"body": "Ticketmaster Brasil emailed customers who bought tickets in 2025 about a security incident tied to a third-party data-analysis tool. The company notified Brazil’s data-protection authority and did not publish a headcount.",
+				"exposed": ["Names", "Email addresses", "CPF", "Phone numbers", "Purchase data", "Last 4 card digits"]
+			},
+			{
+				"id": "incident-2024-snowflake",
+				"date": "May 2024",
+				"datePill": "MAY 2024",
+				"kicker": "Live Nation confirmed May 31, 2024",
+				"metaPill": "Confirmed May 31, 2024",
+				"impact": "560M is a hacker claim",
+				"title": "Third-party cloud database breach",
+				"summary": "Live Nation said it identified unauthorized activity on May 20, 2024 in a third-party cloud database containing company data, primarily from Ticketmaster. Hackers claimed data on 560 million customers; Live Nation did not confirm that count.",
+				"body": "Live Nation said it identified unauthorized activity on May 20, 2024 in a third-party cloud database containing company data, primarily from Ticketmaster. Hackers claimed data on 560 million customers; Live Nation did not confirm that count.",
+				"exposed": ["Names", "Contact information", "Payment card details in customer notices"]
+			}
+		],
+		"compromised": [
+			{
+				"id": "data-2026-brasil",
+				"heading": "2026 Ticketmaster Brasil incident",
+				"confirmedLabel": "Reported from Ticketmaster Brasil’s customer notice",
+				"confirmed": ["Full name", "Gender", "Age range or date of birth", "CPF or other ID used at purchase", "Phone number", "Email address", "City, state, and neighborhood", "Purchase information, including payment method and last 4 card digits"],
+				"hibpLabel": "",
+				"hibp": [],
+				"hibpNote": "",
+				"notConfirmedLabel": "Not involved, per Ticketmaster Brasil",
+				"notConfirmed": ["Full credit card numbers", "Bank account numbers", "Ticketmaster account credentials", "Passwords"],
+				"extra": "Ticketmaster Brasil said the ticket-sales platform and fan account systems were not affected. This incident is also listed in the Brazil register."
+			},
+			{
+				"id": "data-2024",
+				"heading": "2024 Live Nation / Ticketmaster incident",
+				"confirmedLabel": "Described in Ticketmaster customer notices",
+				"confirmed": ["Name", "Basic contact information", "Payment card information such as encrypted credit or debit card numbers and expiration dates"],
+				"hibpLabel": "",
+				"hibp": [],
+				"hibpNote": "",
+				"notConfirmedLabel": "Unconfirmed hacker claim",
+				"notConfirmed": ["560 million customers is a hacker claim, not a Live Nation or Ticketmaster confirmation", "Live Nation did not publish an affected-customer count"],
+				"extra": "Hackers advertising the data also claimed names, addresses, emails, phone numbers, order details, and partial card data. Those sale-listing claims are not a company confirmation."
+			}
+		],
+		"sources": [
+			{"title": "Vazamento expõe dados de clientes da Ticketmaster no Brasil", "url": "https://olhardigital.com.br/2026/10/15/seguranca/vazamento-expoe-dados-de-clientes-da-ticketmaster-no-brasil/", "publisher": "Olhar Digital"},
+			{"title": "Ticketmaster Brazil confirms customer data breach", "url": "https://www.theticketingbusiness.com/2026/10/ticketmaster-brazil-confirms-customer-data-breach/", "publisher": "The Ticketing Business"},
+			{"title": "Live Nation confirms Ticketmaster was hacked", "url": "https://techcrunch.com/2024/05/31/live-nation-confirms-ticketmaster-was-hacked-says-personal-information-stolen-in-data-breach/", "publisher": "TechCrunch"},
+			{"title": "Ticketmaster says customers’ credit card information affected by data breach", "url": "https://www.cbc.ca/news/ticketmaster-data-breach-1.7257764", "publisher": "CBC News"}
+		],
+		"related": [
+			{"href": "/data-breaches/brazil/", "label": "Ticketmaster Brasil in the Brazil register"},
+			{"href": "/data-breaches/", "label": "Data Breaches register"},
+			{"href": "/learning/identity/multi-factor-authentication/", "label": "Multi-factor authentication"},
+			{"href": "/under-attack/", "label": "Under attack?"},
+			{"href": "/solutions/customer-iam/", "label": "Customer IAM"}
+		]
+	},
+	"es": {
+		"llmsTitle": "Brecha de datos de Ticketmaster",
+		"llmsDescription": "Qué ocurrió en los incidentes de Ticketmaster de 2024 y 2026 y qué hacer a continuación.",
+		"title": "Brecha de Ticketmaster: qué ocurrió | HumanAuthn",
+		"description": "Ticketmaster Brasil reveló un incidente en 2026 y Live Nation confirmó una brecha de 2024. Consulta los hechos y la cifra no confirmada de 560 millones.",
+		"h1": "Brecha de datos de Ticketmaster: qué ocurrió y qué hacer",
+		"summary": "Aquí se documentan dos incidentes de Ticketmaster. En octubre de 2026, Ticketmaster Brasil avisó a clientes que compraron entradas en 2025 de que se expusieron nombres, correos, CPF y datos de compra; no publicó el número de afectados. En mayo de 2024, Live Nation confirmó actividad no autorizada en una base en la nube de un tercero con datos principalmente de Ticketmaster y no publicó un recuento de clientes. Unos atacantes afirmaron 560 millones de clientes; esa cifra es una afirmación no confirmada, no una confirmación de Live Nation.",
+		"facts": [
+			{"label": "Incidentes documentados", "value": "2 (2024 y 2026)", "note": "Una revelación de Live Nation en mayo de 2024 y un aviso de Ticketmaster Brasil en octubre de 2026."},
+			{"label": "Afectados en Brasil 2026", "value": "No publicado", "note": "Ticketmaster Brasil no publicó cuántos clientes resultaron afectados."},
+			{"label": "Cifra de Live Nation 2024", "value": "No publicada", "note": "Live Nation confirmó la brecha sin publicar un recuento de clientes."},
+			{"label": "Afirmación de atacantes 2024", "value": "560 millones de clientes", "note": "Afirmación no confirmada de los atacantes. Live Nation no confirmó esa cifra."},
+			{"label": "Vectores principales", "value": "Herramienta de análisis de un tercero; base en la nube de un tercero", "note": "Ticketmaster dijo que el incidente de 2026 implicó una herramienta de análisis de datos de terceros. Live Nation dijo que los datos de 2024 estaban en una base en la nube de un tercero."}
+		],
+		"timeline": [
+			{
+				"id": "incidente-2026-brasil",
+				"latest": true,
+				"date": "Octubre 2026",
+				"datePill": "OCTUBRE 2026",
+				"kicker": "Aviso de Ticketmaster Brasil",
+				"metaPill": "Aviso de Ticketmaster Brasil",
+				"impact": "Cifra no publicada",
+				"title": "Aviso a clientes de Ticketmaster Brasil",
+				"summary": "Ticketmaster Brasil envió un correo a clientes que compraron entradas en 2025 por un incidente ligado a una herramienta de análisis de datos de terceros. La empresa notificó a la autoridad brasileña de protección de datos y no publicó el número de afectados.",
+				"body": "Ticketmaster Brasil envió un correo a clientes que compraron entradas en 2025 por un incidente ligado a una herramienta de análisis de datos de terceros. La empresa notificó a la autoridad brasileña de protección de datos y no publicó el número de afectados.",
+				"exposed": ["Nombres", "Correos electrónicos", "CPF", "Teléfonos", "Datos de compra", "Últimos 4 dígitos de tarjeta"]
+			},
+			{
+				"id": "incidente-2024-nube",
+				"date": "Mayo 2024",
+				"datePill": "MAYO 2024",
+				"kicker": "Live Nation lo confirmó el 31 may 2024",
+				"metaPill": "Confirmado el 31 may 2024",
+				"impact": "560 millones no confirmados",
+				"title": "Brecha en una base en la nube de un tercero",
+				"summary": "Live Nation dijo que identificó actividad no autorizada el 20 de mayo de 2024 en una base en la nube de un tercero con datos de la empresa, principalmente de Ticketmaster. Los atacantes afirmaron datos de 560 millones de clientes; Live Nation no confirmó esa cifra.",
+				"body": "Live Nation dijo que identificó actividad no autorizada el 20 de mayo de 2024 en una base en la nube de un tercero con datos de la empresa, principalmente de Ticketmaster. Los atacantes afirmaron datos de 560 millones de clientes; Live Nation no confirmó esa cifra.",
+				"exposed": ["Nombres", "Datos de contacto", "Datos de tarjeta en avisos a clientes"]
+			}
+		],
+		"compromised": [
+			{
+				"id": "datos-2026-brasil",
+				"heading": "Incidente de Ticketmaster Brasil en 2026",
+				"confirmedLabel": "Según el aviso de Ticketmaster Brasil a clientes",
+				"confirmed": ["Nombre completo", "Género", "Franja de edad o fecha de nacimiento", "CPF u otro documento usado en la compra", "Número de teléfono", "Correo electrónico", "Ciudad, estado y barrio", "Datos de compra, incluido el método de pago y los últimos 4 dígitos de la tarjeta"],
+				"hibpLabel": "",
+				"hibp": [],
+				"hibpNote": "",
+				"notConfirmedLabel": "No implicado, según Ticketmaster Brasil",
+				"notConfirmed": ["Números completos de tarjeta", "Números de cuenta bancaria", "Credenciales de la cuenta de Ticketmaster", "Contraseñas"],
+				"extra": "Ticketmaster Brasil dijo que la plataforma de venta de entradas y los sistemas de cuentas de los fans no se vieron afectados. Este incidente también figura en el registro de Brasil."
+			},
+			{
+				"id": "datos-2024",
+				"heading": "Incidente de Live Nation / Ticketmaster en 2024",
+				"confirmedLabel": "Descrito en avisos de Ticketmaster a clientes",
+				"confirmed": ["Nombre", "Datos básicos de contacto", "Datos de tarjeta, como números cifrados de crédito o débito y fechas de caducidad"],
+				"hibpLabel": "",
+				"hibp": [],
+				"hibpNote": "",
+				"notConfirmedLabel": "Afirmación no confirmada de los atacantes",
+				"notConfirmed": ["560 millones de clientes es una afirmación de los atacantes, no una confirmación de Live Nation o Ticketmaster", "Live Nation no publicó un recuento de clientes afectados"],
+				"extra": "Quienes anunciaban los datos también afirmaron nombres, direcciones, correos, teléfonos, detalles de pedidos y datos parciales de tarjeta. Esas afirmaciones de venta no son una confirmación de la empresa."
+			}
+		],
+		"sources": [
+			{"title": "Vazamento expõe dados de clientes da Ticketmaster no Brasil", "url": "https://olhardigital.com.br/2026/10/15/seguranca/vazamento-expoe-dados-de-clientes-da-ticketmaster-no-brasil/", "publisher": "Olhar Digital"},
+			{"title": "Ticketmaster Brazil confirms customer data breach", "url": "https://www.theticketingbusiness.com/2026/10/ticketmaster-brazil-confirms-customer-data-breach/", "publisher": "The Ticketing Business"},
+			{"title": "Live Nation confirma que Ticketmaster fue hackeada", "url": "https://techcrunch.com/2024/05/31/live-nation-confirms-ticketmaster-was-hacked-says-personal-information-stolen-in-data-breach/", "publisher": "TechCrunch"},
+			{"title": "Ticketmaster dice que la información de tarjetas de clientes se vio afectada", "url": "https://www.cbc.ca/news/ticketmaster-data-breach-1.7257764", "publisher": "CBC News"}
+		],
+		"related": [
+			{"href": "/es/brechas/brasil/", "label": "Ticketmaster Brasil en el registro de Brasil"},
+			{"href": "/es/brechas/", "label": "Registro de brechas de datos"},
+			{"href": "/es/aprendizaje/identity/multi-factor-authentication/", "label": "Autenticación multifactor"},
+			{"href": "/es/bajo-ataque/", "label": "¿Bajo ataque?"},
+			{"href": "/es/solutions/customer-iam/", "label": "IAM de clientes"}
+		]
+	}
+}

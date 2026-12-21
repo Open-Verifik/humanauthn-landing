@@ -1,0 +1,124 @@
+{
+	"slug": "coinbase",
+	"company": "Coinbase",
+	"datePublished": "2026-12-21",
+	"dateModified": "2026-12-21",
+	"paths": {
+		"en": "/data-breach/coinbase/",
+		"es": "/es/brechas/coinbase/"
+	},
+	"en": {
+		"llmsTitle": "Coinbase data breach",
+		"llmsDescription": "What happened in the Coinbase support-agent data theft disclosed in May 2025, and what to do next.",
+		"title": "Coinbase data breach: what happened | HumanAuthn",
+		"description": "Coinbase said 69,461 customers were affected after bribed support agents stole data. See what was exposed and the estimated remediation cost.",
+		"h1": "Coinbase data breach: what happened and what to do",
+		"summary": "Coinbase disclosed on May 15, 2025 that criminals bribed overseas support agents to steal customer data. A later filing said 69,461 customers were affected. The theft was found in January 2025 and continued for months before the public disclosure. Exposed data could include names, emails, partial Social Security numbers, transaction history, balances, and government-ID images. Coinbase estimated remediation and related costs of about $180 million to $400 million.",
+		"facts": [
+			{"label": "Disclosed", "value": "May 15, 2025", "note": "Coinbase published its statement and a regulatory filing that day."},
+			{"label": "Customers affected", "value": "69,461", "note": "Coinbase reported this count in a filing with Maine’s attorney general."},
+			{"label": "How it happened", "value": "Bribed support agents", "note": "Coinbase said criminals bribed overseas support agents to copy customer data."},
+			{"label": "Estimated cost", "value": "Up to $400 million", "note": "Coinbase estimated expenses of about $180 million to $400 million."},
+			{"label": "Not exposed", "value": "Passwords, keys, and funds", "note": "Coinbase said no passwords, private keys, or ability to move customer funds were obtained."}
+		],
+		"timeline": [
+			{
+				"id": "incident-2025",
+				"latest": true,
+				"date": "May 2025",
+				"datePill": "MAY 2025",
+				"kicker": "Theft found January 2025",
+				"metaPill": "Theft found Jan 2025",
+				"impact": "69,461 customers",
+				"title": "Bribed support agents stole customer data",
+				"summary": "Coinbase said criminals recruited overseas support agents to steal account data for a small subset of customers. The company refused a $20 million ransom demand and later said 69,461 customers were affected.",
+				"body": "Coinbase said criminals recruited overseas support agents to steal account data for a small subset of customers. The company refused a $20 million ransom demand and later said 69,461 customers were affected.",
+				"exposed": ["Names", "Emails", "Partial SSNs", "Transaction history", "Balances", "Government-ID images"]
+			}
+		],
+		"compromised": [
+			{
+				"id": "data-2025",
+				"heading": "2025 incident",
+				"confirmedLabel": "Confirmed by Coinbase",
+				"confirmed": ["Names", "Addresses", "Phone numbers", "Email addresses", "Masked Social Security numbers, last 4 digits", "Masked bank-account numbers and some bank identifiers", "Government-ID images", "Account balances and transaction history"],
+				"hibpLabel": "",
+				"hibp": [],
+				"hibpNote": "",
+				"notConfirmedLabel": "Not obtained, per Coinbase",
+				"notConfirmed": ["Login credentials or 2FA codes", "Private keys", "Ability to move or access customer funds", "Coinbase Prime accounts", "Hot or cold wallets"],
+				"extra": "Reporting tied the bribed agents to TaskUs support operations. Coinbase said the incident dated back to December 26, 2024 in its Maine filing, and that the theft was identified in early 2025."
+			}
+		],
+		"sources": [
+			{"title": "Protecting our customers — standing up to extortionists", "url": "https://www.coinbase.com/blog/protecting-our-customers-standing-up-to-extortionists", "publisher": "Coinbase"},
+			{"title": "Coinbase says recent data breach impacts 69,461 customers", "url": "https://www.bleepingcomputer.com/news/security/coinbase-says-recent-data-breach-impacts-69-461-customers/", "publisher": "BleepingComputer"},
+			{"title": "Coinbase warns of up to $400 million hit from cyberattack", "url": "https://www.reuters.com/business/coinbase-says-cyber-criminals-stole-account-data-some-customers-2025-05-15/", "publisher": "Reuters"},
+			{"title": "Coinbase says its data breach affects at least 69,000 customers", "url": "https://techcrunch.com/2025/05/21/coinbase-says-its-data-breach-affects-at-least-69000-customers/", "publisher": "TechCrunch"}
+		],
+		"related": [
+			{"href": "/data-breaches/", "label": "Data Breaches register"},
+			{"href": "/learning/identity/multi-factor-authentication/", "label": "Multi-factor authentication"},
+			{"href": "/learning/identity/security-token/", "label": "Security tokens"},
+			{"href": "/under-attack/", "label": "Under attack?"},
+			{"href": "/solutions/customer-iam/", "label": "Customer IAM"}
+		]
+	},
+	"es": {
+		"llmsTitle": "Brecha de datos de Coinbase",
+		"llmsDescription": "Qué ocurrió en el robo de datos de agentes de soporte de Coinbase revelado en mayo de 2025 y qué hacer a continuación.",
+		"title": "Brecha de Coinbase: qué ocurrió | HumanAuthn",
+		"description": "Coinbase dijo que 69.461 clientes resultaron afectados después de que agentes de soporte sobornados robaran datos. Consulta qué se expuso y el coste estimado.",
+		"h1": "Brecha de datos de Coinbase: qué ocurrió y qué hacer",
+		"summary": "Coinbase reveló el 15 de mayo de 2025 que delincuentes sobornaron a agentes de soporte en el extranjero para robar datos de clientes. Una presentación posterior dijo que 69.461 clientes resultaron afectados. El robo se detectó en enero de 2025 y continuó durante meses antes de la revelación pública. Los datos expuestos podían incluir nombres, correos, números parciales de Seguro Social, historial de transacciones, saldos e imágenes de documentos oficiales. Coinbase estimó costes de remediación y relacionados de unos 180 a 400 millones de dólares.",
+		"facts": [
+			{"label": "Revelada", "value": "15 de mayo de 2025", "note": "Coinbase publicó su declaración y una presentación regulatoria ese día."},
+			{"label": "Clientes afectados", "value": "69.461", "note": "Coinbase comunicó esta cifra en una presentación ante la fiscalía de Maine."},
+			{"label": "Cómo ocurrió", "value": "Agentes de soporte sobornados", "note": "Coinbase dijo que delincuentes sobornaron a agentes de soporte en el extranjero para copiar datos de clientes."},
+			{"label": "Coste estimado", "value": "Hasta 400 millones de dólares", "note": "Coinbase estimó gastos de unos 180 a 400 millones de dólares."},
+			{"label": "No expuesto", "value": "Contraseñas, claves y fondos", "note": "Coinbase dijo que no se obtuvieron contraseñas, claves privadas ni capacidad para mover fondos de clientes."}
+		],
+		"timeline": [
+			{
+				"id": "incidente-2025",
+				"latest": true,
+				"date": "Mayo 2025",
+				"datePill": "MAYO 2025",
+				"kicker": "Robo detectado en enero de 2025",
+				"metaPill": "Detectado en ene 2025",
+				"impact": "69.461 clientes",
+				"title": "Agentes de soporte sobornados robaron datos",
+				"summary": "Coinbase dijo que delincuentes reclutaron a agentes de soporte en el extranjero para robar datos de cuentas de un subconjunto pequeño de clientes. La empresa rechazó una demanda de rescate de 20 millones de dólares y dijo después que 69.461 clientes resultaron afectados.",
+				"body": "Coinbase dijo que delincuentes reclutaron a agentes de soporte en el extranjero para robar datos de cuentas de un subconjunto pequeño de clientes. La empresa rechazó una demanda de rescate de 20 millones de dólares y dijo después que 69.461 clientes resultaron afectados.",
+				"exposed": ["Nombres", "Correos", "Seguro Social parcial", "Historial de transacciones", "Saldos", "Imágenes de documentos"]
+			}
+		],
+		"compromised": [
+			{
+				"id": "datos-2025",
+				"heading": "Incidente de 2025",
+				"confirmedLabel": "Confirmado por Coinbase",
+				"confirmed": ["Nombres", "Direcciones", "Números de teléfono", "Correos electrónicos", "Números de Seguro Social enmascarados, últimos 4 dígitos", "Números de cuenta bancaria enmascarados y algunos identificadores bancarios", "Imágenes de documentos oficiales", "Saldos e historial de transacciones"],
+				"hibpLabel": "",
+				"hibp": [],
+				"hibpNote": "",
+				"notConfirmedLabel": "No obtenido, según Coinbase",
+				"notConfirmed": ["Credenciales de acceso o códigos 2FA", "Claves privadas", "Capacidad para mover o acceder a fondos", "Cuentas Coinbase Prime", "Monederos calientes o fríos"],
+				"extra": "Los reportes vincularon a los agentes sobornados con operaciones de soporte de TaskUs. Coinbase dijo en su presentación de Maine que el incidente se remontaba al 26 de diciembre de 2024, y que el robo se identificó a principios de 2025."
+			}
+		],
+		"sources": [
+			{"title": "Proteger a nuestros clientes: plantarle cara a los extorsionadores", "url": "https://www.coinbase.com/blog/protecting-our-customers-standing-up-to-extortionists", "publisher": "Coinbase"},
+			{"title": "Coinbase dice que la brecha afectó a 69.461 clientes", "url": "https://www.bleepingcomputer.com/news/security/coinbase-says-recent-data-breach-impacts-69-461-customers/", "publisher": "BleepingComputer"},
+			{"title": "Coinbase advierte de un impacto de hasta 400 millones de dólares", "url": "https://www.reuters.com/business/coinbase-says-cyber-criminals-stole-account-data-some-customers-2025-05-15/", "publisher": "Reuters"},
+			{"title": "Coinbase dice que su brecha afecta al menos a 69.000 clientes", "url": "https://techcrunch.com/2025/05/21/coinbase-says-its-data-breach-affects-at-least-69000-customers/", "publisher": "TechCrunch"}
+		],
+		"related": [
+			{"href": "/es/brechas/", "label": "Registro de brechas de datos"},
+			{"href": "/es/aprendizaje/identity/multi-factor-authentication/", "label": "Autenticación multifactor"},
+			{"href": "/es/aprendizaje/identity/security-token/", "label": "Tokens de seguridad"},
+			{"href": "/es/bajo-ataque/", "label": "¿Bajo ataque?"},
+			{"href": "/es/solutions/customer-iam/", "label": "IAM de clientes"}
+		]
+	}
+}

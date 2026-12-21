@@ -1,0 +1,174 @@
+{
+	"slug": "att",
+	"company": "AT&T",
+	"datePublished": "2026-12-21",
+	"dateModified": "2026-12-21",
+	"paths": {
+		"en": "/data-breach/att/",
+		"es": "/es/brechas/att/"
+	},
+	"en": {
+		"llmsTitle": "AT&T data breach",
+		"llmsDescription": "What happened in the AT&T incidents disclosed in 2024, and what to do next.",
+		"title": "AT&T data breach: what happened | HumanAuthn",
+		"description": "AT&T disclosed a 2024 call-record breach and later acknowledged a 2021 dataset. See confirmed counts, HIBP figures, and what was exposed.",
+		"h1": "AT&T data breach: what happened and what to do",
+		"summary": "AT&T has two widely reported 2024 disclosures. In July 2024 it said criminals downloaded call and text records for nearly all wireless customers; AT&T told TechCrunch it would notify about 110 million customers. Separately, a dataset dating to 2021 was posted in March 2024: Have I Been Pwned indexed 49.1 million unique email addresses, and AT&T later said the set covered about 7.6 million current and 65.4 million former account holders.",
+		"facts": [
+			{"label": "Documented incidents", "value": "2 disclosures in 2024", "note": "July 2024 call and text records, and a March 2024 posting of a 2021 dataset."},
+			{"label": "July 2024 notice", "value": "About 110 million customers", "note": "AT&T told TechCrunch it would notify about 110 million customers. Reuters reported about 109 million accounts."},
+			{"label": "2021 dataset (HIBP)", "value": "49.1M unique emails", "note": "Have I Been Pwned indexed 49.1 million unique email addresses on March 19, 2024."},
+			{"label": "AT&T account-holder count", "value": "7.6M current, 65.4M former", "note": "AT&T said the March 2024 dataset appeared to be from 2019 or earlier."},
+			{"label": "Primary vectors", "value": "Third-party cloud workspace; leaked dataset", "note": "The July 2024 records came from an AT&T workspace on a third-party cloud platform."}
+		],
+		"timeline": [
+			{
+				"id": "incident-2024-calls",
+				"latest": true,
+				"date": "July 2024",
+				"datePill": "JULY 2024",
+				"kicker": "Disclosed July 12, 2024",
+				"metaPill": "Disclosed Jul 12, 2024",
+				"impact": "~110M customers notified",
+				"title": "Call and text records downloaded",
+				"summary": "AT&T said criminals downloaded call and text records for nearly all of its wireless customers from a third-party cloud workspace. The records covered May 1 to October 31, 2022, plus January 2, 2023 for a small number of customers.",
+				"body": "AT&T said criminals downloaded call and text records for nearly all of its wireless customers from a third-party cloud workspace. The records covered May 1 to October 31, 2022, plus January 2, 2023 for a small number of customers.",
+				"exposed": ["Call and text records", "Phone numbers interacted with", "Call counts and duration", "Cell-site IDs for a subset"]
+			},
+			{
+				"id": "incident-2021-dataset",
+				"date": "March 2024",
+				"datePill": "MARCH 2024",
+				"kicker": "Added to HIBP Mar 19, 2024",
+				"metaPill": "Added to HIBP · Mar 19, 2024",
+				"impact": "49.1M emails (HIBP)",
+				"title": "2021 dataset posted publicly",
+				"summary": "A dataset first offered in 2021 was posted publicly in March 2024. Have I Been Pwned indexed 49.1 million unique email addresses; AT&T later said the data covered about 7.6 million current and 65.4 million former account holders.",
+				"body": "A dataset first offered in 2021 was posted publicly in March 2024. Have I Been Pwned indexed 49.1 million unique email addresses; AT&T later said the data covered about 7.6 million current and 65.4 million former account holders.",
+				"exposed": ["Names", "Email addresses", "Mailing addresses", "Dates of birth", "Phone numbers", "Social Security numbers"]
+			}
+		],
+		"compromised": [
+			{
+				"id": "data-2024-calls",
+				"heading": "July 2024 call and text records",
+				"confirmedLabel": "Confirmed by AT&T",
+				"confirmed": ["Records of calls and texts", "Telephone numbers interacted with", "Counts of interactions", "Aggregate call duration", "Cell-site identification numbers for a subset"],
+				"hibpLabel": "",
+				"hibp": [],
+				"hibpNote": "",
+				"notConfirmedLabel": "Not included, per AT&T",
+				"notConfirmed": ["Content of calls or texts", "Customer names", "Social Security numbers", "Dates of birth"],
+				"extra": "AT&T said names are not in the records, but a phone number can often be linked to a name with public tools. Cell-site IDs can indicate an approximate location."
+			},
+			{
+				"id": "data-2021-dataset",
+				"heading": "2021 dataset posted in March 2024",
+				"confirmedLabel": "Acknowledged by AT&T",
+				"confirmed": ["Full names", "Email addresses", "Mailing addresses", "Phone numbers", "Social Security numbers", "Dates of birth", "AT&T account numbers", "Passcodes"],
+				"hibpLabel": "HIBP dataset classes",
+				"hibp": ["Dates of birth", "Email addresses", "Government issued IDs", "Names", "Phone numbers", "Physical addresses"],
+				"hibpNote": "HIBP lists 49.1 million unique email addresses. That is a dataset count, not AT&T’s account-holder tally.",
+				"notConfirmedLabel": "Count to treat separately",
+				"notConfirmed": ["49.1 million is the HIBP unique-email count, not a substitute for AT&T’s 7.6 million current and 65.4 million former account holders"],
+				"extra": "AT&T first said it saw no evidence the data came from its systems, then said AT&T-specific fields were in the set and that the source could be AT&T or a vendor."
+			}
+		],
+		"sources": [
+			{"title": "Crooks steal phone, SMS records for nearly all AT&T customers", "url": "https://krebsonsecurity.com/2024/07/hackers-steal-phone-sms-records-for-nearly-all-att-customers/", "publisher": "Krebs on Security"},
+			{"title": "AT&T says criminals stole phone records of nearly all customers", "url": "https://techcrunch.com/2024/07/12/att-phone-records-stolen-data-breach/", "publisher": "TechCrunch"},
+			{"title": "AT&T Form 8-K on the call-log incident", "url": "https://www.sec.gov/Archives/edgar/data/732717/000073271724000046/0000732717-24-000046.txt", "publisher": "U.S. Securities and Exchange Commission"},
+			{"title": "Have I Been Pwned: AT&T", "url": "https://haveibeenpwned.com/breach/allegedatt", "publisher": "Have I Been Pwned"},
+			{"title": "AT&T acknowledges data leak that hit 73 million current and former users", "url": "https://arstechnica.com/tech-policy/2024/04/att-acknowledges-data-leak-that-hit-73-million-current-and-former-users/", "publisher": "Ars Technica"}
+		],
+		"related": [
+			{"href": "/data-breaches/", "label": "Data Breaches register"},
+			{"href": "/learning/identity/multi-factor-authentication/", "label": "Multi-factor authentication"},
+			{"href": "/learning/identity/security-token/", "label": "Security tokens"},
+			{"href": "/under-attack/", "label": "Under attack?"},
+			{"href": "/solutions/customer-iam/", "label": "Customer IAM"}
+		]
+	},
+	"es": {
+		"llmsTitle": "Brecha de datos de AT&T",
+		"llmsDescription": "Qué ocurrió en los incidentes de AT&T revelados en 2024 y qué hacer a continuación.",
+		"title": "Brecha de AT&T: qué ocurrió | HumanAuthn",
+		"description": "AT&T reveló en 2024 una brecha de registros de llamadas y reconoció un conjunto de 2021. Consulta cifras confirmadas, datos de HIBP y qué se expuso.",
+		"h1": "Brecha de datos de AT&T: qué ocurrió y qué hacer",
+		"summary": "AT&T tiene dos revelaciones ampliamente reportadas en 2024. En julio de 2024 dijo que delincuentes descargaron registros de llamadas y mensajes de casi todos sus clientes inalámbricos; AT&T dijo a TechCrunch que notificaría a unos 110 millones de clientes. Por separado, un conjunto que data de 2021 se publicó en marzo de 2024: Have I Been Pwned indexó 49,1 millones de correos únicos, y AT&T dijo después que el conjunto cubría a unos 7,6 millones de titulares actuales y 65,4 millones de antiguos.",
+		"facts": [
+			{"label": "Incidentes documentados", "value": "2 revelaciones en 2024", "note": "Registros de llamadas y mensajes de julio de 2024, y la publicación en marzo de 2024 de un conjunto de 2021."},
+			{"label": "Aviso de julio de 2024", "value": "Unos 110 millones de clientes", "note": "AT&T dijo a TechCrunch que notificaría a unos 110 millones de clientes. Reuters informó de unos 109 millones de cuentas."},
+			{"label": "Conjunto de 2021 (HIBP)", "value": "49,1 millones de correos únicos", "note": "Have I Been Pwned indexó 49,1 millones de correos únicos el 19 de marzo de 2024."},
+			{"label": "Titulares según AT&T", "value": "7,6 millones actuales y 65,4 millones antiguos", "note": "AT&T dijo que el conjunto de marzo de 2024 parecía ser de 2019 o anterior."},
+			{"label": "Vectores principales", "value": "Espacio en la nube de un tercero; conjunto filtrado", "note": "Los registros de julio de 2024 salieron de un espacio de AT&T en una plataforma en la nube de un tercero."}
+		],
+		"timeline": [
+			{
+				"id": "incidente-2024-llamadas",
+				"latest": true,
+				"date": "Julio 2024",
+				"datePill": "JULIO 2024",
+				"kicker": "Revelado el 12 jul 2024",
+				"metaPill": "Revelado el 12 jul 2024",
+				"impact": "~110 millones notificados",
+				"title": "Descarga de registros de llamadas y mensajes",
+				"summary": "AT&T dijo que delincuentes descargaron registros de llamadas y mensajes de casi todos sus clientes inalámbricos desde un espacio en la nube de un tercero. Los registros cubrían del 1 de mayo al 31 de octubre de 2022, y el 2 de enero de 2023 para un número reducido de clientes.",
+				"body": "AT&T dijo que delincuentes descargaron registros de llamadas y mensajes de casi todos sus clientes inalámbricos desde un espacio en la nube de un tercero. Los registros cubrían del 1 de mayo al 31 de octubre de 2022, y el 2 de enero de 2023 para un número reducido de clientes.",
+				"exposed": ["Registros de llamadas y mensajes", "Números con los que se interactuó", "Recuentos y duración", "IDs de celda en un subconjunto"]
+			},
+			{
+				"id": "incidente-2021-conjunto",
+				"date": "Marzo 2024",
+				"datePill": "MARZO 2024",
+				"kicker": "Añadido a HIBP el 19 mar 2024",
+				"metaPill": "Añadido a HIBP · 19 mar 2024",
+				"impact": "49,1 millones de correos (HIBP)",
+				"title": "Publicación de un conjunto de 2021",
+				"summary": "Un conjunto ofrecido por primera vez en 2021 se publicó en marzo de 2024. Have I Been Pwned indexó 49,1 millones de correos únicos; AT&T dijo después que los datos cubrían a unos 7,6 millones de titulares actuales y 65,4 millones de antiguos.",
+				"body": "Un conjunto ofrecido por primera vez en 2021 se publicó en marzo de 2024. Have I Been Pwned indexó 49,1 millones de correos únicos; AT&T dijo después que los datos cubrían a unos 7,6 millones de titulares actuales y 65,4 millones de antiguos.",
+				"exposed": ["Nombres", "Correos electrónicos", "Direcciones postales", "Fechas de nacimiento", "Números de teléfono", "Números de Seguro Social"]
+			}
+		],
+		"compromised": [
+			{
+				"id": "datos-2024-llamadas",
+				"heading": "Registros de llamadas y mensajes de julio de 2024",
+				"confirmedLabel": "Confirmado por AT&T",
+				"confirmed": ["Registros de llamadas y mensajes", "Números de teléfono con los que se interactuó", "Recuentos de interacciones", "Duración agregada de llamadas", "Identificadores de celda en un subconjunto"],
+				"hibpLabel": "",
+				"hibp": [],
+				"hibpNote": "",
+				"notConfirmedLabel": "No incluido, según AT&T",
+				"notConfirmed": ["Contenido de llamadas o mensajes", "Nombres de clientes", "Números de Seguro Social", "Fechas de nacimiento"],
+				"extra": "AT&T dijo que los nombres no están en los registros, pero un número de teléfono a menudo puede vincularse a un nombre con herramientas públicas. Los identificadores de celda pueden indicar una ubicación aproximada."
+			},
+			{
+				"id": "datos-2021-conjunto",
+				"heading": "Conjunto de 2021 publicado en marzo de 2024",
+				"confirmedLabel": "Reconocido por AT&T",
+				"confirmed": ["Nombres completos", "Correos electrónicos", "Direcciones postales", "Números de teléfono", "Números de Seguro Social", "Fechas de nacimiento", "Números de cuenta de AT&T", "Códigos de acceso"],
+				"hibpLabel": "Clases del conjunto de HIBP",
+				"hibp": ["Fechas de nacimiento", "Correos electrónicos", "Documentos de identidad oficiales", "Nombres", "Números de teléfono", "Direcciones físicas"],
+				"hibpNote": "HIBP lista 49,1 millones de correos únicos. Es una cifra del conjunto, no el recuento de titulares de AT&T.",
+				"notConfirmedLabel": "Cifra que debe tratarse por separado",
+				"notConfirmed": ["49,1 millones es el recuento de correos únicos de HIBP, no un sustituto de los 7,6 millones de titulares actuales y 65,4 millones de antiguos de AT&T"],
+				"extra": "AT&T dijo primero que no veía pruebas de que los datos salieran de sus sistemas; después dijo que había campos específicos de AT&T y que el origen podía ser AT&T o un proveedor."
+			}
+		],
+		"sources": [
+			{"title": "Crooks steal phone, SMS records for nearly all AT&T customers", "url": "https://krebsonsecurity.com/2024/07/hackers-steal-phone-sms-records-for-nearly-all-att-customers/", "publisher": "Krebs on Security"},
+			{"title": "AT&T says criminals stole phone records of nearly all customers", "url": "https://techcrunch.com/2024/07/12/att-phone-records-stolen-data-breach/", "publisher": "TechCrunch"},
+			{"title": "AT&T Form 8-K on the call-log incident", "url": "https://www.sec.gov/Archives/edgar/data/732717/000073271724000046/0000732717-24-000046.txt", "publisher": "U.S. Securities and Exchange Commission"},
+			{"title": "Have I Been Pwned: AT&T", "url": "https://haveibeenpwned.com/breach/allegedatt", "publisher": "Have I Been Pwned"},
+			{"title": "AT&T reconoce una filtración que afectó a 73 millones de usuarios actuales y antiguos", "url": "https://arstechnica.com/tech-policy/2024/04/att-acknowledges-data-leak-that-hit-73-million-current-and-former-users/", "publisher": "Ars Technica"}
+		],
+		"related": [
+			{"href": "/es/brechas/", "label": "Registro de brechas de datos"},
+			{"href": "/es/aprendizaje/identity/multi-factor-authentication/", "label": "Autenticación multifactor"},
+			{"href": "/es/aprendizaje/identity/security-token/", "label": "Tokens de seguridad"},
+			{"href": "/es/bajo-ataque/", "label": "¿Bajo ataque?"},
+			{"href": "/es/solutions/customer-iam/", "label": "IAM de clientes"}
+		]
+	}
+}
