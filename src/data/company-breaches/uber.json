@@ -1,0 +1,172 @@
+{
+	"slug": "uber",
+	"company": "Uber",
+	"datePublished": "2026-12-21",
+	"dateModified": "2026-12-21",
+	"paths": {
+		"en": "/data-breach/uber/",
+		"es": "/es/brechas/uber/"
+	},
+	"en": {
+		"llmsTitle": "Uber data breach",
+		"llmsDescription": "What happened in the Uber incidents of 2016 and 2022, and what to do next.",
+		"title": "Uber data breach: what happened | HumanAuthn",
+		"description": "Uber disclosed a 2016 breach of 57 million riders and drivers in 2017, and a 2022 contractor MFA-fatigue attack. See what was exposed.",
+		"h1": "Uber data breach: what happened and what to do",
+		"summary": "Uber has two incidents on this page. In September 2022, an attacker used a contractor’s credentials and repeated MFA prompts to reach internal tools; Uber said it found no evidence that production systems holding sensitive user data were accessed. Separately, Uber disclosed on November 21, 2017 that a 2016 breach exposed personal information of 57 million riders and drivers, including names and driver’s license numbers of about 600,000 U.S. drivers.",
+		"facts": [
+			{"label": "Documented incidents", "value": "2 (2016 and 2022)", "note": "A 2016 breach disclosed in 2017, and a September 2022 internal-systems incident."},
+			{"label": "2016 people affected", "value": "57 million riders and drivers", "note": "Uber disclosed this figure on November 21, 2017."},
+			{"label": "2016 U.S. driver licenses", "value": "About 600,000", "note": "Uber said names and driver’s license numbers of about 600,000 U.S. drivers were taken."},
+			{"label": "2022 user databases", "value": "No evidence of access", "note": "Uber said it had not seen the attacker access production systems that store sensitive user information."},
+			{"label": "2022 vector", "value": "Contractor MFA fatigue", "note": "Uber said an EXT contractor’s account was compromised and an MFA prompt was eventually accepted."}
+		],
+		"timeline": [
+			{
+				"id": "incident-2022",
+				"latest": true,
+				"date": "September 2022",
+				"datePill": "SEPTEMBER 2022",
+				"kicker": "Uber security update",
+				"metaPill": "Uber security update",
+				"impact": "Internal systems accessed",
+				"title": "Contractor MFA-fatigue attack",
+				"summary": "Uber said an attacker compromised an external contractor’s account, likely with a password bought after malware infected the contractor’s device, then got an MFA prompt accepted. The attacker reached internal tools including Slack, G-Suite, and HackerOne.",
+				"body": "Uber said an attacker compromised an external contractor’s account, likely with a password bought after malware infected the contractor’s device, then got an MFA prompt accepted. The attacker reached internal tools including Slack, G-Suite, and HackerOne.",
+				"exposed": ["Internal Slack messages", "Some finance invoice data", "HackerOne bug reports"]
+			},
+			{
+				"id": "incident-2016",
+				"date": "2016, disclosed 2017",
+				"datePill": "2016 / 2017",
+				"kicker": "Disclosed November 21, 2017",
+				"metaPill": "Disclosed Nov 21, 2017",
+				"impact": "57M riders and drivers",
+				"title": "2016 breach disclosed a year later",
+				"summary": "Uber said attackers accessed a third-party cloud service in 2016 and downloaded personal information of 57 million riders and drivers. The company disclosed the incident on November 21, 2017.",
+				"body": "Uber said attackers accessed a third-party cloud service in 2016 and downloaded personal information of 57 million riders and drivers. The company disclosed the incident on November 21, 2017.",
+				"exposed": ["Rider names", "Email addresses", "Phone numbers", "Driver names", "About 600,000 U.S. driver’s license numbers"]
+			}
+		],
+		"compromised": [
+			{
+				"id": "data-2022",
+				"heading": "September 2022 incident",
+				"confirmedLabel": "Confirmed by Uber",
+				"confirmed": ["Internal Slack messages", "Information from an internal finance invoice tool", "HackerOne vulnerability reports"],
+				"hibpLabel": "",
+				"hibp": [],
+				"hibpNote": "",
+				"notConfirmedLabel": "No evidence of access, per Uber",
+				"notConfirmed": ["Production systems that power the apps", "User accounts", "Credit card numbers", "Bank account information", "Trip history", "Customer data in cloud storage"],
+				"extra": "Uber said it believes the attacker was affiliated with Lapsus$. That attribution is Uber’s assessment."
+			},
+			{
+				"id": "data-2016",
+				"heading": "2016 incident, disclosed in 2017",
+				"confirmedLabel": "Confirmed by Uber",
+				"confirmed": ["Names, email addresses, and mobile phone numbers of riders", "Personal information of drivers", "Names and driver’s license numbers of about 600,000 drivers in the U.S."],
+				"hibpLabel": "",
+				"hibp": [],
+				"hibpNote": "",
+				"notConfirmedLabel": "Not taken, per Uber",
+				"notConfirmed": ["Location history", "Credit card numbers", "Bank account numbers", "Social Security numbers", "Dates of birth"],
+				"extra": "Bloomberg reported that the 57 million figure included about 50 million riders and about 7 million drivers. Uber’s public statement used 57 million users and drivers."
+			}
+		],
+		"sources": [
+			{"title": "Uber security update", "url": "https://www.uber.com/newsroom/security-update/", "publisher": "Uber"},
+			{"title": "Uber links breach to Lapsus$ group, blames contractor for hack", "url": "https://www.bleepingcomputer.com/news/security/uber-links-breach-to-lapsus-group-blames-contractor-for-hack/", "publisher": "BleepingComputer"},
+			{"title": "Uber concealed cyberattack that exposed 57 million people’s data", "url": "https://www.bloomberg.com/news/articles/2017-11-21/uber-concealed-cyberattack-that-exposed-57-million-people-s-data", "publisher": "Bloomberg"},
+			{"title": "Uber hack exposes data of 57 million users and drivers", "url": "https://www.cnbc.com/2017/11/21/uber-hack-exposes-data-of-57-million-users-and-drivers-report-says.html", "publisher": "CNBC"}
+		],
+		"related": [
+			{"href": "/data-breaches/", "label": "Data Breaches register"},
+			{"href": "/learning/identity/multi-factor-authentication/", "label": "Multi-factor authentication"},
+			{"href": "/learning/identity/security-token/", "label": "Security tokens"},
+			{"href": "/under-attack/", "label": "Under attack?"},
+			{"href": "/solutions/customer-iam/", "label": "Customer IAM"}
+		]
+	},
+	"es": {
+		"llmsTitle": "Brecha de datos de Uber",
+		"llmsDescription": "Qué ocurrió en los incidentes de Uber de 2016 y 2022 y qué hacer a continuación.",
+		"title": "Brecha de Uber: qué ocurrió | HumanAuthn",
+		"description": "Uber reveló en 2017 una brecha de 2016 de 57 millones de usuarios y conductores, y un ataque de fatiga MFA a un contratista en 2022.",
+		"h1": "Brecha de datos de Uber: qué ocurrió y qué hacer",
+		"summary": "Uber tiene dos incidentes en esta página. En septiembre de 2022, un atacante usó las credenciales de un contratista y avisos MFA repetidos para llegar a herramientas internas; Uber dijo que no encontró pruebas de acceso a sistemas de producción con datos sensibles de usuarios. Por separado, Uber reveló el 21 de noviembre de 2017 que una brecha de 2016 expuso información personal de 57 millones de usuarios y conductores, incluidos nombres y números de licencia de unos 600.000 conductores en EE. UU.",
+		"facts": [
+			{"label": "Incidentes documentados", "value": "2 (2016 y 2022)", "note": "Una brecha de 2016 revelada en 2017, y un incidente de sistemas internos de septiembre de 2022."},
+			{"label": "Personas afectadas en 2016", "value": "57 millones de usuarios y conductores", "note": "Uber reveló esta cifra el 21 de noviembre de 2017."},
+			{"label": "Licencias de EE. UU. en 2016", "value": "Unos 600.000", "note": "Uber dijo que se tomaron nombres y números de licencia de unos 600.000 conductores en EE. UU."},
+			{"label": "Bases de usuarios en 2022", "value": "Sin pruebas de acceso", "note": "Uber dijo que no había visto que el atacante accediera a sistemas de producción que guardan información sensible de usuarios."},
+			{"label": "Vector de 2022", "value": "Fatiga MFA de un contratista", "note": "Uber dijo que se comprometió la cuenta de un contratista EXT y que al final se aceptó un aviso MFA."}
+		],
+		"timeline": [
+			{
+				"id": "incidente-2022",
+				"latest": true,
+				"date": "Septiembre 2022",
+				"datePill": "SEPTIEMBRE 2022",
+				"kicker": "Actualización de seguridad de Uber",
+				"metaPill": "Actualización de seguridad",
+				"impact": "Sistemas internos accedidos",
+				"title": "Ataque de fatiga MFA a un contratista",
+				"summary": "Uber dijo que un atacante comprometió la cuenta de un contratista externo, probablemente con una contraseña comprada tras infectar su dispositivo, y logró que se aceptara un aviso MFA. El atacante llegó a herramientas internas como Slack, G-Suite y HackerOne.",
+				"body": "Uber dijo que un atacante comprometió la cuenta de un contratista externo, probablemente con una contraseña comprada tras infectar su dispositivo, y logró que se aceptara un aviso MFA. El atacante llegó a herramientas internas como Slack, G-Suite y HackerOne.",
+				"exposed": ["Mensajes internos de Slack", "Algunos datos de facturas", "Informes de errores de HackerOne"]
+			},
+			{
+				"id": "incidente-2016",
+				"date": "2016, revelada en 2017",
+				"datePill": "2016 / 2017",
+				"kicker": "Revelada el 21 nov 2017",
+				"metaPill": "Revelada el 21 nov 2017",
+				"impact": "57 millones de usuarios y conductores",
+				"title": "Brecha de 2016 revelada un año después",
+				"summary": "Uber dijo que unos atacantes accedieron en 2016 a un servicio en la nube de un tercero y descargaron información personal de 57 millones de usuarios y conductores. La empresa reveló el incidente el 21 de noviembre de 2017.",
+				"body": "Uber dijo que unos atacantes accedieron en 2016 a un servicio en la nube de un tercero y descargaron información personal de 57 millones de usuarios y conductores. La empresa reveló el incidente el 21 de noviembre de 2017.",
+				"exposed": ["Nombres de usuarios", "Correos electrónicos", "Teléfonos", "Nombres de conductores", "Unos 600.000 números de licencia en EE. UU."]
+			}
+		],
+		"compromised": [
+			{
+				"id": "datos-2022",
+				"heading": "Incidente de septiembre de 2022",
+				"confirmedLabel": "Confirmado por Uber",
+				"confirmed": ["Mensajes internos de Slack", "Información de una herramienta interna de facturas", "Informes de vulnerabilidades de HackerOne"],
+				"hibpLabel": "",
+				"hibp": [],
+				"hibpNote": "",
+				"notConfirmedLabel": "Sin pruebas de acceso, según Uber",
+				"notConfirmed": ["Sistemas de producción de las apps", "Cuentas de usuario", "Números de tarjeta", "Información de cuentas bancarias", "Historial de viajes", "Datos de clientes en almacenamiento en la nube"],
+				"extra": "Uber dijo que cree que el atacante estaba afiliado a Lapsus$. Esa atribución es la evaluación de Uber."
+			},
+			{
+				"id": "datos-2016",
+				"heading": "Incidente de 2016, revelado en 2017",
+				"confirmedLabel": "Confirmado por Uber",
+				"confirmed": ["Nombres, correos y teléfonos móviles de usuarios", "Información personal de conductores", "Nombres y números de licencia de unos 600.000 conductores en EE. UU."],
+				"hibpLabel": "",
+				"hibp": [],
+				"hibpNote": "",
+				"notConfirmedLabel": "No sustraído, según Uber",
+				"notConfirmed": ["Historial de ubicaciones", "Números de tarjeta", "Números de cuenta bancaria", "Números de Seguro Social", "Fechas de nacimiento"],
+				"extra": "Bloomberg informó de que la cifra de 57 millones incluía a unos 50 millones de usuarios y unos 7 millones de conductores. La declaración pública de Uber usó 57 millones de usuarios y conductores."
+			}
+		],
+		"sources": [
+			{"title": "Actualización de seguridad de Uber", "url": "https://www.uber.com/newsroom/security-update/", "publisher": "Uber"},
+			{"title": "Uber vincula la brecha con Lapsus$ y culpa a un contratista", "url": "https://www.bleepingcomputer.com/news/security/uber-links-breach-to-lapsus-group-blames-contractor-for-hack/", "publisher": "BleepingComputer"},
+			{"title": "Uber ocultó un ciberataque que expuso datos de 57 millones de personas", "url": "https://www.bloomberg.com/news/articles/2017-11-21/uber-concealed-cyberattack-that-exposed-57-million-people-s-data", "publisher": "Bloomberg"},
+			{"title": "El hackeo de Uber expuso datos de 57 millones de usuarios y conductores", "url": "https://www.cnbc.com/2017/11/21/uber-hack-exposes-data-of-57-million-users-and-drivers-report-says.html", "publisher": "CNBC"}
+		],
+		"related": [
+			{"href": "/es/brechas/", "label": "Registro de brechas de datos"},
+			{"href": "/es/aprendizaje/identity/multi-factor-authentication/", "label": "Autenticación multifactor"},
+			{"href": "/es/aprendizaje/identity/security-token/", "label": "Tokens de seguridad"},
+			{"href": "/es/bajo-ataque/", "label": "¿Bajo ataque?"},
+			{"href": "/es/solutions/customer-iam/", "label": "IAM de clientes"}
+		]
+	}
+}

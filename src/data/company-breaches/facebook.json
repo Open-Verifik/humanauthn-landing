@@ -1,0 +1,124 @@
+{
+	"slug": "facebook",
+	"company": "Facebook",
+	"datePublished": "2026-12-21",
+	"dateModified": "2026-12-21",
+	"paths": {
+		"en": "/data-breach/facebook/",
+		"es": "/es/brechas/facebook/"
+	},
+	"en": {
+		"llmsTitle": "Facebook data breach",
+		"llmsDescription": "What happened in the Facebook contact-importer incident whose data was dumped in 2021, and what to do next.",
+		"title": "Facebook data breach: what happened | HumanAuthn",
+		"description": "Facebook data scraped through a 2019 contact-importer flaw was dumped in April 2021. HIBP indexed 509.5 million records. See what was exposed.",
+		"h1": "Facebook data breach: what happened and what to do",
+		"summary": "In April 2021 a large Facebook dataset was posted publicly. Have I Been Pwned added 509.5 million records on April 4, 2021, and said the data was allegedly obtained through a vulnerability Facebook said it fixed in August 2019. Public reports often described the dump as about 533 million users; that wider figure is not the HIBP count. Most records tied phone numbers to names and genders, and many also included dates of birth, location, relationship status, and employer.",
+		"facts": [
+			{"label": "When the data was dumped", "value": "April 2021", "note": "Have I Been Pwned added the dataset on April 4, 2021."},
+			{"label": "HIBP record count", "value": "509.5 million records", "note": "Have I Been Pwned dataset count, not a Meta headcount."},
+			{"label": "Wider public figure", "value": "About 533 million users", "note": "Contemporary reports described the dump as about 533 million. That is not the HIBP count."},
+			{"label": "Flaw Facebook cited", "value": "Fixed in August 2019", "note": "HIBP said the data was allegedly obtained by exploiting a vulnerability Facebook said it rectified in August 2019."},
+			{"label": "Primary identifier", "value": "Phone numbers", "note": "HIBP said each record included a phone number, while only about 2.5 million contained an email address."}
+		],
+		"timeline": [
+			{
+				"id": "incident-2021",
+				"latest": true,
+				"date": "April 2021",
+				"datePill": "APRIL 2021",
+				"kicker": "Added to HIBP Apr 4, 2021",
+				"metaPill": "Added to HIBP · Apr 4, 2021",
+				"impact": "509.5M records (HIBP)",
+				"title": "Contact-importer data dumped publicly",
+				"summary": "A large Facebook dataset was made freely available in April 2021 after being collected earlier. Have I Been Pwned indexed 509.5 million records and tied the set to a contact-importer flaw Facebook said it fixed in August 2019.",
+				"body": "A large Facebook dataset was made freely available in April 2021 after being collected earlier. Have I Been Pwned indexed 509.5 million records and tied the set to a contact-importer flaw Facebook said it fixed in August 2019.",
+				"exposed": ["Phone numbers", "Names", "Genders", "Dates of birth", "Locations", "Relationship status", "Employers"]
+			}
+		],
+		"compromised": [
+			{
+				"id": "data-2021",
+				"heading": "April 2021 dataset",
+				"confirmedLabel": "Described by Have I Been Pwned",
+				"confirmed": ["Phone numbers", "Names", "Genders", "Dates of birth for many records", "Locations", "Relationship status", "Employers", "Email addresses for about 2.5 million records"],
+				"hibpLabel": "HIBP dataset classes",
+				"hibp": ["Dates of birth", "Email addresses", "Employers", "Genders", "Geographic locations", "Names", "Phone numbers", "Relationship statuses"],
+				"hibpNote": "HIBP lists 509.5 million records. Public reports of about 533 million users are a separate figure.",
+				"notConfirmedLabel": "Count to treat separately",
+				"notConfirmed": ["509.5 million is the HIBP record count", "About 533 million is a contemporary public report, not the HIBP count"],
+				"extra": "Facebook said the data was scraped. The page uses Facebook, Meta’s product name at the time of the incident."
+			}
+		],
+		"sources": [
+			{"title": "Have I Been Pwned: Facebook", "url": "https://haveibeenpwned.com/Breach/Facebook", "publisher": "Have I Been Pwned"},
+			{"title": "The Facebook phone numbers are now searchable in Have I Been Pwned", "url": "https://www.troyhunt.com/the-facebook-phone-numbers-are-now-searchable-in-have-i-been-pwned/", "publisher": "Troy Hunt"},
+			{"title": "Have I Been Pwned adds search for leaked Facebook phone numbers", "url": "https://www.bleepingcomputer.com/news/security/have-i-been-pwned-adds-search-for-leaked-facebook-phone-numbers/", "publisher": "BleepingComputer"},
+			{"title": "Tool checks phone numbers from Facebook data breach", "url": "https://www.bbc.com/news/technology-56650387", "publisher": "BBC"}
+		],
+		"related": [
+			{"href": "/data-breaches/", "label": "Data Breaches register"},
+			{"href": "/learning/identity/multi-factor-authentication/", "label": "Multi-factor authentication"},
+			{"href": "/learning/identity/security-token/", "label": "Security tokens"},
+			{"href": "/under-attack/", "label": "Under attack?"},
+			{"href": "/solutions/customer-iam/", "label": "Customer IAM"}
+		]
+	},
+	"es": {
+		"llmsTitle": "Brecha de datos de Facebook",
+		"llmsDescription": "Qué ocurrió en el incidente del importador de contactos de Facebook cuyos datos se publicaron en 2021 y qué hacer a continuación.",
+		"title": "Brecha de Facebook: qué ocurrió | HumanAuthn",
+		"description": "Datos de Facebook obtenidos por un fallo de 2019 se publicaron en abril de 2021. HIBP indexó 509,5 millones de registros. Consulta qué se expuso.",
+		"h1": "Brecha de datos de Facebook: qué ocurrió y qué hacer",
+		"summary": "En abril de 2021 se publicó un gran conjunto de datos de Facebook. Have I Been Pwned añadió 509,5 millones de registros el 4 de abril de 2021 y dijo que los datos se habrían obtenido con una vulnerabilidad que Facebook dijo haber corregido en agosto de 2019. Los reportes públicos a menudo describieron la filtración como unos 533 millones de usuarios; esa cifra más amplia no es el recuento de HIBP. La mayoría de los registros vinculaban teléfonos con nombres y géneros, y muchos incluían también fechas de nacimiento, ubicación, estado sentimental y empleador.",
+		"facts": [
+			{"label": "Cuándo se publicaron los datos", "value": "Abril de 2021", "note": "Have I Been Pwned añadió el conjunto el 4 de abril de 2021."},
+			{"label": "Registros en HIBP", "value": "509,5 millones de registros", "note": "Cifra del conjunto de Have I Been Pwned, no un recuento de Meta."},
+			{"label": "Cifra pública más amplia", "value": "Unos 533 millones de usuarios", "note": "Los reportes de la época describieron la filtración como unos 533 millones. No es el recuento de HIBP."},
+			{"label": "Fallo citado por Facebook", "value": "Corregido en agosto de 2019", "note": "HIBP dijo que los datos se habrían obtenido explotando una vulnerabilidad que Facebook dijo haber corregido en agosto de 2019."},
+			{"label": "Identificador principal", "value": "Números de teléfono", "note": "HIBP dijo que cada registro incluía un teléfono, mientras que solo unos 2,5 millones contenían un correo."}
+		],
+		"timeline": [
+			{
+				"id": "incidente-2021",
+				"latest": true,
+				"date": "Abril 2021",
+				"datePill": "ABRIL 2021",
+				"kicker": "Añadido a HIBP el 4 abr 2021",
+				"metaPill": "Añadido a HIBP · 4 abr 2021",
+				"impact": "509,5 millones de registros (HIBP)",
+				"title": "Publicación de datos del importador de contactos",
+				"summary": "Un gran conjunto de datos de Facebook quedó disponible en abril de 2021 tras haberse recopilado antes. Have I Been Pwned indexó 509,5 millones de registros y vinculó el conjunto a un fallo del importador de contactos que Facebook dijo haber corregido en agosto de 2019.",
+				"body": "Un gran conjunto de datos de Facebook quedó disponible en abril de 2021 tras haberse recopilado antes. Have I Been Pwned indexó 509,5 millones de registros y vinculó el conjunto a un fallo del importador de contactos que Facebook dijo haber corregido en agosto de 2019.",
+				"exposed": ["Números de teléfono", "Nombres", "Géneros", "Fechas de nacimiento", "Ubicaciones", "Estado sentimental", "Empleadores"]
+			}
+		],
+		"compromised": [
+			{
+				"id": "datos-2021",
+				"heading": "Conjunto de abril de 2021",
+				"confirmedLabel": "Descrito por Have I Been Pwned",
+				"confirmed": ["Números de teléfono", "Nombres", "Géneros", "Fechas de nacimiento en muchos registros", "Ubicaciones", "Estado sentimental", "Empleadores", "Correos electrónicos en unos 2,5 millones de registros"],
+				"hibpLabel": "Clases del conjunto de HIBP",
+				"hibp": ["Fechas de nacimiento", "Correos electrónicos", "Empleadores", "Géneros", "Ubicaciones geográficas", "Nombres", "Números de teléfono", "Estados sentimentales"],
+				"hibpNote": "HIBP lista 509,5 millones de registros. Los reportes públicos de unos 533 millones de usuarios son una cifra distinta.",
+				"notConfirmedLabel": "Cifra que debe tratarse por separado",
+				"notConfirmed": ["509,5 millones es el recuento de registros de HIBP", "Unos 533 millones es un reporte público de la época, no el recuento de HIBP"],
+				"extra": "Facebook dijo que los datos se obtuvieron por scraping. La página usa Facebook, el nombre del producto de Meta en el momento del incidente."
+			}
+		],
+		"sources": [
+			{"title": "Have I Been Pwned: Facebook", "url": "https://haveibeenpwned.com/Breach/Facebook", "publisher": "Have I Been Pwned"},
+			{"title": "Los teléfonos de Facebook ya se pueden buscar en Have I Been Pwned", "url": "https://www.troyhunt.com/the-facebook-phone-numbers-are-now-searchable-in-have-i-been-pwned/", "publisher": "Troy Hunt"},
+			{"title": "Have I Been Pwned añade la búsqueda de teléfonos filtrados de Facebook", "url": "https://www.bleepingcomputer.com/news/security/have-i-been-pwned-adds-search-for-leaked-facebook-phone-numbers/", "publisher": "BleepingComputer"},
+			{"title": "Una herramienta comprueba teléfonos de la brecha de Facebook", "url": "https://www.bbc.com/news/technology-56650387", "publisher": "BBC"}
+		],
+		"related": [
+			{"href": "/es/brechas/", "label": "Registro de brechas de datos"},
+			{"href": "/es/aprendizaje/identity/multi-factor-authentication/", "label": "Autenticación multifactor"},
+			{"href": "/es/aprendizaje/identity/security-token/", "label": "Tokens de seguridad"},
+			{"href": "/es/bajo-ataque/", "label": "¿Bajo ataque?"},
+			{"href": "/es/solutions/customer-iam/", "label": "IAM de clientes"}
+		]
+	}
+}

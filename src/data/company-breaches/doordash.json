@@ -1,0 +1,428 @@
+{
+	"slug": "doordash",
+	"company": "DoorDash",
+	"datePublished": "2026-12-21",
+	"dateModified": "2026-12-21",
+	"paths": {
+		"en": "/data-breach/doordash/",
+		"es": "/es/brechas/doordash/"
+	},
+	"en": {
+		"llmsTitle": "DoorDash data breach",
+		"llmsDescription": "What happened in the DoorDash breaches of 2019, 2022, and 2026, and what to do next.",
+		"title": "DoorDash data breach: what happened | HumanAuthn",
+		"description": "DoorDash had breaches in 2019, 2022 and 2026. See what was exposed, HIBP email counts, and what to do if your data was included.",
+		"h1": "DoorDash data breach: what happened and what to do",
+		"summary": "DoorDash has three documented incidents: a May 2019 breach disclosed that September affecting 4.9 million customers, Dashers, and merchants, and an August 2022 phishing attack on a third-party vendor that Have I Been Pwned indexed with 367k unique emails. In October–November 2026 DoorDash disclosed an AI-assisted cyberattack without a confirmed headcount; Have I Been Pwned added a dataset of 273.9 million unique email addresses on December 7, 2026.",
+		"facts": [
+			{
+				"label": "Documented incidents",
+				"value": "3 (2019, 2022, 2026)",
+				"note": "Three publicly reported DoorDash incidents."
+			},
+			{
+				"label": "Largest dataset (2026, HIBP)",
+				"value": "273.9M unique emails",
+				"note": "HIBP dataset count. DoorDash did not disclose a headcount."
+			},
+			{
+				"label": "2019 confirmed count",
+				"value": "4.9M customers, Dashers & merchants",
+				"note": "DoorDash confirmed this figure for people who joined before April 5, 2018."
+			},
+			{
+				"label": "2022 dataset (HIBP)",
+				"value": "367k unique emails",
+				"note": "Have I Been Pwned indexed 367k unique email addresses."
+			},
+			{
+				"label": "Primary vectors",
+				"value": "Third-party vendor phishing (2022); AI-assisted cyberattack (2026)",
+				"note": "2019 was attributed to a third-party service provider."
+			}
+		],
+		"timeline": [
+			{
+				"id": "incident-2026",
+				"latest": true,
+				"date": "Oct–Nov 2026",
+				"datePill": "OCT–NOV 2026",
+				"kicker": "Added to HIBP Dec 7, 2026",
+				"metaPill": "Added to HIBP · Dec 7, 2026",
+				"impact": "273.9M emails (HIBP)",
+				"title": "AI-powered cyberattack",
+				"summary": "DoorDash disclosed a data breach from an AI-powered cyberattack that it discovered in November 2026. Have I Been Pwned added 273.9 million unique email addresses on December 7, 2026; DoorDash has not confirmed a headcount.",
+				"body": "DoorDash disclosed a data breach stemming from an AI-powered cyberattack. The company said it discovered unauthorized activity in November 2026, and that attackers probed its systems between October 22 and November 25, 2026. Have I Been Pwned added a dataset containing 273.9 million unique email addresses on December 7, 2026. DoorDash has not confirmed a specific affected headcount. Exposed data classes in the HIBP dataset: names, email addresses, phone numbers, delivery addresses, and drop-off locations.",
+				"exposed": ["Names", "Email addresses", "Phone numbers", "Delivery addresses", "Drop-off locations"]
+			},
+			{
+				"id": "incident-2022",
+				"date": "August 2022",
+				"datePill": "AUGUST 2022",
+				"kicker": "HIBP DoorDash entry",
+				"metaPill": "HIBP DoorDash entry",
+				"impact": "367k emails",
+				"title": "Third-party vendor phishing",
+				"summary": "A phishing attack on a third-party vendor exposed customer records. Have I Been Pwned indexed 367k unique email addresses; full card numbers were not reported.",
+				"body": "A phishing attack targeting a third-party vendor exposed customer records. Have I Been Pwned indexed 367k unique email addresses. Exposed: names, email addresses, delivery addresses and postal codes, phone numbers, and partial payment card info (card type and last 4 digits). Full card numbers were not reported. Passwords were not listed in DoorDash’s disclosed data classes or in the HIBP dataset.",
+				"exposed": ["Names", "Email addresses", "Delivery addresses", "Postal codes", "Phone numbers", "Partial payment card data"]
+			},
+			{
+				"id": "incident-2019",
+				"date": "May 2019",
+				"datePill": "MAY 2019",
+				"kicker": "Disclosed September 2019",
+				"metaPill": "Disclosed Sep 2019",
+				"impact": "4.9M affected",
+				"title": "Unauthorized access via a third-party provider",
+				"summary": "Unauthorized access affected 4.9 million customers, Dashers, and merchants who joined before April 5, 2018. DoorDash disclosed the May 4, 2019 incident on September 26, 2019.",
+				"body": "Unauthorized access affected 4.9 million customers, Dashers, and merchants who joined before April 5, 2018. The incident occurred on May 4, 2019, and DoorDash disclosed it on September 26, 2019. Exposed: names, email addresses, delivery addresses, order history, phone numbers, hashed and salted passwords, last 4 digits of payment cards or bank accounts, and driver’s license numbers for roughly 100,000 Dashers. Full card numbers and CVV values were not taken.",
+				"exposed": ["Names", "Email addresses", "Delivery addresses", "Order history", "Phone numbers", "Hashed and salted passwords", "Last 4 of cards or bank accounts", "Driver’s license numbers"]
+			}
+		],
+		"compromised": [
+			{
+				"id": "data-2026",
+				"heading": "2026 incident",
+				"confirmedLabel": "Reported by DoorDash / coverage",
+				"confirmed": [
+					"Names",
+					"Email addresses",
+					"Phone numbers",
+					"Delivery addresses",
+					"Drop-off locations"
+				],
+				"hibpLabel": "HIBP dataset classes",
+				"hibp": ["Email addresses", "Names", "Phone numbers", "Physical addresses"],
+				"hibpNote": "HIBP lists 273.9 million unique email addresses. That is a dataset count, not a DoorDash-confirmed headcount.",
+				"notConfirmedLabel": "Not confirmed exposed",
+				"notConfirmed": [
+					"Passwords (DoorDash said they were not exposed)",
+					"Full bank account information",
+					"Payment card information",
+					"Government-issued ID numbers and driver’s license information for Dashers"
+				],
+				"extra": "For a small subset of Dashers, DoorDash said exposed information may also include the number of deliveries completed or assigned, the date of the first delivery, and certain referral bonus amounts."
+			},
+			{
+				"id": "data-2022",
+				"heading": "2022 incident",
+				"confirmedLabel": "Reported by DoorDash / coverage",
+				"confirmed": [
+					"Names",
+					"Email addresses",
+					"Delivery addresses",
+					"Phone numbers",
+					"Partial payment card data for a small subset (card type and last 4 digits)"
+				],
+				"hibpLabel": "HIBP dataset classes",
+				"hibp": ["Email addresses", "Geographic locations", "Names", "Partial credit card data"],
+				"hibpNote": "HIBP indexed 367k unique email addresses and described partial card data as brand, expiry, and last four digits.",
+				"notConfirmedLabel": "Not confirmed exposed",
+				"notConfirmed": [
+					"Full payment card numbers",
+					"Passwords (not listed in DoorDash’s disclosed classes or in the HIBP dataset)"
+				],
+				"extra": "DoorDash said the attackers used stolen credentials from a third-party vendor. For Dashers, names, phone numbers, and email addresses may have been accessed."
+			},
+			{
+				"id": "data-2019",
+				"heading": "2019 incident",
+				"confirmedLabel": "Confirmed by DoorDash",
+				"confirmed": [
+					"Names",
+					"Email addresses",
+					"Delivery addresses",
+					"Order history",
+					"Phone numbers",
+					"Hashed and salted passwords",
+					"Last 4 digits of payment cards or bank accounts",
+					"Driver’s license numbers for roughly 100,000 Dashers"
+				],
+				"hibpLabel": "",
+				"hibp": [],
+				"hibpNote": "",
+				"notConfirmedLabel": "Not confirmed exposed",
+				"notConfirmed": ["Full payment card numbers", "Card verification values (CVV)"],
+				"extra": "DoorDash said people who joined after April 5, 2018 were not affected."
+			}
+		],
+		"checklist": [
+			"Check if your email appears in the 2022 or 2026 datasets on Have I Been Pwned.",
+			"Watch for targeted phishing texts or emails that reference your real name or delivery address.",
+			"Replace any password you reused on DoorDash across other accounts.",
+			"Enable phishing-resistant MFA on your email, banking, and delivery accounts.",
+			"Review payment statements. If you were a Dasher in 2019, also monitor for driver’s-license identity misuse."
+		],
+		"faq": [
+			{
+				"id": "faq-2026-affected",
+				"question": "Was my DoorDash account affected in the 2026 data breach?",
+				"answer": "DoorDash said it notified affected users, but it has not published a confirmed headcount. Have I Been Pwned added a 2026 dataset of 273.9 million unique email addresses on December 7, 2026. Search your email on Have I Been Pwned to see whether it appears in that dataset. A match means the address was in the HIBP collection; it is not a DoorDash confirmation of every account detail."
+			},
+			{
+				"id": "faq-how-many",
+				"question": "How many data breaches has DoorDash had?",
+				"answer": "Three incidents are documented on this page: May 2019 (disclosed September 2019), August 2022, and October–November 2026 (added to Have I Been Pwned on December 7, 2026)."
+			},
+			{
+				"id": "faq-cards-passwords",
+				"question": "Were credit card numbers or passwords exposed?",
+				"answer": "In 2019, DoorDash said hashed and salted passwords and the last four digits of payment cards or bank accounts were taken; full card numbers and CVV values were not. In 2022, reporting described partial card data for a small subset, not full card numbers, and passwords were not listed among the disclosed classes. In 2026, DoorDash said passwords, full bank account information, and payment card information were not exposed."
+			},
+			{
+				"id": "faq-check-email",
+				"question": "How can I check if my email was included in the DoorDash breach?",
+				"answer": "Go to Have I Been Pwned and search the email address you used with DoorDash. Check both the 2022 DoorDash entry and the 2026 DoorDash (2026) entry. The search reports whether that address appears in those datasets."
+			},
+			{
+				"id": "faq-companies",
+				"question": "How can companies prevent breached customer data from causing account takeover?",
+				"answer": "Stop treating leaked contact data as proof of identity. Require phishing-resistant sign-in, and add a live 1:1 check on login, account recovery, and high-risk actions so a stolen name, email, phone number, or address cannot take over the account. Avoid storing face or ID-image databases that a vendor breach could leak."
+			}
+		],
+		"sources": [
+			{
+				"title": "Have I Been Pwned: DoorDash (2022)",
+				"url": "https://haveibeenpwned.com/Breach/DoorDash",
+				"publisher": "Have I Been Pwned"
+			},
+			{
+				"title": "Have I Been Pwned: DoorDash (2026)",
+				"url": "https://haveibeenpwned.com/Breach/DoorDash2026",
+				"publisher": "Have I Been Pwned"
+			},
+			{
+				"title": "DoorDash discloses data breach caused by AI-powered cyberattack",
+				"url": "https://www.bleepingcomputer.com/news/security/doordash-discloses-data-breach-caused-by-ai-powered-cyberattack/",
+				"publisher": "BleepingComputer"
+			},
+			{
+				"title": "DoorDash confirms data breach affected 4.9 million customers, workers and merchants",
+				"url": "https://techcrunch.com/2019/09/26/doordash-data-breach/",
+				"publisher": "TechCrunch"
+			},
+			{
+				"title": "La filtración de DoorDash expuso a más de 273 millones de clientes, según Have I Been Pwned",
+				"url": "https://flowmag.com/la-filtracion-de-doordash-expuso-a-mas-de-273-millones-de-clientes-segun-have-i-been-pwned/",
+				"publisher": "Flow Magazine"
+			}
+		],
+		"related": [
+			{ "href": "/data-breaches/", "label": "Data Breaches register" },
+			{ "href": "/learning/identity/multi-factor-authentication/", "label": "Multi-factor authentication" },
+			{ "href": "/learning/identity/security-token/", "label": "Security tokens" },
+			{ "href": "/under-attack/", "label": "Under attack?" },
+			{ "href": "/solutions/customer-iam/", "label": "Customer IAM" }
+		]
+	},
+	"es": {
+		"llmsTitle": "Brecha de datos de DoorDash",
+		"llmsDescription": "Qué ocurrió en las brechas de DoorDash de 2019, 2022 y 2026, y qué hacer a continuación.",
+		"title": "Brecha de DoorDash: qué ocurrió | HumanAuthn",
+		"description": "DoorDash tuvo brechas en 2019, 2022 y 2026. Consulta qué se expuso, las cifras de HIBP y qué hacer si tus datos quedaron incluidos.",
+		"h1": "Brecha de datos de DoorDash: qué ocurrió y qué hacer",
+		"summary": "DoorDash tiene tres incidentes documentados: una brecha de mayo de 2019, revelada en septiembre, que afectó a 4,9 millones de clientes, Dashers y comercios, y un ataque de phishing de agosto de 2022 contra un proveedor externo que Have I Been Pwned indexó con 367 mil correos únicos. En octubre y noviembre de 2026 DoorDash reveló un ciberataque asistido por IA sin confirmar el número de afectados; Have I Been Pwned añadió un conjunto de 273,9 millones de correos únicos el 7 de diciembre de 2026.",
+		"facts": [
+			{
+				"label": "Incidentes documentados",
+				"value": "3 (2019, 2022, 2026)",
+				"note": "Tres incidentes de DoorDash reportados públicamente."
+			},
+			{
+				"label": "Mayor conjunto de datos (2026, HIBP)",
+				"value": "273,9 millones de correos únicos",
+				"note": "Cifra del conjunto de HIBP. DoorDash no publicó el número de afectados."
+			},
+			{
+				"label": "Cifra confirmada de 2019",
+				"value": "4,9 millones de clientes, Dashers y comercios",
+				"note": "DoorDash confirmó esta cifra para quienes se unieron antes del 5 de abril de 2018."
+			},
+			{
+				"label": "Conjunto de 2022 (HIBP)",
+				"value": "367 mil correos únicos",
+				"note": "Have I Been Pwned indexó 367 mil direcciones de correo únicas."
+			},
+			{
+				"label": "Vectores principales",
+				"value": "Phishing a un proveedor externo (2022); ciberataque asistido por IA (2026)",
+				"note": "El incidente de 2019 se atribuyó a un proveedor de servicios externo."
+			}
+		],
+		"timeline": [
+			{
+				"id": "incidente-2026",
+				"latest": true,
+				"date": "Oct–nov 2026",
+				"datePill": "OCT–NOV 2026",
+				"kicker": "Añadido a HIBP el 7 dic 2026",
+				"metaPill": "Añadido a HIBP · 7 dic 2026",
+				"impact": "273,9 millones de correos (HIBP)",
+				"title": "Ciberataque impulsado por IA",
+				"summary": "DoorDash reveló una filtración de datos por un ciberataque impulsado por IA que detectó en noviembre de 2026. Have I Been Pwned añadió 273,9 millones de correos únicos el 7 de diciembre de 2026; DoorDash no ha confirmado el número de afectados.",
+				"body": "DoorDash reveló una filtración de datos originada en un ciberataque impulsado por IA. La empresa dijo que detectó actividad no autorizada en noviembre de 2026 y que los atacantes sondearon sus sistemas entre el 22 de octubre y el 25 de noviembre de 2026. Have I Been Pwned añadió un conjunto con 273,9 millones de correos únicos el 7 de diciembre de 2026. DoorDash no ha confirmado el número de personas afectadas. Clases de datos expuestas en el conjunto de HIBP: nombres, correos electrónicos, teléfonos, direcciones de entrega y puntos de entrega.",
+				"exposed": ["Nombres", "Correos electrónicos", "Números de teléfono", "Direcciones de entrega", "Puntos de entrega"]
+			},
+			{
+				"id": "incidente-2022",
+				"date": "Agosto 2022",
+				"datePill": "AGOSTO 2022",
+				"kicker": "Entrada DoorDash en HIBP",
+				"metaPill": "Entrada DoorDash en HIBP",
+				"impact": "367 mil correos",
+				"title": "Phishing a un proveedor externo",
+				"summary": "Un ataque de phishing contra un proveedor externo expuso registros de clientes. Have I Been Pwned indexó 367 mil correos únicos; no se reportaron números completos de tarjeta.",
+				"body": "Un ataque de phishing contra un proveedor externo expuso registros de clientes. Have I Been Pwned indexó 367 mil correos únicos. Datos expuestos: nombres, correos, direcciones de entrega y códigos postales, teléfonos e información parcial de tarjetas (tipo de tarjeta y últimos 4 dígitos). No se reportaron números completos de tarjeta. Las contraseñas no figuraban en las clases de datos reveladas por DoorDash ni en el conjunto de HIBP.",
+				"exposed": ["Nombres", "Correos electrónicos", "Direcciones de entrega", "Códigos postales", "Números de teléfono", "Datos parciales de tarjeta"]
+			},
+			{
+				"id": "incidente-2019",
+				"date": "Mayo 2019",
+				"datePill": "MAYO 2019",
+				"kicker": "Revelado en septiembre de 2019",
+				"metaPill": "Revelado en sep 2019",
+				"impact": "4,9 millones afectados",
+				"title": "Acceso no autorizado a través de un proveedor externo",
+				"summary": "Un acceso no autorizado afectó a 4,9 millones de clientes, Dashers y comercios que se unieron antes del 5 de abril de 2018. DoorDash reveló el incidente del 4 de mayo de 2019 el 26 de septiembre de 2019.",
+				"body": "Un acceso no autorizado afectó a 4,9 millones de clientes, Dashers y comercios que se unieron antes del 5 de abril de 2018. El incidente ocurrió el 4 de mayo de 2019 y DoorDash lo reveló el 26 de septiembre de 2019. Datos expuestos: nombres, correos, direcciones de entrega, historial de pedidos, teléfonos, contraseñas con hash y salt, últimos 4 dígitos de tarjetas o cuentas bancarias, y números de licencia de conducir de unos 100.000 Dashers. No se tomaron números completos de tarjeta ni valores CVV.",
+				"exposed": ["Nombres", "Correos electrónicos", "Direcciones de entrega", "Historial de pedidos", "Números de teléfono", "Contraseñas con hash y salt", "Últimos 4 de tarjetas o cuentas bancarias", "Números de licencia de conducir"]
+			}
+		],
+		"compromised": [
+			{
+				"id": "datos-2026",
+				"heading": "Incidente de 2026",
+				"confirmedLabel": "Reportado por DoorDash / cobertura",
+				"confirmed": [
+					"Nombres",
+					"Correos electrónicos",
+					"Números de teléfono",
+					"Direcciones de entrega",
+					"Puntos de entrega"
+				],
+				"hibpLabel": "Clases del conjunto de HIBP",
+				"hibp": ["Correos electrónicos", "Nombres", "Números de teléfono", "Direcciones físicas"],
+				"hibpNote": "HIBP lista 273,9 millones de correos únicos. Es la cifra del conjunto de datos, no un recuento confirmado por DoorDash.",
+				"notConfirmedLabel": "No confirmado como expuesto",
+				"notConfirmed": [
+					"Contraseñas (DoorDash dijo que no se expusieron)",
+					"Información completa de cuentas bancarias",
+					"Información de tarjetas de pago",
+					"Números de identificación oficial y datos de licencia de conducir de Dashers"
+				],
+				"extra": "Para un subconjunto pequeño de Dashers, DoorDash dijo que la información expuesta también puede incluir el número de entregas completadas o asignadas, la fecha de la primera entrega y ciertos montos de bonos por referidos."
+			},
+			{
+				"id": "datos-2022",
+				"heading": "Incidente de 2022",
+				"confirmedLabel": "Reportado por DoorDash / cobertura",
+				"confirmed": [
+					"Nombres",
+					"Correos electrónicos",
+					"Direcciones de entrega",
+					"Números de teléfono",
+					"Datos parciales de tarjeta para un subconjunto pequeño (tipo y últimos 4 dígitos)"
+				],
+				"hibpLabel": "Clases del conjunto de HIBP",
+				"hibp": ["Correos electrónicos", "Ubicaciones geográficas", "Nombres", "Datos parciales de tarjeta"],
+				"hibpNote": "HIBP indexó 367 mil correos únicos y describió los datos parciales de tarjeta como marca, fecha de caducidad y últimos cuatro dígitos.",
+				"notConfirmedLabel": "No confirmado como expuesto",
+				"notConfirmed": [
+					"Números completos de tarjeta de pago",
+					"Contraseñas (no figuraban en las clases reveladas por DoorDash ni en el conjunto de HIBP)"
+				],
+				"extra": "DoorDash dijo que los atacantes usaron credenciales robadas de un proveedor externo. En el caso de los Dashers, pudieron haberse accedido nombres, teléfonos y correos."
+			},
+			{
+				"id": "datos-2019",
+				"heading": "Incidente de 2019",
+				"confirmedLabel": "Confirmado por DoorDash",
+				"confirmed": [
+					"Nombres",
+					"Correos electrónicos",
+					"Direcciones de entrega",
+					"Historial de pedidos",
+					"Números de teléfono",
+					"Contraseñas con hash y salt",
+					"Últimos 4 dígitos de tarjetas o cuentas bancarias",
+					"Números de licencia de conducir de unos 100.000 Dashers"
+				],
+				"hibpLabel": "",
+				"hibp": [],
+				"hibpNote": "",
+				"notConfirmedLabel": "No confirmado como expuesto",
+				"notConfirmed": ["Números completos de tarjeta de pago", "Valores de verificación de tarjeta (CVV)"],
+				"extra": "DoorDash dijo que quienes se unieron después del 5 de abril de 2018 no se vieron afectados."
+			}
+		],
+		"checklist": [
+			"Comprueba si tu correo aparece en los conjuntos de 2022 o 2026 en Have I Been Pwned.",
+			"Presta atención a SMS o correos de phishing que mencionen tu nombre real o tu dirección de entrega.",
+			"Cambia cualquier contraseña que hayas reutilizado en DoorDash y en otras cuentas.",
+			"Activa MFA resistente al phishing en tu correo, banca y cuentas de delivery.",
+			"Revisa tus extractos de pago. Si fuiste Dasher en 2019, vigila también un posible uso indebido de tu licencia de conducir."
+		],
+		"faq": [
+			{
+				"id": "faq-2026-afectado",
+				"question": "¿Mi cuenta de DoorDash se vio afectada en la brecha de 2026?",
+				"answer": "DoorDash dijo que notificó a los usuarios afectados, pero no publicó un recuento confirmado. Have I Been Pwned añadió el 7 de diciembre de 2026 un conjunto de 2026 con 273,9 millones de correos únicos. Busca tu correo en Have I Been Pwned para ver si aparece en ese conjunto. Una coincidencia indica que la dirección estaba en la colección de HIBP; no es una confirmación de DoorDash sobre cada detalle de la cuenta."
+			},
+			{
+				"id": "faq-cuantas",
+				"question": "¿Cuántas brechas de datos ha tenido DoorDash?",
+				"answer": "En esta página se documentan tres incidentes: mayo de 2019 (revelado en septiembre de 2019), agosto de 2022 y octubre–noviembre de 2026 (añadido a Have I Been Pwned el 7 de diciembre de 2026)."
+			},
+			{
+				"id": "faq-tarjetas-contrasenas",
+				"question": "¿Se expusieron números de tarjeta o contraseñas?",
+				"answer": "En 2019, DoorDash dijo que se tomaron contraseñas con hash y salt y los últimos cuatro dígitos de tarjetas o cuentas bancarias; no se tomaron números completos ni valores CVV. En 2022, la cobertura describió datos parciales de tarjeta para un subconjunto pequeño, no números completos, y las contraseñas no figuraban entre las clases reveladas. En 2026, DoorDash dijo que no se expusieron contraseñas, información bancaria completa ni datos de tarjetas de pago."
+			},
+			{
+				"id": "faq-comprobar-correo",
+				"question": "¿Cómo puedo comprobar si mi correo está en la brecha de DoorDash?",
+				"answer": "Entra en Have I Been Pwned y busca el correo que usaste en DoorDash. Revisa tanto la entrada DoorDash de 2022 como la entrada DoorDash (2026). La búsqueda indica si esa dirección aparece en esos conjuntos."
+			},
+			{
+				"id": "faq-empresas",
+				"question": "¿Cómo pueden las empresas evitar que datos de clientes filtrados provoquen un secuestro de cuenta?",
+				"answer": "Deja de tratar los datos de contacto filtrados como prueba de identidad. Exige un inicio de sesión resistente al phishing y añade una verificación 1:1 en vivo en el acceso, la recuperación de cuenta y las acciones de alto riesgo, para que un nombre, correo, teléfono o dirección robados no basten para tomar la cuenta. Evita almacenar bases de rostros o imágenes de documentos que una brecha de un proveedor pueda filtrar."
+			}
+		],
+		"sources": [
+			{
+				"title": "Have I Been Pwned: DoorDash (2022)",
+				"url": "https://haveibeenpwned.com/Breach/DoorDash",
+				"publisher": "Have I Been Pwned"
+			},
+			{
+				"title": "Have I Been Pwned: DoorDash (2026)",
+				"url": "https://haveibeenpwned.com/Breach/DoorDash2026",
+				"publisher": "Have I Been Pwned"
+			},
+			{
+				"title": "DoorDash discloses data breach caused by AI-powered cyberattack",
+				"url": "https://www.bleepingcomputer.com/news/security/doordash-discloses-data-breach-caused-by-ai-powered-cyberattack/",
+				"publisher": "BleepingComputer"
+			},
+			{
+				"title": "DoorDash confirma una brecha que afectó a 4,9 millones de clientes, trabajadores y comercios",
+				"url": "https://techcrunch.com/2019/09/26/doordash-data-breach/",
+				"publisher": "TechCrunch"
+			},
+			{
+				"title": "La filtración de DoorDash expuso a más de 273 millones de clientes, según Have I Been Pwned",
+				"url": "https://flowmag.com/la-filtracion-de-doordash-expuso-a-mas-de-273-millones-de-clientes-segun-have-i-been-pwned/",
+				"publisher": "Flow Magazine"
+			}
+		],
+		"related": [
+			{ "href": "/es/brechas/", "label": "Registro de brechas de datos" },
+			{ "href": "/es/aprendizaje/identity/multi-factor-authentication/", "label": "Autenticación multifactor" },
+			{ "href": "/es/aprendizaje/identity/security-token/", "label": "Tokens de seguridad" },
+			{ "href": "/es/bajo-ataque/", "label": "¿Bajo ataque?" },
+			{ "href": "/es/solutions/customer-iam/", "label": "IAM de clientes" }
+		]
+	}
+}

@@ -1,0 +1,126 @@
+{
+	"slug": "change-healthcare",
+	"company": "Change Healthcare",
+	"datePublished": "2026-12-21",
+	"dateModified": "2026-12-21",
+	"paths": {
+		"en": "/data-breach/change-healthcare/",
+		"es": "/es/brechas/change-healthcare/"
+	},
+	"en": {
+		"llmsTitle": "Change Healthcare data breach",
+		"llmsDescription": "What happened in the February 2024 Change Healthcare ransomware attack, and what to do next.",
+		"title": "Change Healthcare breach: what happened | HumanAuthn",
+		"description": "UnitedHealth confirmed about 190 million people in January 2025. The later tally is 192.7 million. See what Change Healthcare said was exposed.",
+		"h1": "Change Healthcare data breach: what happened and what to do",
+		"summary": "Change Healthcare, a UnitedHealth Group unit, disclosed a ransomware attack in February 2024. In January 2025 UnitedHealth said approximately 190 million people were affected. A later filing put the tally at 192.7 million people, reported as about 193 million in the HumanAuthn register. Exposed data varied by person and could include contact details, Social Security numbers, government IDs, claims and banking data, and health and insurance information.",
+		"facts": [
+			{"label": "Incident", "value": "February 2024 ransomware attack", "note": "Change Healthcare said it became aware of ransomware on February 21, 2024."},
+			{"label": "January 2025 estimate", "value": "About 190 million people", "note": "UnitedHealth confirmed this estimate to TechCrunch on January 24, 2025."},
+			{"label": "Later tally", "value": "192.7 million people", "note": "UnitedHealth’s later figure, also reported as about 193 million in the HumanAuthn register."},
+			{"label": "Data varied by person", "value": "Not every field for every person", "note": "Change Healthcare said it could not confirm exactly what data was affected for each individual."},
+			{"label": "Not seen in review", "value": "Doctors’ charts or full histories", "note": "Change Healthcare said it had seen no evidence that doctors’ charts or full medical histories were taken."}
+		],
+		"timeline": [
+			{
+				"id": "incident-2024",
+				"latest": true,
+				"date": "February 2024",
+				"datePill": "FEBRUARY 2024",
+				"kicker": "Tally updated in 2025",
+				"metaPill": "Tally updated in 2025",
+				"impact": "192.7M later tally",
+				"title": "Ransomware attack on Change Healthcare",
+				"summary": "Change Healthcare said ransomware was deployed on its systems and that data was taken between February 17 and February 20, 2024. UnitedHealth later put the affected population at about 190 million in January 2025, then at 192.7 million.",
+				"body": "Change Healthcare said ransomware was deployed on its systems and that data was taken between February 17 and February 20, 2024. UnitedHealth later put the affected population at about 190 million in January 2025, then at 192.7 million.",
+				"exposed": ["Names", "Addresses", "Dates of birth", "Phone numbers", "Emails", "SSNs", "Government IDs", "Claims and banking data", "Health and insurance data"]
+			}
+		],
+		"compromised": [
+			{
+				"id": "data-2024",
+				"heading": "February 2024 incident",
+				"confirmedLabel": "May have been involved, per Change Healthcare",
+				"confirmed": ["Names", "Addresses", "Dates of birth", "Phone numbers", "Email addresses", "Social Security numbers", "Driver’s license or state ID numbers", "Passport numbers", "Health insurance information", "Medical and health information", "Billing, claims, and payment information, including financial and banking data"],
+				"hibpLabel": "",
+				"hibp": [],
+				"hibpNote": "",
+				"notConfirmedLabel": "Not seen in Change Healthcare’s review",
+				"notConfirmed": ["Doctors’ charts", "Full medical histories"],
+				"extra": "The January 2025 figure of about 190 million was an estimate. The later tally reported from UnitedHealth and the HHS portal is 192.7 million. This incident is also listed in the USA register."
+			}
+		],
+		"sources": [
+			{"title": "UnitedHealth confirms 190 million Americans affected by Change Healthcare data breach", "url": "https://techcrunch.com/2025/01/24/unitedhealth-confirms-190-million-americans-affected-by-change-healthcare-data-breach/", "publisher": "TechCrunch"},
+			{"title": "Change Healthcare confirms ransomware hackers stole medical records", "url": "https://techcrunch.com/2024/06/21/change-healthcare-confirms-ransomware-hackers-stole-medical-records-on-a-substantial-proportion-of-americans/", "publisher": "TechCrunch"},
+			{"title": "Change Healthcare HIPAA media notice", "url": "https://www.businesswire.com/news/home/20240620726809/en/Change-Healthcare-Provides-HIPAA-Media-Notice-Regarding-Cyberattack", "publisher": "Change Healthcare"},
+			{"title": "Hack at UnitedHealth’s tech unit impacted 192.7 million people", "url": "https://www.reuters.com/business/hack-unitedhealths-tech-unit-impacted-1927-million-people-us-health-dept-website-2025-08-14/", "publisher": "Reuters"},
+			{"title": "New numbers from the Change Healthcare data breach: 193 million affected", "url": "https://www.healthcareitnews.com/news/new-numbers-change-healthcare-data-breach-193-million-affected", "publisher": "Healthcare IT News"}
+		],
+		"related": [
+			{"href": "/data-breaches/usa/", "label": "Change Healthcare in the USA register"},
+			{"href": "/data-breaches/", "label": "Data Breaches register"},
+			{"href": "/learning/identity/multi-factor-authentication/", "label": "Multi-factor authentication"},
+			{"href": "/under-attack/", "label": "Under attack?"},
+			{"href": "/solutions/customer-iam/", "label": "Customer IAM"}
+		]
+	},
+	"es": {
+		"llmsTitle": "Brecha de datos de Change Healthcare",
+		"llmsDescription": "Qué ocurrió en el ataque de ransomware de febrero de 2024 a Change Healthcare y qué hacer a continuación.",
+		"title": "Brecha de Change Healthcare | HumanAuthn",
+		"description": "UnitedHealth confirmó unos 190 millones de afectados en enero de 2025. La cifra posterior es 192,7 millones. Consulta qué dijo Change Healthcare que se expuso.",
+		"h1": "Brecha de datos de Change Healthcare: qué ocurrió y qué hacer",
+		"summary": "Change Healthcare, una unidad de UnitedHealth Group, reveló un ataque de ransomware en febrero de 2024. En enero de 2025 UnitedHealth dijo que unas 190 millones de personas resultaron afectadas. Una cifra posterior situó el total en 192,7 millones, recogida como unos 193 millones en el registro de HumanAuthn. Los datos expuestos variaban según la persona y podían incluir datos de contacto, números de Seguro Social, documentos oficiales, datos de reclamaciones y bancarios, e información de salud y seguros.",
+		"facts": [
+			{"label": "Incidente", "value": "Ataque de ransomware de febrero de 2024", "note": "Change Healthcare dijo que detectó el ransomware el 21 de febrero de 2024."},
+			{"label": "Estimación de enero de 2025", "value": "Unos 190 millones de personas", "note": "UnitedHealth confirmó esta estimación a TechCrunch el 24 de enero de 2025."},
+			{"label": "Cifra posterior", "value": "192,7 millones de personas", "note": "Cifra posterior de UnitedHealth, también recogida como unos 193 millones en el registro de HumanAuthn."},
+			{"label": "Los datos variaban", "value": "No todos los campos en cada persona", "note": "Change Healthcare dijo que no podía confirmar exactamente qué datos se vieron afectados en cada persona."},
+			{"label": "No visto en la revisión", "value": "Historiales médicos completos", "note": "Change Healthcare dijo que no había visto pruebas de que se tomaran historiales médicos completos o notas de médicos."}
+		],
+		"timeline": [
+			{
+				"id": "incidente-2024",
+				"latest": true,
+				"date": "Febrero 2024",
+				"datePill": "FEBRERO 2024",
+				"kicker": "Cifra actualizada en 2025",
+				"metaPill": "Cifra actualizada en 2025",
+				"impact": "192,7 millones después",
+				"title": "Ataque de ransomware a Change Healthcare",
+				"summary": "Change Healthcare dijo que se desplegó ransomware en sus sistemas y que se sustrajeron datos entre el 17 y el 20 de febrero de 2024. UnitedHealth situó después a los afectados en unos 190 millones en enero de 2025, y luego en 192,7 millones.",
+				"body": "Change Healthcare dijo que se desplegó ransomware en sus sistemas y que se sustrajeron datos entre el 17 y el 20 de febrero de 2024. UnitedHealth situó después a los afectados en unos 190 millones en enero de 2025, y luego en 192,7 millones.",
+				"exposed": ["Nombres", "Direcciones", "Fechas de nacimiento", "Teléfonos", "Correos", "Seguro Social", "Documentos oficiales", "Reclamaciones y datos bancarios", "Datos de salud y seguros"]
+			}
+		],
+		"compromised": [
+			{
+				"id": "datos-2024",
+				"heading": "Incidente de febrero de 2024",
+				"confirmedLabel": "Pudo estar implicado, según Change Healthcare",
+				"confirmed": ["Nombres", "Direcciones", "Fechas de nacimiento", "Números de teléfono", "Correos electrónicos", "Números de Seguro Social", "Licencias de conducir o documentos estatales", "Números de pasaporte", "Información de seguro médico", "Información médica y de salud", "Datos de facturación, reclamaciones y pagos, incluidos datos financieros y bancarios"],
+				"hibpLabel": "",
+				"hibp": [],
+				"hibpNote": "",
+				"notConfirmedLabel": "No visto en la revisión de Change Healthcare",
+				"notConfirmed": ["Notas de médicos", "Historiales médicos completos"],
+				"extra": "La cifra de unos 190 millones de enero de 2025 era una estimación. La cifra posterior publicada a partir de UnitedHealth y del portal de HHS es 192,7 millones. Este incidente también figura en el registro de Estados Unidos."
+			}
+		],
+		"sources": [
+			{"title": "UnitedHealth confirma que 190 millones de personas se vieron afectadas", "url": "https://techcrunch.com/2025/01/24/unitedhealth-confirms-190-million-americans-affected-by-change-healthcare-data-breach/", "publisher": "TechCrunch"},
+			{"title": "Change Healthcare confirma que se sustrajeron historiales médicos", "url": "https://techcrunch.com/2024/06/21/change-healthcare-confirms-ransomware-hackers-stole-medical-records-on-a-substantial-proportion-of-americans/", "publisher": "TechCrunch"},
+			{"title": "Aviso HIPAA de Change Healthcare", "url": "https://www.businesswire.com/news/home/20240620726809/en/Change-Healthcare-Provides-HIPAA-Media-Notice-Regarding-Cyberattack", "publisher": "Change Healthcare"},
+			{"title": "El ataque a la unidad tecnológica de UnitedHealth afectó a 192,7 millones", "url": "https://www.reuters.com/business/hack-unitedhealths-tech-unit-impacted-1927-million-people-us-health-dept-website-2025-08-14/", "publisher": "Reuters"},
+			{"title": "Nueva cifra de la brecha de Change Healthcare: 193 millones", "url": "https://www.healthcareitnews.com/news/new-numbers-change-healthcare-data-breach-193-million-affected", "publisher": "Healthcare IT News"}
+		],
+		"related": [
+			{"href": "/es/brechas/estados-unidos/", "label": "Change Healthcare en el registro de Estados Unidos"},
+			{"href": "/es/brechas/", "label": "Registro de brechas de datos"},
+			{"href": "/es/aprendizaje/identity/multi-factor-authentication/", "label": "Autenticación multifactor"},
+			{"href": "/es/bajo-ataque/", "label": "¿Bajo ataque?"},
+			{"href": "/es/solutions/customer-iam/", "label": "IAM de clientes"}
+		]
+	}
+}
