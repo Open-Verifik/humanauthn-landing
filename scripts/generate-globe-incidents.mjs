@@ -189,8 +189,35 @@ export async function generateGlobeIncidents(targetRoot = root) {
 		return a.date < b.date ? 1 : -1;
 	});
 
+	const generatedAt = new Date().toISOString();
+	const slim = incidents.map((row) => {
+		const item = {
+			id: row.id,
+			country: row.country,
+			date: row.date,
+			org: row.organization,
+			type: row.incident_type,
+			source: row.source,
+		};
+		if (row.register_id) item.registerId = row.register_id;
+		if (row.source === "hibp" && row.records_affected != null) item.pwnCount = row.records_affected;
+		return item;
+	});
+	const details = {};
+	for (const row of incidents) {
+		if (row.source !== "hibp") continue;
+		details[row.id] = {
+			domain: row.domain || "",
+			summary: row.summary_en || "",
+			dataClasses: row.data_classes || [],
+			pwnCount: row.records_affected ?? null,
+			hibpName: row.hibp_name || "",
+			url: row.sources?.[0]?.url || "https://haveibeenpwned.com",
+		};
+	}
+
 	const payload = {
-		generated_at: new Date().toISOString(),
+		generated_at: generatedAt,
 		hibp_fetched: hibpFetched,
 		attribution: {
 			text: "Breach data includes Have I Been Pwned (CC BY 4.0)",
@@ -199,11 +226,12 @@ export async function generateGlobeIncidents(targetRoot = root) {
 		},
 		summary: summarize(incidents),
 		skipped,
-		incidents,
+		incidents: slim,
 	};
 
 	writeFileSync(join(publicData, "globe-incidents.json"), `${JSON.stringify(payload)}\n`);
-	writeFileSync(join(dataDir, "globe-summary.json"), `${JSON.stringify({ summary: payload.summary, skipped, generated_at: payload.generated_at }, null, 2)}\n`);
+	writeFileSync(join(publicData, "globe-hibp-details.json"), `${JSON.stringify(details)}\n`);
+	writeFileSync(join(dataDir, "globe-summary.json"), `${JSON.stringify({ summary: payload.summary, skipped, generated_at: generatedAt }, null, 2)}\n`);
 	return payload;
 }
 

@@ -1,7 +1,20 @@
 import "./globe.css";
 
 const DATA_URL = "/data/globe-incidents.json";
-const GEO_URL = "/data/countries-50m.geojson";
+const DETAILS_URL = "/data/globe-hibp-details.json";
+const GEO_URL = "/data/countries-110m.geojson";
+
+let detailsPromise = null;
+
+export function loadHibpDetails() {
+	if (!detailsPromise) {
+		detailsPromise = fetch(DETAILS_URL).then((response) => {
+			if (!response.ok) throw new Error("HIBP details missing");
+			return response.json();
+		});
+	}
+	return detailsPromise;
+}
 const DEFAULT_ALT = 0.01;
 const HOVER_ALT = 0.04;
 const SELECT_ALT = 0.09;
@@ -112,8 +125,8 @@ function polygonCentroid(feature) {
 }
 
 function matchesFilter(incident, filter) {
-	if (filter === "data_breach") return incident.incident_type === "data_breach";
-	if (filter === "iam_hack") return incident.incident_type === "iam_hack";
+	if (filter === "data_breach") return incident.type === "data_breach";
+	if (filter === "iam_hack") return incident.type === "iam_hack";
 	return true;
 }
 
@@ -126,14 +139,14 @@ function indexByCountry(incidents, filter) {
 		map.set(incident.country, list);
 	}
 	for (const list of map.values()) {
-		list.sort((a, b) => (a.date === b.date ? a.organization.localeCompare(b.organization) : a.date < b.date ? 1 : -1));
+		list.sort((a, b) => (a.date === b.date ? a.org.localeCompare(b.org) : a.date < b.date ? 1 : -1));
 	}
 	return map;
 }
 
 function countryStats(list) {
-	const breaches = list.filter((row) => row.incident_type === "data_breach").length;
-	const iam = list.filter((row) => row.incident_type === "iam_hack").length;
+	const breaches = list.filter((row) => row.type === "data_breach").length;
+	const iam = list.filter((row) => row.type === "iam_hack").length;
 	return { total: list.length, breaches, iam };
 }
 
@@ -185,7 +198,9 @@ export async function mountGlobe() {
 	let selectedIso = null;
 	let byCountry = indexByCountry(incidents, filter);
 
-	const globe = Globe()(canvasHost)
+	const globe = Globe({
+		rendererConfig: { antialias: true, powerPreference: "high-performance" },
+	})(canvasHost)
 		.backgroundColor("rgba(0,0,0,0)")
 		.showAtmosphere(true)
 		.atmosphereColor("#7c3aed")
@@ -198,6 +213,7 @@ export async function mountGlobe() {
 		.polygonStrokeColor(() => "rgba(237, 233, 254, 0.35)")
 		.polygonAltitude((feature) => altitudeFor(feature))
 		.polygonLabel((feature) => labelFor(feature))
+		.polygonCapCurvatureResolution(6)
 		.polygonsTransitionDuration(280)
 		.onPolygonHover((feature) => {
 			hoverIso = feature?.properties?.iso || null;
@@ -212,6 +228,7 @@ export async function mountGlobe() {
 			selectCountry(iso, coords || feature.properties.centroid);
 		});
 
+	globe.renderer().setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
 	globe.globeMaterial().color.set("#12082e");
 	globe.controls().autoRotate = true;
 	globe.controls().autoRotateSpeed = 0.35;
@@ -276,14 +293,14 @@ export async function mountGlobe() {
 		}
 		panelList.innerHTML = list
 			.map((incident) => {
-				const typeLabel = incident.incident_type === "iam_hack" ? copy.iamPill : copy.breachPill;
+				const typeLabel = incident.type === "iam_hack" ? copy.iamPill : copy.breachPill;
 				const sourceLabel = incident.source === "hibp" ? copy.hibp : copy.register;
 				return `<button type="button" class="db-globe-item" data-incident-id="${incident.id}">
 					<span class="db-globe-item__date">${incident.date}</span>
 					<span>
-						<span class="db-globe-item__org">${escapeHtml(incident.organization)}</span>
+						<span class="db-globe-item__org">${escapeHtml(incident.org)}</span>
 						<span class="db-globe-item__pills">
-							<span class="db-globe-pill${incident.incident_type === "iam_hack" ? " db-globe-pill--iam" : ""}">${typeLabel}</span>
+							<span class="db-globe-pill${incident.type === "iam_hack" ? " db-globe-pill--iam" : ""}">${typeLabel}</span>
 							<span class="db-globe-pill">${sourceLabel}</span>
 						</span>
 					</span>
@@ -299,6 +316,7 @@ export async function mountGlobe() {
 		globe.pointOfView({ lat: view.lat, lng: view.lng, altitude: 1.55 }, 700);
 		globe.polygonAltitude((item) => altitudeFor(item)).polygonCapColor((item) => colorFor(item)).polygonLabel(() => "");
 		renderPanel(iso);
+		loadHibpDetails().catch(() => {});
 		if (window.matchMedia("(max-width: 800px)").matches) {
 			panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
 		}
@@ -347,19 +365,22 @@ function escapeHtml(value) {
 	return String(value ?? "").replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]);
 }
 
-export function renderHibpDetail(incident, lang = "en") {
+export async function renderHibpDetail(incident, lang = "en") {
 	const copy = COPY[lang] || COPY.en;
 	const host = document.querySelector("#globe-incident-detail");
 	if (!host || !incident) return;
-	const records = incident.records_affected == null ? "" : new Intl.NumberFormat(lang === "es" ? "es" : "en").format(incident.records_affected);
-	const classes = (incident.data_classes || []).map((item) => `<li>${escapeHtml(item)}</li>`).join("");
-	const hibpUrl = incident.sources?.[0]?.url || "https://haveibeenpwned.com";
+	const details = await loadHibpDetails().catch(() => ({}));
+	const extra = details[incident.id] || {};
+	const pwnCount = extra.pwnCount ?? incident.pwnCount;
+	const records = pwnCount == null ? "" : new Intl.NumberFormat(lang === "es" ? "es" : "en").format(pwnCount);
+	const classes = (extra.dataClasses || []).map((item) => `<li>${escapeHtml(item)}</li>`).join("");
+	const hibpUrl = extra.url || "https://haveibeenpwned.com";
 	host.hidden = false;
 	host.innerHTML = `
 		<p class="db-pill">${escapeHtml(copy.hibpTitle)}</p>
-		<h3>${escapeHtml(incident.organization)}</h3>
-		<p><strong>${escapeHtml(incident.date)}</strong> · ${escapeHtml(incident.domain || "")}</p>
-		<p>${escapeHtml(incident.summary_en || "")}</p>
+		<h3>${escapeHtml(incident.org)}</h3>
+		<p><strong>${escapeHtml(incident.date)}</strong> · ${escapeHtml(extra.domain || "")}</p>
+		<p>${escapeHtml(extra.summary || "")}</p>
 		${records ? `<p><strong>${escapeHtml(copy.pwn)}.</strong> ${escapeHtml(records)}</p>` : ""}
 		${classes ? `<p><strong>${escapeHtml(copy.classes)}</strong></p><ul>${classes}</ul>` : ""}
 		<p><a href="${escapeHtml(hibpUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(copy.openHibp)}</a></p>

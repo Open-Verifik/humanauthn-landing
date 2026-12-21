@@ -394,7 +394,13 @@ export function breachDocument(lang, code = null) {
 	<meta name="twitter:description" content="${esc(description)}" />
 	<link rel="preconnect" href="https://fonts.googleapis.com" />
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-	<link href="${FONT_HREF}" rel="stylesheet" />
+	<link href="${FONT_HREF}" rel="stylesheet" />${
+		code
+			? ""
+			: `
+	<link rel="preload" href="/data/countries-110m.geojson" as="fetch" crossorigin />
+	<link rel="preload" href="/data/globe-incidents.json" as="fetch" crossorigin />`
+	}
 	<script type="application/ld+json">${jsonLd(copy, url, code, files, description)}</script>
 </head>
 <body class="va page-breach"${code ? ` data-page-country="${esc(code)}"` : ""}>

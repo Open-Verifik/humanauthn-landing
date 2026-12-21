@@ -7,6 +7,7 @@ import { generateProductPage } from "./scripts/generate-product.mjs";
 import { generateAttackPages } from "./scripts/generate-attack.mjs";
 import { generateBreachPages } from "./scripts/generate-breaches.mjs";
 import { generateGlobeIncidents } from "./scripts/generate-globe-incidents.mjs";
+import { generateCountriesGeo } from "./scripts/generate-countries-geo.mjs";
 import { generateSignaturePages } from "./scripts/generate-signature.mjs";
 import { generateLlmsTxt } from "./scripts/generate-llms.mjs";
 import { generateSitemap } from "./scripts/generate-sitemap.mjs";
@@ -29,6 +30,7 @@ function collectHtml(dir, acc = {}) {
 
 export default defineConfig(async () => {
 	await generateGlobeIncidents(root);
+	await generateCountriesGeo(root);
 	generateLearningPages(root);
 	generateProductPage(root);
 	generateSignaturePages(root);

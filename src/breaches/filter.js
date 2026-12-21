@@ -102,14 +102,14 @@ async function focusIncident(incident) {
 	if (risk) risk.value = "all";
 	if (status) status.value = "all";
 
-	if (incident.source === "humanauthn" && incident.register_id && document.getElementById(incident.register_id)) {
+	if (incident.source === "humanauthn" && incident.registerId && document.getElementById(incident.registerId)) {
 		if (detail) {
 			detail.hidden = true;
 			detail.innerHTML = "";
 		}
 		if (chips.length && incident.country) setCountryChip(incident.country);
 		else applyFilters();
-		const row = document.getElementById(incident.register_id);
+		const row = document.getElementById(incident.registerId);
 		row.hidden = false;
 		row.open = true;
 		row.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -121,7 +121,7 @@ async function focusIncident(incident) {
 
 	if (detail) {
 		const { renderHibpDetail } = await import("./globe.js");
-		renderHibpDetail(incident, document.documentElement.lang === "es" ? "es" : "en");
+		await renderHibpDetail(incident, document.documentElement.lang === "es" ? "es" : "en");
 		if (chips.length && ["ES", "BR", "CO", "PE", "MX", "US", "GB"].includes(incident.country)) setCountryChip(incident.country);
 		else if (chips.length) setCountryChip("ALL");
 		else applyFilters();
