@@ -8,7 +8,7 @@ import { whyChoose } from "./whyChoose.js";
 
 /* Landing A: built from the Figma frame "humanauthn.com V1.0 (A)". Styles live in a.css under .va. */
 
-const BLOG = { en: "https://verifik.co/blog/", es: "https://verifik.co/blog/" };
+const BLOG = { en: "/blog/", es: "/es/blog/" };
 const SOCIAL = [
 	["linkedin", "https://www.linkedin.com/company/humanauthn/", { en: "HumanAuthn on LinkedIn", es: "HumanAuthn en LinkedIn" }],
 	["youtube", "https://www.youtube.com/channel/UCVe8WbruOzlGur3UJNiwxPg", { en: "HumanAuthn on YouTube", es: "HumanAuthn en YouTube" }],
@@ -364,7 +364,7 @@ export function compare(t) {
 
 export function resources(t, lang, centered = false) {
 	const r = t.resources;
-	const posts = [...r.posts, r.posts[2], r.posts[0], r.posts[1]];
+	const posts = r.posts;
 	return `
 	<section class="va-section${centered ? " va-res--center" : ""}" id="resources">
 		<div class="va-container">
@@ -373,9 +373,10 @@ export function resources(t, lang, centered = false) {
 			<p class="va-lead va-lead--narrow">${esc(r.intro)}</p>
 			<div class="va-filters" role="group">
 				${["all", "identity", "auth", "data"]
+					.filter((f) => f === "all" || posts.some((post) => post.cat === f))
 					.map((f) => `<button type="button" class="va-filter${f === "all" ? " is-active" : ""}" data-filter="${f}" aria-pressed="${f === "all"}">${esc(r.filters[f])}</button>`)
 					.join("")}
-				<a class="va-filter va-filter--more" href="${BLOG[lang]}" target="_blank" rel="noopener">${esc(r.filters.more)} ${IA.circleChevron}</a>
+				<a class="va-filter va-filter--more" href="${BLOG[lang]}">${esc(r.filters.more)} ${IA.circleChevron}</a>
 			</div>
 			<div class="va-grid3 va-posts">
 				${posts
@@ -386,7 +387,7 @@ export function resources(t, lang, centered = false) {
 						<p class="va-post__kicker">${IA.arrow}${esc(p.kicker)}</p>
 						<h3>${esc(p.title)}</h3>
 						<p class="va-post__body">${esc(p.body)}</p>
-						<footer><span>${esc(r.date)}</span><a href="${BLOG[lang]}" target="_blank" rel="noopener">${esc(r.read)} ${IA.arrowR}</a></footer>
+						<footer><span>${esc(p.date || r.date)}</span><a href="${esc(p.href || BLOG[lang])}">${esc(r.read)} ${IA.arrowR}</a></footer>
 					</article>`,
 					)
 					.join("")}
