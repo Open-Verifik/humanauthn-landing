@@ -249,17 +249,25 @@ export const COPY_A = {
 					{ value: "1,000", label: "H/ calls/month (no liveness)" },
 				],
 			},
-			startups: {
-				title: "Startups",
+			growth: {
+				title: "Growth",
 				subtitle: "Starts at $99/month",
-				cta: "Book a meeting",
+				tabsLabel: "Growth plans",
 				plans: [
 					{
-						price: "$99/month",
+						id: "startup",
+						tab: "Start-up",
+						amount: "$99",
+						period: "/month",
+						cta: "Choose Start-up",
 						lines: ["Everything in Free plan", "900 H/ calls/month (w/ Liveness)", "Chat & ticket support"],
 					},
 					{
-						price: "$499/month",
+						id: "business",
+						tab: "Business",
+						amount: "$499",
+						period: "/month",
+						cta: "Choose Business",
 						lines: ["Everything in Free plan", "5,000 H/ calls/month (w/ Liveness)", "Chat & ticket support"],
 					},
 				],
@@ -651,17 +659,25 @@ export const COPY_A = {
 					{ value: "1,000", label: "Llamadas H/ al mes (sin liveness)" },
 				],
 			},
-			startups: {
-				title: "Startups",
+			growth: {
+				title: "Growth",
 				subtitle: "Desde $99/mes",
-				cta: "Agendar reunión",
+				tabsLabel: "Planes Growth",
 				plans: [
 					{
-						price: "$99/mes",
+						id: "startup",
+						tab: "Start-up",
+						amount: "$99",
+						period: "/mes",
+						cta: "Elegir Start-up",
 						lines: ["Todo lo del plan Gratis", "900 llamadas H/ al mes (con Liveness)", "Soporte por chat y ticket"],
 					},
 					{
-						price: "$499/mes",
+						id: "business",
+						tab: "Business",
+						amount: "$499",
+						period: "/mes",
+						cta: "Elegir Business",
 						lines: ["Todo lo del plan Gratis", "5,000 llamadas H/ al mes (con Liveness)", "Soporte por chat y ticket"],
 					},
 				],

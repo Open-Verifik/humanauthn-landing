@@ -367,9 +367,14 @@ const priceAnchors = (accent) =>
 		.map((corner) => `<span class="ha-price__node ha-price__node--${corner}${accent ? " ha-price__node--accent" : ""}" aria-hidden="true"></span>`)
 		.join("");
 
+const priceCta = (href, label, track, solid) =>
+	`<a class="ha-price__cta${solid ? " ha-price__cta--solid" : ""}" href="${esc(href)}" data-track="${esc(track)}">${esc(label)}</a>`;
+
 export function pricing(t, lang, links) {
 	const p = t.pricing;
+	const g = p.growth;
 	const book = lang === "es" ? "/es/book-meeting/" : "/en/book-meeting/";
+	const startup = g.plans[0];
 	const metricTile = (tile) => `
 		<div class="ha-price__tile">
 			<p class="ha-price__metric">${esc(tile.value)}</p>
@@ -379,6 +384,15 @@ export function pricing(t, lang, links) {
 		<div class="ha-price__tile">
 			<p class="ha-price__feature">${esc(text)}</p>
 		</div>`;
+	const growthPanel = (plan, active) => `
+		<div class="ha-price__panel${active ? " is-active" : ""}" id="pricing-panel-${plan.id}" role="tabpanel" aria-labelledby="pricing-tab-${plan.id}"${active ? "" : ' aria-hidden="true" inert'}>
+			<p class="ha-price__amount"><b>${esc(plan.amount)}</b><span>${esc(plan.period)}</span></p>
+			<div class="ha-price__tile ha-price__tile--accent">
+				<ul class="ha-price__lines">
+					${plan.lines.map((line) => `<li>${esc(line)}</li>`).join("")}
+				</ul>
+			</div>
+		</div>`;
 	return `
 	<section class="va-section ha-price" id="pricing" aria-labelledby="pricing-title">
 		<div class="va-container">
@@ -386,51 +400,45 @@ export function pricing(t, lang, links) {
 			<div class="ha-price__grid">
 				<article class="ha-price__tier">
 					<header class="ha-price__head">
-						<div>
-							<h3 class="ha-price__title">${esc(p.free.title)}</h3>
-							<p class="ha-price__sub">${esc(p.free.subtitle)}</p>
-						</div>
-						<a class="ha-price__pill" href="${esc(links.trial)}" data-track="pricing_get_started">${esc(p.free.cta)}</a>
+						<h3 class="ha-price__title">${esc(p.free.title)}</h3>
+						<p class="ha-price__sub">${esc(p.free.subtitle)}</p>
 					</header>
 					<div class="ha-price__frame">
 						${priceAnchors(false)}
 						${p.free.tiles.map(metricTile).join("")}
+						${priceCta(links.trial, p.free.cta, "pricing_get_started", false)}
 					</div>
 				</article>
 				<article class="ha-price__tier ha-price__tier--accent">
 					<header class="ha-price__head">
-						<div>
-							<h3 class="ha-price__title">${esc(p.startups.title)}</h3>
-							<p class="ha-price__sub">${esc(p.startups.subtitle)}</p>
-						</div>
-						<a class="ha-price__pill" href="${book}" data-track="pricing_book_meeting">${esc(p.startups.cta)}</a>
+						<h3 class="ha-price__title">${esc(g.title)}</h3>
+						<p class="ha-price__sub">${esc(g.subtitle)}</p>
 					</header>
 					<div class="ha-price__frame ha-price__frame--accent">
 						${priceAnchors(true)}
-						${p.startups.plans
-							.map(
-								(plan) => `
-						<div class="ha-price__tile ha-price__tile--accent">
-							<p class="ha-price__price">${esc(plan.price)}</p>
-							<ul class="ha-price__lines">
-								${plan.lines.map((line) => `<li>${esc(line)}</li>`).join("")}
-							</ul>
-						</div>`,
-							)
-							.join("")}
+						<div class="ha-price__tabs" role="tablist" aria-label="${esc(g.tabsLabel)}" data-price-tabs>
+							${g.plans
+								.map(
+									(plan, i) => `
+							<button type="button" class="ha-price__tab${i === 0 ? " is-active" : ""}" id="pricing-tab-${plan.id}" role="tab" aria-selected="${i === 0}" aria-controls="pricing-panel-${plan.id}" tabindex="${i === 0 ? "0" : "-1"}" data-price-tab data-cta="${esc(plan.cta)}" data-track-cta="pricing_choose_${plan.id}">${esc(plan.tab)}</button>`,
+								)
+								.join("")}
+						</div>
+						<div class="ha-price__panels">
+							${g.plans.map((plan, i) => growthPanel(plan, i === 0)).join("")}
+						</div>
+						${priceCta(book, startup.cta, "pricing_choose_startup", true)}
 					</div>
 				</article>
 				<article class="ha-price__tier">
 					<header class="ha-price__head">
-						<div>
-							<h3 class="ha-price__title">${esc(p.enterprise.title)}</h3>
-							<p class="ha-price__sub">${esc(p.enterprise.subtitle)}</p>
-						</div>
-						<a class="ha-price__pill" href="${book}" data-track="pricing_contact_sales">${esc(p.enterprise.cta)}</a>
+						<h3 class="ha-price__title">${esc(p.enterprise.title)}</h3>
+						<p class="ha-price__sub">${esc(p.enterprise.subtitle)}</p>
 					</header>
 					<div class="ha-price__frame">
 						${priceAnchors(false)}
 						${p.enterprise.tiles.map(featureTile).join("")}
+						${priceCta(book, p.enterprise.cta, "pricing_contact_sales", false)}
 					</div>
 				</article>
 			</div>
