@@ -406,6 +406,7 @@ function footer(bundle) {
 					<a href="https://sign.humanauthn.com/" target="_blank" rel="noopener">${esc(ui.footerSign)}</a>
 					<a href="${bundle.htmlLang === "es" ? "/es/generador-de-firmas/" : "/signature-generator/"}">${esc(ui.footerSignature)}</a>
 					<a href="${bundle.htmlLang === "es" ? "/es/brechas/" : "/data-breaches/"}">${esc(ui.footerBreaches)}</a>
+					<a href="${bundle.htmlLang === "es" ? "/es/blog/" : "/blog/"}">${esc(ui.footerBlog || "Blog")}</a>
 				</div>
 			</div>
 		</div>

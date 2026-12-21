@@ -114,6 +114,11 @@ HumanAuthn is a face verification product from Verifik. It checks a live person 
 - [Data encryption](https://humanauthn.com/products/data-encryption/): Encrypt personal data to its owner. Records open only after a live 1:1 face check.
 - [Public key infrastructure](https://humanauthn.com/products/public-key-infrastructure/): PKI where keys are rebuilt from a live 1:1 face check, not tied to one device.
 
+## Blog
+
+- [HumanAuthn Blog](https://humanauthn.com/blog/): Cited breach roundups and company analyses, with confirmed counts, HIBP datasets, and unverified claims labeled separately.
+- [Biggest Data Breaches of 2026](https://humanauthn.com/blog/biggest-data-breaches-of-2026/): Comparison of DoorDash, Ticketmaster Brasil, Carnival, Booking.com, and Instructure incidents in 2026, with each scope figure labeled by source type.
+
 ## Tools and registers
 
 - [Data Breaches Map](https://humanauthn.com/data-breaches/): Interactive 3D Data Breaches Map covering 599 cited data breaches and IAM hacks across 57 countries, combining HumanAuthn and HIBP records.
@@ -244,6 +249,11 @@ HumanAuthn is a face verification product from Verifik. It checks a live person 
 - [IAM de clientes](https://humanauthn.com/es/solutions/customer-iam/): Gestión de identidad y acceso de clientes con inicio de sesión sin contraseña, SSO y verificación facial 1:1 en vivo.
 - [Cifrado de datos](https://humanauthn.com/es/products/data-encryption/): Cifra los datos personales para su titular. Los registros se abren solo tras una verificación facial 1:1 en vivo.
 - [Infraestructura de clave pública](https://humanauthn.com/es/products/public-key-infrastructure/): PKI donde las claves se reconstruyen con una verificación facial 1:1 en vivo, sin quedar atadas a un dispositivo.
+
+### Blog
+
+- [Blog de HumanAuthn](https://humanauthn.com/es/blog/): Resúmenes citados de brechas y análisis por empresa, con cifras confirmadas, conjuntos de HIBP y afirmaciones no verificadas etiquetadas por separado.
+- [Las mayores brechas de datos de 2026](https://humanauthn.com/es/blog/biggest-data-breaches-of-2026/): Comparación de los incidentes de 2026 de DoorDash, Ticketmaster Brasil, Carnival, Booking.com e Instructure, con cada cifra de alcance etiquetada según su tipo de fuente.
 
 ### Herramientas y registros
 
