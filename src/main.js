@@ -365,6 +365,18 @@ function closeDropdowns(except) {
 	});
 }
 
+function selectBilling(button) {
+	const section = button.closest(".ha-price");
+	const group = button.closest("[data-billing-toggle]");
+	if (!section || !group) return;
+	section.dataset.billing = button.dataset.bill;
+	group.querySelectorAll("[data-bill]").forEach((item) => {
+		const on = item === button;
+		item.classList.toggle("is-active", on);
+		item.setAttribute("aria-pressed", String(on));
+	});
+}
+
 function selectPriceTab(tab) {
 	const list = tab.closest("[data-price-tabs]");
 	const card = list?.closest(".ha-price__tier");
@@ -440,6 +452,8 @@ document.addEventListener("submit", (event) => {
 });
 
 document.addEventListener("click", (event) => {
+	const bill = event.target.closest("[data-bill]");
+	if (bill) selectBilling(bill);
 	const priceTab = event.target.closest("[data-price-tab]");
 	if (priceTab) selectPriceTab(priceTab);
 
@@ -472,6 +486,23 @@ document.addEventListener("click", (event) => {
 });
 
 document.addEventListener("keydown", (event) => {
+	const bill = event.target.closest?.("[data-bill]");
+	if (bill) {
+		const group = bill.closest("[data-billing-toggle]");
+		if (!group) return;
+		const buttons = [...group.querySelectorAll("[data-bill]")];
+		const index = buttons.indexOf(bill);
+		let next = null;
+		if (event.key === "ArrowRight" || event.key === "ArrowDown") next = buttons[(index + 1) % buttons.length];
+		else if (event.key === "ArrowLeft" || event.key === "ArrowUp") next = buttons[(index - 1 + buttons.length) % buttons.length];
+		else if (event.key === "Home") next = buttons[0];
+		else if (event.key === "End") next = buttons[buttons.length - 1];
+		if (next && next !== bill) {
+			event.preventDefault();
+			selectBilling(next);
+			next.focus();
+		}
+	}
 	const priceTab = event.target.closest?.("[data-price-tab]");
 	if (priceTab) {
 		const list = priceTab.closest("[data-price-tabs]");

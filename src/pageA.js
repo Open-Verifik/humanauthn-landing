@@ -366,8 +366,14 @@ const priceCheck = `<svg class="ha-price__check" width="16" height="16" viewBox=
 
 const priceAmount = (amount, period) => `<p class="ha-price__amount"><b>${esc(amount)}</b><span>${esc(period)}</span></p>`;
 
-const priceCallout = (title, body) =>
-	`<div class="ha-price__callout"><p class="ha-price__callout-title">${esc(title)}</p><p class="ha-price__callout-body">${esc(body)}</p></div>`;
+const priceCallout = (title, body, line) =>
+	`<div class="ha-price__callout"><p class="ha-price__callout-title">${esc(title)}</p>${line ? `<p class="ha-price__callout-line">${esc(line)}</p>` : ""}<p class="ha-price__callout-body">${esc(body)}</p></div>`;
+
+const priceCycle = (cycle, name) => `
+	<div class="ha-price__cycle ha-price__cycle--${name}">
+		${priceAmount(cycle.amount, cycle.period)}
+		${priceCallout(cycle.calloutTitle, cycle.calloutBody, cycle.calloutLine)}
+	</div>`;
 
 const priceList = (lines) =>
 	`<ul class="ha-price__lines">${lines.map((line) => `<li>${priceCheck}<span>${esc(line)}</span></li>`).join("")}</ul>`;
@@ -386,12 +392,20 @@ export function pricing(t, lang, links) {
 		${priceList(plan.lines)}`;
 	const paidPanel = (plan, active) => `
 		<div class="ha-price__panel${active ? " is-active" : ""}" id="pricing-panel-${plan.id}" role="tabpanel" aria-labelledby="pricing-tab-${plan.id}"${active ? "" : ' aria-hidden="true" inert'}>
-			${planBody(plan)}
+			<div class="ha-price__cycles">
+				${priceCycle(plan.month, "month")}
+				${priceCycle(plan.year, "year")}
+			</div>
+			${priceList(plan.lines)}
 		</div>`;
 	return `
-	<section class="va-section ha-price" id="pricing" aria-labelledby="pricing-title">
+	<section class="va-section ha-price" id="pricing" data-billing="month" aria-labelledby="pricing-title">
 		<div class="va-container">
 			<h2 class="va-h2 ha-price__heading" id="pricing-title">${esc(p.heading)}</h2>
+			<div class="ha-price__bill" role="group" aria-label="${esc(p.billingLabel)}" data-billing-toggle>
+				<button type="button" class="ha-price__bill-btn is-active" data-bill="month" aria-pressed="true">${esc(p.monthly)}</button>
+				<button type="button" class="ha-price__bill-btn" data-bill="year" aria-pressed="false">${esc(p.yearly)}<span class="ha-price__save">${esc(p.yearlySave)}</span></button>
+			</div>
 			<div class="ha-price__grid">
 				<article class="ha-price__tier">
 					<h3 class="ha-price__title">${esc(p.free.title)}</h3>
@@ -402,7 +416,7 @@ export function pricing(t, lang, links) {
 				<article class="ha-price__tier ha-price__tier--paid">
 					<p class="ha-price__badge">${esc(paid.badge)}</p>
 					<h3 class="ha-price__title">${esc(paid.title)}</h3>
-					<p class="ha-price__sub">${esc(paid.subtitle)}</p>
+					<p class="ha-price__sub ha-price__sub--swap"><span class="ha-price__cycle-label ha-price__cycle-label--month">${esc(paid.subtitleMonth)}</span><span class="ha-price__cycle-label ha-price__cycle-label--year">${esc(paid.subtitleYear)}</span></p>
 					<div class="ha-price__tabs" role="tablist" aria-label="${esc(paid.tabsLabel)}" data-price-tabs>
 						${paid.plans
 							.map(
