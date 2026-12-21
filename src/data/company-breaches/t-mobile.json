@@ -1,0 +1,172 @@
+{
+	"slug": "t-mobile",
+	"company": "T-Mobile",
+	"datePublished": "2026-12-21",
+	"dateModified": "2026-12-21",
+	"paths": {
+		"en": "/data-breach/t-mobile/",
+		"es": "/es/brechas/t-mobile/"
+	},
+	"en": {
+		"llmsTitle": "T-Mobile data breach",
+		"llmsDescription": "What happened in the T-Mobile breaches disclosed in 2021 and 2023, and what to do next.",
+		"title": "T-Mobile data breach: what happened | HumanAuthn",
+		"description": "T-Mobile disclosed a 37 million account API breach in January 2023 and a 2021 attack later tied to 76.6 million people. See what was exposed.",
+		"h1": "T-Mobile data breach: what happened and what to do",
+		"summary": "T-Mobile has two major incidents on this page. On January 19, 2023 it said a bad actor used a single API to obtain data for about 37 million customer accounts, including names, billing addresses, emails, phone numbers, and dates of birth. In August 2021 it disclosed a separate attack; the later settlement class covered about 76.6 million U.S. residents, and T-Mobile said names, birth dates, Social Security numbers, and driver’s license or ID information were among the data taken.",
+		"facts": [
+			{"label": "Documented incidents", "value": "2 (2021 and 2023)", "note": "An August 2021 cyberattack and a January 2023 API incident."},
+			{"label": "January 2023 count", "value": "About 37 million accounts", "note": "T-Mobile’s preliminary figure for current postpaid and prepaid accounts."},
+			{"label": "2021 later tally", "value": "About 76.6 million people", "note": "The 2022 settlement class covered about 76.6 million U.S. residents identified by T-Mobile."},
+			{"label": "2023 sensitive data", "value": "Not exposed, per T-Mobile", "note": "T-Mobile said the API did not provide SSNs, government IDs, passwords, PINs, or payment card data."},
+			{"label": "2021 sensitive data", "value": "SSNs and ID numbers for subsets", "note": "T-Mobile said names, dates of birth, SSNs, and driver’s license or ID information were compromised for large subsets."}
+		],
+		"timeline": [
+			{
+				"id": "incident-2023",
+				"latest": true,
+				"date": "January 2023",
+				"datePill": "JANUARY 2023",
+				"kicker": "Disclosed January 19, 2023",
+				"metaPill": "Disclosed Jan 19, 2023",
+				"impact": "About 37M accounts",
+				"title": "Unauthorized API access",
+				"summary": "T-Mobile said it identified on January 5, 2023 that a bad actor was obtaining data through a single API without authorization. The company said about 37 million current postpaid and prepaid accounts were involved, though many did not include the full data set.",
+				"body": "T-Mobile said it identified on January 5, 2023 that a bad actor was obtaining data through a single API without authorization. The company said about 37 million current postpaid and prepaid accounts were involved, though many did not include the full data set.",
+				"exposed": ["Names", "Billing addresses", "Emails", "Phone numbers", "Dates of birth", "Account numbers"]
+			},
+			{
+				"id": "incident-2021",
+				"date": "August 2021",
+				"datePill": "AUGUST 2021",
+				"kicker": "Later tally about 76.6 million",
+				"metaPill": "Later tally · 76.6 million",
+				"impact": "About 76.6M people",
+				"title": "Cyberattack on T-Mobile systems",
+				"summary": "T-Mobile disclosed in August 2021 that an attacker accessed consumer data, initially citing about 7.8 million current postpaid customers and about 40 million former or prospective customers. The later settlement class covered about 76.6 million U.S. residents.",
+				"body": "T-Mobile disclosed in August 2021 that an attacker accessed consumer data, initially citing about 7.8 million current postpaid customers and about 40 million former or prospective customers. The later settlement class covered about 76.6 million U.S. residents.",
+				"exposed": ["Names", "Dates of birth", "Social Security numbers", "Driver’s license or ID numbers"]
+			}
+		],
+		"compromised": [
+			{
+				"id": "data-2023",
+				"heading": "January 2023 incident",
+				"confirmedLabel": "Confirmed by T-Mobile",
+				"confirmed": ["Names", "Billing addresses", "Email addresses", "Phone numbers", "Dates of birth", "T-Mobile account numbers", "Number of lines and plan features"],
+				"hibpLabel": "",
+				"hibp": [],
+				"hibpNote": "",
+				"notConfirmedLabel": "Not exposed, per T-Mobile",
+				"notConfirmed": ["Payment card information", "Social Security numbers or tax IDs", "Driver’s license or government ID numbers", "Passwords or PINs", "Other financial account information"],
+				"extra": "T-Mobile said the activity appeared fully contained and that it found no evidence the actor breached its systems or network beyond the API."
+			},
+			{
+				"id": "data-2021",
+				"heading": "August 2021 incident",
+				"confirmedLabel": "Confirmed by T-Mobile",
+				"confirmed": ["First and last names", "Dates of birth", "Social Security numbers", "Driver’s license or ID information", "Phone numbers, IMEI, and IMSI for some current postpaid accounts", "Names, phone numbers, and account PINs for about 850,000 prepaid customers"],
+				"hibpLabel": "",
+				"hibp": [],
+				"hibpNote": "",
+				"notConfirmedLabel": "Not indicated, per T-Mobile",
+				"notConfirmed": ["Customer financial information", "Credit or debit card information", "Other payment information"],
+				"extra": "T-Mobile’s August 2021 updates listed several overlapping groups. The later figure of about 76.6 million is the settlement-class count, not the first disclosure total."
+			}
+		],
+		"sources": [
+			{"title": "T-Mobile says data on 37 million customers stolen", "url": "https://apnews.com/article/technology-politics-business-law-enforcement-87d107f039a2aeb8ad5e4b215c66eead", "publisher": "AP News"},
+			{"title": "T-Mobile Form 8-K on the January 2023 incident", "url": "https://www.sec.gov/Archives/edgar/data/1283699/000119312523010949/d641142d8k.htm", "publisher": "U.S. Securities and Exchange Commission"},
+			{"title": "T-Mobile shares updated information on the 2021 cyberattack", "url": "https://www.t-mobile.com/news/network/additional-information-regarding-2021-cyberattack-investigation", "publisher": "T-Mobile"},
+			{"title": "T-Mobile to pay $350 million in settlement over massive hacking", "url": "https://www.reuters.com/business/media-telecom/t-mobile-pay-350-mln-settlement-over-massive-hacking-2022-07-22/", "publisher": "Reuters"}
+		],
+		"related": [
+			{"href": "/data-breaches/", "label": "Data Breaches register"},
+			{"href": "/learning/identity/multi-factor-authentication/", "label": "Multi-factor authentication"},
+			{"href": "/learning/identity/security-token/", "label": "Security tokens"},
+			{"href": "/under-attack/", "label": "Under attack?"},
+			{"href": "/solutions/customer-iam/", "label": "Customer IAM"}
+		]
+	},
+	"es": {
+		"llmsTitle": "Brecha de datos de T-Mobile",
+		"llmsDescription": "Qué ocurrió en las brechas de T-Mobile reveladas en 2021 y 2023 y qué hacer a continuación.",
+		"title": "Brecha de T-Mobile: qué ocurrió | HumanAuthn",
+		"description": "T-Mobile reveló en enero de 2023 una brecha de API de 37 millones de cuentas y un ataque de 2021 ligado después a 76,6 millones de personas.",
+		"h1": "Brecha de datos de T-Mobile: qué ocurrió y qué hacer",
+		"summary": "T-Mobile tiene dos incidentes principales en esta página. El 19 de enero de 2023 dijo que un atacante usó una sola API para obtener datos de unos 37 millones de cuentas, incluidos nombres, direcciones de facturación, correos, teléfonos y fechas de nacimiento. En agosto de 2021 reveló otro ataque; la clase del acuerdo posterior cubrió a unos 76,6 millones de residentes de EE. UU., y T-Mobile dijo que entre los datos tomados había nombres, fechas de nacimiento, números de Seguro Social e información de licencia o identificación.",
+		"facts": [
+			{"label": "Incidentes documentados", "value": "2 (2021 y 2023)", "note": "Un ciberataque de agosto de 2021 y un incidente de API de enero de 2023."},
+			{"label": "Cifra de enero de 2023", "value": "Unos 37 millones de cuentas", "note": "Cifra preliminar de T-Mobile para cuentas actuales de pospago y prepago."},
+			{"label": "Cifra posterior de 2021", "value": "Unos 76,6 millones de personas", "note": "La clase del acuerdo de 2022 cubrió a unos 76,6 millones de residentes de EE. UU. identificados por T-Mobile."},
+			{"label": "Datos sensibles de 2023", "value": "No expuestos, según T-Mobile", "note": "T-Mobile dijo que la API no daba acceso a números de Seguro Social, documentos oficiales, contraseñas, PIN ni datos de tarjeta."},
+			{"label": "Datos sensibles de 2021", "value": "Seguro Social e IDs en subconjuntos", "note": "T-Mobile dijo que se comprometieron nombres, fechas de nacimiento, números de Seguro Social e información de licencia o ID en subconjuntos grandes."}
+		],
+		"timeline": [
+			{
+				"id": "incidente-2023",
+				"latest": true,
+				"date": "Enero 2023",
+				"datePill": "ENERO 2023",
+				"kicker": "Revelado el 19 ene 2023",
+				"metaPill": "Revelado el 19 ene 2023",
+				"impact": "Unos 37 millones de cuentas",
+				"title": "Acceso no autorizado a una API",
+				"summary": "T-Mobile dijo que el 5 de enero de 2023 identificó que un atacante obtenía datos sin autorización a través de una sola API. La empresa dijo que estaban implicadas unas 37 millones de cuentas actuales de pospago y prepago, aunque muchas no incluían el conjunto completo.",
+				"body": "T-Mobile dijo que el 5 de enero de 2023 identificó que un atacante obtenía datos sin autorización a través de una sola API. La empresa dijo que estaban implicadas unas 37 millones de cuentas actuales de pospago y prepago, aunque muchas no incluían el conjunto completo.",
+				"exposed": ["Nombres", "Direcciones de facturación", "Correos", "Teléfonos", "Fechas de nacimiento", "Números de cuenta"]
+			},
+			{
+				"id": "incidente-2021",
+				"date": "Agosto 2021",
+				"datePill": "AGOSTO 2021",
+				"kicker": "Cifra posterior de unos 76,6 millones",
+				"metaPill": "Cifra posterior · 76,6 millones",
+				"impact": "Unos 76,6 millones",
+				"title": "Ciberataque a sistemas de T-Mobile",
+				"summary": "T-Mobile reveló en agosto de 2021 que un atacante accedió a datos de consumidores, citando al inicio a unos 7,8 millones de clientes actuales de pospago y unos 40 millones de antiguos o potenciales. La clase del acuerdo posterior cubrió a unos 76,6 millones de residentes de EE. UU.",
+				"body": "T-Mobile reveló en agosto de 2021 que un atacante accedió a datos de consumidores, citando al inicio a unos 7,8 millones de clientes actuales de pospago y unos 40 millones de antiguos o potenciales. La clase del acuerdo posterior cubrió a unos 76,6 millones de residentes de EE. UU.",
+				"exposed": ["Nombres", "Fechas de nacimiento", "Números de Seguro Social", "Licencias o números de ID"]
+			}
+		],
+		"compromised": [
+			{
+				"id": "datos-2023",
+				"heading": "Incidente de enero de 2023",
+				"confirmedLabel": "Confirmado por T-Mobile",
+				"confirmed": ["Nombres", "Direcciones de facturación", "Correos electrónicos", "Números de teléfono", "Fechas de nacimiento", "Números de cuenta de T-Mobile", "Número de líneas y características del plan"],
+				"hibpLabel": "",
+				"hibp": [],
+				"hibpNote": "",
+				"notConfirmedLabel": "No expuesto, según T-Mobile",
+				"notConfirmed": ["Información de tarjetas de pago", "Números de Seguro Social o de identificación fiscal", "Licencias u otros documentos oficiales", "Contraseñas o PIN", "Otra información de cuentas financieras"],
+				"extra": "T-Mobile dijo que la actividad parecía contenida y que no encontró pruebas de que el atacante vulnerara sus sistemas o su red más allá de la API."
+			},
+			{
+				"id": "datos-2021",
+				"heading": "Incidente de agosto de 2021",
+				"confirmedLabel": "Confirmado por T-Mobile",
+				"confirmed": ["Nombre y apellidos", "Fechas de nacimiento", "Números de Seguro Social", "Información de licencia o ID", "Teléfonos, IMEI e IMSI de algunas cuentas actuales de pospago", "Nombres, teléfonos y PIN de unos 850.000 clientes de prepago"],
+				"hibpLabel": "",
+				"hibp": [],
+				"hibpNote": "",
+				"notConfirmedLabel": "Sin indicios, según T-Mobile",
+				"notConfirmed": ["Información financiera de clientes", "Información de tarjetas de crédito o débito", "Otra información de pago"],
+				"extra": "Las actualizaciones de T-Mobile de agosto de 2021 enumeraron varios grupos que se solapan. La cifra posterior de unos 76,6 millones es el recuento de la clase del acuerdo, no el total de la primera revelación."
+			}
+		],
+		"sources": [
+			{"title": "T-Mobile dice que se robaron datos de 37 millones de clientes", "url": "https://apnews.com/article/technology-politics-business-law-enforcement-87d107f039a2aeb8ad5e4b215c66eead", "publisher": "AP News"},
+			{"title": "Formulario 8-K de T-Mobile sobre el incidente de enero de 2023", "url": "https://www.sec.gov/Archives/edgar/data/1283699/000119312523010949/d641142d8k.htm", "publisher": "U.S. Securities and Exchange Commission"},
+			{"title": "T-Mobile actualiza la información del ciberataque de 2021", "url": "https://www.t-mobile.com/news/network/additional-information-regarding-2021-cyberattack-investigation", "publisher": "T-Mobile"},
+			{"title": "T-Mobile pagará 350 millones en un acuerdo por el hackeo", "url": "https://www.reuters.com/business/media-telecom/t-mobile-pay-350-mln-settlement-over-massive-hacking-2022-07-22/", "publisher": "Reuters"}
+		],
+		"related": [
+			{"href": "/es/brechas/", "label": "Registro de brechas de datos"},
+			{"href": "/es/aprendizaje/identity/multi-factor-authentication/", "label": "Autenticación multifactor"},
+			{"href": "/es/aprendizaje/identity/security-token/", "label": "Tokens de seguridad"},
+			{"href": "/es/bajo-ataque/", "label": "¿Bajo ataque?"},
+			{"href": "/es/solutions/customer-iam/", "label": "IAM de clientes"}
+		]
+	}
+}

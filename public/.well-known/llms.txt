@@ -124,7 +124,18 @@ HumanAuthn is a face verification product from Verifik. It checks a live person 
 - [Data breaches in Mexico](https://humanauthn.com/data-breaches/mexico/): Cited data breaches in Mexico from the HumanAuthn register.
 - [Data breaches in USA](https://humanauthn.com/data-breaches/usa/): Cited data breaches in USA from the HumanAuthn register.
 - [Data breaches in UK](https://humanauthn.com/data-breaches/uk/): Cited data breaches in UK from the HumanAuthn register.
+- [23andMe data breach](https://humanauthn.com/data-breach/23andme/): What happened in the 2023 23andMe credential-stuffing incident, and what to do next.
+- [AT&T data breach](https://humanauthn.com/data-breach/att/): What happened in the AT&T incidents disclosed in 2024, and what to do next.
+- [Change Healthcare data breach](https://humanauthn.com/data-breach/change-healthcare/): What happened in the February 2024 Change Healthcare ransomware attack, and what to do next.
+- [Coinbase data breach](https://humanauthn.com/data-breach/coinbase/): What happened in the Coinbase support-agent data theft disclosed in May 2025, and what to do next.
+- [Discord data breach](https://humanauthn.com/data-breach/discord/): What Discord disclosed in October 2025 about a third-party customer-service vendor incident, and what to do next.
 - [DoorDash data breach](https://humanauthn.com/data-breach/doordash/): What happened in the DoorDash breaches of 2019, 2022, and 2026, and what to do next.
+- [Equifax data breach](https://humanauthn.com/data-breach/equifax/): What happened in the 2017 Equifax breach, and what to do next.
+- [Facebook data breach](https://humanauthn.com/data-breach/facebook/): What happened in the Facebook contact-importer incident whose data was dumped in 2021, and what to do next.
+- [Santander data breach](https://humanauthn.com/data-breach/santander/): What Santander confirmed in its May 14, 2024 statement, and what to do next.
+- [T-Mobile data breach](https://humanauthn.com/data-breach/t-mobile/): What happened in the T-Mobile breaches disclosed in 2021 and 2023, and what to do next.
+- [Ticketmaster data breach](https://humanauthn.com/data-breach/ticketmaster/): What happened in the Ticketmaster incidents of 2024 and 2026, and what to do next.
+- [Uber data breach](https://humanauthn.com/data-breach/uber/): What happened in the Uber incidents of 2016 and 2022, and what to do next.
 - [Under Attack](https://humanauthn.com/under-attack/): Talk to the HumanAuthn team about protection against data breaches.
 - [Signature Generator](https://humanauthn.com/signature-generator/): Free online signature generator. Draw or type a signature and download a PNG.
 - [Book a Meeting](https://humanauthn.com/en/book-meeting/): Choose a time for a meeting with HumanAuthn. A calendar invitation is sent by email.
@@ -241,7 +252,18 @@ HumanAuthn is a face verification product from Verifik. It checks a live person 
 - [Brechas en México](https://humanauthn.com/es/brechas/mexico/): Brechas de datos citadas en México del registro de HumanAuthn.
 - [Brechas en Estados Unidos](https://humanauthn.com/es/brechas/estados-unidos/): Brechas de datos citadas en Estados Unidos del registro de HumanAuthn.
 - [Brechas en Reino Unido](https://humanauthn.com/es/brechas/reino-unido/): Brechas de datos citadas en Reino Unido del registro de HumanAuthn.
+- [Brecha de datos de 23andMe](https://humanauthn.com/es/brechas/23andme/): Qué ocurrió en el incidente de credential stuffing de 23andMe en 2023 y qué hacer a continuación.
+- [Brecha de datos de AT&T](https://humanauthn.com/es/brechas/att/): Qué ocurrió en los incidentes de AT&T revelados en 2024 y qué hacer a continuación.
+- [Brecha de datos de Change Healthcare](https://humanauthn.com/es/brechas/change-healthcare/): Qué ocurrió en el ataque de ransomware de febrero de 2024 a Change Healthcare y qué hacer a continuación.
+- [Brecha de datos de Coinbase](https://humanauthn.com/es/brechas/coinbase/): Qué ocurrió en el robo de datos de agentes de soporte de Coinbase revelado en mayo de 2025 y qué hacer a continuación.
+- [Brecha de datos de Discord](https://humanauthn.com/es/brechas/discord/): Qué reveló Discord en octubre de 2025 sobre un incidente en un proveedor de atención al cliente y qué hacer a continuación.
 - [Brecha de datos de DoorDash](https://humanauthn.com/es/brechas/doordash/): Qué ocurrió en las brechas de DoorDash de 2019, 2022 y 2026, y qué hacer a continuación.
+- [Brecha de datos de Equifax](https://humanauthn.com/es/brechas/equifax/): Qué ocurrió en la brecha de Equifax de 2017 y qué hacer a continuación.
+- [Brecha de datos de Facebook](https://humanauthn.com/es/brechas/facebook/): Qué ocurrió en el incidente del importador de contactos de Facebook cuyos datos se publicaron en 2021 y qué hacer a continuación.
+- [Brecha de datos de Santander](https://humanauthn.com/es/brechas/santander/): Qué confirmó Santander en su declaración del 14 de mayo de 2024 y qué hacer a continuación.
+- [Brecha de datos de T-Mobile](https://humanauthn.com/es/brechas/t-mobile/): Qué ocurrió en las brechas de T-Mobile reveladas en 2021 y 2023 y qué hacer a continuación.
+- [Brecha de datos de Ticketmaster](https://humanauthn.com/es/brechas/ticketmaster/): Qué ocurrió en los incidentes de Ticketmaster de 2024 y 2026 y qué hacer a continuación.
+- [Brecha de datos de Uber](https://humanauthn.com/es/brechas/uber/): Qué ocurrió en los incidentes de Uber de 2016 y 2022 y qué hacer a continuación.
 - [Bajo ataque](https://humanauthn.com/es/bajo-ataque/): Habla con el equipo de HumanAuthn sobre protección ante brechas de datos.
 - [Generador de firmas](https://humanauthn.com/es/generador-de-firmas/): Generador de firmas en línea gratis. Dibuja o escribe una firma y descárgala en PNG.
 - [Agenda una reunión](https://humanauthn.com/es/book-meeting/): Elige un horario para una reunión con HumanAuthn. La invitación al calendario se envía por correo.

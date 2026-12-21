@@ -1430,4 +1430,158 @@
 		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/brechas/doordash/"/>
 		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/data-breach/doordash/"/>
 	</url>
+	<url>
+		<loc>https://humanauthn.com/data-breach/23andme/</loc>
+		<lastmod>2026-12-21</lastmod>
+		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/data-breach/23andme/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/brechas/23andme/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/data-breach/23andme/"/>
+	</url>
+	<url>
+		<loc>https://humanauthn.com/es/brechas/23andme/</loc>
+		<lastmod>2026-12-21</lastmod>
+		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/data-breach/23andme/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/brechas/23andme/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/data-breach/23andme/"/>
+	</url>
+	<url>
+		<loc>https://humanauthn.com/data-breach/att/</loc>
+		<lastmod>2026-12-21</lastmod>
+		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/data-breach/att/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/brechas/att/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/data-breach/att/"/>
+	</url>
+	<url>
+		<loc>https://humanauthn.com/es/brechas/att/</loc>
+		<lastmod>2026-12-21</lastmod>
+		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/data-breach/att/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/brechas/att/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/data-breach/att/"/>
+	</url>
+	<url>
+		<loc>https://humanauthn.com/data-breach/change-healthcare/</loc>
+		<lastmod>2026-12-21</lastmod>
+		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/data-breach/change-healthcare/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/brechas/change-healthcare/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/data-breach/change-healthcare/"/>
+	</url>
+	<url>
+		<loc>https://humanauthn.com/es/brechas/change-healthcare/</loc>
+		<lastmod>2026-12-21</lastmod>
+		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/data-breach/change-healthcare/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/brechas/change-healthcare/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/data-breach/change-healthcare/"/>
+	</url>
+	<url>
+		<loc>https://humanauthn.com/data-breach/coinbase/</loc>
+		<lastmod>2026-12-21</lastmod>
+		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/data-breach/coinbase/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/brechas/coinbase/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/data-breach/coinbase/"/>
+	</url>
+	<url>
+		<loc>https://humanauthn.com/es/brechas/coinbase/</loc>
+		<lastmod>2026-12-21</lastmod>
+		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/data-breach/coinbase/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/brechas/coinbase/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/data-breach/coinbase/"/>
+	</url>
+	<url>
+		<loc>https://humanauthn.com/data-breach/discord/</loc>
+		<lastmod>2026-12-21</lastmod>
+		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/data-breach/discord/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/brechas/discord/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/data-breach/discord/"/>
+	</url>
+	<url>
+		<loc>https://humanauthn.com/es/brechas/discord/</loc>
+		<lastmod>2026-12-21</lastmod>
+		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/data-breach/discord/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/brechas/discord/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/data-breach/discord/"/>
+	</url>
+	<url>
+		<loc>https://humanauthn.com/data-breach/equifax/</loc>
+		<lastmod>2026-12-21</lastmod>
+		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/data-breach/equifax/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/brechas/equifax/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/data-breach/equifax/"/>
+	</url>
+	<url>
+		<loc>https://humanauthn.com/es/brechas/equifax/</loc>
+		<lastmod>2026-12-21</lastmod>
+		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/data-breach/equifax/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/brechas/equifax/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/data-breach/equifax/"/>
+	</url>
+	<url>
+		<loc>https://humanauthn.com/data-breach/facebook/</loc>
+		<lastmod>2026-12-21</lastmod>
+		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/data-breach/facebook/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/brechas/facebook/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/data-breach/facebook/"/>
+	</url>
+	<url>
+		<loc>https://humanauthn.com/es/brechas/facebook/</loc>
+		<lastmod>2026-12-21</lastmod>
+		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/data-breach/facebook/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/brechas/facebook/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/data-breach/facebook/"/>
+	</url>
+	<url>
+		<loc>https://humanauthn.com/data-breach/santander/</loc>
+		<lastmod>2026-12-21</lastmod>
+		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/data-breach/santander/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/brechas/santander/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/data-breach/santander/"/>
+	</url>
+	<url>
+		<loc>https://humanauthn.com/es/brechas/santander/</loc>
+		<lastmod>2026-12-21</lastmod>
+		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/data-breach/santander/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/brechas/santander/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/data-breach/santander/"/>
+	</url>
+	<url>
+		<loc>https://humanauthn.com/data-breach/t-mobile/</loc>
+		<lastmod>2026-12-21</lastmod>
+		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/data-breach/t-mobile/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/brechas/t-mobile/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/data-breach/t-mobile/"/>
+	</url>
+	<url>
+		<loc>https://humanauthn.com/es/brechas/t-mobile/</loc>
+		<lastmod>2026-12-21</lastmod>
+		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/data-breach/t-mobile/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/brechas/t-mobile/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/data-breach/t-mobile/"/>
+	</url>
+	<url>
+		<loc>https://humanauthn.com/data-breach/ticketmaster/</loc>
+		<lastmod>2026-12-21</lastmod>
+		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/data-breach/ticketmaster/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/brechas/ticketmaster/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/data-breach/ticketmaster/"/>
+	</url>
+	<url>
+		<loc>https://humanauthn.com/es/brechas/ticketmaster/</loc>
+		<lastmod>2026-12-21</lastmod>
+		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/data-breach/ticketmaster/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/brechas/ticketmaster/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/data-breach/ticketmaster/"/>
+	</url>
+	<url>
+		<loc>https://humanauthn.com/data-breach/uber/</loc>
+		<lastmod>2026-12-21</lastmod>
+		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/data-breach/uber/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/brechas/uber/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/data-breach/uber/"/>
+	</url>
+	<url>
+		<loc>https://humanauthn.com/es/brechas/uber/</loc>
+		<lastmod>2026-12-21</lastmod>
+		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/data-breach/uber/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/brechas/uber/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/data-breach/uber/"/>
+	</url>
 </urlset>

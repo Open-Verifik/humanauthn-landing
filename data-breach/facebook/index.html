@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Facebook data breach: what happened | HumanAuthn</title>
+	<meta name="description" content="Facebook data scraped through a 2019 contact-importer flaw was dumped in April 2021. HIBP indexed 509.5 million records. See what was exposed." />
+	<link rel="canonical" href="https://humanauthn.com/data-breach/facebook/" />
+	<link rel="alternate" hreflang="en" href="https://humanauthn.com/data-breach/facebook/" />
+	<link rel="alternate" hreflang="es" href="https://humanauthn.com/es/brechas/facebook/" />
+	<link rel="alternate" hreflang="x-default" href="https://humanauthn.com/data-breach/facebook/" />
+	<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+	<meta name="theme-color" content="#f9f6f3" />
+	<meta property="og:type" content="article" />
+	<meta property="og:site_name" content="HumanAuthn" />
+	<meta property="og:url" content="https://humanauthn.com/data-breach/facebook/" />
+	<meta property="og:title" content="Facebook data breach: what happened | HumanAuthn" />
+	<meta property="og:description" content="Facebook data scraped through a 2019 contact-importer flaw was dumped in April 2021. HIBP indexed 509.5 million records. See what was exposed." />
+	<meta property="og:image" content="https://humanauthn.com/og/og-humanauthn.png" />
+	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:title" content="Facebook data breach: what happened | HumanAuthn" />
+	<meta name="twitter:description" content="Facebook data scraped through a 2019 contact-importer flaw was dumped in April 2021. HIBP indexed 509.5 million records. See what was exposed." />
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap" rel="stylesheet" />
+	<noscript>
+		<style>
+			.cb-panel[hidden] { display: block !important; }
+			.cb-tabs { display: none; }
+		</style>
+	</noscript>
+	<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://humanauthn.com/#organization","name":"HumanAuthn","url":"https://humanauthn.com/","logo":"https://humanauthn.com/og/og-humanauthn.png","parentOrganization":{"@type":"Organization","name":"Verifik","url":"https://verifik.co"},"sameAs":["https://www.linkedin.com/company/humanauthn/","https://www.youtube.com/channel/UCVe8WbruOzlGur3UJNiwxPg","https://x.com/humanauthn"],"contactPoint":{"@type":"ContactPoint","contactType":"sales","url":"https://humanauthn.com/en/book-meeting/"}},{"@type":"WebSite","@id":"https://humanauthn.com/#website","name":"HumanAuthn","url":"https://humanauthn.com/","publisher":{"@id":"https://humanauthn.com/#organization"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://humanauthn.com/"},{"@type":"ListItem","position":2,"name":"Data Breaches","item":"https://humanauthn.com/data-breaches/"},{"@type":"ListItem","position":3,"name":"Facebook","item":"https://humanauthn.com/data-breach/facebook/"}]},{"@type":"Article","headline":"Facebook data breach: what happened and what to do","description":"Facebook data scraped through a 2019 contact-importer flaw was dumped in April 2021. HIBP indexed 509.5 million records. See what was exposed.","image":"https://humanauthn.com/og/og-humanauthn.png","datePublished":"2026-12-21","dateModified":"2026-12-21","inLanguage":"en","author":{"@id":"https://humanauthn.com/#organization"},"publisher":{"@id":"https://humanauthn.com/#organization"},"mainEntityOfPage":"https://humanauthn.com/data-breach/facebook/","isPartOf":{"@id":"https://humanauthn.com/#website"}},{"@type":"WebPage","name":"Facebook data breach: what happened | HumanAuthn","description":"Facebook data scraped through a 2019 contact-importer flaw was dumped in April 2021. HIBP indexed 509.5 million records. See what was exposed.","url":"https://humanauthn.com/data-breach/facebook/","inLanguage":"en","isPartOf":{"@id":"https://humanauthn.com/#website"},"about":{"@type":"Organization","name":"Facebook"},"primaryImageOfPage":"https://humanauthn.com/og/og-humanauthn.png","relatedLink":"https://humanauthn.com/es/brechas/facebook/"}]}</script>
+</head>
+<body class="va page-company-breach">
+	
+	<div class="cb-wash" aria-hidden="true"></div>
+	<main>
+		<header class="cb-bar">
+			<div class="va-container cb-bar__inner">
+				<a class="va-logo va-logo--play" href="/" aria-label="HumanAuthn"><span class="va-logo__text">Human<span class="va-logo__lambda">Λ</span>uthn</span></a>
+				<div class="cb-bar__actions">
+					<a class="va-attack" href="/under-attack/"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 7.5v6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="16.4" r="1" fill="currentColor"/></svg><span>Under attack?</span></a>
+					<div class="va-lang">
+						<button type="button" class="va-lang__btn" aria-label="Language" aria-expanded="false" aria-haspopup="true" data-dropdown><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span class="va-lang__code">EN</span></button>
+						<div class="va-nav__menu va-nav__menu--right">
+							<button type="button" data-lang="es" data-href="/es/brechas/facebook/" class="">Español</button>
+							<button type="button" data-lang="en" data-href="/data-breach/facebook/" class="is-active">English</button>
+						</div>
+					</div>
+				</div>
+			</div>
+		</header>
+		<div class="cb-top">
+			<section class="cb-hero">
+				<div class="va-container cb-hero__inner">
+					<nav class="cb-crumbs" aria-label="Breadcrumb">
+						<a href="/">Home</a>
+						<span aria-hidden="true">/</span>
+						<a href="/data-breaches/">Data Breaches</a>
+						<span aria-hidden="true">/</span>
+						<span>Facebook</span>
+					</nav>
+					<p class="cb-pill">Company data breach</p>
+					<h1>Facebook data breach: what happened and what to do</h1>
+					<p class="cb-summary">In April 2021 a large Facebook dataset was posted publicly. Have I Been Pwned added 509.5 million records on April 4, 2021, and said the data was allegedly obtained through a vulnerability Facebook said it fixed in August 2019. Public reports often described the dump as about 533 million users; that wider figure is not the HIBP count. Most records tied phone numbers to names and genders, and many also included dates of birth, location, relationship status, and employer.</p>
+				</div>
+			</section>
+		</div>
+
+		<section class="cb-menu" id="breach-details">
+			<div class="cb-tabs" data-tabs>
+				<div class="va-container">
+					<div class="cb-tabs__list" role="tablist" aria-label="Breach details"><button type="button" class="cb-tab is-active" role="tab" id="tab-quick-facts" aria-controls="quick-facts" aria-selected="true" tabindex="0">Verified quick facts</button><button type="button" class="cb-tab" role="tab" id="tab-timeline" aria-controls="timeline" aria-selected="false" tabindex="-1">Incident timeline</button><button type="button" class="cb-tab" role="tab" id="tab-compromised-data" aria-controls="compromised-data" aria-selected="false" tabindex="-1">Compromised data</button><button type="button" class="cb-tab" role="tab" id="tab-sources" aria-controls="sources" aria-selected="false" tabindex="-1">Sources &amp; related resources</button></div>
+				</div>
+			</div>
+			<div class="cb-panels">
+				<section class="cb-section cb-panel" id="quick-facts" role="tabpanel" tabindex="0" aria-labelledby="tab-quick-facts" data-panel="quick-facts">
+					<div class="va-container">
+						<h2 id="cb-facts-title">Verified quick facts</h2>
+						<ul class="cb-facts"><li class="cb-fact">
+				<span class="cb-fact__label">When the data was dumped</span>
+				<strong>April 2021</strong>
+				<span class="cb-fact__note">Have I Been Pwned added the dataset on April 4, 2021.</span>
+			</li><li class="cb-fact">
+				<span class="cb-fact__label">HIBP record count</span>
+				<strong>509.5 million records</strong>
+				<span class="cb-fact__note">Have I Been Pwned dataset count, not a Meta headcount.</span>
+			</li><li class="cb-fact">
+				<span class="cb-fact__label">Wider public figure</span>
+				<strong>About 533 million users</strong>
+				<span class="cb-fact__note">Contemporary reports described the dump as about 533 million. That is not the HIBP count.</span>
+			</li><li class="cb-fact">
+				<span class="cb-fact__label">Flaw Facebook cited</span>
+				<strong>Fixed in August 2019</strong>
+				<span class="cb-fact__note">HIBP said the data was allegedly obtained by exploiting a vulnerability Facebook said it rectified in August 2019.</span>
+			</li><li class="cb-fact">
+				<span class="cb-fact__label">Primary identifier</span>
+				<strong>Phone numbers</strong>
+				<span class="cb-fact__note">HIBP said each record included a phone number, while only about 2.5 million contained an email address.</span>
+			</li></ul>
+					</div>
+				</section>
+				<section class="cb-section cb-panel" id="timeline" role="tabpanel" tabindex="0" aria-labelledby="tab-timeline" data-panel="timeline" hidden>
+					<div class="va-container">
+						<h2 id="cb-timeline-title">Incident timeline</h2>
+						<div class="cb-timeline"><article class="cb-incident is-latest" id="incident-2021">
+				<span class="cb-incident__rail" aria-hidden="true"><span class="cb-incident__node"></span></span>
+				<div class="cb-incident__card">
+					<div class="cb-incident__meta">
+						<div class="cb-incident__pills">
+							<span class="cb-incident__date">APRIL 2021</span>
+							<span class="cb-incident__kicker">Added to HIBP · Apr 4, 2021</span>
+						</div>
+						<span class="cb-incident__impact">509.5M records (HIBP)</span>
+					</div>
+					<h3>Contact-importer data dumped publicly</h3>
+					<p>A large Facebook dataset was made freely available in April 2021 after being collected earlier. Have I Been Pwned indexed 509.5 million records and tied the set to a contact-importer flaw Facebook said it fixed in August 2019.</p>
+					<div class="cb-incident__exposed"><p class="cb-incident__exposed-label">Exposed data</p><ul class="cb-chips cb-chips--confirmed"><li>Phone numbers</li><li>Names</li><li>Genders</li><li>Dates of birth</li><li>Locations</li><li>Relationship status</li><li>Employers</li></ul></div>
+				</div>
+			</article></div>
+					</div>
+				</section>
+				<section class="cb-section cb-panel" id="compromised-data" role="tabpanel" tabindex="0" aria-labelledby="tab-compromised-data" data-panel="compromised-data" hidden>
+					<div class="va-container">
+						<h2 id="cb-data-title">Compromised data</h2>
+						<div class="cb-data-grid"><article class="cb-data" id="data-2021">
+				<h3>April 2021 dataset</h3>
+				<h4>Described by Have I Been Pwned</h4>
+				<ul class="cb-chips cb-chips--confirmed"><li>Phone numbers</li><li>Names</li><li>Genders</li><li>Dates of birth for many records</li><li>Locations</li><li>Relationship status</li><li>Employers</li><li>Email addresses for about 2.5 million records</li></ul>
+				<h4>HIBP dataset classes</h4><ul class="cb-chips cb-chips--hibp"><li>Dates of birth</li><li>Email addresses</li><li>Employers</li><li>Genders</li><li>Geographic locations</li><li>Names</li><li>Phone numbers</li><li>Relationship statuses</li></ul><p class="cb-note">HIBP lists 509.5 million records. Public reports of about 533 million users are a separate figure.</p>
+				<h4>Count to treat separately</h4>
+				<ul class="cb-chips cb-chips--safe"><li>509.5 million is the HIBP record count</li><li>About 533 million is a contemporary public report, not the HIBP count</li></ul>
+				<p class="cb-note">Facebook said the data was scraped. The page uses Facebook, Meta’s product name at the time of the incident.</p>
+			</article></div>
+					</div>
+				</section>
+				<section class="cb-section cb-panel cb-sources" id="sources" role="tabpanel" tabindex="0" aria-labelledby="tab-sources" data-panel="sources" hidden>
+					<div class="va-container">
+						<h2 id="cb-sources-title">Sources &amp; related resources</h2>
+						<div class="cb-sources__grid">
+							<div>
+								<h3>Sources</h3>
+								<ul><li><a href="https://haveibeenpwned.com/Breach/Facebook" target="_blank" rel="noopener noreferrer">Have I Been Pwned: Facebook</a> <span class="cb-publisher">Have I Been Pwned</span></li><li><a href="https://www.troyhunt.com/the-facebook-phone-numbers-are-now-searchable-in-have-i-been-pwned/" target="_blank" rel="noopener noreferrer">The Facebook phone numbers are now searchable in Have I Been Pwned</a> <span class="cb-publisher">Troy Hunt</span></li><li><a href="https://www.bleepingcomputer.com/news/security/have-i-been-pwned-adds-search-for-leaked-facebook-phone-numbers/" target="_blank" rel="noopener noreferrer">Have I Been Pwned adds search for leaked Facebook phone numbers</a> <span class="cb-publisher">BleepingComputer</span></li><li><a href="https://www.bbc.com/news/technology-56650387" target="_blank" rel="noopener noreferrer">Tool checks phone numbers from Facebook data breach</a> <span class="cb-publisher">BBC</span></li></ul>
+							</div>
+							<div>
+								<h3>Related resources</h3>
+								<ul><li><a href="/data-breaches/">Data Breaches register</a></li><li><a href="/learning/identity/multi-factor-authentication/">Multi-factor authentication</a></li><li><a href="/learning/identity/security-token/">Security tokens</a></li><li><a href="/under-attack/">Under attack?</a></li><li><a href="/solutions/customer-iam/">Customer IAM</a></li></ul>
+							</div>
+						</div>
+						<p class="cb-disclaimer">Figures are copied from the cited sources. Have I Been Pwned dataset counts are labeled separately from any headcount a company confirmed.</p>
+					</div>
+				</section>
+			</div>
+		</section>
+
+		<section class="cb-section cb-convert" id="recommended-actions" aria-labelledby="cb-actions-title">
+			<div class="va-container">
+				<h2 id="cb-actions-title">Recommended Actions</h2>
+				<p class="cb-convert__lead">Two concrete next steps: one for organizations that hold customer identity, and one for individuals who need unique passwords now.</p>
+				<div class="cb-actions">
+					<article class="cb-card cb-card--b2b">
+						<p class="cb-badge">B2B · For Organizations</p>
+						<h3>HumanAuthn</h3>
+						<p>Encrypt each user&#39;s personal data with self-custodial encryption tied to live human verification—so even if a database or vendor is compromised, attackers get unreadable ciphertext instead of exposed customer records.</p>
+						<div class="cb-card__actions">
+							<a class="va-btn va-btn--violet va-btn--lg" href="/en/book-meeting/">Book a demo</a>
+							<a class="cb-secondary" href="/products/data-encryption/">Encrypt Data Base</a>
+						</div>
+					</article>
+					<article class="cb-card cb-card--sponsor">
+						<div class="cb-card__badges">
+							<p class="cb-badge">B2C · For Individuals</p>
+							<p class="cb-badge cb-badge--sponsor">Sponsor</p>
+						</div>
+						<h3>Zelf Secur — Decentralized Password Manager</h3>
+						<p>Immediately replace reused passwords with unique, generated credentials stored in an encrypted self-custody vault with no central server or biometric database to hack — unlocked with Proof of Humanity.</p>
+						<p class="cb-sponsor-note">Zelf Secur is a sponsored recommendation for individuals.</p>
+						<div class="cb-card__actions">
+							<a class="va-btn va-btn--violet va-btn--lg" href="https://zelf.world/password-manager" target="_blank" rel="noopener sponsored">Protect your passwords with Zelf Secur</a>
+						</div>
+					</article>
+				</div>
+			</div>
+		</section>
+	</main>
+	
+	<footer class="va-foot" id="footer">
+		<div class="va-container va-foot__inner">
+			<div class="va-foot__brand">
+				<a class="va-logo va-logo--lg" href="/"><span class="va-logo__text">Human<span class="va-logo__lambda">Λ</span>uthn</span></a>
+				<p>Authentication that checks the person, not the device. Built by Verifik.</p>
+				<div class="va-foot__social"><a href="https://www.linkedin.com/company/humanauthn/" target="_blank" rel="noopener noreferrer" aria-label="HumanAuthn on LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM3.3 9h3.4v11.5H3.3zM9 9h3.3v1.6c.5-.9 1.7-1.9 3.5-1.9 3.6 0 4.3 2.4 4.3 5.4v6.4h-3.4v-5.7c0-1.4 0-3.1-1.9-3.1s-2.2 1.5-2.2 3v5.8H9z"/></svg></a><a href="https://www.youtube.com/channel/UCVe8WbruOzlGur3UJNiwxPg" target="_blank" rel="noopener noreferrer" aria-label="HumanAuthn on YouTube"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.6 2.6 0 0 0 2.4 7.2 27 27 0 0 0 2 12a27 27 0 0 0 .4 4.8 2.6 2.6 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.6 2.6 0 0 0 1.8-1.8A27 27 0 0 0 22 12a27 27 0 0 0-.4-4.8zM10 15V9l5.2 3z"/></svg></a><a href="https://x.com/humanauthn" target="_blank" rel="noopener noreferrer" aria-label="HumanAuthn on X"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.727-8.835L1.254 2.25H8.08l4.253 5.622L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a></div>
+			</div>
+			<div class="va-foot__cols">
+		<div class="va-foot__col">
+			<h4>Products</h4>
+			<p class="va-foot__group">Identity &amp; Access Management</p><a href="/#solutions">Single Sign On (SSO)</a><a href="/#solutions">ID Issuance</a><a href="/#solutions">Verifiable Credential</a><a href="/#solutions">Self-sovereign Identity</a><p class="va-foot__group">Security</p><a href="/#solutions">Data Encryption</a><a href="/#solutions">Data Portability</a><a href="/#solutions">Public Key Infrastructure (PKI)</a><p class="va-foot__group">Capabilities</p><a href="/#solutions">Face Recognition</a><a href="/#solutions">Biometric Authentication</a><a href="/#solutions">Data Minimization</a>
+			
+		</div>
+		<div class="va-foot__col">
+			<h4>Solutions</h4>
+			<p class="va-foot__group">By identity type</p><a href="/#solutions">Customer IAM</a><a href="/#solutions">Workforce IAM</a><a href="/#solutions">Digital Identity eID</a><p class="va-foot__group">By security</p><a href="/#solutions">Encryption</a><a href="/#solutions">Personal Data Security</a><a href="/#solutions">Authorization</a><a href="/#solutions">Digital Signature</a><p class="va-foot__group">By industry</p><a href="/#solutions">Banking</a><a href="/#solutions">Fintech</a><a href="/#solutions">Ticketing</a><a href="/#solutions">Crypto</a><a href="/#solutions">Gaming &amp; Casinos</a><a href="/#solutions">Cybersecurity</a><a href="/#solutions">E-commerce</a>
+			
+		</div>
+		<div class="va-foot__col">
+			<h4>Resources</h4>
+			<a href="https://docs.verifik.co/" target="_blank" rel="noopener">Developer docs</a><a href="/#resources">Articles</a><a href="/learning/">Learning Center</a><a href="/#faq">FAQ</a><a href="https://ai.verifik.co/human-authn/plans" target="_blank" rel="noopener">Pricing</a>
+			<h4 class="va-foot__follow">Free Tools</h4><a href="https://sign.humanauthn.com/" target="_blank" rel="noopener">Document Signing</a><a href="/signature-generator/">Signature Generator</a><a href="/data-breaches/">Data Breaches</a>
+		</div>
+		<div class="va-foot__col">
+			<h4>Company</h4>
+			<a href="https://verifik.co/en/" target="_blank" rel="noopener">About Verifik</a><a href="https://verifik.co/en/book-meeting" target="_blank" rel="noopener">Contact</a><a href="https://ai.verifik.co/human-authn" target="_blank" rel="noopener">Log in</a>
+			
+		</div></div>
+		</div>
+		<div class="va-foot__bar">
+			<div class="va-container va-foot__bar-inner"><span>© 2026 HumanAuthn. All rights reserved.</span><span>Face ID is a trademark of Apple Inc. Okta and Auth0 are trademarks of Okta, Inc. HumanAuthn is not affiliated with either company.</span></div>
+		</div>
+	</footer>
+	<script type="module" src="/src/company-breach/ui.js"></script>
+</body>
+</html>

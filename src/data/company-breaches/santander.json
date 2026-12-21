@@ -1,0 +1,122 @@
+{
+	"slug": "santander",
+	"company": "Santander",
+	"datePublished": "2026-12-21",
+	"dateModified": "2026-12-21",
+	"paths": {
+		"en": "/data-breach/santander/",
+		"es": "/es/brechas/santander/"
+	},
+	"en": {
+		"llmsTitle": "Santander data breach",
+		"llmsDescription": "What Santander confirmed in its May 14, 2024 statement, and what to do next.",
+		"title": "Santander data breach: what happened | HumanAuthn",
+		"description": "Santander said on May 14, 2024 that a third-party database was accessed. Chile, Spain, and Uruguay customers and group employees were affected.",
+		"h1": "Santander data breach: what happened and what to do",
+		"summary": "On May 14, 2024 Santander said an unauthorized party accessed a Santander database hosted by a third-party provider. The bank confirmed that certain information relating to customers of Santander Chile, Spain, and Uruguay, and to all current and some former group employees, had been accessed. Santander did not publish a headcount, and it said the database contained no transactional data and no credentials that would allow transactions, including online banking details and passwords.",
+		"facts": [
+			{"label": "Disclosed", "value": "May 14, 2024", "note": "Santander published its statement from Madrid on that date."},
+			{"label": "Customers affected", "value": "Chile, Spain, and Uruguay", "note": "Santander said customer data in all other markets and businesses was not affected."},
+			{"label": "Employees", "value": "All current and some former", "note": "The statement covered all current and some former Santander employees of the group."},
+			{"label": "Headcount", "value": "Not published", "note": "Santander did not publish how many customers or employees were affected."},
+			{"label": "Not in the database", "value": "Transactions and credentials", "note": "Santander said there was no transactional data and no online banking details or passwords."}
+		],
+		"timeline": [
+			{
+				"id": "incident-2024",
+				"latest": true,
+				"date": "May 2024",
+				"datePill": "MAY 2024",
+				"kicker": "Statement May 14, 2024",
+				"metaPill": "Statement May 14, 2024",
+				"impact": "Headcount not published",
+				"title": "Third-party provider database accessed",
+				"summary": "Santander said it became aware of unauthorized access to a database hosted by a third-party provider and blocked the compromised access. It confirmed access to certain customer information in Chile, Spain, and Uruguay, plus data on all current and some former group employees.",
+				"body": "Santander said it became aware of unauthorized access to a database hosted by a third-party provider and blocked the compromised access. It confirmed access to certain customer information in Chile, Spain, and Uruguay, plus data on all current and some former group employees.",
+				"exposed": ["Customer information in Chile, Spain, and Uruguay", "Employee information"]
+			}
+		],
+		"compromised": [
+			{
+				"id": "data-2024",
+				"heading": "May 2024 incident",
+				"confirmedLabel": "Confirmed by Santander",
+				"confirmed": ["Certain information relating to customers of Santander Chile, Spain, and Uruguay", "Information on all current Santander employees of the group", "Information on some former Santander employees of the group"],
+				"hibpLabel": "",
+				"hibp": [],
+				"hibpNote": "",
+				"notConfirmedLabel": "Not in the database, per Santander",
+				"notConfirmed": ["Transactional data", "Credentials that would allow transactions", "Online banking details", "Passwords", "Customer data in other Santander markets"],
+				"extra": "Santander did not publish a detailed list of customer data classes or a headcount. Later hacker claims about record counts and card numbers are not a Santander confirmation."
+			}
+		],
+		"sources": [
+			{"title": "Statement: unauthorized access to a Santander database hosted by a third-party provider", "url": "https://www.santander.com/content/dam/santander-com/en/documentos/otra-informacion-relevante/2024/05/hr-2024-05-14-statement-unauthorized-access-to-a-santander-database-hosted-by-a-third-party-provider-en.pdf", "publisher": "Santander"},
+			{"title": "Santander reports customer, employee data breach in Spain, Chile, Uruguay", "url": "https://www.reuters.com/technology/cybersecurity/santander-reports-customer-employee-data-breach-spain-chile-uruguay-2024-05-14/", "publisher": "Reuters"},
+			{"title": "Declaración pública de Santander", "url": "https://saladecomunicacion.santander.cl/noticias/institucional/detalles/declaracion-publica-de-santander", "publisher": "Santander Chile"}
+		],
+		"related": [
+			{"href": "/data-breaches/", "label": "Data Breaches register"},
+			{"href": "/data-breaches/spain/", "label": "Data breaches in Spain"},
+			{"href": "/learning/identity/multi-factor-authentication/", "label": "Multi-factor authentication"},
+			{"href": "/under-attack/", "label": "Under attack?"},
+			{"href": "/solutions/customer-iam/", "label": "Customer IAM"}
+		]
+	},
+	"es": {
+		"llmsTitle": "Brecha de datos de Santander",
+		"llmsDescription": "Qué confirmó Santander en su declaración del 14 de mayo de 2024 y qué hacer a continuación.",
+		"title": "Brecha de Santander: qué ocurrió | HumanAuthn",
+		"description": "Santander dijo el 14 de mayo de 2024 que se accedió a una base de un proveedor. Afectó a clientes de Chile, España y Uruguay y a empleados del grupo.",
+		"h1": "Brecha de datos de Santander: qué ocurrió y qué hacer",
+		"summary": "El 14 de mayo de 2024 Santander dijo que un tercero no autorizado accedió a una base de datos de Santander alojada en un proveedor. El banco confirmó que se había accedido a cierta información de clientes de Santander Chile, España y Uruguay, y de todos los empleados actuales y algunos exempleados del grupo. Santander no publicó el número de afectados y dijo que la base no contenía datos transaccionales ni credenciales que permitieran operar, incluidos datos de banca por internet y contraseñas.",
+		"facts": [
+			{"label": "Revelada", "value": "14 de mayo de 2024", "note": "Santander publicó su declaración desde Madrid en esa fecha."},
+			{"label": "Clientes afectados", "value": "Chile, España y Uruguay", "note": "Santander dijo que no había datos de clientes afectados en el resto de mercados y negocios."},
+			{"label": "Empleados", "value": "Todos los actuales y algunos exempleados", "note": "La declaración cubría a todos los empleados actuales y algunos exempleados del grupo."},
+			{"label": "Número de afectados", "value": "No publicado", "note": "Santander no publicó cuántos clientes o empleados resultaron afectados."},
+			{"label": "No estaba en la base", "value": "Transacciones y credenciales", "note": "Santander dijo que no había información transaccional ni datos de banca por internet o contraseñas."}
+		],
+		"timeline": [
+			{
+				"id": "incidente-2024",
+				"latest": true,
+				"date": "Mayo 2024",
+				"datePill": "MAYO 2024",
+				"kicker": "Declaración del 14 may 2024",
+				"metaPill": "Declaración del 14 may 2024",
+				"impact": "Cifra no publicada",
+				"title": "Acceso a una base de un proveedor externo",
+				"summary": "Santander dijo que tuvo conocimiento de un acceso no autorizado a una base alojada en un proveedor y bloqueó el acceso comprometido. Confirmó el acceso a cierta información de clientes en Chile, España y Uruguay, y a datos de todos los empleados actuales y algunos exempleados del grupo.",
+				"body": "Santander dijo que tuvo conocimiento de un acceso no autorizado a una base alojada en un proveedor y bloqueó el acceso comprometido. Confirmó el acceso a cierta información de clientes en Chile, España y Uruguay, y a datos de todos los empleados actuales y algunos exempleados del grupo.",
+				"exposed": ["Información de clientes en Chile, España y Uruguay", "Información de empleados"]
+			}
+		],
+		"compromised": [
+			{
+				"id": "datos-2024",
+				"heading": "Incidente de mayo de 2024",
+				"confirmedLabel": "Confirmado por Santander",
+				"confirmed": ["Cierta información de clientes de Santander Chile, España y Uruguay", "Información de todos los empleados actuales del grupo", "Información de algunos exempleados del grupo"],
+				"hibpLabel": "",
+				"hibp": [],
+				"hibpNote": "",
+				"notConfirmedLabel": "No estaba en la base, según Santander",
+				"notConfirmed": ["Información transaccional", "Credenciales que permitieran operar", "Datos de banca por internet", "Contraseñas", "Datos de clientes de otros mercados de Santander"],
+				"extra": "Santander no publicó una lista detallada de clases de datos de clientes ni el número de afectados. Las afirmaciones posteriores de atacantes sobre recuentos y números de tarjeta no son una confirmación de Santander."
+			}
+		],
+		"sources": [
+			{"title": "Declaración: acceso no autorizado a una base de Santander alojada en un proveedor", "url": "https://www.santander.com/content/dam/santander-com/en/documentos/otra-informacion-relevante/2024/05/hr-2024-05-14-statement-unauthorized-access-to-a-santander-database-hosted-by-a-third-party-provider-en.pdf", "publisher": "Santander"},
+			{"title": "Santander informa de una brecha de clientes y empleados en España, Chile y Uruguay", "url": "https://www.reuters.com/technology/cybersecurity/santander-reports-customer-employee-data-breach-spain-chile-uruguay-2024-05-14/", "publisher": "Reuters"},
+			{"title": "Declaración pública de Santander", "url": "https://saladecomunicacion.santander.cl/noticias/institucional/detalles/declaracion-publica-de-santander", "publisher": "Santander Chile"}
+		],
+		"related": [
+			{"href": "/es/brechas/", "label": "Registro de brechas de datos"},
+			{"href": "/es/brechas/espana/", "label": "Brechas de datos en España"},
+			{"href": "/es/aprendizaje/identity/multi-factor-authentication/", "label": "Autenticación multifactor"},
+			{"href": "/es/bajo-ataque/", "label": "¿Bajo ataque?"},
+			{"href": "/es/solutions/customer-iam/", "label": "IAM de clientes"}
+		]
+	}
+}

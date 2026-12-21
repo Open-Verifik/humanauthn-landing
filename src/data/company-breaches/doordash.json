@@ -8,6 +8,8 @@
 		"es": "/es/brechas/doordash/"
 	},
 	"en": {
+		"llmsTitle": "DoorDash data breach",
+		"llmsDescription": "What happened in the DoorDash breaches of 2019, 2022, and 2026, and what to do next.",
 		"title": "DoorDash data breach: what happened | HumanAuthn",
 		"description": "DoorDash had breaches in 2019, 2022 and 2026. See what was exposed, HIBP email counts, and what to do if your data was included.",
 		"h1": "DoorDash data breach: what happened and what to do",
@@ -215,6 +217,8 @@
 		]
 	},
 	"es": {
+		"llmsTitle": "Brecha de datos de DoorDash",
+		"llmsDescription": "Qué ocurrió en las brechas de DoorDash de 2019, 2022 y 2026, y qué hacer a continuación.",
 		"title": "Brecha de DoorDash: qué ocurrió | HumanAuthn",
 		"description": "DoorDash tuvo brechas en 2019, 2022 y 2026. Consulta qué se expuso, las cifras de HIBP y qué hacer si tus datos quedaron incluidos.",
 		"h1": "Brecha de datos de DoorDash: qué ocurrió y qué hacer",

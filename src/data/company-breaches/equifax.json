@@ -1,0 +1,122 @@
+{
+	"slug": "equifax",
+	"company": "Equifax",
+	"datePublished": "2026-12-21",
+	"dateModified": "2026-12-21",
+	"paths": {
+		"en": "/data-breach/equifax/",
+		"es": "/es/brechas/equifax/"
+	},
+	"en": {
+		"llmsTitle": "Equifax data breach",
+		"llmsDescription": "What happened in the 2017 Equifax breach, and what to do next.",
+		"title": "Equifax data breach: what happened | HumanAuthn",
+		"description": "Equifax’s 2017 breach affected about 147 million U.S. consumers. Names, addresses, Social Security numbers, and birth dates were exposed.",
+		"h1": "Equifax data breach: what happened and what to do",
+		"summary": "Equifax announced on September 7, 2017 that criminals had accessed consumer files from mid-May through July 2017. The company first cited about 143 million U.S. consumers; regulators later used about 147 million. Exposed data included names, addresses, Social Security numbers, and dates of birth, plus driver’s license numbers for some people and credit card numbers for about 209,000 consumers.",
+		"facts": [
+			{"label": "Announced", "value": "September 7, 2017", "note": "Equifax said unauthorized access occurred from mid-May through July 2017."},
+			{"label": "U.S. consumers", "value": "About 147 million", "note": "CFPB and FTC used approximately 147 million. Equifax’s first announcement cited about 143 million."},
+			{"label": "Core credit databases", "value": "No evidence of access", "note": "Equifax said it found no evidence of unauthorized activity on its core consumer or commercial credit reporting databases."},
+			{"label": "Settlement", "value": "Up to $700 million", "note": "The CFPB, FTC, and states announced a global settlement in July 2019."},
+			{"label": "Primary data", "value": "Names, SSNs, birth dates, addresses", "note": "Driver’s license numbers and some payment card numbers were also involved."}
+		],
+		"timeline": [
+			{
+				"id": "incident-2017",
+				"latest": true,
+				"date": "2017",
+				"datePill": "2017",
+				"kicker": "Announced Sep 7, 2017",
+				"metaPill": "Announced Sep 7, 2017",
+				"impact": "About 147M consumers",
+				"title": "Consumer files accessed",
+				"summary": "Equifax said criminals exploited a U.S. website application vulnerability and accessed certain files from mid-May through July 2017. Regulators later described the breach as affecting approximately 147 million U.S. consumers.",
+				"body": "Equifax said criminals exploited a U.S. website application vulnerability and accessed certain files from mid-May through July 2017. Regulators later described the breach as affecting approximately 147 million U.S. consumers.",
+				"exposed": ["Names", "Addresses", "Social Security numbers", "Dates of birth", "Driver’s license numbers", "Some card numbers"]
+			}
+		],
+		"compromised": [
+			{
+				"id": "data-2017",
+				"heading": "2017 incident",
+				"confirmedLabel": "Confirmed by Equifax and regulators",
+				"confirmed": ["Names", "Social Security numbers", "Birth dates", "Addresses", "Driver’s license numbers for some consumers", "Credit card numbers for about 209,000 U.S. consumers", "Dispute documents for about 182,000 U.S. consumers"],
+				"hibpLabel": "",
+				"hibp": [],
+				"hibpNote": "",
+				"notConfirmedLabel": "No evidence of access, per Equifax",
+				"notConfirmed": ["Core consumer credit reporting databases", "Core commercial credit reporting databases"],
+				"extra": "A later Equifax analysis also listed phone numbers and email addresses for subsets of U.S. consumers. The CFPB summary highlighted names, addresses, Social Security numbers, and dates of birth."
+			}
+		],
+		"sources": [
+			{"title": "Equifax announces cybersecurity incident involving consumer information", "url": "https://investor.equifax.com/news-events/press-releases/detail/240/equifax-announces-cybersecurity-incident-involving-consumer", "publisher": "Equifax"},
+			{"title": "CFPB, FTC and states announce settlement with Equifax", "url": "https://www.consumerfinance.gov/archive/newsroom/cfpb-ftc-states-announce-settlement-with-equifax-over-2017-data-breach/", "publisher": "Consumer Financial Protection Bureau"},
+			{"title": "FTC complaint against Equifax", "url": "https://search.ftc.gov/system/files/documents/cases/172_3203_equifax_complaint_7-22-19.pdf", "publisher": "Federal Trade Commission"}
+		],
+		"related": [
+			{"href": "/data-breaches/", "label": "Data Breaches register"},
+			{"href": "/learning/identity/multi-factor-authentication/", "label": "Multi-factor authentication"},
+			{"href": "/learning/identity/security-token/", "label": "Security tokens"},
+			{"href": "/under-attack/", "label": "Under attack?"},
+			{"href": "/solutions/customer-iam/", "label": "Customer IAM"}
+		]
+	},
+	"es": {
+		"llmsTitle": "Brecha de datos de Equifax",
+		"llmsDescription": "Qué ocurrió en la brecha de Equifax de 2017 y qué hacer a continuación.",
+		"title": "Brecha de Equifax: qué ocurrió | HumanAuthn",
+		"description": "La brecha de Equifax de 2017 afectó a unos 147 millones de consumidores en EE. UU. Se expusieron nombres, direcciones, Seguro Social y fechas de nacimiento.",
+		"h1": "Brecha de datos de Equifax: qué ocurrió y qué hacer",
+		"summary": "Equifax anunció el 7 de septiembre de 2017 que delincuentes habían accedido a archivos de consumidores desde mediados de mayo hasta julio de 2017. La empresa citó primero a unos 143 millones de consumidores en EE. UU.; los reguladores usaron después unos 147 millones. Los datos expuestos incluían nombres, direcciones, números de Seguro Social y fechas de nacimiento, además de números de licencia de algunos y números de tarjeta de unos 209.000 consumidores.",
+		"facts": [
+			{"label": "Anunciada", "value": "7 de septiembre de 2017", "note": "Equifax dijo que el acceso no autorizado ocurrió desde mediados de mayo hasta julio de 2017."},
+			{"label": "Consumidores en EE. UU.", "value": "Unos 147 millones", "note": "La CFPB y la FTC usaron aproximadamente 147 millones. El primer anuncio de Equifax citó unos 143 millones."},
+			{"label": "Bases de crédito principales", "value": "Sin pruebas de acceso", "note": "Equifax dijo que no encontró pruebas de actividad no autorizada en sus bases principales de informes de crédito de consumidores o comerciales."},
+			{"label": "Acuerdo", "value": "Hasta 700 millones de dólares", "note": "La CFPB, la FTC y los estados anunciaron un acuerdo global en julio de 2019."},
+			{"label": "Datos principales", "value": "Nombres, Seguro Social, nacimiento y direcciones", "note": "También hubo números de licencia y algunos números de tarjeta."}
+		],
+		"timeline": [
+			{
+				"id": "incidente-2017",
+				"latest": true,
+				"date": "2017",
+				"datePill": "2017",
+				"kicker": "Anunciada el 7 sep 2017",
+				"metaPill": "Anunciada el 7 sep 2017",
+				"impact": "Unos 147 millones",
+				"title": "Acceso a archivos de consumidores",
+				"summary": "Equifax dijo que delincuentes explotaron una vulnerabilidad de una aplicación web en EE. UU. y accedieron a ciertos archivos desde mediados de mayo hasta julio de 2017. Los reguladores describieron después la brecha como afectando a aproximadamente 147 millones de consumidores en EE. UU.",
+				"body": "Equifax dijo que delincuentes explotaron una vulnerabilidad de una aplicación web en EE. UU. y accedieron a ciertos archivos desde mediados de mayo hasta julio de 2017. Los reguladores describieron después la brecha como afectando a aproximadamente 147 millones de consumidores en EE. UU.",
+				"exposed": ["Nombres", "Direcciones", "Números de Seguro Social", "Fechas de nacimiento", "Números de licencia", "Algunos números de tarjeta"]
+			}
+		],
+		"compromised": [
+			{
+				"id": "datos-2017",
+				"heading": "Incidente de 2017",
+				"confirmedLabel": "Confirmado por Equifax y los reguladores",
+				"confirmed": ["Nombres", "Números de Seguro Social", "Fechas de nacimiento", "Direcciones", "Números de licencia de algunos consumidores", "Números de tarjeta de unos 209.000 consumidores en EE. UU.", "Documentos de disputa de unos 182.000 consumidores en EE. UU."],
+				"hibpLabel": "",
+				"hibp": [],
+				"hibpNote": "",
+				"notConfirmedLabel": "Sin pruebas de acceso, según Equifax",
+				"notConfirmed": ["Bases principales de informes de crédito de consumidores", "Bases principales de informes de crédito comerciales"],
+				"extra": "Un análisis posterior de Equifax también listó teléfonos y correos de subconjuntos de consumidores en EE. UU. El resumen de la CFPB destacó nombres, direcciones, números de Seguro Social y fechas de nacimiento."
+			}
+		],
+		"sources": [
+			{"title": "Equifax anuncia un incidente de ciberseguridad con información de consumidores", "url": "https://investor.equifax.com/news-events/press-releases/detail/240/equifax-announces-cybersecurity-incident-involving-consumer", "publisher": "Equifax"},
+			{"title": "La CFPB, la FTC y los estados anuncian un acuerdo con Equifax", "url": "https://www.consumerfinance.gov/archive/newsroom/cfpb-ftc-states-announce-settlement-with-equifax-over-2017-data-breach/", "publisher": "Consumer Financial Protection Bureau"},
+			{"title": "Demanda de la FTC contra Equifax", "url": "https://search.ftc.gov/system/files/documents/cases/172_3203_equifax_complaint_7-22-19.pdf", "publisher": "Federal Trade Commission"}
+		],
+		"related": [
+			{"href": "/es/brechas/", "label": "Registro de brechas de datos"},
+			{"href": "/es/aprendizaje/identity/multi-factor-authentication/", "label": "Autenticación multifactor"},
+			{"href": "/es/aprendizaje/identity/security-token/", "label": "Tokens de seguridad"},
+			{"href": "/es/bajo-ataque/", "label": "¿Bajo ataque?"},
+			{"href": "/es/solutions/customer-iam/", "label": "IAM de clientes"}
+		]
+	}
+}
