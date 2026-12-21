@@ -73,14 +73,27 @@ export function companyBreachDocument(company, lang) {
 		.join("");
 
 	const timeline = locale.timeline
-		.map(
-			(item) => `<article class="cb-incident" id="${esc(item.id)}">
-				<p class="cb-incident__date">${esc(item.date)}</p>
-				<p class="cb-incident__kicker">${esc(item.kicker)}</p>
-				<h3>${esc(item.title)}</h3>
-				<p>${esc(item.body)}</p>
-			</article>`,
-		)
+		.map((item, index) => {
+			const latest = Boolean(item.latest) || index === 0;
+			const exposed = item.exposed?.length
+				? `<div class="cb-incident__exposed"><p class="cb-incident__exposed-label">${esc(copy.exposedLabel)}</p>${chips(item.exposed, "confirmed")}</div>`
+				: "";
+			return `<article class="cb-incident${latest ? " is-latest" : ""}" id="${esc(item.id)}">
+				<span class="cb-incident__rail" aria-hidden="true"><span class="cb-incident__node"></span></span>
+				<div class="cb-incident__card">
+					<div class="cb-incident__meta">
+						<div class="cb-incident__pills">
+							<span class="cb-incident__date">${esc(item.datePill || item.date)}</span>
+							<span class="cb-incident__kicker">${esc(item.metaPill || item.kicker)}</span>
+						</div>
+						${item.impact ? `<span class="cb-incident__impact">${esc(item.impact)}</span>` : ""}
+					</div>
+					<h3>${esc(item.title)}</h3>
+					<p>${esc(item.summary || item.body)}</p>
+					${exposed}
+				</div>
+			</article>`;
+		})
 		.join("");
 
 	const compromised = locale.compromised

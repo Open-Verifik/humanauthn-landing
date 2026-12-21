@@ -297,13 +297,28 @@ body.page-company-breach .cb-fact strong {
 	line-height: 1.25;
 }
 
-body.page-company-breach .cb-timeline,
+body.page-company-breach .cb-timeline {
+	position: relative;
+	display: grid;
+	gap: 18px;
+}
+
+body.page-company-breach .cb-timeline::before {
+	content: "";
+	position: absolute;
+	top: 29px;
+	bottom: 36px;
+	left: 12px;
+	width: 3px;
+	border-radius: 999px;
+	background: linear-gradient(180deg, #6d28d9 0%, #a78bfa 52%, #ddd6fe 100%);
+}
+
 body.page-company-breach .cb-data-grid {
 	display: grid;
 	gap: 14px;
 }
 
-body.page-company-breach .cb-incident,
 body.page-company-breach .cb-data,
 body.page-company-breach .cb-card {
 	padding: 20px;
@@ -313,18 +328,115 @@ body.page-company-breach .cb-card {
 	box-shadow: 0 8px 22px rgba(19, 10, 61, 0.05);
 }
 
-body.page-company-breach .cb-incident__date {
-	margin: 0 0 4px;
-	color: #6d28d9;
-	font: 600 13px/1.2 Inter, var(--font-body), sans-serif;
+body.page-company-breach .cb-incident {
+	position: relative;
+	display: grid;
+	grid-template-columns: 28px minmax(0, 1fr);
+	gap: 14px;
+	align-items: start;
+}
+
+body.page-company-breach .cb-incident__rail {
+	position: relative;
+	z-index: 1;
+	display: flex;
+	justify-content: center;
+	padding-top: 22px;
+}
+
+body.page-company-breach .cb-incident__node {
+	width: 14px;
+	height: 14px;
+	border: 2px solid #6d28d9;
+	border-radius: 999px;
+	background: #fff;
+	box-shadow: 0 0 0 4px #fff;
+}
+
+body.page-company-breach .cb-incident.is-latest .cb-incident__node {
+	background: #6d28d9;
+	border-color: #6d28d9;
+	box-shadow: 0 0 0 4px #fff, 0 0 0 8px rgba(109, 40, 217, 0.18), 0 0 18px rgba(109, 40, 217, 0.45);
+}
+
+body.page-company-breach .cb-incident__card {
+	padding: 18px 18px 16px;
+	border: 1px solid rgba(19, 10, 61, 0.08);
+	border-left: 3px solid #6d28d9;
+	border-radius: 16px;
+	background: #fff;
+	box-shadow: 0 8px 22px rgba(19, 10, 61, 0.05);
+	transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+body.page-company-breach .cb-incident__card:hover {
+	transform: translateY(-2px);
+	box-shadow: 0 14px 28px rgba(19, 10, 61, 0.1);
+}
+
+body.page-company-breach .cb-incident__meta {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	margin-bottom: 12px;
+}
+
+body.page-company-breach .cb-incident__pills {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+}
+
+body.page-company-breach .cb-incident__date,
+body.page-company-breach .cb-incident__kicker,
+body.page-company-breach .cb-incident__impact {
+	display: inline-flex;
+	align-items: center;
+	margin: 0;
+	border-radius: 999px;
+	font: 700 12px/1 Inter, var(--font-body), sans-serif;
 	letter-spacing: 0.03em;
-	text-transform: uppercase;
+}
+
+body.page-company-breach .cb-incident__date {
+	padding: 7px 10px;
+	background: #0a0a3c;
+	color: #fff;
 }
 
 body.page-company-breach .cb-incident__kicker {
+	padding: 7px 10px;
+	background: #f3e8ff;
+	color: #5b21b6;
+	font-weight: 600;
+	letter-spacing: 0;
+}
+
+body.page-company-breach .cb-incident__impact {
+	padding: 7px 10px;
+	background: #130a3d;
+	color: #fff;
+}
+
+body.page-company-breach .cb-incident h3 {
 	margin: 0 0 8px;
-	color: #3a315c;
-	font: 500 13px/1.3 Inter, var(--font-body), sans-serif;
+	font-size: 22px;
+	line-height: 1.2;
+}
+
+body.page-company-breach .cb-incident__exposed {
+	margin-top: 14px;
+}
+
+body.page-company-breach .cb-incident__exposed-label {
+	margin: 0 0 8px;
+	color: #130a3d;
+	font: 700 12px/1.2 Inter, var(--font-body), sans-serif;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
 }
 
 body.page-company-breach .cb-data h4 {
@@ -491,6 +603,31 @@ body.page-company-breach .cb-sources {
 		font-size: 32px;
 	}
 
+	body.page-company-breach .cb-timeline {
+		gap: 14px;
+	}
+
+	body.page-company-breach .cb-timeline::before {
+		left: 9px;
+	}
+
+	body.page-company-breach .cb-incident {
+		grid-template-columns: 22px minmax(0, 1fr);
+		gap: 10px;
+	}
+
+	body.page-company-breach .cb-incident h3 {
+		font-size: 20px;
+	}
+
+	body.page-company-breach .cb-incident__meta {
+		align-items: flex-start;
+	}
+
+	body.page-company-breach .cb-incident__impact {
+		margin-left: 0;
+	}
+
 	body.page-company-breach .cb-bar__inner {
 		height: 64px;
 		gap: 8px;
@@ -532,6 +669,14 @@ body.page-company-breach .cb-sources {
 }
 
 @media (prefers-reduced-motion: reduce) {
+	body.page-company-breach .cb-incident__card {
+		transition: none;
+	}
+
+	body.page-company-breach .cb-incident__card:hover {
+		transform: none;
+	}
+
 	body.page-company-breach .cb-bar.is-stuck,
 	body.page-company-breach .cb-tabs {
 		backdrop-filter: none;
