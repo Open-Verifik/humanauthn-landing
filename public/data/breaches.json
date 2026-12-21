@@ -2769,7 +2769,8 @@
         "publisher": "Carnival Corporation (PR Newswire)"
       }
     ],
-    "records_note": "'Nearly 6 million' per BleepingComputer; exact figure as listed by BreachTally."
+    "records_note": "'Nearly 6 million' per BleepingComputer; exact figure as listed by BreachTally.",
+    "company_slug": "carnival"
   },
   {
     "id": "br-inss-2026-05-26",
@@ -2948,7 +2949,8 @@
         "url": "https://www.insidehighered.com/news/tech-innovation/administrative-tech/2026/05/11/instructure-pays-ransom-canvas-hackers",
         "publisher": "Inside Higher Ed"
       }
-    ]
+    ],
+    "company_slug": "instructure"
   },
   {
     "id": "pe-movistar-2026-04-30",
@@ -3047,7 +3049,8 @@
         "url": "https://www.eldiario.es/tecnologia/booking-alerta-robo-datos-reservas-alerta-posibles-estafas_1_13137776.html",
         "publisher": "elDiario.es"
       }
-    ]
+    ],
+    "company_slug": "booking-com"
   },
   {
     "id": "co-addi-2026-04-01",
