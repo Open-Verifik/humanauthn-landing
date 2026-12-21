@@ -124,6 +124,7 @@ HumanAuthn is a face verification product from Verifik. It checks a live person 
 - [Data breaches in Mexico](https://humanauthn.com/data-breaches/mexico/): Cited data breaches in Mexico from the HumanAuthn register.
 - [Data breaches in USA](https://humanauthn.com/data-breaches/usa/): Cited data breaches in USA from the HumanAuthn register.
 - [Data breaches in UK](https://humanauthn.com/data-breaches/uk/): Cited data breaches in UK from the HumanAuthn register.
+- [DoorDash data breach](https://humanauthn.com/data-breach/doordash/): What happened in the DoorDash breaches of 2019, 2022, and 2026, and what to do next.
 - [Under Attack](https://humanauthn.com/under-attack/): Talk to the HumanAuthn team about protection against data breaches.
 - [Signature Generator](https://humanauthn.com/signature-generator/): Free online signature generator. Draw or type a signature and download a PNG.
 - [Book a Meeting](https://humanauthn.com/en/book-meeting/): Choose a time for a meeting with HumanAuthn. A calendar invitation is sent by email.
@@ -240,6 +241,7 @@ HumanAuthn is a face verification product from Verifik. It checks a live person 
 - [Brechas en México](https://humanauthn.com/es/brechas/mexico/): Brechas de datos citadas en México del registro de HumanAuthn.
 - [Brechas en Estados Unidos](https://humanauthn.com/es/brechas/estados-unidos/): Brechas de datos citadas en Estados Unidos del registro de HumanAuthn.
 - [Brechas en Reino Unido](https://humanauthn.com/es/brechas/reino-unido/): Brechas de datos citadas en Reino Unido del registro de HumanAuthn.
+- [Brecha de datos de DoorDash](https://humanauthn.com/es/brechas/doordash/): Qué ocurrió en las brechas de DoorDash de 2019, 2022 y 2026, y qué hacer a continuación.
 - [Bajo ataque](https://humanauthn.com/es/bajo-ataque/): Habla con el equipo de HumanAuthn sobre protección ante brechas de datos.
 - [Generador de firmas](https://humanauthn.com/es/generador-de-firmas/): Generador de firmas en línea gratis. Dibuja o escribe una firma y descárgala en PNG.
 - [Agenda una reunión](https://humanauthn.com/es/book-meeting/): Elige un horario para una reunión con HumanAuthn. La invitación al calendario se envía por correo.

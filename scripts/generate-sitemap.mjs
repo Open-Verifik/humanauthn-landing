@@ -66,6 +66,8 @@ function contentDates() {
 	]) {
 		dates.set(`${ORIGIN}${path}`, "2026-12-16");
 	}
+	dates.set(`${ORIGIN}/data-breach/doordash/`, "2026-12-21");
+	dates.set(`${ORIGIN}/es/brechas/doordash/`, "2026-12-21");
 	return dates;
 }
 
@@ -89,8 +91,8 @@ export function generateSitemap(root = defaultRoot) {
 	const xml = readFileSync(file, "utf8");
 	const known = contentDates();
 	const urls = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => match[1]);
-	if (urls.length !== 203) {
-		throw new Error(`Expected 203 sitemap URLs, found ${urls.length}`);
+	if (urls.length !== 205) {
+		throw new Error(`Expected 205 sitemap URLs, found ${urls.length}`);
 	}
 	const next = xml.replace(/<url>([\s\S]*?)<\/url>/g, (block, inner) => {
 		const loc = inner.match(/<loc>(.*?)<\/loc>/)?.[1];

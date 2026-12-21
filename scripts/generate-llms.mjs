@@ -130,6 +130,11 @@ function renderLlms() {
 		...BREACH_COUNTRIES.map((country) =>
 			link(`/data-breaches/${country.en[0]}/`, `Data breaches in ${country.en[1]}`, `Cited data breaches in ${country.en[1]} from the HumanAuthn register.`),
 		),
+		link(
+			"/data-breach/doordash/",
+			"DoorDash data breach",
+			"What happened in the DoorDash breaches of 2019, 2022, and 2026, and what to do next.",
+		),
 		link("/under-attack/", "Under Attack", "Talk to the HumanAuthn team about protection against data breaches."),
 		link("/signature-generator/", "Signature Generator", "Free online signature generator. Draw or type a signature and download a PNG."),
 		link("/en/book-meeting/", "Book a Meeting", "Choose a time for a meeting with HumanAuthn. A calendar invitation is sent by email."),
@@ -162,6 +167,11 @@ function renderLlms() {
 		link("/es/brechas/", "Brechas de datos", "Registro público de brechas de datos citadas en España, Brasil, Colombia, Perú, México, Estados Unidos y Reino Unido."),
 		...BREACH_COUNTRIES.map((country) =>
 			link(`/es/brechas/${country.es[0]}/`, `Brechas en ${country.es[1]}`, `Brechas de datos citadas en ${country.es[1]} del registro de HumanAuthn.`),
+		),
+		link(
+			"/es/brechas/doordash/",
+			"Brecha de datos de DoorDash",
+			"Qué ocurrió en las brechas de DoorDash de 2019, 2022 y 2026, y qué hacer a continuación.",
 		),
 		link("/es/bajo-ataque/", "Bajo ataque", "Habla con el equipo de HumanAuthn sobre protección ante brechas de datos."),
 		link("/es/generador-de-firmas/", "Generador de firmas", "Generador de firmas en línea gratis. Dibuja o escribe una firma y descárgala en PNG."),

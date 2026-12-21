@@ -6,6 +6,7 @@ import { generateLearningPages } from "./scripts/generate-learning.mjs";
 import { generateProductPage } from "./scripts/generate-product.mjs";
 import { generateAttackPages } from "./scripts/generate-attack.mjs";
 import { generateBreachPages } from "./scripts/generate-breaches.mjs";
+import { generateCompanyBreachPages } from "./scripts/generate-company-breach.mjs";
 import { generateSignaturePages } from "./scripts/generate-signature.mjs";
 import { generateLlmsTxt } from "./scripts/generate-llms.mjs";
 import { generateSitemap } from "./scripts/generate-sitemap.mjs";
@@ -17,6 +18,7 @@ generateProductPage(root);
 generateSignaturePages(root);
 generateAttackPages(root);
 generateBreachPages(root);
+generateCompanyBreachPages(root);
 generateLlmsTxt(root);
 generateSitemap(root);
 
