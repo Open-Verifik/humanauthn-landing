@@ -4,10 +4,10 @@ export const breachCopy = {
 	en: {
 		lang: "en",
 		name: "Data Breaches",
-		title: "Data Breaches by country | HumanAuthn",
+		title: "Data Breaches Map & Global Register | HumanAuthn",
 		countryTitle: (name) => `Data breaches in ${name} | HumanAuthn`,
 		description:
-			"A public register of cited data breaches in Spain, Brazil, Colombia, Peru, Mexico, the USA and the UK. Dates are the notice or publication date.",
+			"Explore the interactive 3D Data Breaches Map covering 590 cited data breaches and IAM hacks across 57 countries, combining HumanAuthn and HIBP records.",
 		countryDescription: (name) =>
 			`Cited data breaches in ${name} from the HumanAuthn register, with notification rules, published figures, and where to report. Not exhaustive.`,
 		eyebrow: "Free public register",
@@ -113,10 +113,10 @@ export const breachCopy = {
 	es: {
 		lang: "es",
 		name: "Brechas",
-		title: "Brechas de datos por país | HumanAuthn",
+		title: "Mapa de brechas de datos y registro | HumanAuthn",
 		countryTitle: (name) => `Brechas en ${name} | HumanAuthn`,
 		description:
-			"Registro público de brechas citadas en España, Brasil, Colombia, Perú, México, Estados Unidos y Reino Unido. Las fechas son las del aviso o la publicación.",
+			"Explora el mapa 3D interactivo de brechas de datos con 590 incidentes y ataques IAM citados en 57 países, combinando el registro de HumanAuthn y HIBP.",
 		countryDescription: (name) =>
 			`Brechas citadas en ${name} del registro de HumanAuthn, con plazos de notificación, cifras publicadas y dónde reportar. No es una lista exhaustiva.`,
 		eyebrow: "Registro público gratuito",

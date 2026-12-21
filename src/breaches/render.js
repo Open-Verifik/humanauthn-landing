@@ -170,7 +170,7 @@ function selectOptions(map, anyLabel) {
 	return `<option value="all">${esc(anyLabel)}</option>${items}`;
 }
 
-function jsonLd(copy, url, code, downloads) {
+function jsonLd(copy, url, code, downloads, description) {
 	const places = (code ? [countryByCode(code)] : COUNTRIES).map((country) => ({
 		"@type": "Place",
 		name: country[copy.lang],
@@ -179,7 +179,7 @@ function jsonLd(copy, url, code, downloads) {
 		{
 			"@type": "Dataset",
 			name: code ? copy.countryTitle(countryByCode(code)[copy.lang]).replace(" | HumanAuthn", "") : copy.name,
-			description: copy.description,
+			description,
 			url,
 			inLanguage: copy.lang,
 			dateModified: "2026-12-16",
@@ -395,7 +395,7 @@ export function breachDocument(lang, code = null) {
 	<link rel="preconnect" href="https://fonts.googleapis.com" />
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 	<link href="${FONT_HREF}" rel="stylesheet" />
-	<script type="application/ld+json">${jsonLd(copy, url, code, files)}</script>
+	<script type="application/ld+json">${jsonLd(copy, url, code, files, description)}</script>
 </head>
 <body class="va page-breach"${code ? ` data-page-country="${esc(code)}"` : ""}>
 	${body}

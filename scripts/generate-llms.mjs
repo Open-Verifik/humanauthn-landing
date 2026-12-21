@@ -126,7 +126,7 @@ function renderLlms() {
 		"",
 		"## Tools and registers",
 		"",
-		link("/data-breaches/", "Data Breaches", "Public register of cited data breaches in Spain, Brazil, Colombia, Peru, Mexico, the USA and the UK."),
+		link("/data-breaches/", "Data Breaches Map", "Interactive 3D Data Breaches Map covering 590 cited data breaches and IAM hacks across 57 countries, combining HumanAuthn and HIBP records."),
 		...BREACH_COUNTRIES.map((country) =>
 			link(`/data-breaches/${country.en[0]}/`, `Data breaches in ${country.en[1]}`, `Cited data breaches in ${country.en[1]} from the HumanAuthn register.`),
 		),
@@ -159,7 +159,7 @@ function renderLlms() {
 		"",
 		"### Herramientas y registros",
 		"",
-		link("/es/brechas/", "Brechas de datos", "Registro público de brechas de datos citadas en España, Brasil, Colombia, Perú, México, Estados Unidos y Reino Unido."),
+		link("/es/brechas/", "Mapa de brechas de datos", "Mapa 3D interactivo de brechas de datos con 590 incidentes y ataques IAM citados en 57 países, combinando el registro de HumanAuthn y HIBP."),
 		...BREACH_COUNTRIES.map((country) =>
 			link(`/es/brechas/${country.es[0]}/`, `Brechas en ${country.es[1]}`, `Brechas de datos citadas en ${country.es[1]} del registro de HumanAuthn.`),
 		),
