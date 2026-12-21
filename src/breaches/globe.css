@@ -57,6 +57,11 @@ body.page-breach .db-globe-detail a {
 	color: #6d28d9;
 }
 
+body.page-breach .db-globe-detail a.db-globe-analysis,
+body.page-breach .db-globe-detail a.db-globe-analysis--cta {
+	color: #fff;
+}
+
 body.page-breach .db-globe-stage {
 	position: relative;
 	display: grid;
@@ -140,6 +145,12 @@ body.page-breach .db-globe-panel__list {
 	padding: 8px;
 }
 
+body.page-breach .db-globe-item-wrap {
+	display: grid;
+	gap: 6px;
+	padding: 4px 4px 8px;
+}
+
 body.page-breach .db-globe-item {
 	display: grid;
 	grid-template-columns: 92px minmax(0, 1fr);
@@ -152,6 +163,26 @@ body.page-breach .db-globe-item {
 	color: inherit;
 	text-align: left;
 	cursor: pointer;
+}
+
+body.page-breach .db-globe-analysis {
+	justify-self: start;
+	margin-left: 102px;
+	background: #6d28d9;
+	color: #fff;
+}
+
+body.page-breach .db-globe-analysis:hover {
+	background: #5b21b6;
+	color: #fff;
+}
+
+body.page-breach .db-globe-analysis--cta {
+	display: inline-flex;
+	margin: 8px 0 0;
+	min-height: 36px;
+	padding: 0 14px;
+	font-size: 13px;
 }
 
 body.page-breach .db-globe-item:hover,

@@ -48,6 +48,8 @@ const COPY = {
 		pwn: "Accounts affected",
 		classes: "Exposed data classes",
 		openHibp: "View on Have I Been Pwned",
+		fullAnalysis: "Full analysis →",
+		analysisHref: (slug) => `/data-breach/${slug}/`,
 	},
 	es: {
 		all: "Todos",
@@ -76,6 +78,8 @@ const COPY = {
 		pwn: "Cuentas afectadas",
 		classes: "Clases de datos expuestos",
 		openHibp: "Ver en Have I Been Pwned",
+		fullAnalysis: "Análisis completo →",
+		analysisHref: (slug) => `/es/brechas/${slug}/`,
 	},
 };
 
@@ -295,7 +299,11 @@ export async function mountGlobe() {
 			.map((incident) => {
 				const typeLabel = incident.type === "iam_hack" ? copy.iamPill : copy.breachPill;
 				const sourceLabel = incident.source === "hibp" ? copy.hibp : copy.register;
-				return `<button type="button" class="db-globe-item" data-incident-id="${incident.id}">
+				const analysis = incident.cs
+					? `<a class="db-globe-analysis" href="${escapeHtml(copy.analysisHref(incident.cs))}" data-analysis-link>${escapeHtml(copy.fullAnalysis)}</a>`
+					: "";
+				return `<div class="db-globe-item-wrap">
+					<button type="button" class="db-globe-item" data-incident-id="${incident.id}">
 					<span class="db-globe-item__date">${incident.date}</span>
 					<span>
 						<span class="db-globe-item__org">${escapeHtml(incident.org)}</span>
@@ -304,7 +312,9 @@ export async function mountGlobe() {
 							<span class="db-globe-pill">${sourceLabel}</span>
 						</span>
 					</span>
-				</button>`;
+				</button>
+				${analysis}
+				</div>`;
 			})
 			.join("");
 	}
@@ -348,6 +358,11 @@ export async function mountGlobe() {
 
 	closeBtn?.addEventListener("click", clearCountry);
 	panelList?.addEventListener("click", (event) => {
+		const analysis = event.target.closest("[data-analysis-link]");
+		if (analysis) {
+			event.stopPropagation();
+			return;
+		}
 		const button = event.target.closest("[data-incident-id]");
 		if (!button) return;
 		const incident = incidents.find((row) => row.id === button.dataset.incidentId);
@@ -375,6 +390,9 @@ export async function renderHibpDetail(incident, lang = "en") {
 	const records = pwnCount == null ? "" : new Intl.NumberFormat(lang === "es" ? "es" : "en").format(pwnCount);
 	const classes = (extra.dataClasses || []).map((item) => `<li>${escapeHtml(item)}</li>`).join("");
 	const hibpUrl = extra.url || "https://haveibeenpwned.com";
+	const analysis = incident.cs
+		? `<p><a class="db-globe-analysis db-globe-analysis--cta" href="${escapeHtml(copy.analysisHref(incident.cs))}">${escapeHtml(copy.fullAnalysis)}</a></p>`
+		: "";
 	host.hidden = false;
 	host.innerHTML = `
 		<p class="db-pill">${escapeHtml(copy.hibpTitle)}</p>
@@ -383,6 +401,7 @@ export async function renderHibpDetail(incident, lang = "en") {
 		<p>${escapeHtml(extra.summary || "")}</p>
 		${records ? `<p><strong>${escapeHtml(copy.pwn)}.</strong> ${escapeHtml(records)}</p>` : ""}
 		${classes ? `<p><strong>${escapeHtml(copy.classes)}</strong></p><ul>${classes}</ul>` : ""}
+		${analysis}
 		<p><a href="${escapeHtml(hibpUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(copy.openHibp)}</a></p>
 		<p><a href="https://haveibeenpwned.com" target="_blank" rel="noopener noreferrer">${escapeHtml(copy.attrShort)}</a> · ${escapeHtml(copy.attr)}</p>
 	`;

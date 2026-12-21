@@ -204,50 +204,43 @@
     "records_note": "An actor offers 701,175 personal records on criminal forums and links them to KIO; neither KIO nor authorities have confirmed authenticity or origin."
   },
   {
-    "id": "es-hmhospitales-2026-12-11",
-    "country": "ES",
+    "id": "gb-tesco-whoosh-stuart-2026-12-11",
+    "country": "GB",
     "date": "2026-12-11",
-    "organization": "HM Hospitales",
-    "domain": "hmhospitales.com",
-    "sector": "Healthcare",
+    "organization": "Tesco Whoosh (via delivery partner Stuart)",
+    "domain": "tesco.com",
+    "sector": "Grocery retail / delivery",
     "org_type": "private",
     "data_types": [
-      "Names",
-      "Government ID numbers",
       "Contact details (phone, address)",
-      "Health / medical records"
+      "Dates of birth",
+      "Names"
     ],
     "data_types_es": [
-      "Nombres",
-      "Números de documento de identidad",
       "Datos de contacto (teléfono, dirección)",
-      "Datos de salud e historiales médicos"
+      "Fechas de nacimiento",
+      "Nombres"
     ],
     "records_affected": null,
-    "risk": "very_high",
+    "risk": "medium",
     "status": "confirmed",
-    "summary_en": "HM Hospitales learned on 4 December that third parties had published patient information online, including ID numbers and clinical-history details. The number of patients affected has not been disclosed.",
-    "summary_es": "HM Hospitales supo el 4 de diciembre que terceros habían publicado en internet información de sus pacientes, con DNI y datos de la historia clínica. No ha dado la cifra de afectados.",
+    "summary_en": "Tesco said personal data of customers using its Whoosh rapid-delivery service was breached after an attack at last-mile provider Stuart. Data included addresses, phone numbers and dates of birth; Tesco says no bank details were taken.",
+    "summary_es": "Tesco informó de una brecha de datos personales de clientes de su servicio de reparto rápido Whoosh tras un ataque al proveedor de última milla Stuart. Los datos incluyen direcciones, teléfonos y fechas de nacimiento; Tesco dice que no se robaron datos bancarios.",
     "sources": [
       {
-        "title": "Comunicado de aviso de seguridad a los pacientes",
-        "url": "https://www.hmhospitales.com/comunicado-aviso-seguridad/",
-        "publisher": "HM Hospitales"
-      },
-      {
-        "title": "HM Hospitales alerta del robo de datos de pacientes y pide extremar la precaución",
-        "url": "https://www.publico.es/sociedad/sanidad/grupo-privado-hm-hospitales-alerta-robo-datos-pacientes-pide-extremar-precaucion.html",
-        "publisher": "Público"
+        "title": "Tesco Whoosh deliveries hit by cyberattack",
+        "url": "https://www.thegrocer.co.uk/news/tesco-whoosh-deliveries-hit-by-cyberattack/726845.article",
+        "publisher": "The Grocer"
       }
     ]
   },
   {
-    "id": "es-iberostar-2026-12-11",
+    "id": "es-ryanair-2026-12-11",
     "country": "ES",
     "date": "2026-12-11",
-    "organization": "Iberostar",
-    "domain": "iberostar.com",
-    "sector": "Hospitality",
+    "organization": "Ryanair (via payment provider APEXX)",
+    "domain": "ryanair.com",
+    "sector": "Airlines / payments",
     "org_type": "private",
     "data_types": [
       "Names",
@@ -259,61 +252,24 @@
       "Datos de contacto (teléfono, dirección)",
       "Reservas y datos de viaje"
     ],
-    "records_affected": null,
+    "records_affected": 500000,
     "risk": "medium",
     "status": "confirmed",
-    "summary_en": "Iberostar told customers of unauthorised access on 7-8 December to identification, contact and reservation details. It is the chain's second notice in a month and no figure has been given.",
-    "summary_es": "Iberostar avisó a sus clientes de un acceso no autorizado el 7 y 8 de diciembre a datos de identificación, contacto y reservas. Es su segundo aviso en un mes y no ha dado cifras.",
+    "summary_en": "Ryanair confirmed a breach at its external payment processor APEXX affecting about 500,000 passengers' names, contact details and booking references. Ryanair says payment data was not exposed and its own systems were not attacked.",
+    "summary_es": "Ryanair confirmó una brecha en su procesador de pagos externo APEXX que afecta a unos 500.000 pasajeros: nombre, contacto y localizador de reserva. Dice que no se vieron datos de pago y que sus sistemas no fueron atacados.",
     "sources": [
       {
-        "title": "Iberostar sufre un ciberataque que compromete datos personales y detalles de las reservas",
-        "url": "https://bitlifemedia.com/2026/12/iberostar-sufre-un-ciberataque-que-compromete-datos-personales-y-detalles-de-las-reservas-de-sus-clientes/",
-        "publisher": "Bit Life Media"
+        "title": "Ryanair notifica una brecha de seguridad que afecta a datos personales, pero no bancarios, de 500.000 personas",
+        "url": "https://www.pressdigital.es/articulo/economia/2026-12-11/6129363-ryanair-notifica-brecha-seguridad-afecta-datos-personales-pero-no-bancarios-500000-personas",
+        "publisher": "Press Digital"
       },
       {
-        "title": "Iberostar data breach (11 Dec 2026 briefing)",
-        "url": "https://skylancesecurity.com/briefings/global-2026-12-11-iberostar-data-breach",
-        "publisher": "Skylance Security"
-      }
-    ]
-  },
-  {
-    "id": "es-laliga-2026-12-11",
-    "country": "ES",
-    "date": "2026-12-11",
-    "organization": "LaLiga",
-    "domain": "laliga.com",
-    "sector": "Sports / media",
-    "org_type": "private",
-    "data_types": [
-      "Email addresses",
-      "Names",
-      "Government ID numbers",
-      "Phone numbers",
-      "Dates of birth",
-      "Contact details (phone, address)"
-    ],
-    "data_types_es": [
-      "Direcciones de correo electrónico",
-      "Nombres",
-      "Números de documento de identidad",
-      "Números de teléfono",
-      "Fechas de nacimiento",
-      "Datos de contacto (teléfono, dirección)"
-    ],
-    "records_affected": null,
-    "risk": "very_high",
-    "status": "confirmed",
-    "summary_en": "LaLiga said an attacker accessed a fan-services platform between 13 and 16 November and extracted registered users' data (depending on profile: email, name, ID number, phone, birth date, address). It excludes passwords and bank details.",
-    "summary_es": "LaLiga explicó que entre el 13 y el 16 de noviembre un atacante accedió a una plataforma de servicios a aficionados y extrajo datos de usuarios (según el perfil: correo, nombre, DNI, teléfono, fecha de nacimiento y dirección). Excluye contraseñas y datos bancarios.",
-    "sources": [
-      {
-        "title": "LALIGA ha sido víctima de un ciberataque que ha afectado a datos personales de aficionados",
-        "url": "https://www.laliga.com/noticias/laliga-ha-sido-victima-de-un-ciberataque-que-ha-afectado-a-datos-personales-de-aficionados",
-        "publisher": "LaLiga"
+        "title": "Los datos de más de 500.000 pasajeros de Ryanair, Jet2, Wizz Air y Virgin Atlantic quedan expuestos",
+        "url": "https://hosteltur.com/180573_los-datos-de-mas-de-500000-pasajeros-de-ryanair-jet2-wizz-air-y-virgin-atlantic-quedan-expuestos.html",
+        "publisher": "Hosteltur"
       }
     ],
-    "date_basis": "company press note dated 11 Dec 2026"
+    "records_note": "About 500,000 passengers, per press reports of Ryanair's notice; the Spanish share is not published."
   },
   {
     "id": "es-ont-2026-12-11",
@@ -356,12 +312,50 @@
     ]
   },
   {
-    "id": "es-ryanair-2026-12-11",
+    "id": "es-laliga-2026-12-11",
     "country": "ES",
     "date": "2026-12-11",
-    "organization": "Ryanair (via payment provider APEXX)",
-    "domain": "ryanair.com",
-    "sector": "Airlines / payments",
+    "organization": "LaLiga",
+    "domain": "laliga.com",
+    "sector": "Sports / media",
+    "org_type": "private",
+    "data_types": [
+      "Email addresses",
+      "Names",
+      "Government ID numbers",
+      "Phone numbers",
+      "Dates of birth",
+      "Contact details (phone, address)"
+    ],
+    "data_types_es": [
+      "Direcciones de correo electrónico",
+      "Nombres",
+      "Números de documento de identidad",
+      "Números de teléfono",
+      "Fechas de nacimiento",
+      "Datos de contacto (teléfono, dirección)"
+    ],
+    "records_affected": null,
+    "risk": "very_high",
+    "status": "confirmed",
+    "summary_en": "LaLiga said an attacker accessed a fan-services platform between 13 and 16 November and extracted registered users' data (depending on profile: email, name, ID number, phone, birth date, address). It excludes passwords and bank details.",
+    "summary_es": "LaLiga explicó que entre el 13 y el 16 de noviembre un atacante accedió a una plataforma de servicios a aficionados y extrajo datos de usuarios (según el perfil: correo, nombre, DNI, teléfono, fecha de nacimiento y dirección). Excluye contraseñas y datos bancarios.",
+    "sources": [
+      {
+        "title": "LALIGA ha sido víctima de un ciberataque que ha afectado a datos personales de aficionados",
+        "url": "https://www.laliga.com/noticias/laliga-ha-sido-victima-de-un-ciberataque-que-ha-afectado-a-datos-personales-de-aficionados",
+        "publisher": "LaLiga"
+      }
+    ],
+    "date_basis": "company press note dated 11 Dec 2026"
+  },
+  {
+    "id": "es-iberostar-2026-12-11",
+    "country": "ES",
+    "date": "2026-12-11",
+    "organization": "Iberostar",
+    "domain": "iberostar.com",
+    "sector": "Hospitality",
     "org_type": "private",
     "data_types": [
       "Names",
@@ -373,53 +367,59 @@
       "Datos de contacto (teléfono, dirección)",
       "Reservas y datos de viaje"
     ],
-    "records_affected": 500000,
-    "risk": "medium",
-    "status": "confirmed",
-    "summary_en": "Ryanair confirmed a breach at its external payment processor APEXX affecting about 500,000 passengers' names, contact details and booking references. Ryanair says payment data was not exposed and its own systems were not attacked.",
-    "summary_es": "Ryanair confirmó una brecha en su procesador de pagos externo APEXX que afecta a unos 500.000 pasajeros: nombre, contacto y localizador de reserva. Dice que no se vieron datos de pago y que sus sistemas no fueron atacados.",
-    "sources": [
-      {
-        "title": "Ryanair notifica una brecha de seguridad que afecta a datos personales, pero no bancarios, de 500.000 personas",
-        "url": "https://www.pressdigital.es/articulo/economia/2026-12-11/6129363-ryanair-notifica-brecha-seguridad-afecta-datos-personales-pero-no-bancarios-500000-personas",
-        "publisher": "Press Digital"
-      },
-      {
-        "title": "Los datos de más de 500.000 pasajeros de Ryanair, Jet2, Wizz Air y Virgin Atlantic quedan expuestos",
-        "url": "https://hosteltur.com/180573_los-datos-de-mas-de-500000-pasajeros-de-ryanair-jet2-wizz-air-y-virgin-atlantic-quedan-expuestos.html",
-        "publisher": "Hosteltur"
-      }
-    ],
-    "records_note": "About 500,000 passengers, per press reports of Ryanair's notice; the Spanish share is not published."
-  },
-  {
-    "id": "gb-tesco-whoosh-stuart-2026-12-11",
-    "country": "GB",
-    "date": "2026-12-11",
-    "organization": "Tesco Whoosh (via delivery partner Stuart)",
-    "domain": "tesco.com",
-    "sector": "Grocery retail / delivery",
-    "org_type": "private",
-    "data_types": [
-      "Contact details (phone, address)",
-      "Dates of birth",
-      "Names"
-    ],
-    "data_types_es": [
-      "Datos de contacto (teléfono, dirección)",
-      "Fechas de nacimiento",
-      "Nombres"
-    ],
     "records_affected": null,
     "risk": "medium",
     "status": "confirmed",
-    "summary_en": "Tesco said personal data of customers using its Whoosh rapid-delivery service was breached after an attack at last-mile provider Stuart. Data included addresses, phone numbers and dates of birth; Tesco says no bank details were taken.",
-    "summary_es": "Tesco informó de una brecha de datos personales de clientes de su servicio de reparto rápido Whoosh tras un ataque al proveedor de última milla Stuart. Los datos incluyen direcciones, teléfonos y fechas de nacimiento; Tesco dice que no se robaron datos bancarios.",
+    "summary_en": "Iberostar told customers of unauthorised access on 7-8 December to identification, contact and reservation details. It is the chain's second notice in a month and no figure has been given.",
+    "summary_es": "Iberostar avisó a sus clientes de un acceso no autorizado el 7 y 8 de diciembre a datos de identificación, contacto y reservas. Es su segundo aviso en un mes y no ha dado cifras.",
     "sources": [
       {
-        "title": "Tesco Whoosh deliveries hit by cyberattack",
-        "url": "https://www.thegrocer.co.uk/news/tesco-whoosh-deliveries-hit-by-cyberattack/726845.article",
-        "publisher": "The Grocer"
+        "title": "Iberostar sufre un ciberataque que compromete datos personales y detalles de las reservas",
+        "url": "https://bitlifemedia.com/2026/12/iberostar-sufre-un-ciberataque-que-compromete-datos-personales-y-detalles-de-las-reservas-de-sus-clientes/",
+        "publisher": "Bit Life Media"
+      },
+      {
+        "title": "Iberostar data breach (11 Dec 2026 briefing)",
+        "url": "https://skylancesecurity.com/briefings/global-2026-12-11-iberostar-data-breach",
+        "publisher": "Skylance Security"
+      }
+    ]
+  },
+  {
+    "id": "es-hmhospitales-2026-12-11",
+    "country": "ES",
+    "date": "2026-12-11",
+    "organization": "HM Hospitales",
+    "domain": "hmhospitales.com",
+    "sector": "Healthcare",
+    "org_type": "private",
+    "data_types": [
+      "Names",
+      "Government ID numbers",
+      "Contact details (phone, address)",
+      "Health / medical records"
+    ],
+    "data_types_es": [
+      "Nombres",
+      "Números de documento de identidad",
+      "Datos de contacto (teléfono, dirección)",
+      "Datos de salud e historiales médicos"
+    ],
+    "records_affected": null,
+    "risk": "very_high",
+    "status": "confirmed",
+    "summary_en": "HM Hospitales learned on 4 December that third parties had published patient information online, including ID numbers and clinical-history details. The number of patients affected has not been disclosed.",
+    "summary_es": "HM Hospitales supo el 4 de diciembre que terceros habían publicado en internet información de sus pacientes, con DNI y datos de la historia clínica. No ha dado la cifra de afectados.",
+    "sources": [
+      {
+        "title": "Comunicado de aviso de seguridad a los pacientes",
+        "url": "https://www.hmhospitales.com/comunicado-aviso-seguridad/",
+        "publisher": "HM Hospitales"
+      },
+      {
+        "title": "HM Hospitales alerta del robo de datos de pacientes y pide extremar la precaución",
+        "url": "https://www.publico.es/sociedad/sanidad/grupo-privado-hm-hospitales-alerta-robo-datos-pacientes-pide-extremar-precaucion.html",
+        "publisher": "Público"
       }
     ]
   },
@@ -567,39 +567,50 @@
     "records_note": "'Nearly 11 million' per SecurityWeek; exact figure as listed by BreachTally from the Texas AG filing."
   },
   {
-    "id": "br-einstein-2026-12-02",
-    "country": "BR",
-    "date": "2026-12-02",
-    "organization": "Hospital Israelita Albert Einstein",
-    "domain": "einstein.br",
-    "sector": "Healthcare",
+    "id": "us-doordash-2026-12-07",
+    "country": "US",
+    "date": "2026-12-07",
+    "organization": "DoorDash",
+    "domain": "doordash.com",
+    "sector": "Food delivery",
     "org_type": "private",
     "data_types": [
-      "Health / medical records",
-      "Government ID numbers"
+      "Names",
+      "Email addresses",
+      "Phone numbers",
+      "Contact details (phone, address)"
     ],
     "data_types_es": [
-      "Datos de salud e historiales médicos",
-      "Números de documento de identidad"
+      "Nombres",
+      "Direcciones de correo electrónico",
+      "Números de teléfono",
+      "Datos de contacto (teléfono, dirección)"
     ],
-    "records_affected": null,
-    "risk": "very_high",
+    "records_affected": 273900000,
+    "risk": "medium",
     "status": "confirmed",
-    "summary_en": "Albert Einstein hospital confirmed unauthorised access to and extraction of part of its database; the WhiteArmor group claims about 225,000 medical records with CPF and clinical data. The hospital reported it to the Federal Police and says patient care was not affected.",
-    "summary_es": "El hospital Albert Einstein confirmó el acceso no autorizado y la extracción de parte de su base de datos; el grupo WhiteArmor afirma tener unos 225.000 registros médicos con CPF y datos clínicos. Denunció el caso a la Policía Federal y dice que la atención no se vio afectada.",
+    "summary_en": "DoorDash disclosed a data breach from an AI-powered cyberattack that it discovered in November 2026. Have I Been Pwned added 273.9 million unique email addresses on December 7, 2026; DoorDash has not confirmed a headcount.",
+    "summary_es": "DoorDash reveló una filtración de datos por un ciberataque impulsado por IA que detectó en noviembre de 2026. Have I Been Pwned añadió 273,9 millones de correos únicos el 7 de diciembre de 2026; DoorDash no ha confirmado el número de afectados.",
     "sources": [
       {
-        "title": "Hospital Albert Einstein confirma acesso não autorizado à base de dados da instituição",
-        "url": "https://www.estadao.com.br/tecmundo/ciberseguranca/hospital-albert-einstein-investiga-vazamento-de-dados-sensiveis-que-expos-pacientes/",
-        "publisher": "TecMundo / Estadão"
+        "title": "Have I Been Pwned: DoorDash (2026)",
+        "url": "https://haveibeenpwned.com/Breach/DoorDash2026",
+        "publisher": "Have I Been Pwned"
       },
       {
-        "title": "Einstein informa pacientes que sofreu ataque hacker e teve dados obtidos",
-        "url": "https://www.cnnbrasil.com.br/nacional/brasil/einstein-informa-pacientes-que-sofreu-ataque-hacker-e-teve-dados-obtidos/",
-        "publisher": "CNN Brasil"
+        "title": "DoorDash discloses data breach caused by AI-powered cyberattack",
+        "url": "https://www.bleepingcomputer.com/news/security/doordash-discloses-data-breach-caused-by-ai-powered-cyberattack/",
+        "publisher": "BleepingComputer"
+      },
+      {
+        "title": "La filtración de DoorDash expuso a más de 273 millones de clientes, según Have I Been Pwned",
+        "url": "https://flowmag.com/la-filtracion-de-doordash-expuso-a-mas-de-273-millones-de-clientes-segun-have-i-been-pwned/",
+        "publisher": "Flow Magazine"
       }
     ],
-    "records_note": "The extortion group WhiteArmor claims about 225,000 medical records; the hospital has not confirmed a number."
+    "records_note": "273.9 million unique email addresses per Have I Been Pwned. DoorDash has not confirmed a headcount.",
+    "date_basis": "Have I Been Pwned added the 2026 DoorDash dataset on 7 Dec 2026; DoorDash said it discovered unauthorized activity in November 2026",
+    "company_slug": "doordash"
   },
   {
     "id": "es-sanitas-2026-12-02",
@@ -636,6 +647,41 @@
         "publisher": "Colegio de Mediadores de Seguros de Madrid"
       }
     ]
+  },
+  {
+    "id": "br-einstein-2026-12-02",
+    "country": "BR",
+    "date": "2026-12-02",
+    "organization": "Hospital Israelita Albert Einstein",
+    "domain": "einstein.br",
+    "sector": "Healthcare",
+    "org_type": "private",
+    "data_types": [
+      "Health / medical records",
+      "Government ID numbers"
+    ],
+    "data_types_es": [
+      "Datos de salud e historiales médicos",
+      "Números de documento de identidad"
+    ],
+    "records_affected": null,
+    "risk": "very_high",
+    "status": "confirmed",
+    "summary_en": "Albert Einstein hospital confirmed unauthorised access to and extraction of part of its database; the WhiteArmor group claims about 225,000 medical records with CPF and clinical data. The hospital reported it to the Federal Police and says patient care was not affected.",
+    "summary_es": "El hospital Albert Einstein confirmó el acceso no autorizado y la extracción de parte de su base de datos; el grupo WhiteArmor afirma tener unos 225.000 registros médicos con CPF y datos clínicos. Denunció el caso a la Policía Federal y dice que la atención no se vio afectada.",
+    "sources": [
+      {
+        "title": "Hospital Albert Einstein confirma acesso não autorizado à base de dados da instituição",
+        "url": "https://www.estadao.com.br/tecmundo/ciberseguranca/hospital-albert-einstein-investiga-vazamento-de-dados-sensiveis-que-expos-pacientes/",
+        "publisher": "TecMundo / Estadão"
+      },
+      {
+        "title": "Einstein informa pacientes que sofreu ataque hacker e teve dados obtidos",
+        "url": "https://www.cnnbrasil.com.br/nacional/brasil/einstein-informa-pacientes-que-sofreu-ataque-hacker-e-teve-dados-obtidos/",
+        "publisher": "CNN Brasil"
+      }
+    ],
+    "records_note": "The extortion group WhiteArmor claims about 225,000 medical records; the hospital has not confirmed a number."
   },
   {
     "id": "br-estapar-2026-12-01",
@@ -872,6 +918,38 @@
     "records_note": "Forum seller claims data of more than 33 million citizens; RENIEC says it detected no breach."
   },
   {
+    "id": "pe-interbank-2026-11-24",
+    "country": "PE",
+    "date": "2026-11-24",
+    "organization": "Interbank",
+    "domain": "interbank.pe",
+    "sector": "Banking",
+    "org_type": "private",
+    "data_types": [
+      "Personal data (not specified)"
+    ],
+    "data_types_es": [
+      "Datos personales (sin detallar)"
+    ],
+    "records_affected": null,
+    "risk": "medium",
+    "status": "confirmed",
+    "summary_en": "Peru's data-protection authority found Interbank committed two serious infractions of Law 29733 (confidentiality and security measures) over its 2024 data leak, with a first-instance fine of S/ 86,932.",
+    "summary_es": "La autoridad peruana de protección de datos halló que Interbank cometió dos infracciones graves de la Ley 29733 (confidencialidad y medidas de seguridad) por su filtración de 2024, con una multa en primera instancia de S/ 86.932.",
+    "sources": [
+      {
+        "title": "La ANPD sanciona a Interbank por la filtración de 2024 y amplía la posibilidad de eximir multas",
+        "url": "https://willay.pe/economia/empresas/la-anpd-sanciona-a-interbank-por-la-filtracion-de-2024-y-amplia-la-posibilidad-de-eximir-multas/",
+        "publisher": "Willay"
+      }
+    ],
+    "flags": [
+      "older_incident",
+      "regulator_resolution"
+    ],
+    "date_basis": "press report of the ANPD first-instance decision, 24 Nov 2026; the leak dates from 2024"
+  },
+  {
     "id": "gb-gatwick-dropoff-2026-11-24",
     "country": "GB",
     "date": "2026-11-24",
@@ -908,38 +986,6 @@
         "publisher": "The Register"
       }
     ]
-  },
-  {
-    "id": "pe-interbank-2026-11-24",
-    "country": "PE",
-    "date": "2026-11-24",
-    "organization": "Interbank",
-    "domain": "interbank.pe",
-    "sector": "Banking",
-    "org_type": "private",
-    "data_types": [
-      "Personal data (not specified)"
-    ],
-    "data_types_es": [
-      "Datos personales (sin detallar)"
-    ],
-    "records_affected": null,
-    "risk": "medium",
-    "status": "confirmed",
-    "summary_en": "Peru's data-protection authority found Interbank committed two serious infractions of Law 29733 (confidentiality and security measures) over its 2024 data leak, with a first-instance fine of S/ 86,932.",
-    "summary_es": "La autoridad peruana de protección de datos halló que Interbank cometió dos infracciones graves de la Ley 29733 (confidencialidad y medidas de seguridad) por su filtración de 2024, con una multa en primera instancia de S/ 86.932.",
-    "sources": [
-      {
-        "title": "La ANPD sanciona a Interbank por la filtración de 2024 y amplía la posibilidad de eximir multas",
-        "url": "https://willay.pe/economia/empresas/la-anpd-sanciona-a-interbank-por-la-filtracion-de-2024-y-amplia-la-posibilidad-de-eximir-multas/",
-        "publisher": "Willay"
-      }
-    ],
-    "flags": [
-      "older_incident",
-      "regulator_resolution"
-    ],
-    "date_basis": "press report of the ANPD first-instance decision, 24 Nov 2026; the leak dates from 2024"
   },
   {
     "id": "gb-next-2026-11-23",
@@ -1001,36 +1047,6 @@
     ]
   },
   {
-    "id": "co-cobre-2026-11-19",
-    "country": "CO",
-    "date": "2026-11-19",
-    "organization": "Cobre",
-    "domain": "cobre.com",
-    "sector": "Fintech / business payments",
-    "org_type": "private",
-    "data_types": [
-      "Personal data (not specified)"
-    ],
-    "data_types_es": [
-      "Datos personales (sin detallar)"
-    ],
-    "records_affected": null,
-    "risk": "medium",
-    "status": "confirmed",
-    "summary_en": "Colombian business-payments fintech Cobre confirmed a cybersecurity incident on 19 November 2026 and said it was working to contain it; an investigation was ongoing. It had not detailed what data was involved.",
-    "summary_es": "La fintech colombiana de pagos empresariales Cobre confirmó un incidente de ciberseguridad el 19 de noviembre de 2026 y dijo trabajar en su contención; la investigación seguía en curso. No había detallado qué datos estaban implicados.",
-    "sources": [
-      {
-        "title": "Cobre confirma incidente de ciberseguridad y asegura que trabaja en su contención",
-        "url": "https://www.portafolio.co/tecnologia/cobre-confirma-incidente-de-ciberseguridad-y-asegura-que-trabaja-en-su-contencion-este-19-de-noviembre-506702",
-        "publisher": "Portafolio"
-      }
-    ],
-    "flags": [
-      "scope_unconfirmed"
-    ]
-  },
-  {
     "id": "gb-tfl-oyster-2026-11-19",
     "country": "GB",
     "date": "2026-11-19",
@@ -1065,6 +1081,36 @@
       }
     ],
     "records_note": "About 265,000 Oyster photocard customers, per TfL."
+  },
+  {
+    "id": "co-cobre-2026-11-19",
+    "country": "CO",
+    "date": "2026-11-19",
+    "organization": "Cobre",
+    "domain": "cobre.com",
+    "sector": "Fintech / business payments",
+    "org_type": "private",
+    "data_types": [
+      "Personal data (not specified)"
+    ],
+    "data_types_es": [
+      "Datos personales (sin detallar)"
+    ],
+    "records_affected": null,
+    "risk": "medium",
+    "status": "confirmed",
+    "summary_en": "Colombian business-payments fintech Cobre confirmed a cybersecurity incident on 19 November 2026 and said it was working to contain it; an investigation was ongoing. It had not detailed what data was involved.",
+    "summary_es": "La fintech colombiana de pagos empresariales Cobre confirmó un incidente de ciberseguridad el 19 de noviembre de 2026 y dijo trabajar en su contención; la investigación seguía en curso. No había detallado qué datos estaban implicados.",
+    "sources": [
+      {
+        "title": "Cobre confirma incidente de ciberseguridad y asegura que trabaja en su contención",
+        "url": "https://www.portafolio.co/tecnologia/cobre-confirma-incidente-de-ciberseguridad-y-asegura-que-trabaja-en-su-contencion-este-19-de-noviembre-506702",
+        "publisher": "Portafolio"
+      }
+    ],
+    "flags": [
+      "scope_unconfirmed"
+    ]
   },
   {
     "id": "br-bb-2026-11-18",
@@ -1270,6 +1316,41 @@
     "records_note": "A threat group claimed data of more than 18 million taxpayers; SUNAT says it has no evidence of an intrusion and that the data did not come from its databases."
   },
   {
+    "id": "co-registraduria-2026-11-05",
+    "country": "CO",
+    "date": "2026-11-05",
+    "organization": "Registraduría Nacional del Estado Civil",
+    "domain": "registraduria.gov.co",
+    "sector": "Civil registry / elections",
+    "org_type": "public",
+    "data_types": [
+      "Biometric data",
+      "Government ID numbers"
+    ],
+    "data_types_es": [
+      "Datos biométricos",
+      "Números de documento de identidad"
+    ],
+    "records_affected": null,
+    "risk": "very_high",
+    "status": "unconfirmed",
+    "summary_en": "A forum user claimed to be selling photos and fingerprints of 41 million Colombians linked to the civil registry. The Registraduría said its audit logs and monitoring found no signs of intrusion or unauthorised access.",
+    "summary_es": "Un usuario de un foro afirmó vender fotos y huellas de 41 millones de colombianos vinculadas a la Registraduría. La entidad dijo que sus registros de auditoría y monitoreo no mostraron señales de intrusión ni accesos no autorizados.",
+    "sources": [
+      {
+        "title": "Denuncian hackeo a la Registraduría: estarían vendiendo fotos y huellas de 41 millones de colombianos",
+        "url": "https://www.publimetro.co/noticias/2026/11/05/denuncian-hackeo-a-la-registraduria-estarian-vendiendo-fotos-y-huellas-de-41-millones-de-colombianos/",
+        "publisher": "Publimetro"
+      },
+      {
+        "title": "Registraduría se pronunció tras rumores de hackeo a la información de los ciudadanos",
+        "url": "https://www.vanguardia.com/colombia/2026/11/05/registraduria-se-pronuncio-tras-rumores-de-hackeo-a-la-informacion-de-los-ciudadanos/",
+        "publisher": "Vanguardia"
+      }
+    ],
+    "records_note": "A forum seller claimed photos and fingerprints of 41 million citizens; the Registraduría says its audits found no intrusion."
+  },
+  {
     "id": "br-fgc-2026-11-05",
     "country": "BR",
     "date": "2026-11-05",
@@ -1312,41 +1393,6 @@
       }
     ],
     "date_basis": "notice; detected 26 Oct 2026"
-  },
-  {
-    "id": "co-registraduria-2026-11-05",
-    "country": "CO",
-    "date": "2026-11-05",
-    "organization": "Registraduría Nacional del Estado Civil",
-    "domain": "registraduria.gov.co",
-    "sector": "Civil registry / elections",
-    "org_type": "public",
-    "data_types": [
-      "Biometric data",
-      "Government ID numbers"
-    ],
-    "data_types_es": [
-      "Datos biométricos",
-      "Números de documento de identidad"
-    ],
-    "records_affected": null,
-    "risk": "very_high",
-    "status": "unconfirmed",
-    "summary_en": "A forum user claimed to be selling photos and fingerprints of 41 million Colombians linked to the civil registry. The Registraduría said its audit logs and monitoring found no signs of intrusion or unauthorised access.",
-    "summary_es": "Un usuario de un foro afirmó vender fotos y huellas de 41 millones de colombianos vinculadas a la Registraduría. La entidad dijo que sus registros de auditoría y monitoreo no mostraron señales de intrusión ni accesos no autorizados.",
-    "sources": [
-      {
-        "title": "Denuncian hackeo a la Registraduría: estarían vendiendo fotos y huellas de 41 millones de colombianos",
-        "url": "https://www.publimetro.co/noticias/2026/11/05/denuncian-hackeo-a-la-registraduria-estarian-vendiendo-fotos-y-huellas-de-41-millones-de-colombianos/",
-        "publisher": "Publimetro"
-      },
-      {
-        "title": "Registraduría se pronunció tras rumores de hackeo a la información de los ciudadanos",
-        "url": "https://www.vanguardia.com/colombia/2026/11/05/registraduria-se-pronuncio-tras-rumores-de-hackeo-a-la-informacion-de-los-ciudadanos/",
-        "publisher": "Vanguardia"
-      }
-    ],
-    "records_note": "A forum seller claimed photos and fingerprints of 41 million citizens; the Registraduría says its audits found no intrusion."
   },
   {
     "id": "es-ses-2026-10-29",
@@ -1520,7 +1566,8 @@
         "url": "https://www.theticketingbusiness.com/2026/10/ticketmaster-brazil-confirms-customer-data-breach/",
         "publisher": "The Ticketing Business"
       }
-    ]
+    ],
+    "company_slug": "ticketmaster"
   },
   {
     "id": "us-centerpoint-2026-10-15",
@@ -1619,6 +1666,37 @@
     ]
   },
   {
+    "id": "us-oracle-health-cerner-2026-10-08",
+    "country": "US",
+    "date": "2026-10-08",
+    "organization": "Oracle Health (legacy Cerner systems)",
+    "domain": "oracle.com",
+    "sector": "Health IT",
+    "org_type": "private",
+    "data_types": [
+      "Names",
+      "Health / medical records"
+    ],
+    "data_types_es": [
+      "Nombres",
+      "Datos de salud e historiales médicos"
+    ],
+    "records_affected": 19929149,
+    "risk": "very_high",
+    "status": "confirmed",
+    "summary_en": "The personal and medical information of nearly 20 million people was compromised in a cyberattack on Oracle Health's legacy Cerner systems in early 2025, according to a tally in a Texas attorney-general report cited by Bloomberg.",
+    "summary_es": "La información personal y médica de casi 20 millones de personas se vio comprometida en un ciberataque a los sistemas heredados Cerner de Oracle Health a principios de 2025, según un recuento de un informe de la fiscalía de Texas citado por Bloomberg.",
+    "sources": [
+      {
+        "title": "Oracle Health Data Breach Tally Climbs to Nearly 20 Million",
+        "url": "https://www.securityweek.com/oracle-health-data-breach-tally-climbs-to-nearly-20-million/",
+        "publisher": "SecurityWeek"
+      }
+    ],
+    "records_note": "'Nearly 20 million' per SecurityWeek citing Bloomberg and a Texas AG report; exact figure as listed by BreachTally. The attack dates from early 2025.",
+    "date_basis": "date of the SecurityWeek report on the tally; the cyberattack occurred in early 2025"
+  },
+  {
     "id": "gb-asos-2026-10-08",
     "country": "GB",
     "date": "2026-10-08",
@@ -1659,37 +1737,6 @@
       }
     ],
     "records_note": "'Millions' of customers' search histories; no exact count published in the cited reports."
-  },
-  {
-    "id": "us-oracle-health-cerner-2026-10-08",
-    "country": "US",
-    "date": "2026-10-08",
-    "organization": "Oracle Health (legacy Cerner systems)",
-    "domain": "oracle.com",
-    "sector": "Health IT",
-    "org_type": "private",
-    "data_types": [
-      "Names",
-      "Health / medical records"
-    ],
-    "data_types_es": [
-      "Nombres",
-      "Datos de salud e historiales médicos"
-    ],
-    "records_affected": 19929149,
-    "risk": "very_high",
-    "status": "confirmed",
-    "summary_en": "The personal and medical information of nearly 20 million people was compromised in a cyberattack on Oracle Health's legacy Cerner systems in early 2025, according to a tally in a Texas attorney-general report cited by Bloomberg.",
-    "summary_es": "La información personal y médica de casi 20 millones de personas se vio comprometida en un ciberataque a los sistemas heredados Cerner de Oracle Health a principios de 2025, según un recuento de un informe de la fiscalía de Texas citado por Bloomberg.",
-    "sources": [
-      {
-        "title": "Oracle Health Data Breach Tally Climbs to Nearly 20 Million",
-        "url": "https://www.securityweek.com/oracle-health-data-breach-tally-climbs-to-nearly-20-million/",
-        "publisher": "SecurityWeek"
-      }
-    ],
-    "records_note": "'Nearly 20 million' per SecurityWeek citing Bloomberg and a Texas AG report; exact figure as listed by BreachTally. The attack dates from early 2025.",
-    "date_basis": "date of the SecurityWeek report on the tally; the cyberattack occurred in early 2025"
   },
   {
     "id": "us-arizona-courts-2026-10-07",
@@ -1823,6 +1870,39 @@
     ]
   },
   {
+    "id": "us-idscan-2026-09-28",
+    "country": "US",
+    "date": "2026-09-28",
+    "organization": "IDScan.net",
+    "domain": "idscan.net",
+    "sector": "Identity verification",
+    "org_type": "private",
+    "data_types": [
+      "Government ID numbers"
+    ],
+    "data_types_es": [
+      "Números de documento de identidad"
+    ],
+    "records_affected": 13000000,
+    "risk": "very_high",
+    "status": "confirmed",
+    "summary_en": "A Texas breach filing lists 13 million people affected in the IDScan.net breach, after a dark-web marketplace claimed to hold 153 million driver's licence records.",
+    "summary_es": "Un aviso de brecha presentado en Texas indica 13 millones de personas afectadas en la brecha de IDScan.net, tras la afirmación de un mercado de la dark web de tener 153 millones de registros de licencias de conducir.",
+    "sources": [
+      {
+        "title": "IDScan Breach Filing: 13M People Affected After 153M-Record Dark Web Claim",
+        "url": "https://www.esecurityplanet.com/news/news-idscan-data-breach-13-million-people/",
+        "publisher": "eSecurityPlanet"
+      },
+      {
+        "title": "Notification of Data Security Incident (4 Sep 2026)",
+        "url": "https://consumer.sc.gov/sites/consumer/files/Documents/Security%20Breach%20Notices/2026/Consumer%20Letter%20-%20IDScan.net_.pdf",
+        "publisher": "South Carolina Department of Consumer Affairs"
+      }
+    ],
+    "records_note": "13 million per the Texas filing reported by eSecurityPlanet; a dark-web seller claimed 153 million driver's-licence records."
+  },
+  {
     "id": "br-capes-2026-09-28",
     "country": "BR",
     "date": "2026-09-28",
@@ -1855,39 +1935,6 @@
       }
     ],
     "date_basis": "notice; incident identified 23 Sep 2026"
-  },
-  {
-    "id": "us-idscan-2026-09-28",
-    "country": "US",
-    "date": "2026-09-28",
-    "organization": "IDScan.net",
-    "domain": "idscan.net",
-    "sector": "Identity verification",
-    "org_type": "private",
-    "data_types": [
-      "Government ID numbers"
-    ],
-    "data_types_es": [
-      "Números de documento de identidad"
-    ],
-    "records_affected": 13000000,
-    "risk": "very_high",
-    "status": "confirmed",
-    "summary_en": "A Texas breach filing lists 13 million people affected in the IDScan.net breach, after a dark-web marketplace claimed to hold 153 million driver's licence records.",
-    "summary_es": "Un aviso de brecha presentado en Texas indica 13 millones de personas afectadas en la brecha de IDScan.net, tras la afirmación de un mercado de la dark web de tener 153 millones de registros de licencias de conducir.",
-    "sources": [
-      {
-        "title": "IDScan Breach Filing: 13M People Affected After 153M-Record Dark Web Claim",
-        "url": "https://www.esecurityplanet.com/news/news-idscan-data-breach-13-million-people/",
-        "publisher": "eSecurityPlanet"
-      },
-      {
-        "title": "Notification of Data Security Incident (4 Sep 2026)",
-        "url": "https://consumer.sc.gov/sites/consumer/files/Documents/Security%20Breach%20Notices/2026/Consumer%20Letter%20-%20IDScan.net_.pdf",
-        "publisher": "South Carolina Department of Consumer Affairs"
-      }
-    ],
-    "records_note": "13 million per the Texas filing reported by eSecurityPlanet; a dark-web seller claimed 153 million driver's-licence records."
   },
   {
     "id": "es-renfe-2026-09-25",
@@ -3470,6 +3517,60 @@
     "records_note": "Reported as data of 20 million pensioners offered for sale; IMSS acknowledged a possible leak but denied a hack."
   },
   {
+    "id": "us-discord-2025-10-03",
+    "country": "US",
+    "date": "2025-10-03",
+    "organization": "Discord",
+    "domain": "discord.com",
+    "sector": "Social / communications",
+    "org_type": "private",
+    "data_types": [
+      "Names",
+      "Usernames / handles",
+      "Email addresses",
+      "IP addresses",
+      "Passport / ID document images",
+      "Partial payment card number",
+      "Purchase / order history",
+      "Private messages / communications"
+    ],
+    "data_types_es": [
+      "Nombres",
+      "Alias o nombres de usuario",
+      "Direcciones de correo electrónico",
+      "Direcciones IP",
+      "Pasaportes o imágenes de documentos de identidad",
+      "Número parcial de tarjeta de pago",
+      "Historial de compras o pedidos",
+      "Mensajes y comunicaciones privadas"
+    ],
+    "records_affected": 70000,
+    "risk": "very_high",
+    "status": "confirmed",
+    "summary_en": "Discord said an unauthorized party compromised a third-party customer-service provider and accessed information from a limited number of users who had contacted support. Discord later said about 70,000 users may have had government-ID photos exposed.",
+    "summary_es": "Discord dijo que un tercero no autorizado comprometió a un proveedor de atención al cliente y accedió a información de un número limitado de usuarios que habían contactado con soporte. Discord dijo después que unos 70.000 usuarios pudieron haber tenido expuestas fotos de su documento oficial.",
+    "sources": [
+      {
+        "title": "Update on a security incident involving third-party customer service",
+        "url": "https://discord.com/press-releases/update-on-security-incident-involving-third-party-customer-service",
+        "publisher": "Discord"
+      },
+      {
+        "title": "Discord says 70,000 users may have had their government IDs leaked",
+        "url": "https://www.theverge.com/news/797051/discord-government-ids-leaked-data-breach",
+        "publisher": "The Verge"
+      },
+      {
+        "title": "Discord says hackers stole government IDs of 70,000 users",
+        "url": "https://arstechnica.com/security/2025/10/discord-says-hackers-stole-government-ids-of-70000-users/",
+        "publisher": "Ars Technica"
+      }
+    ],
+    "records_note": "About 70,000 users may have had government-ID photos exposed, per Discord. The incident affected a limited number of users who had contacted Customer Support or Trust & Safety.",
+    "date_basis": "Discord press release, 3 Oct 2025",
+    "company_slug": "discord"
+  },
+  {
     "id": "co-scotiabank-colpatria-2025-09-22",
     "country": "CO",
     "date": "2025-09-22",
@@ -3537,7 +3638,8 @@
     "flags": [
       "older_incident"
     ],
-    "date_basis": "final-tally report, Healthcare IT News, 6 Aug 2025; the ransomware attack occurred in February 2024"
+    "date_basis": "final-tally report, Healthcare IT News, 6 Aug 2025; the ransomware attack occurred in February 2024",
+    "company_slug": "change-healthcare"
   },
   {
     "id": "br-cnj-pix-2025-07-24",
@@ -3640,6 +3742,64 @@
       }
     ],
     "records_note": "Actor 'Dedale' claimed 22 million customer records; Telefónica said it was investigating."
+  },
+  {
+    "id": "us-coinbase-2025-05-15",
+    "country": "US",
+    "date": "2025-05-15",
+    "organization": "Coinbase",
+    "domain": "coinbase.com",
+    "sector": "Cryptocurrency exchange",
+    "org_type": "private",
+    "data_types": [
+      "Names",
+      "Contact details (phone, address)",
+      "Phone numbers",
+      "Email addresses",
+      "Social security / tax ID numbers",
+      "Bank account numbers",
+      "Passport / ID document images",
+      "Financial records"
+    ],
+    "data_types_es": [
+      "Nombres",
+      "Datos de contacto (teléfono, dirección)",
+      "Números de teléfono",
+      "Direcciones de correo electrónico",
+      "Números de seguridad social o identificación fiscal",
+      "Números de cuenta bancaria o IBAN",
+      "Pasaportes o imágenes de documentos de identidad",
+      "Datos financieros"
+    ],
+    "records_affected": 69461,
+    "risk": "very_high",
+    "status": "confirmed",
+    "summary_en": "Coinbase said criminals recruited overseas support agents to steal account data for a small subset of customers. The company refused a $20 million ransom demand and later said 69,461 customers were affected.",
+    "summary_es": "Coinbase dijo que delincuentes reclutaron a agentes de soporte en el extranjero para robar datos de cuentas de un subconjunto pequeño de clientes. La empresa rechazó una demanda de rescate de 20 millones de dólares y dijo después que 69.461 clientes resultaron afectados.",
+    "sources": [
+      {
+        "title": "Protecting our customers — standing up to extortionists",
+        "url": "https://www.coinbase.com/blog/protecting-our-customers-standing-up-to-extortionists",
+        "publisher": "Coinbase"
+      },
+      {
+        "title": "Coinbase says recent data breach impacts 69,461 customers",
+        "url": "https://www.bleepingcomputer.com/news/security/coinbase-says-recent-data-breach-impacts-69-461-customers/",
+        "publisher": "BleepingComputer"
+      },
+      {
+        "title": "Coinbase warns of up to $400 million hit from cyberattack",
+        "url": "https://www.reuters.com/business/coinbase-says-cyber-criminals-stole-account-data-some-customers-2025-05-15/",
+        "publisher": "Reuters"
+      },
+      {
+        "title": "Coinbase says its data breach affects at least 69,000 customers",
+        "url": "https://techcrunch.com/2025/05/21/coinbase-says-its-data-breach-affects-at-least-69000-customers/",
+        "publisher": "TechCrunch"
+      }
+    ],
+    "date_basis": "Coinbase statement and regulatory filing, 15 May 2025",
+    "company_slug": "coinbase"
   },
   {
     "id": "gb-m-and-s-co-op-2025-05-02",
@@ -3815,6 +3975,94 @@
     "records_note": "Actor 'Intel_Data' offered a database of 81 million citizens; origin suspected to be a company but unverified."
   },
   {
+    "id": "us-att-2024-07-12",
+    "country": "US",
+    "date": "2024-07-12",
+    "organization": "AT&T",
+    "domain": "att.com",
+    "sector": "Telecommunications",
+    "org_type": "private",
+    "data_types": [
+      "Phone numbers",
+      "Personal data (not specified)"
+    ],
+    "data_types_es": [
+      "Números de teléfono",
+      "Datos personales (sin detallar)"
+    ],
+    "records_affected": 110000000,
+    "risk": "medium",
+    "status": "confirmed",
+    "summary_en": "AT&T said criminals downloaded call and text records for nearly all of its wireless customers from a third-party cloud workspace. The records covered May 1 to October 31, 2022, plus January 2, 2023 for a small number of customers.",
+    "summary_es": "AT&T dijo que delincuentes descargaron registros de llamadas y mensajes de casi todos sus clientes inalámbricos desde un espacio en la nube de un tercero. Los registros cubrían del 1 de mayo al 31 de octubre de 2022, y el 2 de enero de 2023 para un número reducido de clientes.",
+    "sources": [
+      {
+        "title": "Crooks steal phone, SMS records for nearly all AT&T customers",
+        "url": "https://krebsonsecurity.com/2024/07/hackers-steal-phone-sms-records-for-nearly-all-att-customers/",
+        "publisher": "Krebs on Security"
+      },
+      {
+        "title": "AT&T says criminals stole phone records of nearly all customers",
+        "url": "https://techcrunch.com/2024/07/12/att-phone-records-stolen-data-breach/",
+        "publisher": "TechCrunch"
+      },
+      {
+        "title": "AT&T Form 8-K on the call-log incident",
+        "url": "https://www.sec.gov/Archives/edgar/data/732717/000073271724000046/0000732717-24-000046.txt",
+        "publisher": "U.S. Securities and Exchange Commission"
+      }
+    ],
+    "records_note": "AT&T told TechCrunch it would notify about 110 million customers. AT&T said the records did not include the content of calls or texts, customer names, Social Security numbers, or dates of birth.",
+    "flags": [
+      "older_incident"
+    ],
+    "date_basis": "AT&T disclosure, 12 Jul 2024; the downloaded records covered May to October 2022, plus 2 Jan 2023 for a small number of customers",
+    "company_slug": "att"
+  },
+  {
+    "id": "es-santander-2024-05-14",
+    "country": "ES",
+    "date": "2024-05-14",
+    "organization": "Santander",
+    "domain": "santander.com",
+    "sector": "Banking",
+    "org_type": "private",
+    "data_types": [
+      "Personal data (not specified)"
+    ],
+    "data_types_es": [
+      "Datos personales (sin detallar)"
+    ],
+    "records_affected": null,
+    "risk": "medium",
+    "status": "confirmed",
+    "summary_en": "Santander said it became aware of unauthorized access to a database hosted by a third-party provider and blocked the compromised access. It confirmed access to certain customer information in Chile, Spain, and Uruguay, plus data on all current and some former group employees.",
+    "summary_es": "Santander dijo que tuvo conocimiento de un acceso no autorizado a una base alojada en un proveedor y bloqueó el acceso comprometido. Confirmó el acceso a cierta información de clientes en Chile, España y Uruguay, y a datos de todos los empleados actuales y algunos exempleados del grupo.",
+    "sources": [
+      {
+        "title": "Statement: unauthorized access to a Santander database hosted by a third-party provider",
+        "url": "https://www.santander.com/content/dam/santander-com/en/documentos/otra-informacion-relevante/2024/05/hr-2024-05-14-statement-unauthorized-access-to-a-santander-database-hosted-by-a-third-party-provider-en.pdf",
+        "publisher": "Santander"
+      },
+      {
+        "title": "Santander reports customer, employee data breach in Spain, Chile, Uruguay",
+        "url": "https://www.reuters.com/technology/cybersecurity/santander-reports-customer-employee-data-breach-spain-chile-uruguay-2024-05-14/",
+        "publisher": "Reuters"
+      },
+      {
+        "title": "Declaración pública de Santander",
+        "url": "https://saladecomunicacion.santander.cl/noticias/institucional/detalles/declaracion-publica-de-santander",
+        "publisher": "Santander Chile"
+      }
+    ],
+    "records_note": "Santander did not publish how many customers or employees were affected. It said the database contained no transactional data and no credentials that would allow transactions, including online banking details and passwords.",
+    "flags": [
+      "older_incident"
+    ],
+    "date_basis": "Santander statement from Madrid, 14 May 2024",
+    "company_slug": "santander"
+  },
+  {
     "id": "es-sprinter-2023-11-27",
     "country": "ES",
     "date": "2023-11-27",
@@ -3890,6 +4138,51 @@
     "date_basis": "date of the ransomware attack, per AEPD resolution PS-00248-2025 (notice date not stated in the public text)"
   },
   {
+    "id": "us-23andme-2023-10-06",
+    "country": "US",
+    "date": "2023-10-06",
+    "organization": "23andMe",
+    "domain": "23andme.com",
+    "sector": "Consumer genetics",
+    "org_type": "private",
+    "data_types": [
+      "Names",
+      "Personal data (not specified)"
+    ],
+    "data_types_es": [
+      "Nombres",
+      "Datos personales (sin detallar)"
+    ],
+    "records_affected": 6900000,
+    "risk": "very_high",
+    "status": "confirmed",
+    "summary_en": "Attackers logged into reused 23andMe accounts and used DNA Relatives and Family Tree to view other customers’ profile information. 23andMe confirmed that 6.9 million people were affected.",
+    "summary_es": "Los atacantes entraron en cuentas de 23andMe con contraseñas reutilizadas y usaron DNA Relatives y Family Tree para ver información de perfil de otros clientes. 23andMe confirmó que 6,9 millones de personas resultaron afectadas.",
+    "sources": [
+      {
+        "title": "Addressing data security concerns — action plan",
+        "url": "https://www.23andme.org/blog/articles/addressing-data-security-concerns/",
+        "publisher": "23andMe"
+      },
+      {
+        "title": "23andMe confirms hackers stole ancestry data on 6.9 million users",
+        "url": "https://techcrunch.com/2023/12/04/23andme-confirms-hackers-stole-ancestry-data-on-6-9-million-users/",
+        "publisher": "TechCrunch"
+      },
+      {
+        "title": "23andMe resets user passwords after genetic data posted online",
+        "url": "https://techcrunch.com/2023/10/10/23andme-resets-user-passwords-after-genetic-data-posted-online/",
+        "publisher": "TechCrunch"
+      }
+    ],
+    "records_note": "6.9 million people per 23andMe: about 5.5 million DNA Relatives profiles and 1.4 million Family Tree profiles. About 14,000 accounts were accessed directly.",
+    "flags": [
+      "older_incident"
+    ],
+    "date_basis": "23andMe action plan, 6 Oct 2023; affected totals were later confirmed in December 2023",
+    "company_slug": "23andme"
+  },
+  {
     "id": "es-hyundai-2023-04-30",
     "country": "ES",
     "date": "2023-04-30",
@@ -3924,5 +4217,202 @@
       "regulator_resolution"
     ],
     "date_basis": "approximate: customers were notified 'between April and May 2023' per AEPD resolution PS-00353-2024"
+  },
+  {
+    "id": "us-tmobile-2023-01-19",
+    "country": "US",
+    "date": "2023-01-19",
+    "organization": "T-Mobile",
+    "domain": "t-mobile.com",
+    "sector": "Telecommunications",
+    "org_type": "private",
+    "data_types": [
+      "Names",
+      "Contact details (phone, address)",
+      "Email addresses",
+      "Phone numbers",
+      "Dates of birth"
+    ],
+    "data_types_es": [
+      "Nombres",
+      "Datos de contacto (teléfono, dirección)",
+      "Direcciones de correo electrónico",
+      "Números de teléfono",
+      "Fechas de nacimiento"
+    ],
+    "records_affected": 37000000,
+    "risk": "medium",
+    "status": "confirmed",
+    "summary_en": "T-Mobile said it identified on January 5, 2023 that a bad actor was obtaining data through a single API without authorization. The company said about 37 million current postpaid and prepaid accounts were involved, though many did not include the full data set.",
+    "summary_es": "T-Mobile dijo que el 5 de enero de 2023 identificó que un atacante obtenía datos sin autorización a través de una sola API. La empresa dijo que estaban implicadas unas 37 millones de cuentas actuales de pospago y prepago, aunque muchas no incluían el conjunto completo.",
+    "sources": [
+      {
+        "title": "T-Mobile says data on 37 million customers stolen",
+        "url": "https://apnews.com/article/technology-politics-business-law-enforcement-87d107f039a2aeb8ad5e4b215c66eead",
+        "publisher": "AP News"
+      },
+      {
+        "title": "T-Mobile Form 8-K on the January 2023 incident",
+        "url": "https://www.sec.gov/Archives/edgar/data/1283699/000119312523010949/d641142d8k.htm",
+        "publisher": "U.S. Securities and Exchange Commission"
+      }
+    ],
+    "records_note": "About 37 million current postpaid and prepaid accounts, T-Mobile’s preliminary figure. T-Mobile said the API did not provide SSNs, government IDs, passwords, PINs, or payment card data.",
+    "flags": [
+      "older_incident"
+    ],
+    "date_basis": "T-Mobile disclosure, 19 Jan 2023",
+    "company_slug": "t-mobile"
+  },
+  {
+    "id": "us-facebook-2021-04-04",
+    "country": "US",
+    "date": "2021-04-04",
+    "organization": "Facebook",
+    "domain": "facebook.com",
+    "sector": "Social network",
+    "org_type": "private",
+    "data_types": [
+      "Phone numbers",
+      "Names",
+      "Dates of birth",
+      "Email addresses"
+    ],
+    "data_types_es": [
+      "Números de teléfono",
+      "Nombres",
+      "Fechas de nacimiento",
+      "Direcciones de correo electrónico"
+    ],
+    "records_affected": 509500000,
+    "risk": "medium",
+    "status": "confirmed",
+    "summary_en": "A large Facebook dataset was made freely available in April 2021 after being collected earlier. Have I Been Pwned indexed 509.5 million records and tied the set to a contact-importer flaw Facebook said it fixed in August 2019.",
+    "summary_es": "Un gran conjunto de datos de Facebook quedó disponible en abril de 2021 tras haberse recopilado antes. Have I Been Pwned indexó 509,5 millones de registros y vinculó el conjunto a un fallo del importador de contactos que Facebook dijo haber corregido en agosto de 2019.",
+    "sources": [
+      {
+        "title": "Have I Been Pwned: Facebook",
+        "url": "https://haveibeenpwned.com/Breach/Facebook",
+        "publisher": "Have I Been Pwned"
+      },
+      {
+        "title": "The Facebook phone numbers are now searchable in Have I Been Pwned",
+        "url": "https://www.troyhunt.com/the-facebook-phone-numbers-are-now-searchable-in-have-i-been-pwned/",
+        "publisher": "Troy Hunt"
+      },
+      {
+        "title": "Have I Been Pwned adds search for leaked Facebook phone numbers",
+        "url": "https://www.bleepingcomputer.com/news/security/have-i-been-pwned-adds-search-for-leaked-facebook-phone-numbers/",
+        "publisher": "BleepingComputer"
+      },
+      {
+        "title": "Tool checks phone numbers from Facebook data breach",
+        "url": "https://www.bbc.com/news/technology-56650387",
+        "publisher": "BBC"
+      }
+    ],
+    "records_note": "509.5 million records per Have I Been Pwned. Contemporary reports of about 533 million users are a separate figure, not the HIBP count.",
+    "flags": [
+      "older_incident"
+    ],
+    "date_basis": "Have I Been Pwned added the dataset on 4 Apr 2021; HIBP said the data was allegedly obtained through a vulnerability Facebook said it rectified in August 2019",
+    "company_slug": "facebook"
+  },
+  {
+    "id": "us-uber-2017-11-21",
+    "country": "US",
+    "date": "2017-11-21",
+    "organization": "Uber",
+    "domain": "uber.com",
+    "sector": "Ride-hailing",
+    "org_type": "private",
+    "data_types": [
+      "Names",
+      "Email addresses",
+      "Phone numbers",
+      "Government ID numbers"
+    ],
+    "data_types_es": [
+      "Nombres",
+      "Direcciones de correo electrónico",
+      "Números de teléfono",
+      "Números de documento de identidad"
+    ],
+    "records_affected": 57000000,
+    "risk": "very_high",
+    "status": "confirmed",
+    "summary_en": "Uber said attackers accessed a third-party cloud service in 2016 and downloaded personal information of 57 million riders and drivers. The company disclosed the incident on November 21, 2017.",
+    "summary_es": "Uber dijo que unos atacantes accedieron en 2016 a un servicio en la nube de un tercero y descargaron información personal de 57 millones de usuarios y conductores. La empresa reveló el incidente el 21 de noviembre de 2017.",
+    "sources": [
+      {
+        "title": "Uber concealed cyberattack that exposed 57 million people’s data",
+        "url": "https://www.bloomberg.com/news/articles/2017-11-21/uber-concealed-cyberattack-that-exposed-57-million-people-s-data",
+        "publisher": "Bloomberg"
+      },
+      {
+        "title": "Uber hack exposes data of 57 million users and drivers",
+        "url": "https://www.cnbc.com/2017/11/21/uber-hack-exposes-data-of-57-million-users-and-drivers-report-says.html",
+        "publisher": "CNBC"
+      }
+    ],
+    "records_note": "57 million riders and drivers, disclosed by Uber on 21 Nov 2017. Uber said names and driver’s license numbers of about 600,000 U.S. drivers were taken.",
+    "flags": [
+      "older_incident"
+    ],
+    "date_basis": "Uber disclosure, 21 Nov 2017; the breach occurred in 2016",
+    "company_slug": "uber"
+  },
+  {
+    "id": "us-equifax-2017-09-07",
+    "country": "US",
+    "date": "2017-09-07",
+    "organization": "Equifax",
+    "domain": "equifax.com",
+    "sector": "Credit reporting",
+    "org_type": "private",
+    "data_types": [
+      "Names",
+      "Contact details (phone, address)",
+      "Social security / tax ID numbers",
+      "Dates of birth",
+      "Government ID numbers",
+      "Payment card data"
+    ],
+    "data_types_es": [
+      "Nombres",
+      "Datos de contacto (teléfono, dirección)",
+      "Números de seguridad social o identificación fiscal",
+      "Fechas de nacimiento",
+      "Números de documento de identidad",
+      "Datos de tarjeta de pago"
+    ],
+    "records_affected": 147000000,
+    "risk": "very_high",
+    "status": "confirmed",
+    "summary_en": "Equifax said criminals exploited a U.S. website application vulnerability and accessed certain files from mid-May through July 2017. Regulators later described the breach as affecting approximately 147 million U.S. consumers.",
+    "summary_es": "Equifax dijo que delincuentes explotaron una vulnerabilidad de una aplicación web en EE. UU. y accedieron a ciertos archivos desde mediados de mayo hasta julio de 2017. Los reguladores describieron después la brecha como afectando a aproximadamente 147 millones de consumidores en EE. UU.",
+    "sources": [
+      {
+        "title": "Equifax announces cybersecurity incident involving consumer information",
+        "url": "https://investor.equifax.com/news-events/press-releases/detail/240/equifax-announces-cybersecurity-incident-involving-consumer",
+        "publisher": "Equifax"
+      },
+      {
+        "title": "CFPB, FTC and states announce settlement with Equifax",
+        "url": "https://www.consumerfinance.gov/archive/newsroom/cfpb-ftc-states-announce-settlement-with-equifax-over-2017-data-breach/",
+        "publisher": "Consumer Financial Protection Bureau"
+      },
+      {
+        "title": "FTC complaint against Equifax",
+        "url": "https://search.ftc.gov/system/files/documents/cases/172_3203_equifax_complaint_7-22-19.pdf",
+        "publisher": "Federal Trade Commission"
+      }
+    ],
+    "records_note": "Approximately 147 million U.S. consumers per the CFPB and FTC. Equifax’s first announcement cited about 143 million.",
+    "flags": [
+      "older_incident"
+    ],
+    "date_basis": "Equifax announcement, 7 Sep 2017; unauthorized access occurred from mid-May through July 2017",
+    "company_slug": "equifax"
   }
 ]

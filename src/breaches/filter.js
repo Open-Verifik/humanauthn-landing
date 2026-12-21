@@ -37,12 +37,14 @@ const count = document.querySelector("#db-count");
 const empty = document.querySelector("#db-empty");
 const chips = [...document.querySelectorAll("[data-country-chip]")];
 const panels = [...document.querySelectorAll(".db-context")];
+const analysisFilter = document.querySelector("#db-analysis");
 let country = "ALL";
+let analysisOnly = false;
 
 function labelCount(n) {
-	const sample = count?.textContent || "";
-	if (sample.includes("incident")) return n === 1 ? "1 incident" : `${n} incidents`;
-	return n === 1 ? "1 incidente" : `${n} incidentes`;
+	const spanish = document.documentElement.lang === "es";
+	if (spanish) return n === 1 ? "1 incidente" : `${n} incidentes`;
+	return n === 1 ? "1 incident" : `${n} incidents`;
 }
 
 function applyFilters() {
@@ -55,6 +57,7 @@ function applyFilters() {
 			(country === "ALL" || row.dataset.country === country) &&
 			(riskValue === "all" || row.dataset.risk === riskValue) &&
 			(statusValue === "all" || row.dataset.status === statusValue) &&
+			(!analysisOnly || Boolean(row.dataset.companySlug)) &&
 			(!query || (row.dataset.search || "").includes(query));
 		row.hidden = !matches;
 		if (matches) shown += 1;
@@ -86,6 +89,18 @@ for (const chip of chips) {
 search?.addEventListener("input", applyFilters);
 risk?.addEventListener("change", applyFilters);
 status?.addEventListener("change", applyFilters);
+analysisFilter?.addEventListener("click", () => {
+	analysisOnly = !analysisOnly;
+	analysisFilter.classList.toggle("is-active", analysisOnly);
+	analysisFilter.setAttribute("aria-pressed", analysisOnly ? "true" : "false");
+	applyFilters();
+});
+
+for (const link of document.querySelectorAll("[data-analysis-link]")) {
+	link.addEventListener("click", (event) => {
+		event.stopPropagation();
+	});
+}
 
 function pulse(row) {
 	for (const item of rows) {
@@ -101,6 +116,11 @@ async function focusIncident(incident) {
 	if (search) search.value = "";
 	if (risk) risk.value = "all";
 	if (status) status.value = "all";
+	if (analysisOnly) {
+		analysisOnly = false;
+		analysisFilter?.classList.remove("is-active");
+		analysisFilter?.setAttribute("aria-pressed", "false");
+	}
 
 	if (incident.source === "humanauthn" && incident.registerId && document.getElementById(incident.registerId)) {
 		if (detail) {

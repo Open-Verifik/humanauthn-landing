@@ -6,8 +6,8 @@ export const breachCopy = {
 		name: "Data Breaches",
 		title: "Data Breaches Map & Global Register | HumanAuthn",
 		countryTitle: (name) => `Data breaches in ${name} | HumanAuthn`,
-		description:
-			"Explore the interactive 3D Data Breaches Map covering 590 cited data breaches and IAM hacks across 57 countries, combining HumanAuthn and HIBP records.",
+		description: (incidents, countries) =>
+			`Explore the interactive 3D Data Breaches Map covering ${incidents} cited data breaches and IAM hacks across ${countries} countries, combining HumanAuthn and HIBP records.`,
 		countryDescription: (name) =>
 			`Cited data breaches in ${name} from the HumanAuthn register, with notification rules, published figures, and where to report. Not exhaustive.`,
 		eyebrow: "Free public register",
@@ -25,6 +25,12 @@ export const breachCopy = {
 		riskLabel: "Risk",
 		statusLabel: "Status",
 		any: "Any",
+		analysisFilter: "With full analysis",
+		fullAnalysis: "Full analysis →",
+		analysesTitle: "In-Depth Company Analyses",
+		analysesLead: "Open a cited company page for the documented incidents, exposed data, and next steps.",
+		incidentCount: (n) => `${n} incident${n === 1 ? "" : "s"}`,
+		latestYear: (year) => (year ? `Latest ${year}` : ""),
 		risk: { very_high: "Very high", high: "High", medium: "Medium", low: "Low" },
 		status: { confirmed: "Confirmed", unconfirmed: "Unconfirmed" },
 		colDate: "Date",
@@ -109,14 +115,15 @@ export const breachCopy = {
 		globePwnCount: "Accounts affected",
 		globeDataClasses: "Exposed data classes",
 		globeOpenHibp: "View on Have I Been Pwned",
+		globeFullAnalysis: "Full analysis →",
 	},
 	es: {
 		lang: "es",
 		name: "Brechas",
 		title: "Mapa de brechas de datos y registro | HumanAuthn",
 		countryTitle: (name) => `Brechas en ${name} | HumanAuthn`,
-		description:
-			"Explora el mapa 3D interactivo de brechas de datos con 590 incidentes y ataques IAM citados en 57 países, combinando el registro de HumanAuthn y HIBP.",
+		description: (incidents, countries) =>
+			`Explora el mapa 3D interactivo de brechas de datos con ${incidents} incidentes y ataques IAM citados en ${countries} países, combinando el registro de HumanAuthn y HIBP.`,
 		countryDescription: (name) =>
 			`Brechas citadas en ${name} del registro de HumanAuthn, con plazos de notificación, cifras publicadas y dónde reportar. No es una lista exhaustiva.`,
 		eyebrow: "Registro público gratuito",
@@ -134,6 +141,12 @@ export const breachCopy = {
 		riskLabel: "Riesgo",
 		statusLabel: "Estado",
 		any: "Cualquiera",
+		analysisFilter: "Solo con análisis completo",
+		fullAnalysis: "Análisis completo →",
+		analysesTitle: "Análisis completos por empresa",
+		analysesLead: "Abre la página citada de cada empresa para ver los incidentes documentados, los datos expuestos y los siguientes pasos.",
+		incidentCount: (n) => `${n} incidente${n === 1 ? "" : "s"}`,
+		latestYear: (year) => (year ? `Último ${year}` : ""),
 		risk: { very_high: "Muy alto", high: "Alto", medium: "Medio", low: "Bajo" },
 		status: { confirmed: "Confirmado", unconfirmed: "No confirmado" },
 		colDate: "Fecha",
@@ -218,5 +231,6 @@ export const breachCopy = {
 		globePwnCount: "Cuentas afectadas",
 		globeDataClasses: "Clases de datos expuestos",
 		globeOpenHibp: "Ver en Have I Been Pwned",
+		globeFullAnalysis: "Análisis completo →",
 	},
 };

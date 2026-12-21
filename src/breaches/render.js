@@ -5,6 +5,8 @@ import { COPY_A } from "../copyA.js";
 import { LINKS } from "../i18n.js";
 import { IA, footer, logo } from "../pageA.js";
 import { orgRef, pageGraph, websiteRef } from "../seo/schema.js";
+import { companyAnalysisCards } from "../company-breach/companies.js";
+import { analysisPath } from "../company-breach/slugs.js";
 import { breachCopy } from "./copy.js";
 import { COUNTRIES, countryByCode, indexPath, pagePath } from "./countries.js";
 
@@ -25,7 +27,7 @@ export function loadGlobeSummary() {
 	try {
 		return JSON.parse(readFileSync(join(dataDir, "globe-summary.json"), "utf8"));
 	} catch {
-		return { summary: { total: 114, countries: 7, data_breaches: 114, iam_hacks: 0 } };
+		return { summary: { total: 124, countries: 7, data_breaches: 124, iam_hacks: 0 } };
 	}
 }
 
@@ -68,6 +70,34 @@ function tags(row, copy) {
 	return items.map((label) => `<span class="db-tag">${esc(label)}</span>`).join("");
 }
 
+function analysisPill(row, copy) {
+	if (!row.company_slug) return "";
+	const href = analysisPath(copy.lang, row.company_slug);
+	return `<a class="db-analysis-pill" href="${esc(href)}" data-analysis-link>${esc(copy.fullAnalysis)}</a>`;
+}
+
+function analysesStrip(copy) {
+	const cards = companyAnalysisCards()
+		.map((card) => {
+			const href = card.href?.[copy.lang] || analysisPath(copy.lang, card.slug);
+			const year = copy.latestYear(card.latestYear);
+			return `<a class="db-analysis-card" href="${esc(href)}">
+				<span class="db-analysis-card__name">${esc(card.company)}</span>
+				<span class="db-analysis-card__meta">${esc(copy.incidentCount(card.incidents))}${year ? ` · ${esc(year)}` : ""}</span>
+				<span class="db-analysis-card__cta">${esc(copy.fullAnalysis)}</span>
+			</a>`;
+		})
+		.join("");
+	return `
+		<section class="db-analyses" aria-labelledby="db-analyses-title">
+			<div class="db-analyses__head">
+				<h2 id="db-analyses-title">${esc(copy.analysesTitle)}</h2>
+				<p>${esc(copy.analysesLead)}</p>
+			</div>
+			<div class="db-analyses__grid">${cards}</div>
+		</section>`;
+}
+
 function rowHtml(row, copy) {
 	const types = dataTypes(row, copy.lang);
 	const summary = copy.lang === "es" ? row.summary_es : row.summary_en;
@@ -80,13 +110,14 @@ function rowHtml(row, copy) {
 		.join("");
 	const country = countryByCode(row.country);
 	const countryName = country ? country[copy.lang] : row.country;
+	const slugAttr = row.company_slug ? ` data-company-slug="${esc(row.company_slug)}"` : "";
 	return `
-		<details class="db-row" id="${esc(row.id)}" data-country="${esc(row.country)}" data-risk="${esc(row.risk)}" data-status="${esc(row.status)}" data-search="${esc(searchBlob(row))}">
+		<details class="db-row" id="${esc(row.id)}" data-country="${esc(row.country)}" data-risk="${esc(row.risk)}" data-status="${esc(row.status)}" data-search="${esc(searchBlob(row))}"${slugAttr}>
 			<summary>
 				<span class="db-date"><span class="db-k">${esc(copy.colDate)}</span>${esc(row.date)}</span>
 				<span class="db-who">
 					<span class="db-flag" title="${esc(countryName)}"><span aria-hidden="true">${country?.flag || ""}</span><span class="db-sr">${esc(countryName)}</span></span>
-					<span class="db-org"><span class="db-k">${esc(copy.colOrg)}</span><span class="db-org__name">${esc(row.organization)}</span>${tags(row, copy)}</span>
+					<span class="db-org"><span class="db-k">${esc(copy.colOrg)}</span><span class="db-org__name">${esc(row.organization)}</span>${analysisPill(row, copy)}${tags(row, copy)}</span>
 				</span>
 				<span class="db-data"><span class="db-k">${esc(copy.colData)}</span>${esc(types.join(", "))}</span>
 				<span class="db-badge db-badge--${esc(row.risk)}">${esc(copy.risk[row.risk] || row.risk)}</span>
@@ -230,7 +261,10 @@ export function breachDocument(lang, code = null) {
 	const esUrl = `${SITE}${pagePath("es", code)}`;
 	const title = country ? copy.countryTitle(name) : copy.title;
 	const regulator = country ? context.countries[code].regulator.name : "";
-	const description = country ? copy.countryDescription(name, regulator) : copy.description;
+	const globe = !code ? loadGlobeSummary().summary : null;
+	const description = country
+		? copy.countryDescription(name, regulator)
+		: copy.description(globe.total, globe.countries);
 	const lead = country ? copy.countryLead(name) : copy.heroLead;
 	const files = downloadsFor(code);
 	const panels = (code ? [code] : COUNTRIES.map((item) => item.code))
@@ -238,7 +272,6 @@ export function breachDocument(lang, code = null) {
 		.join("");
 	const home = copy.home;
 	const foot = { logoHref: home, hashBase: home, playLogo: true, lang };
-	const globe = !code ? loadGlobeSummary().summary : null;
 	const hero = code
 		? `<section class="db-hero">
 				<div class="va-container db-hero__inner">
@@ -320,8 +353,14 @@ export function breachDocument(lang, code = null) {
 					<label>${esc(copy.statusLabel)}
 						<select id="db-status">${selectOptions(copy.status, copy.any)}</select>
 					</label>
+					${
+						code
+							? ""
+							: `<button type="button" class="db-chip db-analysis-filter" id="db-analysis" aria-pressed="false">${esc(copy.analysisFilter)}</button>`
+					}
 				</div>
 				<p id="db-count" class="db-count" aria-live="polite">${esc(copy.count(rows.length))}</p>
+				${code ? "" : analysesStrip(copy)}
 				<div class="db-head" aria-hidden="true"><span>${esc(copy.colDate)}</span><span class="db-head__who"><span>${esc(copy.colCountry)}</span><span>${esc(copy.colOrg)}</span></span><span>${esc(copy.colData)}</span><span>${esc(copy.colRisk)}</span><span>${esc(copy.colStatus)}</span></div>
 				<div class="db-list">${rows.map((row) => rowHtml(row, copy)).join("")}</div>
 				<p id="db-empty" class="db-empty" hidden>${esc(copy.empty)}</p>
