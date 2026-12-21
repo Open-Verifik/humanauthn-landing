@@ -238,6 +238,39 @@ export const COPY_A = {
 			note: "Already on Okta or Auth0? Add HumanAuthn as the step that checks the person. Replacing workforce IAM needs a separate look at provisioning, governance and lifecycle management.",
 			cta: "Talk to us about your setup",
 		},
+		pricing: {
+			label: "Pricing",
+			free: {
+				title: "Free",
+				subtitle: "For Early Adopters",
+				cta: "Get started",
+				tiles: [
+					{ value: "50,000", label: "Passkey calls per month" },
+					{ value: "1,000", label: "H/ calls/month (no liveness)" },
+				],
+			},
+			startups: {
+				title: "Startups",
+				subtitle: "Starts at $99/month",
+				cta: "Book a meeting",
+				plans: [
+					{
+						price: "$99/month",
+						lines: ["Everything in Free plan", "900 H/ calls/month (w/ Liveness)", "Chat & ticket support"],
+					},
+					{
+						price: "$499/month",
+						lines: ["Everything in Free plan", "5,000 H/ calls/month (w/ Liveness)", "Chat & ticket support"],
+					},
+				],
+			},
+			enterprise: {
+				title: "Enterprise",
+				subtitle: "Custom Annual Pricing",
+				cta: "Contact sales",
+				tiles: ["Includes Monthly Active Users", "24/7 support"],
+			},
+		},
 		resources: {
 			eyebrow: "HumanAuthn Resources",
 			title: "Ideas for a more secure and connected digital identity.",
@@ -606,6 +639,39 @@ export const COPY_A = {
 			],
 			note: "¿Ya usas Okta o Auth0? Agrega HumanAuthn como el paso que verifica a la persona. Reemplazar el IAM de empleados requiere revisar aparte el aprovisionamiento, la gobernanza y la gestión del ciclo de vida.",
 			cta: "Cuéntanos de tu configuración",
+		},
+		pricing: {
+			label: "Precios",
+			free: {
+				title: "Gratis",
+				subtitle: "Para primeros usuarios",
+				cta: "Empezar",
+				tiles: [
+					{ value: "50,000", label: "Llamadas Passkey al mes" },
+					{ value: "1,000", label: "Llamadas H/ al mes (sin liveness)" },
+				],
+			},
+			startups: {
+				title: "Startups",
+				subtitle: "Desde $99/mes",
+				cta: "Agendar reunión",
+				plans: [
+					{
+						price: "$99/mes",
+						lines: ["Todo lo del plan Gratis", "900 llamadas H/ al mes (con Liveness)", "Soporte por chat y ticket"],
+					},
+					{
+						price: "$499/mes",
+						lines: ["Todo lo del plan Gratis", "5,000 llamadas H/ al mes (con Liveness)", "Soporte por chat y ticket"],
+					},
+				],
+			},
+			enterprise: {
+				title: "Enterprise",
+				subtitle: "Precio anual personalizado",
+				cta: "Contactar ventas",
+				tiles: ["Incluye usuarios activos mensuales", "Soporte 24/7"],
+			},
 		},
 		resources: {
 			eyebrow: "Recursos de HumanAuthn",

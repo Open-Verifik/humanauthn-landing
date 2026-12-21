@@ -362,6 +362,82 @@ export function compare(t) {
 	</section>`;
 }
 
+const priceAnchors = (accent) =>
+	["tl", "tr", "bl", "br"]
+		.map((corner) => `<span class="ha-price__node ha-price__node--${corner}${accent ? " ha-price__node--accent" : ""}" aria-hidden="true"></span>`)
+		.join("");
+
+export function pricing(t, lang, links) {
+	const p = t.pricing;
+	const book = lang === "es" ? "/es/book-meeting/" : "/en/book-meeting/";
+	const metricTile = (tile) => `
+		<div class="ha-price__tile">
+			<p class="ha-price__metric">${esc(tile.value)}</p>
+			<p class="ha-price__caption">${esc(tile.label)}</p>
+		</div>`;
+	const featureTile = (text) => `
+		<div class="ha-price__tile">
+			<p class="ha-price__feature">${esc(text)}</p>
+		</div>`;
+	return `
+	<section class="va-section ha-price" id="pricing" aria-labelledby="pricing-title">
+		<div class="va-container">
+			<h2 class="ha-price__sr" id="pricing-title">${esc(p.label)}</h2>
+			<div class="ha-price__grid">
+				<article class="ha-price__tier">
+					<header class="ha-price__head">
+						<div>
+							<h3 class="ha-price__title">${esc(p.free.title)}</h3>
+							<p class="ha-price__sub">${esc(p.free.subtitle)}</p>
+						</div>
+						<a class="ha-price__pill" href="${esc(links.trial)}" data-track="pricing_get_started">${esc(p.free.cta)}</a>
+					</header>
+					<div class="ha-price__frame">
+						${priceAnchors(false)}
+						${p.free.tiles.map(metricTile).join("")}
+					</div>
+				</article>
+				<article class="ha-price__tier ha-price__tier--accent">
+					<header class="ha-price__head">
+						<div>
+							<h3 class="ha-price__title">${esc(p.startups.title)}</h3>
+							<p class="ha-price__sub">${esc(p.startups.subtitle)}</p>
+						</div>
+						<a class="ha-price__pill" href="${book}" data-track="pricing_book_meeting">${esc(p.startups.cta)}</a>
+					</header>
+					<div class="ha-price__frame ha-price__frame--accent">
+						${priceAnchors(true)}
+						${p.startups.plans
+							.map(
+								(plan) => `
+						<div class="ha-price__tile ha-price__tile--accent">
+							<p class="ha-price__price">${esc(plan.price)}</p>
+							<ul class="ha-price__lines">
+								${plan.lines.map((line) => `<li>${esc(line)}</li>`).join("")}
+							</ul>
+						</div>`,
+							)
+							.join("")}
+					</div>
+				</article>
+				<article class="ha-price__tier">
+					<header class="ha-price__head">
+						<div>
+							<h3 class="ha-price__title">${esc(p.enterprise.title)}</h3>
+							<p class="ha-price__sub">${esc(p.enterprise.subtitle)}</p>
+						</div>
+						<a class="ha-price__pill" href="${book}" data-track="pricing_contact_sales">${esc(p.enterprise.cta)}</a>
+					</header>
+					<div class="ha-price__frame">
+						${priceAnchors(false)}
+						${p.enterprise.tiles.map(featureTile).join("")}
+					</div>
+				</article>
+			</div>
+		</div>
+	</section>`;
+}
+
 export function resources(t, lang, centered = false) {
 	const r = t.resources;
 	const posts = r.posts;
@@ -493,7 +569,7 @@ export function footer(t, links, options = {}) {
 export function renderA(lang, links) {
 	const t = COPY_A[lang];
 	return {
-		html: [nav(t, lang, links), `<main>${hero(t, links)}${whyChoose(lang)}${why(t)}${how(t)}${versus(t)}${solutions(t, lang)}${integration(t, links)}${compare(t)}${resources(t, lang)}${faq(t)}${finalCta(t, links)}</main>`, footer(t, links, { lang })].join(""),
+		html: [nav(t, lang, links), `<main>${hero(t, links)}${whyChoose(lang)}${why(t)}${how(t)}${versus(t)}${solutions(t, lang)}${integration(t, links)}${compare(t)}${pricing(t, lang, links)}${resources(t, lang)}${faq(t)}${finalCta(t, links)}</main>`, footer(t, links, { lang })].join(""),
 		modal: t.modal,
 	};
 }

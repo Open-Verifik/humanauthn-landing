@@ -2,7 +2,7 @@ import { COPY_B } from "./copyB.js";
 import { faceOval, facePortrait } from "./faceScan.js";
 import { integrationStage } from "./integrationArt.js";
 import { productIllustration } from "./productArt.js";
-import { IA, esc, eyebrow, faq, footer, nav, resources } from "./pageA.js";
+import { IA, esc, eyebrow, faq, footer, nav, pricing, resources } from "./pageA.js";
 import { whyChoose } from "./whyChoose.js";
 
 /* Landing B: built from the Figma page "humanauthn.com V1.0 (B)" (desktop frame of "Diseño de Home de HumanAuthn").
@@ -458,7 +458,7 @@ export function renderB(lang, links) {
 	const t = COPY_B[lang];
 	return [
 		nav(t, lang, links, { label: t.nav.cta, href: links.trial, track: "free_trial_nav" }, { playLogo: true }),
-		`<main class="vb">${hero(t)}${whyChoose(lang)}${trio(t, lang)}${faceId(t, lang)}${products(t, links)}${custody(t)}${records(t)}${standards(t, links)}${compareB(t)}${security(t, links)}${resources(t, lang, true)}${faq(t)}${plan(t)}${finalB(t)}</main>`,
+		`<main class="vb">${hero(t)}${whyChoose(lang)}${trio(t, lang)}${faceId(t, lang)}${products(t, links)}${custody(t)}${records(t)}${standards(t, links)}${compareB(t)}${security(t, links)}${pricing(t, lang, links)}${resources(t, lang, true)}${faq(t)}${plan(t)}${finalB(t)}</main>`,
 		footer(t, links, { lang }),
 	].join("");
 }
