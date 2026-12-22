@@ -130,7 +130,7 @@ HumanAuthn is a face verification product from Verifik. It checks a live person 
 
 ## Tools and registers
 
-- [Data Breaches Map](https://humanauthn.com/data-breaches/): Interactive 3D Data Breaches Map covering 603 cited data breaches and IAM hacks across 57 countries, combining HumanAuthn and HIBP records.
+- [Data Breaches Map](https://humanauthn.com/data-breaches/): Interactive 3D Data Breaches Map covering 604 cited data breaches and IAM hacks across 57 countries, combining HumanAuthn and HIBP records.
 - [Data breaches in Spain](https://humanauthn.com/data-breaches/spain/): Cited data breaches in Spain from the HumanAuthn register.
 - [Data breaches in Brazil](https://humanauthn.com/data-breaches/brazil/): Cited data breaches in Brazil from the HumanAuthn register.
 - [Data breaches in Colombia](https://humanauthn.com/data-breaches/colombia/): Cited data breaches in Colombia from the HumanAuthn register.
@@ -143,6 +143,7 @@ HumanAuthn is a face verification product from Verifik. It checks a live person 
 - [Booking.com data breach](https://humanauthn.com/data-breach/booking-com/): Booking.com’s April 2026 reservation-data incident, the December 2026 identity-verification vendor notice, and the 2018 UAE hotel-account breach.
 - [Carnival Corporation data breach](https://humanauthn.com/data-breach/carnival/): Carnival’s April 2026 social-engineering breach, the HIBP dataset count, and earlier incidents reported to New York DFS.
 - [Change Healthcare data breach](https://humanauthn.com/data-breach/change-healthcare/): What happened in the February 2024 Change Healthcare ransomware attack, and what to do next.
+- [Five Colombian clinics and UROSOFT](https://humanauthn.com/data-breach/clinica-uros/): The November 2026 WhiteArmor claim against Clínica UROS S.A.S. and associated clinics, kept separate from the December researcher findings on five UROSOFT clinics. No clinic confirmation is cited.
 - [Coinbase data breach](https://humanauthn.com/data-breach/coinbase/): What happened in the Coinbase support-agent data theft disclosed in May 2025, and what to do next.
 - [Discord data breach](https://humanauthn.com/data-breach/discord/): What Discord disclosed in October 2025 about a third-party customer-service vendor incident, and what to do next.
 - [DoorDash data breach](https://humanauthn.com/data-breach/doordash/): What happened in the DoorDash breaches of 2019, 2022, and 2026, and what to do next.
@@ -280,7 +281,7 @@ HumanAuthn is a face verification product from Verifik. It checks a live person 
 
 ### Herramientas y registros
 
-- [Mapa de brechas de datos](https://humanauthn.com/es/brechas/): Mapa 3D interactivo de brechas de datos con 603 incidentes y ataques IAM citados en 57 países, combinando el registro de HumanAuthn y HIBP.
+- [Mapa de brechas de datos](https://humanauthn.com/es/brechas/): Mapa 3D interactivo de brechas de datos con 604 incidentes y ataques IAM citados en 57 países, combinando el registro de HumanAuthn y HIBP.
 - [Brechas en España](https://humanauthn.com/es/brechas/espana/): Brechas de datos citadas en España del registro de HumanAuthn.
 - [Brechas en Brasil](https://humanauthn.com/es/brechas/brasil/): Brechas de datos citadas en Brasil del registro de HumanAuthn.
 - [Brechas en Colombia](https://humanauthn.com/es/brechas/colombia/): Brechas de datos citadas en Colombia del registro de HumanAuthn.
@@ -293,6 +294,7 @@ HumanAuthn is a face verification product from Verifik. It checks a live person 
 - [Brecha de datos de Booking.com](https://humanauthn.com/es/brechas/booking-com/): El incidente de datos de reservas de Booking.com en abril de 2026, el aviso de diciembre de 2026 sobre un proveedor de verificación de identidad y la brecha de 2018 en cuentas de hoteles de EAU.
 - [Brecha de datos de Carnival Corporation](https://humanauthn.com/es/brechas/carnival/): La brecha de Carnival de abril de 2026 por ingeniería social, la cifra del conjunto de HIBP y los incidentes anteriores comunicados al DFS de Nueva York.
 - [Brecha de datos de Change Healthcare](https://humanauthn.com/es/brechas/change-healthcare/): Qué ocurrió en el ataque de ransomware de febrero de 2024 a Change Healthcare y qué hacer a continuación.
+- [Cinco clínicas colombianas y UROSOFT](https://humanauthn.com/es/brechas/clinica-uros/): El reclamo de noviembre de 2026 de WhiteArmor contra Clínica UROS S.A.S. y clínicas asociadas, separado de los hallazgos de investigadores de diciembre sobre cinco clínicas con UROSOFT. No se cita una confirmación de las clínicas.
 - [Brecha de datos de Coinbase](https://humanauthn.com/es/brechas/coinbase/): Qué ocurrió en el robo de datos de agentes de soporte de Coinbase revelado en mayo de 2025 y qué hacer a continuación.
 - [Brecha de datos de Discord](https://humanauthn.com/es/brechas/discord/): Qué reveló Discord en octubre de 2025 sobre un incidente en un proveedor de atención al cliente y qué hacer a continuación.
 - [Brecha de datos de DoorDash](https://humanauthn.com/es/brechas/doordash/): Qué ocurrió en las brechas de DoorDash de 2019, 2022 y 2026, y qué hacer a continuación.
