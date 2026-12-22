@@ -1,0 +1,276 @@
+{
+	"slug": "nestle",
+	"company": "Nestlé",
+	"datePublished": "2026-12-22",
+	"dateModified": "2026-12-22",
+	"paths": {
+		"en": "/data-breach/nestle/",
+		"es": "/es/brechas/nestle/"
+	},
+	"en": {
+		"llmsTitle": "Nestlé data breach",
+		"llmsDescription": "Nestlé confirmed unauthorized access to employee, consumer, and partner data. Have I Been Pwned indexed over 1 million unique emails. Nestlé published no headcount.",
+		"title": "Nestlé data breach: what happened | HumanAuthn",
+		"description": "Nestlé confirmed on 10 December 2026 that some employee, consumer, and partner data was accessed. Have I Been Pwned later indexed over 1 million unique emails. Nestlé published no headcount.",
+		"h1": "Nestlé data breach: what happened",
+		"summary": "Nestlé said on 7 December 2026 that it was investigating indications of a cybersecurity incident. On 10 December it said it had identified unauthorized third-party access to some company data, including information on employees and certain consumer and partner data. It said the incident was contained, that business operations were unaffected, and that it was informing authorities and, where appropriate, individuals. Nestlé has not published how many people were affected, has not named an attacker, and has not said how access began. Have I Been Pwned added a Nestlé dataset on 20 December 2026 and said it contained over 1 million unique email addresses, plus names, job titles, phone numbers, employers, and geographic locations. That HIBP count is a dataset count, not a Nestlé confirmation. A 21 December social post saying 1 million-plus accounts were exposed matches that HIBP dataset wording. It is not a company census.",
+		"facts": [
+			{
+				"label": "Investigation notice",
+				"value": "7 December 2026",
+				"note": "Nestlé said it was investigating indications of a cybersecurity incident and had not identified an impact on operations."
+			},
+			{
+				"label": "Company confirmation",
+				"value": "10 December 2026",
+				"note": "Nestlé said unauthorized third parties accessed some company data, including employee information and certain consumer and partner data."
+			},
+			{
+				"label": "Company headcount",
+				"value": "Not published",
+				"note": "Nestlé has not said how many people were affected."
+			},
+			{
+				"label": "HIBP dataset",
+				"value": "Over 1 million unique emails",
+				"note": "Have I Been Pwned added the dataset on 20 December 2026. This is not a Nestlé-confirmed headcount."
+			},
+			{
+				"label": "Social-post figure",
+				"value": "1 million-plus accounts",
+				"note": "A 21 December post by Global Tech Updates used this figure. It is reported against the HIBP dataset, not confirmed by Nestlé."
+			}
+		],
+		"timeline": [
+			{
+				"id": "incident-2026",
+				"latest": true,
+				"date": "December 2026",
+				"datePill": "DECEMBER 2026",
+				"kicker": "Confirmed 10 December 2026",
+				"metaPill": "Confirmed Dec 10, 2026",
+				"impact": "HIBP: over 1 million emails",
+				"title": "Unauthorized access to company data",
+				"summary": "Nestlé confirmed on 10 December 2026 that some employee, consumer, and partner data was accessed. Have I Been Pwned later indexed a published directory with over 1 million unique email addresses. Nestlé has not published a headcount.",
+				"body": "Nestlé confirmed on 10 December 2026 that some employee, consumer, and partner data was accessed. Have I Been Pwned later indexed a published directory with over 1 million unique email addresses. Nestlé has not published a headcount.",
+				"exposed": [
+					"Employee information, per Nestlé",
+					"Certain consumer and partner data, per Nestlé",
+					"HIBP dataset: emails, names, job titles, phone numbers, employers, locations"
+				]
+			}
+		],
+		"compromised": [
+			{
+				"id": "data-2026",
+				"heading": "December 2026 incident",
+				"confirmedLabel": "Confirmed by Nestlé, as quoted in the cited reports",
+				"confirmed": [
+					"Unauthorized third-party access to some company data",
+					"Information on employees",
+					"Certain consumer and partner data",
+					"Nestlé said the incident was contained",
+					"Nestlé said business operations were unaffected",
+					"Nestlé said it was informing authorities and, where appropriate, individuals"
+				],
+				"hibpLabel": "Have I Been Pwned dataset classes",
+				"hibp": [
+					"Email addresses",
+					"Names",
+					"Job titles",
+					"Phone numbers",
+					"Employers",
+					"Geographic locations"
+				],
+				"hibpNote": "Have I Been Pwned said the dataset contained over 1 million unique email addresses and almost 1 million employee and external guest accounts. The listing shows 1M affected addresses. That is a dataset count, not a Nestlé headcount.",
+				"notConfirmedLabel": "Unverified claims and items Nestlé has not published",
+				"notConfirmed": [
+					"How many people Nestlé says were affected",
+					"Who Nestlé says was behind the intrusion",
+					"How access began",
+					"The Cabal claimed 987,400 Microsoft Entra ID records. That is an attacker claim",
+					"Emperador claimed 51 GB, 360,000 files, and an $80 million ransom. Those are attacker claims",
+					"Emperador claimed employee ID photos, payment logs, financial information, customer personal information, and SAP job data. Nestlé has not confirmed those classes",
+					"A 21 December social post said 1 million-plus accounts were exposed. Nestlé has not confirmed that count"
+				],
+				"extra": "BleepingComputer reported that samples published by The Cabal and Emperador contained matching Microsoft Entra ID records, including employee and external guest accounts. Nestlé has not attributed the attack. TechRadar wrote that The Cabal’s Nestlé claims remain unverified. The official Nestlé pages could not be loaded from this environment; the company wording above is the statement quoted by BleepingComputer and SecurityWeek. Nestlé advised people to watch for unexpected emails, texts, or calls asking for login details or payment information."
+			}
+		],
+		"sources": [
+			{
+				"title": "Cybersecurity incident",
+				"url": "https://www.nestle.com/media/news/cyber-security-incident-december-2026",
+				"publisher": "Nestlé"
+			},
+			{
+				"title": "Cybersecurity incident FAQ",
+				"url": "https://www.nestle.com/ask-nestle/our-company/answers/cyber-security-incident",
+				"publisher": "Nestlé"
+			},
+			{
+				"title": "Have I Been Pwned: Nestlé",
+				"url": "https://haveibeenpwned.com/Breach/Nestle",
+				"publisher": "Have I Been Pwned"
+			},
+			{
+				"title": "Nestlé confirms cyberattack impacting customer, partner data",
+				"url": "https://www.bleepingcomputer.com/news/security/nestl-confirms-cyberattack-impacting-customer-partner-data/",
+				"publisher": "BleepingComputer"
+			},
+			{
+				"title": "Nestlé data breach exposed information of 1 million accounts",
+				"url": "https://www.bleepingcomputer.com/news/security/nestl-data-breach-exposed-information-of-1-million-accounts/",
+				"publisher": "BleepingComputer"
+			},
+			{
+				"title": "1 Million Email Addresses Exposed in Nestle Data Breach",
+				"url": "https://www.securityweek.com/1-million-email-addresses-exposed-in-nestle-data-breach/",
+				"publisher": "SecurityWeek"
+			},
+			{
+				"title": "Nestlé data breach hits user accounts, over 1 million apparently have information leaked",
+				"url": "https://www.techradar.com/pro/security/nestle-data-breach-hits-user-accounts-over-1-million-apparently-have-information-leaked",
+				"publisher": "TechRadar"
+			}
+		],
+		"related": [
+			{ "href": "/data-breaches/", "label": "Data Breaches register" },
+			{ "href": "/learning/identity/multi-factor-authentication/", "label": "Multi-factor authentication" },
+			{ "href": "/under-attack/", "label": "Under attack?" },
+			{ "href": "/solutions/customer-iam/", "label": "Customer IAM" }
+		]
+	},
+	"es": {
+		"llmsTitle": "Brecha de datos de Nestlé",
+		"llmsDescription": "Nestlé confirmó un acceso no autorizado a datos de empleados, consumidores y socios. Have I Been Pwned indexó más de 1 millón de correos únicos. Nestlé no publicó un recuento.",
+		"title": "Brecha de datos de Nestlé: qué ocurrió | HumanAuthn",
+		"description": "Nestlé confirmó el 10 de diciembre de 2026 que se accedió a algunos datos de empleados, consumidores y socios. Have I Been Pwned indexó después más de 1 millón de correos únicos. Nestlé no publicó un recuento.",
+		"h1": "Brecha de datos de Nestlé: qué ocurrió",
+		"summary": "Nestlé dijo el 7 de diciembre de 2026 que investigaba indicios de un incidente de ciberseguridad. El 10 de diciembre dijo que había identificado un acceso no autorizado de terceros a algunos datos de la empresa, incluida información de empleados y ciertos datos de consumidores y socios. Dijo que el incidente estaba contenido, que las operaciones no se vieron afectadas y que informaba a las autoridades y, cuando correspondiera, a las personas. Nestlé no ha publicado cuántas personas resultaron afectadas, no ha nombrado a un atacante y no ha dicho cómo empezó el acceso. Have I Been Pwned añadió un conjunto de Nestlé el 20 de diciembre de 2026 y dijo que contenía más de 1 millón de correos únicos, además de nombres, cargos, teléfonos, empleadores y ubicaciones geográficas. Ese recuento de HIBP es un recuento de conjunto, no una confirmación de Nestlé. Un post del 21 de diciembre que decía que se habían expuesto más de 1 millón de cuentas coincide con esa formulación de HIBP. No es un censo de la empresa.",
+		"facts": [
+			{
+				"label": "Aviso de investigación",
+				"value": "7 de diciembre de 2026",
+				"note": "Nestlé dijo que investigaba indicios de un incidente de ciberseguridad y que no había identificado un impacto en las operaciones."
+			},
+			{
+				"label": "Confirmación de la empresa",
+				"value": "10 de diciembre de 2026",
+				"note": "Nestlé dijo que terceros no autorizados accedieron a algunos datos de la empresa, incluida información de empleados y ciertos datos de consumidores y socios."
+			},
+			{
+				"label": "Recuento de la empresa",
+				"value": "No publicado",
+				"note": "Nestlé no ha dicho cuántas personas resultaron afectadas."
+			},
+			{
+				"label": "Conjunto de HIBP",
+				"value": "Más de 1 millón de correos únicos",
+				"note": "Have I Been Pwned añadió el conjunto el 20 de diciembre de 2026. No es un recuento confirmado por Nestlé."
+			},
+			{
+				"label": "Cifra de un post social",
+				"value": "Más de 1 millón de cuentas",
+				"note": "Un post del 21 de diciembre de Global Tech Updates usó esta cifra. Se informa frente al conjunto de HIBP, no como confirmación de Nestlé."
+			}
+		],
+		"timeline": [
+			{
+				"id": "incidente-2026",
+				"latest": true,
+				"date": "Diciembre 2026",
+				"datePill": "DICIEMBRE 2026",
+				"kicker": "Confirmado el 10 dic 2026",
+				"metaPill": "Confirmado el 10 dic 2026",
+				"impact": "HIBP: más de 1 millón de correos",
+				"title": "Acceso no autorizado a datos de la empresa",
+				"summary": "Nestlé confirmó el 10 de diciembre de 2026 que se accedió a algunos datos de empleados, consumidores y socios. Have I Been Pwned indexó después un directorio publicado con más de 1 millón de correos únicos. Nestlé no ha publicado un recuento.",
+				"body": "Nestlé confirmó el 10 de diciembre de 2026 que se accedió a algunos datos de empleados, consumidores y socios. Have I Been Pwned indexó después un directorio publicado con más de 1 millón de correos únicos. Nestlé no ha publicado un recuento.",
+				"exposed": [
+					"Información de empleados, según Nestlé",
+					"Ciertos datos de consumidores y socios, según Nestlé",
+					"Conjunto de HIBP: correos, nombres, cargos, teléfonos, empleadores, ubicaciones"
+				]
+			}
+		],
+		"compromised": [
+			{
+				"id": "datos-2026",
+				"heading": "Incidente de diciembre de 2026",
+				"confirmedLabel": "Confirmado por Nestlé, según las citas de los informes",
+				"confirmed": [
+					"Acceso no autorizado de terceros a algunos datos de la empresa",
+					"Información de empleados",
+					"Ciertos datos de consumidores y socios",
+					"Nestlé dijo que el incidente estaba contenido",
+					"Nestlé dijo que las operaciones no se vieron afectadas",
+					"Nestlé dijo que informaba a las autoridades y, cuando correspondiera, a las personas"
+				],
+				"hibpLabel": "Clases del conjunto de Have I Been Pwned",
+				"hibp": [
+					"Direcciones de correo electrónico",
+					"Nombres",
+					"Cargos",
+					"Números de teléfono",
+					"Empleadores",
+					"Ubicaciones geográficas"
+				],
+				"hibpNote": "Have I Been Pwned dijo que el conjunto contenía más de 1 millón de correos únicos y casi 1 millón de cuentas de empleados e invitados externos. La ficha muestra 1 millón de direcciones afectadas. Es un recuento de conjunto, no un recuento de Nestlé.",
+				"notConfirmedLabel": "Afirmaciones no verificadas y puntos que Nestlé no ha publicado",
+				"notConfirmed": [
+					"Cuántas personas dice Nestlé que resultaron afectadas",
+					"Quién dice Nestlé que estuvo detrás de la intrusión",
+					"Cómo empezó el acceso",
+					"The Cabal afirmó 987.400 registros de Microsoft Entra ID. Es una afirmación del atacante",
+					"Emperador afirmó 51 GB, 360.000 archivos y un rescate de 80 millones de dólares. Son afirmaciones del atacante",
+					"Emperador afirmó fotos de identificación de empleados, registros de pago, información financiera, datos personales de clientes y datos de puestos de SAP. Nestlé no ha confirmado esas clases",
+					"Un post del 21 de diciembre dijo que se expusieron más de 1 millón de cuentas. Nestlé no ha confirmado ese recuento"
+				],
+				"extra": "BleepingComputer informó que las muestras publicadas por The Cabal y Emperador contenían registros coincidentes de Microsoft Entra ID, incluidas cuentas de empleados e invitados externos. Nestlé no ha atribuido el ataque. TechRadar escribió que las afirmaciones de The Cabal sobre Nestlé siguen sin verificar. Las páginas oficiales de Nestlé no se pudieron cargar desde este entorno; la formulación de la empresa citada arriba es la declaración recogida por BleepingComputer y SecurityWeek. Nestlé aconsejó vigilar correos, mensajes o llamadas inesperadas que pidan datos de acceso o de pago."
+			}
+		],
+		"sources": [
+			{
+				"title": "Incidente de ciberseguridad",
+				"url": "https://www.nestle.com/media/news/cyber-security-incident-december-2026",
+				"publisher": "Nestlé"
+			},
+			{
+				"title": "Preguntas frecuentes sobre el incidente de ciberseguridad",
+				"url": "https://www.nestle.com/ask-nestle/our-company/answers/cyber-security-incident",
+				"publisher": "Nestlé"
+			},
+			{
+				"title": "Have I Been Pwned: Nestlé",
+				"url": "https://haveibeenpwned.com/Breach/Nestle",
+				"publisher": "Have I Been Pwned"
+			},
+			{
+				"title": "Nestlé confirma un ciberataque que afecta a datos de clientes y socios",
+				"url": "https://www.bleepingcomputer.com/news/security/nestl-confirms-cyberattack-impacting-customer-partner-data/",
+				"publisher": "BleepingComputer"
+			},
+			{
+				"title": "La brecha de Nestlé expuso información de 1 millón de cuentas",
+				"url": "https://www.bleepingcomputer.com/news/security/nestl-data-breach-exposed-information-of-1-million-accounts/",
+				"publisher": "BleepingComputer"
+			},
+			{
+				"title": "Más de 1 millón de correos expuestos en la brecha de Nestlé",
+				"url": "https://www.securityweek.com/1-million-email-addresses-exposed-in-nestle-data-breach/",
+				"publisher": "SecurityWeek"
+			},
+			{
+				"title": "La brecha de Nestlé afecta a cuentas de usuario; al parecer más de 1 millón tienen información filtrada",
+				"url": "https://www.techradar.com/pro/security/nestle-data-breach-hits-user-accounts-over-1-million-apparently-have-information-leaked",
+				"publisher": "TechRadar"
+			}
+		],
+		"related": [
+			{ "href": "/es/brechas/", "label": "Registro de brechas de datos" },
+			{ "href": "/es/aprendizaje/identity/multi-factor-authentication/", "label": "Autenticación multifactor" },
+			{ "href": "/es/bajo-ataque/", "label": "¿Bajo ataque?" },
+			{ "href": "/es/solutions/customer-iam/", "label": "IAM de clientes" }
+		]
+	}
+}

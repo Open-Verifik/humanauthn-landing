@@ -2,13 +2,14 @@
 
 export const articleEn = {
 	intro: [
-		`Nine companies in the HumanAuthn <a href="/data-breaches/">Data Breaches</a> register had 2026 incidents or claims: IKEA, W3C, USPS, Nubank, DoorDash, Ticketmaster Brasil, Carnival Corporation, Booking.com, and Instructure, the company behind Canvas. The published numbers do not measure the same thing. Carnival started notifying 5,995,277 customers. Have I Been Pwned indexed 273.9 million unique DoorDash email addresses. ShinyHunters claimed 275 million Instructure records. A Dark Web Informer post claimed 120 million Nubank records; Nubank said that claim is false. IKEA, W3C, USPS, Booking.com, and Ticketmaster Brasil published no headcount.`,
+		`Ten companies in the HumanAuthn <a href="/data-breaches/">Data Breaches</a> register had 2026 incidents or claims: Nestlé, IKEA, W3C, USPS, Nubank, DoorDash, Ticketmaster Brasil, Carnival Corporation, Booking.com, and Instructure, the company behind Canvas. The published numbers do not measure the same thing. Carnival started notifying 5,995,277 customers. Have I Been Pwned indexed 273.9 million unique DoorDash email addresses and, separately, over 1 million unique Nestlé email addresses. ShinyHunters claimed 275 million Instructure records. A Dark Web Informer post claimed 120 million Nubank records; Nubank said that claim is false. Nestlé, IKEA, W3C, USPS, Booking.com, and Ticketmaster Brasil published no company headcount.`,
 		`A ranking that treats those figures as interchangeable is wrong. A company or regulator notification count, a HIBP dataset count, an attacker claim, and a missing headcount answer different questions. This comparison keeps the labels on every figure, then walks each incident with the dates and data classes the sources actually support.`,
 	],
 	takeaways: [
-		"Carnival is the only one of these nine with a reported customer-notification count: 5,995,277, as reported when letters went out from May 27, 2026.",
+		"Carnival is the only one of these ten with a reported customer-notification count: 5,995,277, as reported when letters went out from May 27, 2026.",
 		"DoorDash has not confirmed a 2026 headcount. The 273.9 million figure is the unique-email count in the Have I Been Pwned dataset added on December 7, 2026.",
 		"ShinyHunters claimed 275 million Instructure records. That is an unverified claim. Instructure confirmed names, email addresses, student ID numbers, and messages among users.",
+		"Nestlé confirmed unauthorized access to employee, consumer, and partner data and published no headcount. Have I Been Pwned indexed over 1 million unique Nestlé emails. That is a dataset count.",
 		"IKEA’s largest franchisee confirmed a breach at review provider Yotpo. Market notices differ, and no customer total was published.",
 		"W3C confirmed an intrusion and treated hashed passwords, mailboxes, and member records as exposed. It published no headcount.",
 		"USPS confirmed a cybersecurity incident and did not confirm data theft. The Cabal’s database claims, including at least 5,700 plaintext passwords, are unverified.",
@@ -21,6 +22,16 @@ export const articleEn = {
 			id: "comparison",
 			heading: "Side-by-side 2026 comparison",
 			html: "TABLE",
+		},
+		{
+			id: "nestle",
+			heading: "Nestlé: confirmed access, HIBP over 1 million emails, no company headcount",
+			paragraphs: [
+				`Nestlé said on 7 December 2026 that it was investigating indications of a cybersecurity incident. On 10 December it said it had identified unauthorized third-party access to some company data, including information on employees and certain consumer and partner data. It said the incident was contained and that business operations were unaffected. Nestlé has not published how many people were affected, has not named an attacker, and has not said how access began.`,
+				`Have I Been Pwned added a Nestlé dataset on 20 December 2026. It said the data included over 1 million unique email addresses, plus names, job titles, phone numbers, employers, and geographic locations, and that The Cabal had published a copy of Nestlé’s Microsoft Entra ID directory. That is a HIBP dataset count. Nestlé has not confirmed it. A 21 December social post saying 1 million-plus accounts were exposed matches that dataset wording and is not a company census.`,
+				`BleepingComputer reported that The Cabal claimed 987,400 Entra ID records and that Emperador claimed 51 GB and an $80 million ransom. Those figures are attacker claims. BleepingComputer said samples from both groups contained matching employee and guest records. Nestlé has not attributed the attack.`,
+			],
+			cta: { href: "/data-breach/nestle/", label: "Read the Nestlé dossier" },
 		},
 		{
 			id: "ikea",
@@ -86,7 +97,7 @@ export const articleEn = {
 			heading: "Carnival Corporation: 5,995,277 customers notified",
 			paragraphs: [
 				`Carnival Corporation said that on April 14, 2026 its IT security team identified unauthorized activity involving an employee's account. An unauthorized actor used social engineering to deceive an employee and gain access to a limited portion of the IT system. On April 22, 2026 the company first determined that the actor had copied personal information. Notification letters went out starting May 27, 2026. The HumanAuthn register dates the public notice to May 28, 2026.`,
-				`BleepingComputer reported that Carnival started notifying 5,995,277 customers. The register lists the same figure, with BleepingComputer's "nearly 6 million" wording and BreachTally as the source of the exact count. That 5,995,277 figure is a reported notification count. It is the only confirmed-style headcount among these nine 2026 incidents.`,
+				`BleepingComputer reported that Carnival started notifying 5,995,277 customers. The register lists the same figure, with BleepingComputer's "nearly 6 million" wording and BreachTally as the source of the exact count. That 5,995,277 figure is a reported notification count. It is the only confirmed-style headcount among these ten 2026 incidents.`,
 				`Carnival's notice listed name, address, email address, phone number, date of birth, and government-issued identification numbers such as a driver's license or passport. Have I Been Pwned analyzed data leaked by the extortion gang and listed names, dates of birth, email addresses, genders, geographic locations, and loyalty-program details, including Holland America's Mariner Society. ShinyHunters claimed the April breach and said it stole documents with over 8.7 million records. Carnival had not attributed the attack when BleepingComputer published. The 8.7 million figure is an unverified claim. U.S. individuals were offered two years of TransUnion credit monitoring.`,
 			],
 			cta: { href: "/data-breach/carnival/", label: "Read the Carnival dossier" },
@@ -115,10 +126,10 @@ export const articleEn = {
 			id: "patterns",
 			heading: "Key 2026 patterns and practical takeaways",
 			paragraphs: [
-				`Several of these nine incidents run through a party or a public service other than the customer-facing login. Ticketmaster Brasil tied its notice to a third-party data-analysis tool and said the ticket-sales platform was not the affected system. IKEA’s confirmed breach sat in Yotpo, the provider that held review data. Carnival described social engineering of an employee. W3C said a public HTML validator flaw opened a path into internal systems. DoorDash's 2022 incident was vendor phishing; the 2026 case is an AI-assisted attack on DoorDash systems, with HIBP later indexing a huge email set. A vendor, employee, or public-service path still dumps contact data into the same phishing economy.`,
+				`Several of these ten incidents run through a party or a public service other than the customer-facing login. Ticketmaster Brasil tied its notice to a third-party data-analysis tool and said the ticket-sales platform was not the affected system. IKEA’s confirmed breach sat in Yotpo, the provider that held review data. Carnival described social engineering of an employee. W3C said a public HTML validator flaw opened a path into internal systems. DoorDash's 2022 incident was vendor phishing; the 2026 case is an AI-assisted attack on DoorDash systems, with HIBP later indexing a huge email set. A vendor, employee, or public-service path still dumps contact data into the same phishing economy.`,
 				`Hospitality and travel notices create a second incident after the first. Booking.com warned that criminals impersonate the property or the platform and push guests to pay outside official channels. Carnival's exposed government IDs and dates of birth raise identity-theft risk beyond a password reset. Ticketmaster Brasil's CPF exposure does the same in Brazil. After a leak like this, a message that knows your stay, your cruise, or your ticket purchase is not proof that the sender is the company.`,
 				`Mass email collections feed credential stuffing wherever people reused a password. DoorDash said passwords were not in the 2026 set. That does not protect a reused password on another site that already leaked. Check the address on Have I Been Pwned, replace reused passwords with unique ones, and turn on phishing-resistant MFA. A password manager such as <a href="https://zelf.world/password-manager" target="_blank" rel="noopener sponsored">Zelf Secur</a> is one way to keep those unique credentials. Passkeys remove the reusable secret. A live 1:1 face check on login, recovery, and high-risk actions stops a stolen name, email, or phone number from standing in for the account holder.`,
-				`Use the <a href="/data-breaches/">Data Breaches register</a> for the cited rows, country lists, and sources. Use each company dossier for the incident timeline. Do not add 273.9 million HIBP emails to 5,995,277 Carnival notices to 275 million claimed Instructure records to 120 million claimed Nubank records. Those figures count different things, and the Nubank figure is an unverified claim that Nubank denied.`,
+				`Use the <a href="/data-breaches/">Data Breaches register</a> for the cited rows, country lists, and sources. Use each company dossier for the incident timeline. Do not add 273.9 million HIBP emails to over 1 million HIBP Nestlé emails to 5,995,277 Carnival notices to 275 million claimed Instructure records to 120 million claimed Nubank records. Those figures count different things, and the Nubank figure is an unverified claim that Nubank denied.`,
 			],
 		},
 	],
@@ -127,7 +138,7 @@ export const articleEn = {
 			id: "faq-biggest",
 			question: "Which 2026 breach on this list is the largest?",
 			answer:
-				"It depends on the label. Carnival has the only reported notification count here: 5,995,277 customers. DoorDash has the largest HIBP dataset count: 273.9 million unique emails, with no company headcount. ShinyHunters claimed 275 million Instructure records. That claim is unverified. A post claimed 120 million Nubank records; Nubank said the claim is false. IKEA, W3C, USPS, Booking.com, and Ticketmaster Brasil published no count.",
+				"It depends on the label. Carnival has the only reported notification count here: 5,995,277 customers. DoorDash has the largest HIBP dataset count: 273.9 million unique emails, with no company headcount. ShinyHunters claimed 275 million Instructure records. That claim is unverified. A post claimed 120 million Nubank records; Nubank said the claim is false. Nestlé, IKEA, W3C, USPS, Booking.com, and Ticketmaster Brasil published no company count. Have I Been Pwned indexed over 1 million unique Nestlé emails. That is a dataset count, not a Nestlé confirmation.",
 		},
 		{
 			id: "faq-hibp",
@@ -232,8 +243,28 @@ export const articleEn = {
 			href: "https://www.channelnewsasia.com/singapore/ikea-singapore-customer-data-exposed-data-breach-yotpo-6727826",
 			label: "CNA: Ikea Singapore customer data exposed in Yotpo breach",
 		},
+		{
+			href: "https://haveibeenpwned.com/Breach/Nestle",
+			label: "Have I Been Pwned: Nestlé",
+		},
+		{
+			href: "https://www.bleepingcomputer.com/news/security/nestl-confirms-cyberattack-impacting-customer-partner-data/",
+			label: "BleepingComputer: Nestlé confirms cyberattack impacting customer and partner data",
+		},
+		{
+			href: "https://www.securityweek.com/1-million-email-addresses-exposed-in-nestle-data-breach/",
+			label: "SecurityWeek: 1 million email addresses exposed in Nestlé data breach",
+		},
 	],
 	rows: [
+		{
+			company: "Nestlé",
+			date: "Confirmed 10 December 2026; HIBP added 20 December 2026",
+			scope: "Over 1 million unique emails in HIBP",
+			badge: "hibp",
+			what: "Nestlé confirmed unauthorized access to employee, consumer, and partner data and published no headcount. HIBP listed names, job titles, phone numbers, employers, and locations.",
+			href: "/data-breach/nestle/",
+		},
 		{
 			company: "IKEA",
 			date: "Yotpo notice 10 December 2026; Ingka confirmation 17 December 2026",

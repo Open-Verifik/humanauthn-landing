@@ -1,5 +1,54 @@
 [
  {
+  "id": "ch-nestle-2026-12-10",
+  "country": "CH",
+  "date": "2026-12-10",
+  "organization": "Nestlé",
+  "domain": "nestle.com",
+  "sector": "Food and beverage",
+  "org_type": "private",
+  "data_types": [
+   "Email addresses",
+   "Names",
+   "Phone numbers",
+   "Personal data (not specified)"
+  ],
+  "data_types_es": [
+   "Direcciones de correo electrónico",
+   "Nombres",
+   "Números de teléfono",
+   "Datos personales (sin detallar)"
+  ],
+  "records_affected": null,
+  "risk": "medium",
+  "status": "confirmed",
+  "summary_en": "Nestlé confirmed on 10 December 2026 that unauthorized third parties accessed some company data, including employee information and certain consumer and partner data. It published no headcount. Have I Been Pwned later indexed a dataset with over 1 million unique email addresses. That HIBP figure is not a Nestlé confirmation.",
+  "summary_es": "Nestlé confirmó el 10 de diciembre de 2026 que terceros no autorizados accedieron a algunos datos de la empresa, incluida información de empleados y ciertos datos de consumidores y socios. No publicó un recuento. Have I Been Pwned indexó después un conjunto con más de 1 millón de correos únicos. Esa cifra de HIBP no es una confirmación de Nestlé.",
+  "sources": [
+   {
+    "title": "Nestlé confirms cyberattack impacting customer, partner data",
+    "url": "https://www.bleepingcomputer.com/news/security/nestl-confirms-cyberattack-impacting-customer-partner-data/",
+    "publisher": "BleepingComputer"
+   },
+   {
+    "title": "Have I Been Pwned: Nestlé",
+    "url": "https://haveibeenpwned.com/Breach/Nestle",
+    "publisher": "Have I Been Pwned"
+   },
+   {
+    "title": "1 Million Email Addresses Exposed in Nestle Data Breach",
+    "url": "https://www.securityweek.com/1-million-email-addresses-exposed-in-nestle-data-breach/",
+    "publisher": "SecurityWeek"
+   }
+  ],
+  "records_note": "Nestlé published no headcount. Have I Been Pwned said the dataset contained over 1 million unique email addresses. A social post's 1 million-plus figure is not a company confirmation.",
+  "flags": [
+   "scope_unconfirmed"
+  ],
+  "date_basis": "Nestlé confirmation dated 10 Dec 2026; HIBP added the dataset on 20 Dec 2026. Register country is Switzerland, Nestlé's home market.",
+  "company_slug": "nestle"
+ },
+ {
   "id": "fi-ikea-2026-12-17",
   "country": "FI",
   "date": "2026-12-17",

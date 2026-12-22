@@ -139,6 +139,13 @@ export const WAVE1_COMPANIES = [
 		domains: ["ikea.com", "ingka.com"],
 		country: "FI",
 	},
+	{
+		slug: "nestle",
+		company: "Nestlé",
+		names: ["nestle", "nestlé"],
+		domains: ["nestle.com"],
+		country: "CH",
+	},
 ];
 
 export function normalizeCompanyToken(value) {

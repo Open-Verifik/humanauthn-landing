@@ -170,8 +170,8 @@ export async function generateGlobeIncidents(targetRoot = root) {
 	mkdirSync(publicData, { recursive: true });
 
 	const register = JSON.parse(readFileSync(join(dataDir, "breaches.json"), "utf8"));
-	if (!Array.isArray(register) || register.length !== 128) {
-		throw new Error(`Expected 128 register incidents, found ${register.length}`);
+	if (!Array.isArray(register) || register.length !== 129) {
+		throw new Error(`Expected 129 register incidents, found ${register.length}`);
 	}
 
 	const incidents = register.map(registerIncident);
