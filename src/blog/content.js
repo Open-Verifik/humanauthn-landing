@@ -59,7 +59,7 @@ export const blogEn = {
 			"HumanAuthn blog with cited breach roundups and company analyses. Compare confirmed counts, HIBP datasets, and unverified claims without mixing the figures.",
 		dossierCta: "Open the full dossier",
 		dossierShort: "Dossier",
-		tableCaption: "Five 2026 incidents in the HumanAuthn register, with each scope figure labeled by source type.",
+		tableCaption: "Eight 2026 incidents in the HumanAuthn register, with each scope figure labeled by source type.",
 		colCompany: "Company",
 		colDate: "2026 incident date",
 		colScope: "Reported scope",
@@ -76,11 +76,11 @@ export const blogEn = {
 		title: "Biggest Data Breaches of 2026",
 		metaTitle: "Biggest Data Breaches of 2026 Compared | HumanAuthn",
 		description:
-			"Compare DoorDash, Ticketmaster Brasil, Carnival, Booking.com, and Instructure in 2026. Confirmed counts, HIBP datasets, and unverified claims stay labeled.",
+			"Compare W3C, USPS, Nubank, DoorDash, Ticketmaster Brasil, Carnival, Booking.com, and Instructure in 2026. Confirmed counts, HIBP datasets, and unverified claims stay labeled.",
 		summary:
-			"Five 2026 incidents from the HumanAuthn register, compared by date, labeled scope, and exposed data. Confirmed notification counts, HIBP datasets, and threat-actor claims are kept apart.",
-		minutes: 12,
-		dateLabel: "December 21, 2026",
+			"Eight 2026 incidents from the HumanAuthn register, compared by date, labeled scope, and exposed data. Confirmed notification counts, HIBP datasets, and threat-actor claims are kept apart.",
+		minutes: 16,
+		dateLabel: "December 22, 2026",
 	},
 };
 
@@ -140,7 +140,7 @@ export const blogEs = {
 			"Blog de HumanAuthn con resúmenes citados de brechas y análisis por empresa. Compara cifras confirmadas, conjuntos de HIBP y afirmaciones no verificadas.",
 		dossierCta: "Abrir el dossier completo",
 		dossierShort: "Dossier",
-		tableCaption: "Cinco incidentes de 2026 del registro de HumanAuthn, con cada cifra de alcance etiquetada según su tipo de fuente.",
+		tableCaption: "Ocho incidentes de 2026 del registro de HumanAuthn, con cada cifra de alcance etiquetada según su tipo de fuente.",
 		colCompany: "Empresa",
 		colDate: "Fecha del incidente en 2026",
 		colScope: "Alcance reportado",
@@ -157,10 +157,10 @@ export const blogEs = {
 		title: "Las mayores brechas de datos de 2026",
 		metaTitle: "Mayores brechas de datos de 2026 comparadas | HumanAuthn",
 		description:
-			"Compara DoorDash, Ticketmaster Brasil, Carnival, Booking.com e Instructure en 2026. Cifras confirmadas, conjuntos de HIBP y afirmaciones no verificadas.",
+			"Compara W3C, USPS, Nubank, DoorDash, Ticketmaster Brasil, Carnival, Booking.com e Instructure en 2026. Cifras confirmadas, conjuntos de HIBP y afirmaciones no verificadas.",
 		summary:
-			"Cinco incidentes de 2026 del registro de HumanAuthn, comparados por fecha, alcance etiquetado y datos expuestos. Las notificaciones confirmadas, los conjuntos de HIBP y las afirmaciones de atacantes no se mezclan.",
-		minutes: 12,
-		dateLabel: "21 de diciembre de 2026",
+			"Ocho incidentes de 2026 del registro de HumanAuthn, comparados por fecha, alcance etiquetado y datos expuestos. Las notificaciones confirmadas, los conjuntos de HIBP y las afirmaciones de atacantes no se mezclan.",
+		minutes: 16,
+		dateLabel: "22 de diciembre de 2026",
 	},
 };

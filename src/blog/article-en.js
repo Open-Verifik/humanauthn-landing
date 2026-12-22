@@ -2,21 +2,53 @@
 
 export const articleEn = {
 	intro: [
-		`Five companies in the HumanAuthn <a href="/data-breaches/">Data Breaches</a> register had 2026 incidents: DoorDash, Ticketmaster Brasil, Carnival Corporation, Booking.com, and Instructure, the company behind Canvas. The published numbers do not measure the same thing. Carnival started notifying 5,995,277 customers. Have I Been Pwned indexed 273.9 million unique DoorDash email addresses. ShinyHunters claimed 275 million Instructure records. Booking.com and Ticketmaster Brasil published no headcount.`,
+		`Eight companies in the HumanAuthn <a href="/data-breaches/">Data Breaches</a> register had 2026 incidents or claims: W3C, USPS, Nubank, DoorDash, Ticketmaster Brasil, Carnival Corporation, Booking.com, and Instructure, the company behind Canvas. The published numbers do not measure the same thing. Carnival started notifying 5,995,277 customers. Have I Been Pwned indexed 273.9 million unique DoorDash email addresses. ShinyHunters claimed 275 million Instructure records. A Dark Web Informer post claimed 120 million Nubank records; Nubank said that claim is false. W3C, USPS, Booking.com, and Ticketmaster Brasil published no headcount.`,
 		`A ranking that treats those figures as interchangeable is wrong. A company or regulator notification count, a HIBP dataset count, an attacker claim, and a missing headcount answer different questions. This comparison keeps the labels on every figure, then walks each incident with the dates and data classes the sources actually support.`,
 	],
 	takeaways: [
-		"Carnival is the only one of these five with a reported customer-notification count: 5,995,277, as reported when letters went out from May 27, 2026.",
+		"Carnival is the only one of these eight with a reported customer-notification count: 5,995,277, as reported when letters went out from May 27, 2026.",
 		"DoorDash has not confirmed a 2026 headcount. The 273.9 million figure is the unique-email count in the Have I Been Pwned dataset added on December 7, 2026.",
 		"ShinyHunters claimed 275 million Instructure records. That is an unverified claim. Instructure confirmed names, email addresses, student ID numbers, and messages among users.",
+		"W3C confirmed an intrusion and treated hashed passwords, mailboxes, and member records as exposed. It published no headcount.",
+		"USPS confirmed a cybersecurity incident and did not confirm data theft. The Cabal’s database claims, including at least 5,700 plaintext passwords, are unverified.",
+		"The 120 million Nubank figure is an unverified record claim. Nubank said the leak claims are false and that the disclosed data does not belong to Nubank.",
 		"Booking.com and Ticketmaster Brasil confirmed incidents and did not publish how many people were affected.",
-		"Third-party tools, employee social engineering, and stolen reservation or contact data show up across the set. Unique credentials, passkeys, and a live person check limit what a leaked email or phone number can do next.",
+		"Third-party tools, employee social engineering, a public validator flaw, and stolen reservation or contact data show up across the set. Unique credentials, passkeys, and a live person check limit what a leaked email or phone number can do next.",
 	],
 	sections: [
 		{
 			id: "comparison",
 			heading: "Side-by-side 2026 comparison",
 			html: "TABLE",
+		},
+		{
+			id: "w3c",
+			heading: "W3C: confirmed intrusion, hashed passwords, no headcount",
+			paragraphs: [
+				`W3C said an attacker gained unauthorized access to part of its internal infrastructure on 19 and 20 December 2026. The organization detected the intrusion on 20 December and cut off access the same day. It said the attacker entered through a vulnerability in the Nu HTML Checker that powers the public HTML validator, then used SSH keys and system passwords found on those servers to reach other internal systems. The maintainers rated the flaw critical, CVSS 9.8, as GHSA-h42g-x9f9-rgvr. No CVE identifier was assigned.`,
+				`W3C treats everything the attacker could read as exposed: hashed account passwords, member and participant records, some staff and board mailboxes, internal documents and support tickets, source code and configuration, and credentials used between its servers. It said passwords were not stored in plain text, but hashes can be attacked offline. It reset every W3C account password. It has not said how many accounts, mailboxes, or records were affected, and it has not named the attacker.`,
+				`W3C said it found no evidence so far that payment details in mail had been misused, no evidence the attacker sent email from W3C systems, and that specifications and published documents were unchanged. The HTML validator and the other validators were taken offline. A fuller report is promised after the investigation.`,
+			],
+			cta: { href: "/data-breach/w3c/", label: "Read the W3C dossier" },
+		},
+		{
+			id: "usps",
+			heading: "USPS: confirmed incident, unverified database-theft claim",
+			paragraphs: [
+				`USPS said it is aware of a cybersecurity incident, investigated and contained the activity, and found no indication of a widespread attack on the Postal Service enterprise. Systems remained available for the holiday season. A USPS spokesperson did not answer whether data was stolen. Cyber Security News said officials had not confirmed that any data left the agency.`,
+				`A group calling itself The Cabal listed USPS on 19 December 2026 and claimed stolen databases tied to PostalOne, customer business location ID numbers, an employee directory, corporate locations, postage transactions, check payments, and user credentials, including at least 5,700 plaintext passwords. Reuters reported that the group did not post samples and that Reuters had not verified the claim. Later reports conflict on whether a sample was posted or held for payment.`,
+				`USPS has not published a headcount. The 5,700 password figure is an unverified claim, not a USPS confirmation. Until USPS or an independent review confirms a data class, those classes stay labeled as claims.`,
+			],
+			cta: { href: "/data-breach/usps/", label: "Read the USPS dossier" },
+		},
+		{
+			id: "nubank",
+			heading: "Nubank: unverified 120 million record claim, then a company denial",
+			paragraphs: [
+				`On 18 December 2026 Dark Web Informer posted that Nubank had allegedly suffered a breach involving 120 million records, with an actor asking $3,430. The post listed alleged classes including full names, CPF numbers, dates of birth, residential addresses, account balances, billing information, and transaction histories, and said samples appeared to contain PIX transactions. It also said the advertised figure counts database records, not necessarily 120 million customers, that authenticity and origin remain unknown, and that the claim was unverified.`,
+				`On 19 December 2026 Nubank said the claims of a customer data leak are false and that the disclosed data does not belong to Nubank. Seu Dinheiro reported the same denial. No independent verification of the dataset has been published. This comparison does not treat 120 million as a confirmed customer count or as a confirmed Nubank breach.`,
+			],
+			cta: { href: "/data-breach/nubank/", label: "Read the Nubank dossier" },
 		},
 		{
 			id: "doordash",
@@ -43,7 +75,7 @@ export const articleEn = {
 			heading: "Carnival Corporation: 5,995,277 customers notified",
 			paragraphs: [
 				`Carnival Corporation said that on April 14, 2026 its IT security team identified unauthorized activity involving an employee's account. An unauthorized actor used social engineering to deceive an employee and gain access to a limited portion of the IT system. On April 22, 2026 the company first determined that the actor had copied personal information. Notification letters went out starting May 27, 2026. The HumanAuthn register dates the public notice to May 28, 2026.`,
-				`BleepingComputer reported that Carnival started notifying 5,995,277 customers. The register lists the same figure, with BleepingComputer's "nearly 6 million" wording and BreachTally as the source of the exact count. That 5,995,277 figure is a reported notification count. It is the only confirmed-style headcount among these five 2026 incidents.`,
+				`BleepingComputer reported that Carnival started notifying 5,995,277 customers. The register lists the same figure, with BleepingComputer's "nearly 6 million" wording and BreachTally as the source of the exact count. That 5,995,277 figure is a reported notification count. It is the only confirmed-style headcount among these eight 2026 incidents.`,
 				`Carnival's notice listed name, address, email address, phone number, date of birth, and government-issued identification numbers such as a driver's license or passport. Have I Been Pwned analyzed data leaked by the extortion gang and listed names, dates of birth, email addresses, genders, geographic locations, and loyalty-program details, including Holland America's Mariner Society. ShinyHunters claimed the April breach and said it stole documents with over 8.7 million records. Carnival had not attributed the attack when BleepingComputer published. The 8.7 million figure is an unverified claim. U.S. individuals were offered two years of TransUnion credit monitoring.`,
 			],
 			cta: { href: "/data-breach/carnival/", label: "Read the Carnival dossier" },
@@ -72,10 +104,10 @@ export const articleEn = {
 			id: "patterns",
 			heading: "Key 2026 patterns and practical takeaways",
 			paragraphs: [
-				`Three of these five incidents run through a party other than the customer-facing login. Ticketmaster Brasil tied its notice to a third-party data-analysis tool and said the ticket-sales platform was not the affected system. Carnival described social engineering of an employee. DoorDash's 2022 incident was vendor phishing; the 2026 case is an AI-assisted attack on DoorDash systems, with HIBP later indexing a huge email set. A vendor or employee path still dumps customer contact data into the same phishing economy.`,
+				`Several of these eight incidents run through a party or a public service other than the customer-facing login. Ticketmaster Brasil tied its notice to a third-party data-analysis tool and said the ticket-sales platform was not the affected system. Carnival described social engineering of an employee. W3C said a public HTML validator flaw opened a path into internal systems. DoorDash's 2022 incident was vendor phishing; the 2026 case is an AI-assisted attack on DoorDash systems, with HIBP later indexing a huge email set. A vendor, employee, or public-service path still dumps contact data into the same phishing economy.`,
 				`Hospitality and travel notices create a second incident after the first. Booking.com warned that criminals impersonate the property or the platform and push guests to pay outside official channels. Carnival's exposed government IDs and dates of birth raise identity-theft risk beyond a password reset. Ticketmaster Brasil's CPF exposure does the same in Brazil. After a leak like this, a message that knows your stay, your cruise, or your ticket purchase is not proof that the sender is the company.`,
 				`Mass email collections feed credential stuffing wherever people reused a password. DoorDash said passwords were not in the 2026 set. That does not protect a reused password on another site that already leaked. Check the address on Have I Been Pwned, replace reused passwords with unique ones, and turn on phishing-resistant MFA. A password manager such as <a href="https://zelf.world/password-manager" target="_blank" rel="noopener sponsored">Zelf Secur</a> is one way to keep those unique credentials. Passkeys remove the reusable secret. A live 1:1 face check on login, recovery, and high-risk actions stops a stolen name, email, or phone number from standing in for the account holder.`,
-				`Use the <a href="/data-breaches/">Data Breaches register</a> for the cited rows, country lists, and sources. Use each company dossier for the incident timeline. Do not add 273.9 million HIBP emails to 5,995,277 Carnival notices to 275 million claimed Instructure records. Those figures count different things.`,
+				`Use the <a href="/data-breaches/">Data Breaches register</a> for the cited rows, country lists, and sources. Use each company dossier for the incident timeline. Do not add 273.9 million HIBP emails to 5,995,277 Carnival notices to 275 million claimed Instructure records to 120 million claimed Nubank records. Those figures count different things, and the Nubank figure is an unverified claim that Nubank denied.`,
 			],
 		},
 	],
@@ -84,7 +116,7 @@ export const articleEn = {
 			id: "faq-biggest",
 			question: "Which 2026 breach on this list is the largest?",
 			answer:
-				"It depends on the label. Carnival has the only reported notification count here: 5,995,277 customers. DoorDash has the largest HIBP dataset count: 273.9 million unique emails, with no company headcount. ShinyHunters claimed 275 million Instructure records. That claim is unverified. Booking.com and Ticketmaster Brasil published no count.",
+				"It depends on the label. Carnival has the only reported notification count here: 5,995,277 customers. DoorDash has the largest HIBP dataset count: 273.9 million unique emails, with no company headcount. ShinyHunters claimed 275 million Instructure records. That claim is unverified. A post claimed 120 million Nubank records; Nubank said the claim is false. W3C, USPS, Booking.com, and Ticketmaster Brasil published no count.",
 		},
 		{
 			id: "faq-hibp",
@@ -149,8 +181,56 @@ export const articleEn = {
 			href: "https://www.insidehighered.com/news/tech-innovation/administrative-tech/2026/05/11/instructure-pays-ransom-canvas-hackers",
 			label: "Inside Higher Ed: Instructure pays ransom to Canvas hackers",
 		},
+		{
+			href: "https://www.w3.org/blog/2026/security-incident-of-19-20-december-2026/",
+			label: "W3C: Security incident of 19–20 December 2026",
+		},
+		{
+			href: "https://thehackernews.com/2026/12/hacker-breaches-w3c-via-critical-html.html",
+			label: "The Hacker News: Hacker breaches W3C via critical HTML validator flaw",
+		},
+		{
+			href: "https://cybersecuritynews.com/usps-cyberattack-data-breach/",
+			label: "Cyber Security News: USPS investigating cyberattack after hackers claimed stolen databases",
+		},
+		{
+			href: "https://www.bleepingcomputer.com/news/security/usps-confirms-cyberattack-after-the-cabal-claims-data-theft/",
+			label: "BleepingComputer: USPS confirms cyberattack after The Cabal claims data theft",
+		},
+		{
+			href: "https://x.com/DarkWebInformer/status/2133977867386065114",
+			label: "Dark Web Informer: alleged Nubank dataset claim",
+		},
+		{
+			href: "https://nu.com/en/newsroom/company/nubank-says-claims-of-a-customer-data-leak-are-false",
+			label: "Nubank: claims of a customer data leak are false",
+		},
 	],
 	rows: [
+		{
+			company: "W3C",
+			date: "Intrusion 19–20 December 2026; W3C report 21 December 2026",
+			scope: "Headcount not published",
+			badge: "none",
+			what: "Confirmed intrusion through the public HTML validator. Hashed account passwords, member records, some staff and board mailboxes, internal documents, source code, and server credentials treated as exposed.",
+			href: "/data-breach/w3c/",
+		},
+		{
+			company: "USPS",
+			date: "Claim 19 December 2026; USPS statements 21–22 December 2026",
+			scope: "At least 5,700 plaintext passwords claimed",
+			badge: "claim",
+			what: "USPS confirmed a contained cybersecurity incident and did not confirm data theft. The Cabal claimed PostalOne-related records, directories, postage and check payments, and plaintext passwords.",
+			href: "/data-breach/usps/",
+		},
+		{
+			company: "Nubank",
+			date: "Claim 18 December 2026; Nubank denial 19 December 2026",
+			scope: "120 million records claimed",
+			badge: "claim",
+			what: "Unverified sale claim listing names, CPF, dates of birth, addresses, balances, billing, and transaction histories. Nubank said the claims are false and that the data does not belong to Nubank.",
+			href: "/data-breach/nubank/",
+		},
 		{
 			company: "DoorDash",
 			date: "Oct 22 to Nov 25, 2026 probe; disclosed November 2026; HIBP added Dec 7, 2026",

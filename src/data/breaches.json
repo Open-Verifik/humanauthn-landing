@@ -1,5 +1,141 @@
 [
  {
+  "id": "us-w3c-2026-12-21",
+  "country": "US",
+  "date": "2026-12-21",
+  "organization": "W3C",
+  "domain": "w3.org",
+  "sector": "Web standards",
+  "org_type": "private",
+  "data_types": [
+   "Email addresses",
+   "Membership / customer account data",
+   "Personal data (not specified)"
+  ],
+  "data_types_es": [
+   "Direcciones de correo electrónico",
+   "Datos de socios o cuentas de clientes",
+   "Datos personales (sin detallar)"
+  ],
+  "records_affected": null,
+  "risk": "high",
+  "status": "confirmed",
+  "summary_en": "W3C said an attacker entered through its public HTML validator on 19 December 2026 and was cut off on 20 December. It treats hashed account passwords, member and participant records, some staff and board mailboxes, internal documents, source code and server credentials as exposed. W3C has not published a headcount.",
+  "summary_es": "El W3C dijo que un atacante entró por su validador HTML público el 19 de diciembre de 2026 y fue cortado el 20 de diciembre. Trata como expuestos hashes de contraseñas, registros de miembros y participantes, algunos buzones de personal y de la junta, documentos internos, código fuente y credenciales de servidores. El W3C no ha publicado un recuento.",
+  "sources": [
+   {
+    "title": "Security incident of 19–20 December 2026",
+    "url": "https://www.w3.org/blog/2026/security-incident-of-19-20-december-2026/",
+    "publisher": "W3C"
+   },
+   {
+    "title": "Hacker Breaches W3C via Critical HTML Validator Flaw, Steals Account Password Hashes",
+    "url": "https://thehackernews.com/2026/12/hacker-breaches-w3c-via-critical-html.html",
+    "publisher": "The Hacker News"
+   }
+  ],
+  "records_note": "W3C has not said how many accounts, mailboxes, or records were affected.",
+  "flags": [
+   "scope_unconfirmed"
+  ],
+  "date_basis": "W3C incident report published 21 Dec 2026 about the 19–20 Dec intrusion",
+  "company_slug": "w3c"
+ },
+ {
+  "id": "us-usps-2026-12-19",
+  "country": "US",
+  "date": "2026-12-19",
+  "organization": "USPS",
+  "domain": "usps.com",
+  "sector": "Postal service",
+  "org_type": "public",
+  "data_types": [
+   "Personal data (not specified)"
+  ],
+  "data_types_es": [
+   "Datos personales (sin detallar)"
+  ],
+  "records_affected": null,
+  "risk": "medium",
+  "status": "confirmed",
+  "summary_en": "USPS confirmed a cybersecurity incident after The Cabal claimed on 19 December 2026 to have stolen internal databases. USPS said the incident was contained and that systems remained operational. USPS has not confirmed that any data was stolen. The claimed classes, including at least 5,700 plaintext passwords, remain unverified.",
+  "summary_es": "USPS confirmó un incidente de ciberseguridad después de que The Cabal afirmara el 19 de diciembre de 2026 haber robado bases internas. USPS dijo que el incidente quedó contenido y que los sistemas siguieron operativos. USPS no ha confirmado que se sustrajera ningún dato. Las clases afirmadas, incluidas al menos 5.700 contraseñas en texto plano, siguen sin verificar.",
+  "sources": [
+   {
+    "title": "USPS Investigating Cyberattack After Hackers Claimed to Have Stolen Internal Databases",
+    "url": "https://cybersecuritynews.com/usps-cyberattack-data-breach/",
+    "publisher": "Cyber Security News"
+   },
+   {
+    "title": "US Postal Service tackles cyber incident in wake of hacking group claims",
+    "url": "https://www.channelnewsasia.com/business/us-postal-service-cyber-incident-hacking-group-claims-6730846",
+    "publisher": "CNA / Reuters"
+   },
+   {
+    "title": "USPS confirms cyberattack after 'The Cabal' claims data theft",
+    "url": "https://www.bleepingcomputer.com/news/security/usps-confirms-cyberattack-after-the-cabal-claims-data-theft/",
+    "publisher": "BleepingComputer"
+   }
+  ],
+  "records_note": "The Cabal claimed at least 5,700 plaintext passwords. That figure is unverified. USPS has not published a headcount.",
+  "flags": [
+   "scope_unconfirmed"
+  ],
+  "date_basis": "The Cabal listing dated 19 Dec 2026; USPS confirmed the incident in statements reported 21–22 Dec 2026",
+  "company_slug": "usps"
+ },
+ {
+  "id": "br-nubank-2026-12-18",
+  "country": "BR",
+  "date": "2026-12-18",
+  "organization": "Nubank",
+  "domain": "nubank.com.br",
+  "sector": "Digital banking",
+  "org_type": "private",
+  "data_types": [
+   "Names",
+   "Government ID numbers",
+   "Dates of birth",
+   "Contact details (phone, address)",
+   "Financial records"
+  ],
+  "data_types_es": [
+   "Nombres",
+   "Números de documento de identidad",
+   "Fechas de nacimiento",
+   "Datos de contacto (teléfono, dirección)",
+   "Registros financieros"
+  ],
+  "records_affected": null,
+  "risk": "high",
+  "status": "unconfirmed",
+  "summary_en": "Dark Web Informer posted on 18 December 2026 that 120 million alleged Nubank records were offered for $3,430. The post said the figure counts database records, not necessarily that many customers, and that the claim was unverified. On 19 December Nubank said the leak claims are false and that the disclosed data does not belong to Nubank.",
+  "summary_es": "Dark Web Informer publicó el 18 de diciembre de 2026 que se ofrecían 120 millones de presuntos registros de Nubank por 3.430 dólares. El post dijo que la cifra cuenta registros de una base de datos, no necesariamente esa cantidad de clientes, y que la afirmación no estaba verificada. El 19 de diciembre Nubank dijo que las alegaciones de filtración son falsas y que los datos divulgados no pertenecen a Nubank.",
+  "sources": [
+   {
+    "title": "Dark Web Informer post on the alleged Nubank dataset",
+    "url": "https://x.com/DarkWebInformer/status/2133977867386065114",
+    "publisher": "Dark Web Informer"
+   },
+   {
+    "title": "Statement: Nubank says claims of a customer data leak are false",
+    "url": "https://nu.com/en/newsroom/company/nubank-says-claims-of-a-customer-data-leak-are-false",
+    "publisher": "Nubank"
+   },
+   {
+    "title": "Nubank nega suposto vazamento de dados após anúncio na dark web",
+    "url": "https://www.seudinheiro.com/2026/empresas/nubank-nega-suposto-vazamento-de-dados-apos-anuncio-na-dark-web-veja-o-que-diz-a-fintech-miql/",
+    "publisher": "Seu Dinheiro"
+   }
+  ],
+  "records_note": "120 million is an unverified advertised record count, not a confirmed customer count. Nubank denied the claim.",
+  "flags": [
+   "scope_unconfirmed"
+  ],
+  "date_basis": "Dark Web Informer post of 18 Dec 2026; Nubank denial published 19 Dec 2026",
+  "company_slug": "nubank"
+ },
+ {
   "id": "gb-nhs-dumfries-galloway-2026-12-16",
   "country": "GB",
   "date": "2026-12-16",

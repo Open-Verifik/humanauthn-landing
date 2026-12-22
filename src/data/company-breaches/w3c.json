@@ -1,0 +1,236 @@
+{
+	"slug": "w3c",
+	"company": "W3C",
+	"datePublished": "2026-12-22",
+	"dateModified": "2026-12-22",
+	"paths": {
+		"en": "/data-breach/w3c/",
+		"es": "/es/brechas/w3c/"
+	},
+	"en": {
+		"llmsTitle": "W3C data breach",
+		"llmsDescription": "W3C’s confirmed December 2026 intrusion through the Nu HTML Checker, hashed account passwords, and what the organization has not counted.",
+		"title": "W3C data breach: what happened | HumanAuthn",
+		"description": "W3C confirmed a 19–20 December 2026 intrusion through its HTML validator. It reset account passwords and treated hashed credentials, mailboxes, and member records as exposed. No headcount was published.",
+		"h1": "W3C data breach: what happened",
+		"summary": "The World Wide Web Consortium said an attacker gained unauthorized access to part of its internal infrastructure on 19 and 20 December 2026. W3C detected the intrusion on 20 December and cut off access the same day. The organization said the attacker entered through a vulnerability in the Nu HTML Checker that powers its public HTML validator, then used SSH keys and system passwords found on those servers to reach other internal systems. W3C treats hashed account passwords, member and participant records, some staff and board mailboxes, internal documents, source code, and server credentials as exposed. It has not published how many accounts, mailboxes, or records were affected, and it has not named the attacker. A fuller report is promised after the investigation.",
+		"facts": [
+			{
+				"label": "Intrusion window",
+				"value": "19–20 December 2026",
+				"note": "W3C said the attacker got in on 19 December and that access was cut off on 20 December. It reported no attacker activity after 16:40 UTC on 20 December."
+			},
+			{
+				"label": "Confirmed vector",
+				"value": "Nu HTML Checker vulnerability",
+				"note": "W3C named GHSA-h42g-x9f9-rgvr. The maintainers rated it critical, CVSS 9.8. No CVE identifier was assigned."
+			},
+			{
+				"label": "Confirmed exposed classes",
+				"value": "Hashed passwords, mailboxes, member records",
+				"note": "W3C said it treats everything the attacker could read as exposed, including hashed W3C account passwords."
+			},
+			{
+				"label": "Company headcount",
+				"value": "Not published",
+				"note": "W3C has not said how many accounts, mailboxes, or records were affected."
+			},
+			{
+				"label": "Account response",
+				"value": "All W3C passwords reset",
+				"note": "W3C reset every account password as a precaution and told holders to set a new one and change reused passwords elsewhere."
+			}
+		],
+		"timeline": [
+			{
+				"id": "incident-2026",
+				"latest": true,
+				"date": "December 2026",
+				"datePill": "DECEMBER 2026",
+				"kicker": "Detected 20 December 2026",
+				"metaPill": "Detected Dec 20, 2026",
+				"impact": "Headcount not published",
+				"title": "Intrusion through the public HTML validator",
+				"summary": "W3C said the attacker used the Nu HTML Checker vulnerability on 19 December to run commands on the validator servers, then spent 32 hours moving to other internal systems. An alert about an access token W3C had not created led to discovery on 20 December.",
+				"body": "W3C said the attacker used the Nu HTML Checker vulnerability on 19 December to run commands on the validator servers, then spent 32 hours moving to other internal systems. An alert about an access token W3C had not created led to discovery on 20 December.",
+				"exposed": [
+					"Hashed W3C account passwords",
+					"Member and participant records",
+					"Staff and board mailboxes",
+					"Internal documents and support tickets",
+					"Source code, configuration, and server credentials"
+				]
+			}
+		],
+		"compromised": [
+			{
+				"id": "data-2026",
+				"heading": "December 2026 intrusion",
+				"confirmedLabel": "Treated as exposed by W3C",
+				"confirmed": [
+					"W3C account passwords, in hashed form",
+					"Internal databases, including member and participant records",
+					"A number of staff and board mailboxes that were copied or read",
+					"Internal documents and support tickets, including some Member-only and Board documents",
+					"Source code and configuration from internal repositories",
+					"Credentials that enable secure communications between W3C servers"
+				],
+				"hibpLabel": "",
+				"hibp": [],
+				"hibpNote": "",
+				"notConfirmedLabel": "Not published or not found, per W3C",
+				"notConfirmed": [
+					"How many accounts, mailboxes, or records were affected",
+					"Who was behind the intrusion",
+					"W3C said passwords were not stored in plain text",
+					"W3C said it found no evidence so far that payment, banking, or cryptocurrency details in mail had been misused",
+					"W3C said it found no evidence the attacker sent email from W3C systems",
+					"W3C said it verified that specifications and published documents were unchanged"
+				],
+				"extra": "W3C said the attacker searched stolen mail for payment, banking, and cryptocurrency terms, which the organization takes as a sign of a financial motive. Some of those messages relate to invoices and bank transfers, as ordinary business mail does. The HTML validator and the other validators were taken offline. The maintainers released checker version 26.12.22 on 22 December 2026. W3C said a fuller report will follow when the investigation is complete."
+			}
+		],
+		"sources": [
+			{
+				"title": "Security incident of 19–20 December 2026",
+				"url": "https://www.w3.org/blog/2026/security-incident-of-19-20-december-2026/",
+				"publisher": "W3C"
+			},
+			{
+				"title": "W3C Status: system intrusion",
+				"url": "https://status.w3.org/",
+				"publisher": "W3C"
+			},
+			{
+				"title": "Remote code execution in the checker service through request-supplied schemas",
+				"url": "https://github.com/validator/validator/security/advisories/GHSA-h42g-x9f9-rgvr",
+				"publisher": "Nu Html Checker maintainers"
+			},
+			{
+				"title": "Hacker Breaches W3C via Critical HTML Validator Flaw, Steals Account Password Hashes",
+				"url": "https://thehackernews.com/2026/12/hacker-breaches-w3c-via-critical-html.html",
+				"publisher": "The Hacker News"
+			}
+		],
+		"related": [
+			{ "href": "/data-breaches/", "label": "Data Breaches register" },
+			{ "href": "/data-breaches/usa/", "label": "W3C in the USA register" },
+			{ "href": "/learning/identity/multi-factor-authentication/", "label": "Multi-factor authentication" },
+			{ "href": "/under-attack/", "label": "Under attack?" },
+			{ "href": "/solutions/customer-iam/", "label": "Customer IAM" }
+		]
+	},
+	"es": {
+		"llmsTitle": "Brecha de datos del W3C",
+		"llmsDescription": "La intrusión confirmada del W3C en diciembre de 2026 a través del Nu HTML Checker, las contraseñas con hash y lo que la organización no ha contado.",
+		"title": "Brecha de datos del W3C: qué ocurrió | HumanAuthn",
+		"description": "El W3C confirmó una intrusión el 19 y 20 de diciembre de 2026 a través de su validador HTML. Reinició las contraseñas y trató como expuestos hashes, buzones y registros de miembros. No publicó un recuento.",
+		"h1": "Brecha de datos del W3C: qué ocurrió",
+		"summary": "El World Wide Web Consortium dijo que un atacante obtuvo acceso no autorizado a parte de su infraestructura interna el 19 y 20 de diciembre de 2026. El W3C detectó la intrusión el 20 de diciembre y cortó el acceso el mismo día. La organización dijo que el atacante entró por una vulnerabilidad del Nu HTML Checker que alimenta su validador HTML público y usó claves SSH y contraseñas de sistema halladas en esos servidores para llegar a otros sistemas internos. El W3C trata como expuestos los hashes de contraseñas de cuenta, los registros de miembros y participantes, algunos buzones de personal y de la junta, documentos internos, código fuente y credenciales de servidores. No ha publicado cuántas cuentas, buzones o registros resultaron afectados, y no ha nombrado al atacante. Promete un informe más completo cuando termine la investigación.",
+		"facts": [
+			{
+				"label": "Ventana de la intrusión",
+				"value": "19–20 de diciembre de 2026",
+				"note": "El W3C dijo que el atacante entró el 19 de diciembre y que el acceso se cortó el 20 de diciembre. Informó que no hubo actividad del atacante después de las 16:40 UTC del 20 de diciembre."
+			},
+			{
+				"label": "Vector confirmado",
+				"value": "Vulnerabilidad del Nu HTML Checker",
+				"note": "El W3C nombró GHSA-h42g-x9f9-rgvr. Los mantenedores la calificaron de crítica, CVSS 9.8. No se asignó un identificador CVE."
+			},
+			{
+				"label": "Clases confirmadas como expuestas",
+				"value": "Hashes, buzones, registros de miembros",
+				"note": "El W3C dijo que trata como expuesto todo lo que el atacante pudo leer, incluidos los hashes de las contraseñas de cuenta."
+			},
+			{
+				"label": "Recuento de la organización",
+				"value": "No publicado",
+				"note": "El W3C no ha dicho cuántas cuentas, buzones o registros resultaron afectados."
+			},
+			{
+				"label": "Respuesta sobre cuentas",
+				"value": "Todas las contraseñas del W3C reiniciadas",
+				"note": "El W3C reinició todas las contraseñas de cuenta como precaución y pidió definir una nueva y cambiar las reutilizadas en otros servicios."
+			}
+		],
+		"timeline": [
+			{
+				"id": "incidente-2026",
+				"latest": true,
+				"date": "Diciembre 2026",
+				"datePill": "DICIEMBRE 2026",
+				"kicker": "Detectado el 20 dic 2026",
+				"metaPill": "Detectado el 20 dic 2026",
+				"impact": "Recuento no publicado",
+				"title": "Intrusión a través del validador HTML público",
+				"summary": "El W3C dijo que el atacante usó la vulnerabilidad del Nu HTML Checker el 19 de diciembre para ejecutar comandos en los servidores del validador y pasó 32 horas moviéndose a otros sistemas internos. Una alerta sobre un token de acceso que el W3C no había creado llevó al descubrimiento el 20 de diciembre.",
+				"body": "El W3C dijo que el atacante usó la vulnerabilidad del Nu HTML Checker el 19 de diciembre para ejecutar comandos en los servidores del validador y pasó 32 horas moviéndose a otros sistemas internos. Una alerta sobre un token de acceso que el W3C no había creado llevó al descubrimiento el 20 de diciembre.",
+				"exposed": [
+					"Contraseñas de cuenta del W3C, en forma de hash",
+					"Registros de miembros y participantes",
+					"Buzones de personal y de la junta",
+					"Documentos internos y tickets de soporte",
+					"Código fuente, configuración y credenciales de servidores"
+				]
+			}
+		],
+		"compromised": [
+			{
+				"id": "datos-2026",
+				"heading": "Intrusión de diciembre de 2026",
+				"confirmedLabel": "Tratado como expuesto por el W3C",
+				"confirmed": [
+					"Contraseñas de cuenta del W3C, en forma de hash",
+					"Bases de datos internas, incluidos registros de miembros y participantes",
+					"Varios buzones de personal y de la junta que fueron copiados o leídos",
+					"Documentos internos y tickets de soporte, incluidos algunos documentos solo para miembros y de la junta",
+					"Código fuente y configuración de repositorios internos",
+					"Credenciales que permiten la comunicación segura entre servidores del W3C"
+				],
+				"hibpLabel": "",
+				"hibp": [],
+				"hibpNote": "",
+				"notConfirmedLabel": "No publicado o no hallado, según el W3C",
+				"notConfirmed": [
+					"Cuántas cuentas, buzones o registros resultaron afectados",
+					"Quién estuvo detrás de la intrusión",
+					"El W3C dijo que las contraseñas no se guardaban en texto plano",
+					"El W3C dijo que hasta ahora no había pruebas de un uso indebido de datos de pago, banca o criptomonedas en el correo",
+					"El W3C dijo que no encontró pruebas de que el atacante enviara correo desde sistemas del W3C",
+					"El W3C dijo que verificó que las especificaciones y los documentos publicados no se modificaron"
+				],
+				"extra": "El W3C dijo que el atacante buscó en el correo robado términos de pago, banca y criptomonedas, lo que la organización interpreta como un motivo financiero. Algunos de esos mensajes se refieren a facturas y transferencias, como ocurre en el correo empresarial ordinario. El validador HTML y los demás validadores se desconectaron. Los mantenedores publicaron la versión 26.12.22 del checker el 22 de diciembre de 2026. El W3C dijo que publicará un informe más completo cuando termine la investigación."
+			}
+		],
+		"sources": [
+			{
+				"title": "Incidente de seguridad del 19 y 20 de diciembre de 2026",
+				"url": "https://www.w3.org/blog/2026/security-incident-of-19-20-december-2026/",
+				"publisher": "W3C"
+			},
+			{
+				"title": "Estado del W3C: intrusión de sistema",
+				"url": "https://status.w3.org/",
+				"publisher": "W3C"
+			},
+			{
+				"title": "Ejecución remota de código en el servicio checker mediante esquemas enviados en la petición",
+				"url": "https://github.com/validator/validator/security/advisories/GHSA-h42g-x9f9-rgvr",
+				"publisher": "Mantenedores del Nu Html Checker"
+			},
+			{
+				"title": "Un atacante vulnera el W3C por un fallo crítico del validador HTML y sustrae hashes de contraseñas",
+				"url": "https://thehackernews.com/2026/12/hacker-breaches-w3c-via-critical-html.html",
+				"publisher": "The Hacker News"
+			}
+		],
+		"related": [
+			{ "href": "/es/brechas/", "label": "Registro de brechas de datos" },
+			{ "href": "/es/brechas/estados-unidos/", "label": "W3C en el registro de Estados Unidos" },
+			{ "href": "/es/aprendizaje/identity/multi-factor-authentication/", "label": "Autenticación multifactor" },
+			{ "href": "/es/bajo-ataque/", "label": "¿Bajo ataque?" },
+			{ "href": "/es/solutions/customer-iam/", "label": "IAM de clientes" }
+		]
+	}
+}

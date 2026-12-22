@@ -78,7 +78,7 @@ function contentDates() {
 		"/es/blog/",
 		"/es/blog/biggest-data-breaches-of-2026/",
 	]) {
-		dates.set(`${ORIGIN}${path}`, "2026-12-21");
+		dates.set(`${ORIGIN}${path}`, "2026-12-22");
 	}
 	return dates;
 }
@@ -93,7 +93,7 @@ function blogSitemapEntries() {
 		const es = `${ORIGIN}${esPath}`;
 		const block = (loc) => `	<url>
 		<loc>${loc}</loc>
-		<lastmod>2026-12-21</lastmod>
+		<lastmod>2026-12-22</lastmod>
 		<xhtml:link rel="alternate" hreflang="en" href="${en}"/>
 		<xhtml:link rel="alternate" hreflang="es" href="${es}"/>
 		<xhtml:link rel="alternate" hreflang="x-default" href="${en}"/>

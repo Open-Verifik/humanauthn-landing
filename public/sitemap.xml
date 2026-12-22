@@ -1627,29 +1627,71 @@
 		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/data-breach/instructure/"/>
 	</url>
 	<url>
+		<loc>https://humanauthn.com/data-breach/nubank/</loc>
+		<lastmod>2026-12-22</lastmod>
+		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/data-breach/nubank/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/brechas/nubank/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/data-breach/nubank/"/>
+	</url>
+	<url>
+		<loc>https://humanauthn.com/es/brechas/nubank/</loc>
+		<lastmod>2026-12-22</lastmod>
+		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/data-breach/nubank/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/brechas/nubank/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/data-breach/nubank/"/>
+	</url>
+	<url>
+		<loc>https://humanauthn.com/data-breach/usps/</loc>
+		<lastmod>2026-12-22</lastmod>
+		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/data-breach/usps/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/brechas/usps/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/data-breach/usps/"/>
+	</url>
+	<url>
+		<loc>https://humanauthn.com/es/brechas/usps/</loc>
+		<lastmod>2026-12-22</lastmod>
+		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/data-breach/usps/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/brechas/usps/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/data-breach/usps/"/>
+	</url>
+	<url>
+		<loc>https://humanauthn.com/data-breach/w3c/</loc>
+		<lastmod>2026-12-22</lastmod>
+		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/data-breach/w3c/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/brechas/w3c/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/data-breach/w3c/"/>
+	</url>
+	<url>
+		<loc>https://humanauthn.com/es/brechas/w3c/</loc>
+		<lastmod>2026-12-22</lastmod>
+		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/data-breach/w3c/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/brechas/w3c/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/data-breach/w3c/"/>
+	</url>
+	<url>
 		<loc>https://humanauthn.com/blog/</loc>
-		<lastmod>2026-12-21</lastmod>
+		<lastmod>2026-12-22</lastmod>
 		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/blog/"/>
 		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/blog/"/>
 		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/blog/"/>
 	</url>
 	<url>
 		<loc>https://humanauthn.com/es/blog/</loc>
-		<lastmod>2026-12-21</lastmod>
+		<lastmod>2026-12-22</lastmod>
 		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/blog/"/>
 		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/blog/"/>
 		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/blog/"/>
 	</url>
 	<url>
 		<loc>https://humanauthn.com/blog/biggest-data-breaches-of-2026/</loc>
-		<lastmod>2026-12-21</lastmod>
+		<lastmod>2026-12-22</lastmod>
 		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/blog/biggest-data-breaches-of-2026/"/>
 		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/blog/biggest-data-breaches-of-2026/"/>
 		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/blog/biggest-data-breaches-of-2026/"/>
 	</url>
 	<url>
 		<loc>https://humanauthn.com/es/blog/biggest-data-breaches-of-2026/</loc>
-		<lastmod>2026-12-21</lastmod>
+		<lastmod>2026-12-22</lastmod>
 		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/blog/biggest-data-breaches-of-2026/"/>
 		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/blog/biggest-data-breaches-of-2026/"/>
 		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/blog/biggest-data-breaches-of-2026/"/>

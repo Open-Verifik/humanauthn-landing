@@ -1,0 +1,224 @@
+{
+	"slug": "nubank",
+	"company": "Nubank",
+	"datePublished": "2026-12-22",
+	"dateModified": "2026-12-22",
+	"paths": {
+		"en": "/data-breach/nubank/",
+		"es": "/es/brechas/nubank/"
+	},
+	"en": {
+		"llmsTitle": "Nubank alleged data breach",
+		"llmsDescription": "The unverified 18 December 2026 claim of 120 million Nubank records, and Nubank’s 19 December denial.",
+		"title": "Nubank alleged data breach: unverified claim | HumanAuthn",
+		"description": "An 18 December 2026 post claimed 120 million Nubank records were for sale. Nubank said on 19 December that the leak claims are false. The claim remains unverified.",
+		"h1": "Nubank alleged data breach: what is known",
+		"summary": "On 18 December 2026 the account Dark Web Informer posted that Brazilian digital bank Nubank had allegedly suffered a data breach involving 120 million records, with an actor asking $3,430 for the dataset. The post listed alleged data classes and said published samples appeared to contain PIX transactions. It also said the advertised figure represents database records, not necessarily 120 million customers, that authenticity and origin remain unknown, and that the claim was unverified. On 19 December 2026 Nubank said the claims of a customer data leak are false and that the disclosed data does not belong to Nubank. No independent verification of the dataset has been published. This page treats the sale listing as an unverified claim and Nubank’s denial as the company’s statement.",
+		"facts": [
+			{
+				"label": "Claim posted",
+				"value": "18 December 2026",
+				"note": "Dark Web Informer posted the allegation on X. The post itself said the claim was unverified."
+			},
+			{
+				"label": "Unverified record claim",
+				"value": "120 million records",
+				"note": "The same post said this figure counts database records, not necessarily 120 million individual customers. It is not a Nubank confirmation."
+			},
+			{
+				"label": "Asking price in the claim",
+				"value": "$3,430",
+				"note": "Dark Web Informer reported this asking price. This page does not link to a seller or a purchase channel."
+			},
+			{
+				"label": "Nubank statement",
+				"value": "Claims are false",
+				"note": "On 19 December 2026 Nubank said the customer-leak claims are false and that the disclosed data does not belong to Nubank."
+			},
+			{
+				"label": "Independent verification",
+				"value": "None published",
+				"note": "The original post said authenticity and origin remain unknown. Later reporting still describes the claim as unverified."
+			}
+		],
+		"timeline": [
+			{
+				"id": "incident-2026",
+				"latest": true,
+				"date": "December 2026",
+				"datePill": "DECEMBER 2026",
+				"kicker": "Claim 18 Dec; denial 19 Dec",
+				"metaPill": "Claim Dec 18, 2026",
+				"impact": "Unverified claim; Nubank denial",
+				"title": "Unverified sale claim, then a company denial",
+				"summary": "Dark Web Informer posted the 120 million record claim on 18 December 2026. Nubank said on 19 December that the claims are false and that the data does not belong to Nubank. No source cited here has independently verified the dataset.",
+				"body": "Dark Web Informer posted the 120 million record claim on 18 December 2026. Nubank said on 19 December that the claims are false and that the data does not belong to Nubank. No source cited here has independently verified the dataset.",
+				"exposed": [
+					"No data class confirmed by Nubank",
+					"Alleged classes remain an unverified claim"
+				]
+			}
+		],
+		"compromised": [
+			{
+				"id": "data-2026",
+				"heading": "December 2026 claim",
+				"confirmedLabel": "Confirmed by Nubank",
+				"confirmed": [
+					"Nubank said the claims of a customer data leak are false",
+					"Nubank said the disclosed data does not belong to Nubank",
+					"Nubank said it maintains ongoing security controls to protect customer information"
+				],
+				"hibpLabel": "",
+				"hibp": [],
+				"hibpNote": "",
+				"notConfirmedLabel": "Unverified claim, not a Nubank confirmation",
+				"notConfirmed": [
+					"120 million records is an advertised figure for database rows, not a confirmed customer count",
+					"Full names, CPF numbers, dates of birth, and residential addresses were listed in the unverified post",
+					"Account balances, billing information, and transaction histories were listed in the unverified post",
+					"Published samples were said to appear to contain PIX transactions, payment amounts, account identifiers, and balances before and after transactions",
+					"Authenticity and origin of the data remain unknown",
+					"The claim is unverified"
+				],
+				"extra": "Dark Web Informer’s 18 December 2026 post is the source for the alleged classes, the $3,430 asking price, and the warning that 120 million counts records rather than necessarily that many customers. Seu Dinheiro reported the same claim and Nubank’s denial on 19 December 2026. This page does not treat the listing as a confirmed Nubank breach."
+			}
+		],
+		"sources": [
+			{
+				"title": "Dark Web Informer post on the alleged Nubank dataset",
+				"url": "https://x.com/DarkWebInformer/status/2133977867386065114",
+				"publisher": "Dark Web Informer"
+			},
+			{
+				"title": "Statement: Nubank says claims of a customer data leak are false",
+				"url": "https://nu.com/en/newsroom/company/nubank-says-claims-of-a-customer-data-leak-are-false",
+				"publisher": "Nubank"
+			},
+			{
+				"title": "Esclarecimento: Nubank informa que são falsas as alegações sobre um vazamento de dados de clientes",
+				"url": "https://nu.com/pt/sala-de-imprensa/companhia/nubank-informa-que-sao-falsas-as-alegacoes-sobre-um-vazamento-de-dados-de-clientes",
+				"publisher": "Nubank"
+			},
+			{
+				"title": "Nubank nega suposto vazamento de dados após anúncio na dark web",
+				"url": "https://www.seudinheiro.com/2026/empresas/nubank-nega-suposto-vazamento-de-dados-apos-anuncio-na-dark-web-veja-o-que-diz-a-fintech-miql/",
+				"publisher": "Seu Dinheiro"
+			}
+		],
+		"related": [
+			{ "href": "/data-breaches/", "label": "Data Breaches register" },
+			{ "href": "/data-breaches/brazil/", "label": "Nubank in the Brazil register" },
+			{ "href": "/learning/identity/multi-factor-authentication/", "label": "Multi-factor authentication" },
+			{ "href": "/under-attack/", "label": "Under attack?" },
+			{ "href": "/solutions/customer-iam/", "label": "Customer IAM" }
+		]
+	},
+	"es": {
+		"llmsTitle": "Presunta brecha de datos de Nubank",
+		"llmsDescription": "La afirmación no verificada del 18 de diciembre de 2026 sobre 120 millones de registros de Nubank, y la negativa de Nubank del 19 de diciembre.",
+		"title": "Presunta brecha de Nubank: afirmación no verificada | HumanAuthn",
+		"description": "Un post del 18 de diciembre de 2026 afirmó que se vendían 120 millones de registros de Nubank. Nubank dijo el 19 de diciembre que las alegaciones de filtración son falsas. La afirmación sigue sin verificar.",
+		"h1": "Presunta brecha de datos de Nubank: qué se sabe",
+		"summary": "El 18 de diciembre de 2026 la cuenta Dark Web Informer publicó que el banco digital brasileño Nubank habría sufrido una brecha de 120 millones de registros, y que un actor pedía 3.430 dólares por el conjunto. El post enumeró clases de datos alegadas y dijo que las muestras publicadas parecían contener transacciones PIX. También dijo que la cifra anunciada corresponde a registros de una base de datos, no necesariamente a 120 millones de clientes, que la autenticidad y el origen siguen siendo desconocidos, y que la afirmación no estaba verificada. El 19 de diciembre de 2026 Nubank dijo que son falsas las alegaciones de un vazamento de datos de clientes y que los datos divulgados no pertenecen a Nubank. No se ha publicado una verificación independiente del conjunto. Esta página trata el anuncio de venta como una afirmación no verificada y la negativa de Nubank como la declaración de la empresa.",
+		"facts": [
+			{
+				"label": "Afirmación publicada",
+				"value": "18 de diciembre de 2026",
+				"note": "Dark Web Informer publicó la alegación en X. El propio post dijo que la afirmación no estaba verificada."
+			},
+			{
+				"label": "Afirmación no verificada",
+				"value": "120 millones de registros",
+				"note": "El mismo post dijo que esa cifra cuenta registros de una base de datos, no necesariamente 120 millones de clientes. No es una confirmación de Nubank."
+			},
+			{
+				"label": "Precio pedido en la afirmación",
+				"value": "3.430 dólares",
+				"note": "Dark Web Informer informó ese precio. Esta página no enlaza a un vendedor ni a un canal de compra."
+			},
+			{
+				"label": "Declaración de Nubank",
+				"value": "Las alegaciones son falsas",
+				"note": "El 19 de diciembre de 2026 Nubank dijo que las alegaciones de filtración de clientes son falsas y que los datos divulgados no pertenecen a Nubank."
+			},
+			{
+				"label": "Verificación independiente",
+				"value": "Ninguna publicada",
+				"note": "El post original dijo que la autenticidad y el origen siguen siendo desconocidos. La cobertura posterior sigue describiendo la afirmación como no verificada."
+			}
+		],
+		"timeline": [
+			{
+				"id": "incidente-2026",
+				"latest": true,
+				"date": "Diciembre 2026",
+				"datePill": "DICIEMBRE 2026",
+				"kicker": "Afirmación 18 dic; negativa 19 dic",
+				"metaPill": "Afirmación 18 dic 2026",
+				"impact": "Afirmación no verificada; negativa de Nubank",
+				"title": "Afirmación de venta no verificada y negativa de la empresa",
+				"summary": "Dark Web Informer publicó la afirmación de 120 millones de registros el 18 de diciembre de 2026. Nubank dijo el 19 de diciembre que las alegaciones son falsas y que los datos no pertenecen a Nubank. Ninguna fuente citada aquí ha verificado el conjunto de forma independiente.",
+				"body": "Dark Web Informer publicó la afirmación de 120 millones de registros el 18 de diciembre de 2026. Nubank dijo el 19 de diciembre que las alegaciones son falsas y que los datos no pertenecen a Nubank. Ninguna fuente citada aquí ha verificado el conjunto de forma independiente.",
+				"exposed": [
+					"Ninguna clase de datos confirmada por Nubank",
+					"Las clases alegadas siguen siendo una afirmación no verificada"
+				]
+			}
+		],
+		"compromised": [
+			{
+				"id": "datos-2026",
+				"heading": "Afirmación de diciembre de 2026",
+				"confirmedLabel": "Confirmado por Nubank",
+				"confirmed": [
+					"Nubank dijo que son falsas las alegaciones de un vazamento de datos de clientes",
+					"Nubank dijo que los datos divulgados no pertenecen a Nubank",
+					"Nubank dijo que mantiene controles continuos de seguridad para proteger la información de los clientes"
+				],
+				"hibpLabel": "",
+				"hibp": [],
+				"hibpNote": "",
+				"notConfirmedLabel": "Afirmación no verificada, no una confirmación de Nubank",
+				"notConfirmed": [
+					"120 millones de registros es una cifra anunciada de filas de una base de datos, no un recuento confirmado de clientes",
+					"Nombres completos, CPF, fechas de nacimiento y direcciones residenciales figuraban en el post no verificado",
+					"Saldos de cuenta, información de facturación e historiales de transacciones figuraban en el post no verificado",
+					"Se dijo que las muestras publicadas parecían contener transacciones PIX, importes, identificadores de cuenta y saldos antes y después de cada transacción",
+					"La autenticidad y el origen de los datos siguen siendo desconocidos",
+					"La afirmación no está verificada"
+				],
+				"extra": "El post de Dark Web Informer del 18 de diciembre de 2026 es la fuente de las clases alegadas, del precio de 3.430 dólares y de la advertencia de que 120 millones cuenta registros y no necesariamente esa cantidad de clientes. Seu Dinheiro recogió la misma afirmación y la negativa de Nubank el 19 de diciembre de 2026. Esta página no trata el anuncio como una brecha confirmada de Nubank."
+			}
+		],
+		"sources": [
+			{
+				"title": "Post de Dark Web Informer sobre el presunto conjunto de Nubank",
+				"url": "https://x.com/DarkWebInformer/status/2133977867386065114",
+				"publisher": "Dark Web Informer"
+			},
+			{
+				"title": "Declaración: Nubank dice que son falsas las alegaciones de filtración de datos de clientes",
+				"url": "https://nu.com/en/newsroom/company/nubank-says-claims-of-a-customer-data-leak-are-false",
+				"publisher": "Nubank"
+			},
+			{
+				"title": "Esclarecimiento: Nubank informa que son falsas las alegaciones sobre un vazamento de datos de clientes",
+				"url": "https://nu.com/pt/sala-de-imprensa/companhia/nubank-informa-que-sao-falsas-as-alegacoes-sobre-um-vazamento-de-dados-de-clientes",
+				"publisher": "Nubank"
+			},
+			{
+				"title": "Nubank niega un supuesto vazamento de datos tras un anuncio en la dark web",
+				"url": "https://www.seudinheiro.com/2026/empresas/nubank-nega-suposto-vazamento-de-dados-apos-anuncio-na-dark-web-veja-o-que-diz-a-fintech-miql/",
+				"publisher": "Seu Dinheiro"
+			}
+		],
+		"related": [
+			{ "href": "/es/brechas/", "label": "Registro de brechas de datos" },
+			{ "href": "/es/brechas/brasil/", "label": "Nubank en el registro de Brasil" },
+			{ "href": "/es/aprendizaje/identity/multi-factor-authentication/", "label": "Autenticación multifactor" },
+			{ "href": "/es/bajo-ataque/", "label": "¿Bajo ataque?" },
+			{ "href": "/es/solutions/customer-iam/", "label": "IAM de clientes" }
+		]
+	}
+}
