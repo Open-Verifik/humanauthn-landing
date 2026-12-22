@@ -365,6 +365,44 @@ function closeDropdowns(except) {
 	});
 }
 
+function selectBilling(button) {
+	const section = button.closest(".ha-price");
+	const group = button.closest("[data-billing-toggle]");
+	if (!section || !group) return;
+	section.dataset.billing = button.dataset.bill;
+	group.querySelectorAll("[data-bill]").forEach((item) => {
+		const on = item === button;
+		item.classList.toggle("is-active", on);
+		item.setAttribute("aria-pressed", String(on));
+	});
+}
+
+function selectPriceTab(tab) {
+	const list = tab.closest("[data-price-tabs]");
+	const card = list?.closest(".ha-price__tier");
+	if (!list || !card) return;
+	const tabs = [...list.querySelectorAll("[role='tab']")];
+	tabs.forEach((item) => {
+		const on = item === tab;
+		item.classList.toggle("is-active", on);
+		item.setAttribute("aria-selected", String(on));
+		item.tabIndex = on ? 0 : -1;
+	});
+	const panelId = tab.getAttribute("aria-controls");
+	card.querySelectorAll("[role='tabpanel']").forEach((panel) => {
+		const on = panel.id === panelId;
+		panel.classList.toggle("is-active", on);
+		panel.setAttribute("aria-hidden", String(!on));
+		if (on) panel.removeAttribute("inert");
+		else panel.setAttribute("inert", "");
+	});
+	const cta = card.querySelector(".ha-price__cta");
+	if (cta && tab.dataset.cta) {
+		cta.textContent = tab.dataset.cta;
+		if (tab.dataset.trackCta) cta.dataset.track = tab.dataset.trackCta;
+	}
+}
+
 function applyFilter(button) {
 	const filter = button.dataset.filter;
 	document.querySelectorAll("[data-filter]").forEach((b) => {
@@ -414,6 +452,11 @@ document.addEventListener("submit", (event) => {
 });
 
 document.addEventListener("click", (event) => {
+	const bill = event.target.closest("[data-bill]");
+	if (bill) selectBilling(bill);
+	const priceTab = event.target.closest("[data-price-tab]");
+	if (priceTab) selectPriceTab(priceTab);
+
 	const dropdown = event.target.closest("[data-dropdown]");
 	closeDropdowns(dropdown);
 	if (dropdown) {
@@ -443,6 +486,40 @@ document.addEventListener("click", (event) => {
 });
 
 document.addEventListener("keydown", (event) => {
+	const bill = event.target.closest?.("[data-bill]");
+	if (bill) {
+		const group = bill.closest("[data-billing-toggle]");
+		if (!group) return;
+		const buttons = [...group.querySelectorAll("[data-bill]")];
+		const index = buttons.indexOf(bill);
+		let next = null;
+		if (event.key === "ArrowRight" || event.key === "ArrowDown") next = buttons[(index + 1) % buttons.length];
+		else if (event.key === "ArrowLeft" || event.key === "ArrowUp") next = buttons[(index - 1 + buttons.length) % buttons.length];
+		else if (event.key === "Home") next = buttons[0];
+		else if (event.key === "End") next = buttons[buttons.length - 1];
+		if (next && next !== bill) {
+			event.preventDefault();
+			selectBilling(next);
+			next.focus();
+		}
+	}
+	const priceTab = event.target.closest?.("[data-price-tab]");
+	if (priceTab) {
+		const list = priceTab.closest("[data-price-tabs]");
+		if (!list) return;
+		const tabs = [...list.querySelectorAll("[role='tab']")];
+		const index = tabs.indexOf(priceTab);
+		let next = null;
+		if (event.key === "ArrowRight" || event.key === "ArrowDown") next = tabs[(index + 1) % tabs.length];
+		else if (event.key === "ArrowLeft" || event.key === "ArrowUp") next = tabs[(index - 1 + tabs.length) % tabs.length];
+		else if (event.key === "Home") next = tabs[0];
+		else if (event.key === "End") next = tabs[tabs.length - 1];
+		if (next && next !== priceTab) {
+			event.preventDefault();
+			selectPriceTab(next);
+			next.focus();
+		}
+	}
 	if (event.key === "Tab") trapModalFocus(event);
 	if (event.key === "Escape") {
 		closeVideo();

@@ -362,6 +362,97 @@ export function compare(t) {
 	</section>`;
 }
 
+const priceCheck = `<svg class="ha-price__check" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+
+const priceAmount = (amount, period) => `<p class="ha-price__amount"><b>${esc(amount)}</b><span>${esc(period)}</span></p>`;
+
+const priceCallout = (title, body, line, extraClass = "") =>
+	`<div class="ha-price__callout${extraClass}"><p class="ha-price__callout-title">${esc(title)}</p>${line ? `<p class="ha-price__callout-line">${esc(line)}</p>` : ""}${body ? `<p class="ha-price__callout-body">${esc(body)}</p>` : ""}</div>`;
+
+const priceHead = (title, subtitle, extra = "") => `
+	<header class="ha-price__head">
+		<div>
+			<h3 class="ha-price__title">${esc(title)}</h3>
+			<p class="ha-price__sub${subtitle.swap ? " ha-price__sub--swap" : ""}">${subtitle.html || esc(subtitle)}</p>
+		</div>
+		${extra}
+	</header>`;
+
+const priceCycle = (cycle, name) => `
+	<div class="ha-price__cycle ha-price__cycle--${name}">
+		${priceAmount(cycle.amount, cycle.period)}
+		${priceCallout(cycle.calloutTitle, cycle.calloutBody, cycle.calloutLine)}
+	</div>`;
+
+const priceList = (lines) =>
+	`<ul class="ha-price__lines">${lines.map((line) => `<li>${priceCheck}<span>${esc(line)}</span></li>`).join("")}</ul>`;
+
+const priceCta = (href, label, track, solid) =>
+	`<a class="ha-price__cta${solid ? " ha-price__cta--solid" : ""}" href="${esc(href)}" data-track="${esc(track)}">${esc(label)}</a>`;
+
+export function pricing(t, lang, links) {
+	const p = t.pricing;
+	const paid = p.paid;
+	const book = lang === "es" ? "/es/book-meeting/" : "/en/book-meeting/";
+	const startup = paid.plans[0];
+	const planBody = (plan, calloutClass = "") => `
+		${priceAmount(plan.amount, plan.period)}
+		${priceCallout(plan.calloutTitle, plan.calloutBody, "", calloutClass)}
+		${priceList(plan.lines)}`;
+	const paidPanel = (plan, active) => `
+		<div class="ha-price__panel${active ? " is-active" : ""}" id="pricing-panel-${plan.id}" role="tabpanel" aria-labelledby="pricing-tab-${plan.id}"${active ? "" : ' aria-hidden="true" inert'}>
+			<div class="ha-price__cycles">
+				${priceCycle(plan.month, "month")}
+				${priceCycle(plan.year, "year")}
+			</div>
+			${priceList(plan.lines)}
+		</div>`;
+	return `
+	<section class="va-section ha-price" id="pricing" data-billing="month" aria-labelledby="pricing-title">
+		<div class="va-container">
+			<h2 class="va-h2 ha-price__heading" id="pricing-title">${esc(p.heading)}</h2>
+			<div class="ha-price__bill" role="group" aria-label="${esc(p.billingLabel)}" data-billing-toggle>
+				<button type="button" class="ha-price__bill-btn is-active" data-bill="month" aria-pressed="true">${esc(p.monthly)}</button>
+				<button type="button" class="ha-price__bill-btn" data-bill="year" aria-pressed="false">${esc(p.yearly)}<span class="ha-price__save">${esc(p.yearlySave)}</span></button>
+			</div>
+			<div class="ha-price__grid">
+				<article class="ha-price__tier">
+					${priceHead(p.free.title, p.free.subtitle)}
+					${planBody(p.free, " ha-price__callout--free")}
+					${priceCta(links.trial, p.free.cta, "pricing_get_started", false)}
+				</article>
+				<article class="ha-price__tier ha-price__tier--paid">
+					<p class="ha-price__badge">${esc(paid.badge)}</p>
+					${priceHead(
+						paid.title,
+						{
+							swap: true,
+							html: `<span class="ha-price__cycle-label ha-price__cycle-label--month">${esc(paid.subtitleMonth)}</span><span class="ha-price__cycle-label ha-price__cycle-label--year">${esc(paid.subtitleYear)}</span>`,
+						},
+						`<div class="ha-price__tabs" role="tablist" aria-label="${esc(paid.tabsLabel)}" data-price-tabs>
+						${paid.plans
+							.map(
+								(plan, i) => `
+						<button type="button" class="ha-price__tab${i === 0 ? " is-active" : ""}" id="pricing-tab-${plan.id}" role="tab" aria-selected="${i === 0}" aria-controls="pricing-panel-${plan.id}" tabindex="${i === 0 ? "0" : "-1"}" data-price-tab data-cta="${esc(plan.cta)}" data-track-cta="pricing_choose_${plan.id}">${esc(plan.tab)}</button>`,
+							)
+							.join("")}
+					</div>`,
+					)}
+					<div class="ha-price__panels">
+						${paid.plans.map((plan, i) => paidPanel(plan, i === 0)).join("")}
+					</div>
+					${priceCta(book, startup.cta, "pricing_choose_startup", true)}
+				</article>
+				<article class="ha-price__tier">
+					${priceHead(p.enterprise.title, p.enterprise.subtitle)}
+					${planBody(p.enterprise)}
+					${priceCta(book, p.enterprise.cta, "pricing_contact_sales", false)}
+				</article>
+			</div>
+		</div>
+	</section>`;
+}
+
 export function resources(t, lang, centered = false) {
 	const r = t.resources;
 	const posts = r.posts;
@@ -493,7 +584,7 @@ export function footer(t, links, options = {}) {
 export function renderA(lang, links) {
 	const t = COPY_A[lang];
 	return {
-		html: [nav(t, lang, links), `<main>${hero(t, links)}${whyChoose(lang)}${why(t)}${how(t)}${versus(t)}${solutions(t, lang)}${integration(t, links)}${compare(t)}${resources(t, lang)}${faq(t)}${finalCta(t, links)}</main>`, footer(t, links, { lang })].join(""),
+		html: [nav(t, lang, links), `<main>${hero(t, links)}${whyChoose(lang)}${why(t)}${how(t)}${versus(t)}${solutions(t, lang)}${integration(t, links)}${compare(t)}${pricing(t, lang, links)}${resources(t, lang)}${faq(t)}${finalCta(t, links)}</main>`, footer(t, links, { lang })].join(""),
 		modal: t.modal,
 	};
 }

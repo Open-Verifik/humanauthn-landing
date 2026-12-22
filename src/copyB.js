@@ -161,6 +161,7 @@ export const COPY_B = {
 			],
 			cta: "Explore Security & Privacy",
 		},
+		pricing: COPY_A.en.pricing,
 		resources: COPY_A.en.resources,
 		faq: {
 			eyebrow: "A few good questions",
@@ -379,6 +380,7 @@ export const COPY_B = {
 			],
 			cta: "Explora seguridad y privacidad",
 		},
+		pricing: COPY_A.es.pricing,
 		resources: COPY_A.es.resources,
 		faq: {
 			eyebrow: "Algunas buenas preguntas",
