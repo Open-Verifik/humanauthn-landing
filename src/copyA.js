@@ -251,7 +251,13 @@ export const COPY_A = {
 				period: "/month",
 				calloutTitle: "$10 welcome credit with your first top-up",
 				calloutBody: "(conditions apply)",
-				lines: ["50,000 Passkey calls per month", "1,000 H/ calls/month (no liveness)"],
+				lines: [
+					"50,000 Passkey calls per month",
+					"1,000 H/ calls/month (no liveness)",
+					"ID issuance",
+					"Private Data Encryption",
+					"IAM Workflow",
+				],
 				cta: "Get started",
 			},
 			paid: {
@@ -694,7 +700,13 @@ export const COPY_A = {
 				period: "/mes",
 				calloutTitle: "$10 de crédito de bienvenida con tu primera recarga",
 				calloutBody: "(aplican condiciones)",
-				lines: ["50,000 llamadas Passkey al mes", "1,000 llamadas H/ al mes (sin liveness)"],
+				lines: [
+					"50,000 llamadas Passkey al mes",
+					"1,000 llamadas H/ al mes (sin liveness)",
+					"Emisión de ID",
+					"Cifrado de datos privados",
+					"Flujos de trabajo IAM",
+				],
 				cta: "Empezar",
 			},
 			paid: {
