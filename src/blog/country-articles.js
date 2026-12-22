@@ -4,7 +4,8 @@ import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { analysisPath, matchCompanySlug } from "../company-breach/slugs.js";
-import { CLUSTER_COUNTRIES, countryPostPath } from "./cluster.js";
+import { australiaArticle } from "./australia-2026.js";
+import { CLUSTER_COUNTRIES, countryInName, countryPostPath } from "./cluster.js";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "../..");
 
@@ -177,15 +178,17 @@ function minutesFor(article) {
 		...(article.takeaways || []),
 		...(article.sections || []).flatMap((section) => [section.heading, ...(section.paragraphs || [])]),
 		...(article.faq || []).flatMap((item) => [item.question, item.answer]),
-	].join(" ");
+	]
+		.join(" ")
+		.replace(/<[^>]+>/g, " ");
 	const words = text.split(/\s+/).filter(Boolean).length;
-	return Math.max(8, Math.round(words / 180));
+	return Math.max(8, Math.round(words / 220));
 }
 
 function clusterLinks(lang, currentSlug) {
 	return CLUSTER_COUNTRIES.filter((country) => country.slug !== currentSlug).map((country) => ({
 		href: countryPostPath(lang, country),
-		label: lang === "es" ? `Mayores brechas de 2026 en ${country.es}` : `Biggest data breaches of 2026 in ${country.en}`,
+		label: lang === "es" ? `Mayores brechas de 2026 en ${countryInName(country, "es")}` : `Biggest data breaches of 2026 in ${countryInName(country, "en")}`,
 	}));
 }
 
@@ -205,7 +208,7 @@ function buildRegisterArticle(country, lang) {
 	const hibp2026 = hibp.filter((row) => yearOf(row.date) === "2026" && !overlapsRegister(row, y2026));
 	const hibpOlder = hibp.filter((row) => yearOf(row.date) !== "2026");
 	const context = countryContext(country.code);
-	const name = lang === "es" ? country.es : country.en;
+	const name = countryInName(country, lang);
 	const registerHref = country.register?.[lang];
 	const mainHref = mainPostPath(lang);
 	const confirmed = y2026.filter((row) => row.status === "confirmed");
@@ -216,17 +219,17 @@ function buildRegisterArticle(country, lang) {
 	const intro =
 		lang === "es"
 			? [
-					`El registro de <a href="${registerHref}">brechas en ${name}</a> tiene ${rows.length} incidentes con nombre, de los cuales ${y2026.length} llevan fecha de 2026. Esta página no inventa recuentos. Cada cifra se marca como notificación o recuento reportado, conjunto de Have I Been Pwned, afirmación no verificada o recuento que no se publicó.`,
-					`La comparación global está en <a href="${mainHref}">las mayores brechas de datos de 2026</a>. Aquí el recorte es ${name}: qué hay realmente en el registro, qué año corresponde a cada fila y qué incidentes de esa comparación tocan este país.`,
+					`En 2026 el registro de <a href="${registerHref}">brechas en ${name}</a> recoge ${y2026.length} incidentes. Cada cifra se marca como recuento reportado, conjunto de Have I Been Pwned, afirmación no verificada o recuento que la organización no publicó.`,
+					`La comparación global está en <a href="${mainHref}">las mayores brechas de datos de 2026</a>. Esta página se centra en ${name}: qué ocurrió, qué año corresponde a cada incidente y cuáles de esa comparación afectan a este país.`,
 				]
 			: [
-					`The <a href="${registerHref}">${name} breach register</a> holds ${rows.length} named incidents, of which ${y2026.length} carry a 2026 date. This page does not invent counts. Each figure is marked as a reported notification or filing count, a Have I Been Pwned dataset, an unverified claim, or a headcount that was not published.`,
-					`The global comparison is <a href="${mainHref}">Biggest Data Breaches of 2026</a>. This page is the ${name} slice: what the register actually records, which year each row belongs to, and which incidents from that comparison touch this country.`,
+					`The <a href="${registerHref}">${name} breach register</a> lists ${y2026.length} incidents dated 2026. Each figure is marked as a reported count, a Have I Been Pwned dataset, an unverified claim, or a headcount the organisation did not publish.`,
+					`The global comparison is <a href="${mainHref}">Biggest Data Breaches of 2026</a>. This page covers ${name}: what happened, which year each incident belongs to, and which incidents from that comparison touch this country.`,
 				];
 
 	const takeaways = [];
 	if (lang === "es") {
-		takeaways.push(`El registro lista ${y2026.length} filas con fecha de 2026 en ${name} y ${older.length} filas de años anteriores.`);
+		takeaways.push(`En ${name} hay ${y2026.length} incidentes fechados en 2026 y ${older.length} de años anteriores.`);
 		takeaways.push(`${confirmed.length} de las filas de 2026 están marcadas como confirmadas y ${claims.length} como no confirmadas o afirmaciones.`);
 		if (withCount.length) {
 			takeaways.push(
@@ -239,7 +242,7 @@ function buildRegisterArticle(country, lang) {
 		if (hibp2026.length) takeaways.push(`El mapa global añade ${hibp2026.length} conjunto${hibp2026.length === 1 ? "" : "s"} de HIBP de 2026 para ${name} que no están como fila propia del registro.`);
 		takeaways.push("Las filas con fecha de 2026 cuyo incidente subyacente es anterior se marcan con el año real. No se presentan como brechas nuevas de 2026.");
 	} else {
-		takeaways.push(`The register lists ${y2026.length} rows dated 2026 in ${name} and ${older.length} ${older.length === 1 ? "row" : "rows"} from earlier years.`);
+		takeaways.push(`${name} has ${y2026.length} incidents dated 2026 and ${older.length} from earlier years.`);
 		takeaways.push(`${confirmed.length} of the 2026 rows are marked confirmed and ${claims.length} ${claims.length === 1 ? "is" : "are"} unconfirmed or claims.`);
 		if (withCount.length) {
 			takeaways.push(
@@ -335,16 +338,16 @@ function buildRegisterArticle(country, lang) {
 	if (hibp2026.length) {
 		const paragraphs = [
 			lang === "es"
-				? `Estos conjuntos de Have I Been Pwned de 2026 están en el mapa global de HumanAuthn para ${name} y no tienen una fila propia en el registro con nombre. El recuento es el del conjunto HIBP, no una confirmación de la empresa.`
-				: `These 2026 Have I Been Pwned datasets are on the HumanAuthn globe for ${name} and do not have their own named register row. The count is the HIBP dataset count, not a company confirmation.`,
+				? `Have I Been Pwned indexó estos conjuntos de 2026 para ${name}. El recuento es el del conjunto, no una confirmación de la empresa.`
+				: `Have I Been Pwned indexed these 2026 datasets for ${name}. The count is the dataset count, not a company confirmation.`,
 		];
 		for (const row of hibp2026) {
 			const count = formatCount(row.detail.pwnCount, lang);
 			const classes = (row.detail.dataClasses || []).map((item) => (lang === "es" ? DATA_CLASS_ES[item] || item : item));
 			paragraphs.push(
 				lang === "es"
-					? `${row.org}, ${formatDate(row.date, "es")}: HIBP lista ${count} cuentas. ${hibpSpanishLead(row)} Clases: ${classes.join(", ") || "no listadas"}. Fuente: <a href="${row.detail.url || "https://haveibeenpwned.com"}" rel="noopener noreferrer">Have I Been Pwned</a>.`
-					: `${row.org}, ${formatDate(row.date, "en")}: HIBP lists ${count} accounts. ${row.detail.summary || ""} Classes: ${classes.join(", ") || "not listed"}. Source: <a href="${row.detail.url || "https://haveibeenpwned.com"}" rel="noopener noreferrer">Have I Been Pwned</a>.`,
+					? `${row.org}, ${formatDate(row.date, "es")}: HIBP lista ${count} cuentas. Clases: ${classes.join(", ") || "no listadas"}. Fuente: <a href="${row.detail.url || "https://haveibeenpwned.com"}" rel="noopener noreferrer">Have I Been Pwned</a>.`
+					: `${row.org}, ${formatDate(row.date, "en")}: HIBP lists ${count} accounts. Classes: ${classes.join(", ") || "not listed"}. Source: <a href="${row.detail.url || "https://haveibeenpwned.com"}" rel="noopener noreferrer">Have I Been Pwned</a>.`,
 			);
 		}
 		sections.push({
@@ -368,12 +371,20 @@ function buildRegisterArticle(country, lang) {
 				`${formatDate(row.date, lang)} — ${row.organization} (${yearOf(row.date)}). ${lang === "es" ? row.summary_es : row.summary_en}${link}`,
 			);
 		}
-		for (const row of hibpOlder) {
+		const olderHibpShown = hibpOlder.slice(0, 8);
+		for (const row of olderHibpShown) {
 			const count = formatCount(row.detail.pwnCount, lang);
 			paragraphs.push(
 				lang === "es"
 					? `${formatDate(row.date, "es")} — ${row.org} (${yearOf(row.date)}), conjunto HIBP de ${count} cuentas. No es un incidente de 2026.`
 					: `${formatDate(row.date, "en")} — ${row.org} (${yearOf(row.date)}), HIBP dataset of ${count} accounts. This is not a 2026 incident.`,
+			);
+		}
+		if (hibpOlder.length > olderHibpShown.length) {
+			paragraphs.push(
+				lang === "es"
+					? `Have I Been Pwned tiene ${hibpOlder.length} conjuntos anteriores a 2026 para ${name}. Aquí se citan los ${olderHibpShown.length} más recientes.`
+					: `Have I Been Pwned has ${hibpOlder.length} datasets from before 2026 for ${name}. The ${olderHibpShown.length} most recent are listed here.`,
 			);
 		}
 		sections.push({
@@ -427,8 +438,8 @@ function buildRegisterArticle(country, lang) {
 			question: lang === "es" ? `¿Cuántos incidentes de 2026 hay en el registro de ${name}?` : `How many 2026 incidents are in the ${name} register?`,
 			answer:
 				lang === "es"
-					? `El registro con nombre lista ${y2026.length} filas fechadas en 2026 y ${older.length} filas de años anteriores. Esa cifra cuenta filas del registro, no un total nacional de brechas.`
-					: `The named register lists ${y2026.length} rows dated 2026 and ${older.length} rows from earlier years. That figure counts register rows, not a national breach total.`,
+					? `El registro de ${name} lista ${y2026.length} incidentes fechados en 2026 y ${older.length} de años anteriores. Esa cifra no es un total nacional de brechas.`
+					: `The ${name} register lists ${y2026.length} incidents dated 2026 and ${older.length} from earlier years. That figure is not a national breach total.`,
 		},
 		{
 			id: "faq-labels",
@@ -500,41 +511,39 @@ function buildHibpOnlyArticle(country, lang) {
 	const hibp2026 = hibp.filter((row) => yearOf(row.date) === "2026");
 	const hibpOlder = hibp.filter((row) => yearOf(row.date) !== "2026");
 	const context = countryContext(country.code);
-	const name = lang === "es" ? country.es : country.en;
+	const name = countryInName(country, lang);
 	const mainHref = mainPostPath(lang);
 	const mapHref = breachesIndex(lang);
 
 	const intro =
 		lang === "es"
 			? [
-					`El registro con nombre de HumanAuthn no tiene filas para ${name}, y no hay una página de registro por país. Esta página no inventa incidentes. Lo que el sitio sí tiene es el mapa global, que asigna conjuntos de Have I Been Pwned a ${name} cuando el dominio o la sede se pueden mapear, y las notas del regulador ya publicadas para este país.`,
+					`En ${name}, los incidentes de 2026 que se pueden citar aquí vienen de los conjuntos que Have I Been Pwned indexó para organizaciones de ese país. Cada recuento es el del conjunto, no un censo de la empresa.`,
 					hibp2026.length
-						? `Hay ${hibp2026.length} conjunto${hibp2026.length === 1 ? "" : "s"} de HIBP con fecha de 2026. El resto de los ${hibp.length} conjuntos mapeados son de años anteriores y se listan con su año.`
-						: `No hay ningún conjunto de HIBP de 2026 mapeado a ${name} en el mapa actual. Los ${hibp.length} conjuntos mapeados son de años anteriores. La comparación de 2026 está en <a href="${mainHref}">las mayores brechas de datos de 2026</a>.`,
+						? `Hay ${hibp2026.length} conjunto${hibp2026.length === 1 ? "" : "s"} de 2026. Los demás conjuntos, de años anteriores, se listan con su año.`
+						: `No hay un conjunto de 2026 para ${name}. Los conjuntos disponibles son de años anteriores. La comparación de 2026 está en <a href="${mainHref}">las mayores brechas de datos de 2026</a>.`,
 				]
 			: [
-					`The HumanAuthn named register has no rows for ${name}, and there is no dedicated country register page. This page does not invent incidents. What the site does have is the globe map, which assigns Have I Been Pwned datasets to ${name} when the domain or headquarters can be mapped, plus the regulator notes already published for this country.`,
+					`In ${name}, the 2026 incidents that can be cited here come from datasets Have I Been Pwned indexed for organisations in that country. Each count is the dataset count, not a company census.`,
 					hibp2026.length
-						? `There ${hibp2026.length === 1 ? "is" : "are"} ${hibp2026.length} HIBP dataset${hibp2026.length === 1 ? "" : "s"} dated 2026. The other mapped datasets, out of ${hibp.length}, are from earlier years and are listed with their year.`
-						: `No 2026 HIBP dataset is mapped to ${name} on the current map. The ${hibp.length} mapped datasets are from earlier years. The 2026 comparison is <a href="${mainHref}">Biggest Data Breaches of 2026</a>.`,
+						? `There ${hibp2026.length === 1 ? "is" : "are"} ${hibp2026.length} dataset${hibp2026.length === 1 ? "" : "s"} dated 2026. Earlier datasets are listed with their year.`
+						: `There is no 2026 dataset for ${name}. The available datasets are from earlier years. The 2026 comparison is <a href="${mainHref}">Biggest Data Breaches of 2026</a>.`,
 				];
 
 	const takeaways =
 		lang === "es"
 			? [
-					`El registro con nombre tiene 0 filas de ${name}. Este sitio no publica una página de registro propia para ${name}.`,
 					hibp2026.length
-						? `El mapa lista ${hibp2026.length} conjunto${hibp2026.length === 1 ? "" : "s"} de HIBP de 2026. Esas cifras son recuentos de conjunto, no censos confirmados por la empresa en este registro.`
-						: `El mapa no lista ningún conjunto de HIBP de 2026 para ${name}.`,
-					`Hay ${hibpOlder.length} conjuntos de HIBP de años anteriores. Se citan con su año para no presentarlos como brechas de 2026.`,
+						? `Have I Been Pwned lista ${hibp2026.length} conjunto${hibp2026.length === 1 ? "" : "s"} de 2026 para ${name}. Esas cifras son recuentos de conjunto, no censos confirmados por la empresa.`
+						: `Have I Been Pwned no lista un conjunto de 2026 para ${name}.`,
+					`Hay ${hibpOlder.length} conjuntos de años anteriores. Se citan con su año.`,
 					"Las cifras de HIBP no se suman entre sí ni con las de la comparación global de 2026.",
 				]
 			: [
-					`The named register has 0 ${name} rows. This site does not publish a dedicated ${name} register page.`,
 					hibp2026.length
-						? `The map lists ${hibp2026.length} HIBP 2026 dataset${hibp2026.length === 1 ? "" : "s"}. Those figures are dataset counts, not company-confirmed censuses in this register.`
-						: `The map lists no 2026 HIBP dataset for ${name}.`,
-					`There are ${hibpOlder.length} HIBP datasets from earlier years. They are cited with their year so they are not presented as 2026 breaches.`,
+						? `Have I Been Pwned lists ${hibp2026.length} 2026 dataset${hibp2026.length === 1 ? "" : "s"} for ${name}. Those figures are dataset counts, not company-confirmed censuses.`
+						: `Have I Been Pwned lists no 2026 dataset for ${name}.`,
+					`There are ${hibpOlder.length} datasets from earlier years. They are cited with their year.`,
 					"HIBP figures are not added to each other or to the global 2026 comparison.",
 				];
 
@@ -589,8 +598,8 @@ function buildHibpOnlyArticle(country, lang) {
 			heading: lang === "es" ? `Sin incidentes de 2026 registrados para ${name}` : `No recorded 2026 incidents for ${name}`,
 			paragraphs: [
 				lang === "es"
-					? `El registro con nombre no tiene filas de ${name}. El mapa global tampoco tiene un conjunto de HIBP de 2026 asignado a ${name}. Esta página no completa el hueco con incidentes inventados. Para las diez empresas de la comparación de 2026, usa <a href="${mainHref}">las mayores brechas de datos de 2026</a>.`
-					: `The named register has no ${name} rows. The globe map also has no 2026 HIBP dataset assigned to ${name}. This page does not fill that gap with invented incidents. For the ten companies in the 2026 comparison, use <a href="${mainHref}">Biggest Data Breaches of 2026</a>.`,
+						? `No hay un incidente de 2026 publicado para ${name} en las fuentes de esta página. Para las diez empresas de la comparación de 2026, usa <a href="${mainHref}">las mayores brechas de datos de 2026</a>.`
+						: `No 2026 incident for ${name} is published in the sources on this page. For the ten companies in the 2026 comparison, use <a href="${mainHref}">Biggest Data Breaches of 2026</a>.`,
 			],
 		});
 	}
@@ -650,19 +659,19 @@ function buildHibpOnlyArticle(country, lang) {
 			question: lang === "es" ? `¿Hay un registro de brechas de ${name} en HumanAuthn?` : `Does HumanAuthn have a ${name} breach register page?`,
 			answer:
 				lang === "es"
-					? `No. El registro con nombre cubre España, Brasil, Colombia, Perú, México, Estados Unidos y Reino Unido. ${name} no tiene página propia y las URL de registro por país no existen.`
-					: `No. The named register covers Spain, Brazil, Colombia, Peru, Mexico, the USA, and the UK. ${name} has no dedicated page, and those country-register URLs are not published.`,
+					? `Las páginas de registro por país cubren España, Brasil, Colombia, Perú, México, Estados Unidos y el Reino Unido. Los incidentes de ${name} se pueden consultar en el mapa de brechas.`
+					: `Country register pages cover Spain, Brazil, Colombia, Peru, Mexico, the USA, and the UK. Incidents for ${name} can be checked on the breach map.`,
 		},
 		{
 			id: "faq-2026",
 			question: lang === "es" ? `¿Qué incidentes de 2026 hay para ${name}?` : `Which 2026 incidents are recorded for ${name}?`,
 			answer: hibp2026.length
 				? lang === "es"
-					? `El mapa lista ${hibp2026.map((row) => row.org).join(" y ")} como conjuntos de HIBP de 2026. El registro con nombre no tiene filas de ${name}.`
-					: `The map lists ${hibp2026.map((row) => row.org).join(" and ")} as 2026 HIBP datasets. The named register has no ${name} rows.`
+					? `Have I Been Pwned lista ${hibp2026.map((row) => row.org).join(" y ")} como conjuntos de 2026.`
+					: `Have I Been Pwned lists ${hibp2026.map((row) => row.org).join(" and ")} as 2026 datasets.`
 				: lang === "es"
-					? `Ninguno en el registro con nombre ni en los conjuntos de HIBP de 2026 del mapa. Los conjuntos mapeados son de años anteriores.`
-					: `None in the named register and none among the map's 2026 HIBP datasets. The mapped datasets are from earlier years.`,
+					? "Ninguno en los conjuntos de Have I Been Pwned de 2026. Los conjuntos disponibles son de años anteriores."
+					: "None among the 2026 Have I Been Pwned datasets. The available datasets are from earlier years.",
 		},
 		{
 			id: "faq-hibp",
@@ -706,26 +715,30 @@ function buildHibpOnlyArticle(country, lang) {
 }
 
 export function countryArticle(country, lang) {
+	if (country.code === "AU") {
+		const article = australiaArticle(lang);
+		article.minutes = minutesFor(article);
+		return article;
+	}
 	if (!country.register) return buildHibpOnlyArticle(country, lang);
 	return buildRegisterArticle(country, lang);
 }
 
 export function countryPostMeta(country, lang, article) {
-	const name = lang === "es" ? country.es : country.en;
+	const name = countryInName(country, lang);
 	const title = lang === "es" ? `Las mayores brechas de datos de 2026 en ${name}` : `Biggest Data Breaches of 2026 in ${name}`;
-	const rows = country.register ? registerRows(country.code).filter((row) => yearOf(row.date) === "2026").length : hibpRows(country.code).filter((row) => yearOf(row.date) === "2026").length;
 	const description =
 		lang === "es"
-			? `Incidentes de 2026 en ${name} según el registro de HumanAuthn y los conjuntos de HIBP ya citados. Cifras confirmadas, conjuntos de HIBP y afirmaciones no verificadas quedan etiquetadas.`
-			: `2026 incidents in ${name} from the HumanAuthn register and already-cited HIBP datasets. Confirmed counts, HIBP datasets, and unverified claims stay labeled.`;
+			? `Brechas de datos de 2026 en ${name}. Cifras confirmadas, conjuntos de Have I Been Pwned y afirmaciones no verificadas quedan etiquetadas.`
+			: `2026 data breaches in ${name}. Confirmed counts, Have I Been Pwned datasets, and unverified claims stay labeled.`;
 	const summary =
-		lang === "es"
-			? country.register
-				? `${rows} filas de 2026 en el registro de ${name}, con cada cifra etiquetada y enlaces a la comparación global.`
-				: `Cobertura de ${name} sin filas en el registro con nombre. Se usan solo los conjuntos de HIBP ya mapeados y el contexto del regulador.`
-			: country.register
-				? `${rows} register rows dated 2026 in ${name}, with each figure labeled and links to the global comparison.`
-				: `${name} coverage with no named-register rows. Only already-mapped HIBP datasets and regulator context are used.`;
+		country.code === "AU"
+			? lang === "es"
+				? "Woolworths, Australia Post, Quest, Origin y otros incidentes de 2026, con la fuente de cada cifra."
+				: "Woolworths, Australia Post, Quest, Origin, and other 2026 incidents, with the source of each figure."
+			: lang === "es"
+				? `Incidentes de 2026 en ${name}, con cada cifra etiquetada y enlace a la comparación global.`
+				: `2026 incidents in ${name}, with each figure labeled and a link to the global comparison.`;
 	return {
 		slug: `biggest-data-breaches-of-2026-in-${country.slug}`,
 		category: lang === "es" ? "Resumen por país" : "Country roundup",

@@ -148,8 +148,8 @@ function renderLlms(root = defaultRoot) {
 			["spain", "Spain"],
 			["mexico", "Mexico"],
 			["brazil", "Brazil"],
-			["usa", "USA"],
-			["uk", "UK"],
+			["usa", "the USA"],
+			["uk", "the UK"],
 			["canada", "Canada"],
 			["australia", "Australia"],
 		].map(([slug, name]) =>
@@ -215,7 +215,7 @@ function renderLlms(root = defaultRoot) {
 			["mexico", "México"],
 			["brazil", "Brasil"],
 			["usa", "Estados Unidos"],
-			["uk", "Reino Unido"],
+			["uk", "el Reino Unido"],
 			["canada", "Canadá"],
 			["australia", "Australia"],
 		].map(([slug, name]) =>

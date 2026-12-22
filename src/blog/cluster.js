@@ -42,14 +42,18 @@ export const CLUSTER_COUNTRIES = [
 		code: "US",
 		slug: "usa",
 		en: "USA",
+		enIn: "the USA",
 		es: "Estados Unidos",
+		esIn: "Estados Unidos",
 		register: { en: "/data-breaches/usa/", es: "/es/brechas/estados-unidos/" },
 	},
 	{
 		code: "GB",
 		slug: "uk",
 		en: "UK",
+		enIn: "the UK",
 		es: "Reino Unido",
+		esIn: "el Reino Unido",
 		register: { en: "/data-breaches/uk/", es: "/es/brechas/reino-unido/" },
 	},
 	{
@@ -79,4 +83,9 @@ export function countryPostPath(lang, country) {
 
 export function countryBySlug(slug) {
 	return CLUSTER_COUNTRIES.find((country) => country.slug === slug) || null;
+}
+
+export function countryInName(country, lang) {
+	if (lang === "es") return country.esIn || country.es;
+	return country.enIn || country.en;
 }
