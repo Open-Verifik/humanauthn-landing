@@ -1,0 +1,242 @@
+{
+	"slug": "ikea",
+	"company": "IKEA",
+	"datePublished": "2026-12-22",
+	"dateModified": "2026-12-22",
+	"paths": {
+		"en": "/data-breach/ikea/",
+		"es": "/es/brechas/ikea/"
+	},
+	"en": {
+		"llmsTitle": "IKEA customer data breach",
+		"llmsDescription": "Ingka confirmed a Yotpo review-provider breach affecting some IKEA customers. Market notices differ, and no total headcount was published.",
+		"title": "IKEA data breach: what happened | HumanAuthn",
+		"description": "Ingka Group confirmed a December 2026 breach at review provider Yotpo. Finland listed names or nicknames, emails, and reviewed-product details. No customer total was published.",
+		"h1": "IKEA data breach: what happened",
+		"summary": "Ingka Group, IKEA’s largest franchisee, said Yotpo, a third-party provider that supports customer ratings and product reviews on IKEA.com, notified its customers of a data security incident on 10 December 2026. Ingka issued a first statement on 16 December and confirmed on 17 December that a data breach had occurred within the service provider’s systems. IKEA Finland told Family members on 19 December that people who reviewed a product in 2024 or earlier may be affected, and listed the name or nickname used on the review, the email address, and information about the reviewed product. Channel NewsAsia reported that IKEA Singapore listed a broader set, including order numbers and order dates, and said there was no indication that passwords or payment details were affected. As of 21 December, the company had not published how many customers were affected or a complete list of countries. Spain is not confirmed in the sources used here.",
+		"facts": [
+			{
+				"label": "Yotpo notice",
+				"value": "10 December 2026",
+				"note": "Ingka said Yotpo notified its customers of a data security incident on that date."
+			},
+			{
+				"label": "Ingka confirmation",
+				"value": "17 December 2026",
+				"note": "Ingka’s 16 December statement described an incident. Cyber Security News reported that Ingka confirmed the breach on 17 December."
+			},
+			{
+				"label": "Finland notice",
+				"value": "Reviews from 2024 or earlier",
+				"note": "IKEA Finland listed name or nickname, email address, and reviewed-product information. It said the incident affects a limited number of customers and published no count."
+			},
+			{
+				"label": "Singapore disclosure",
+				"value": "Order numbers and dates included",
+				"note": "Channel NewsAsia reported IKEA Singapore’s list, including order numbers and dates. That market said there was no indication passwords or payment details were affected."
+			},
+			{
+				"label": "Company headcount",
+				"value": "Not published",
+				"note": "As of 21 December 2026, Ingka had not said how many customers were affected or published a complete country list."
+			}
+		],
+		"timeline": [
+			{
+				"id": "incident-2026",
+				"latest": true,
+				"date": "December 2026",
+				"datePill": "DECEMBER 2026",
+				"kicker": "Ingka confirmation 17 Dec 2026",
+				"metaPill": "Confirmed Dec 17, 2026",
+				"impact": "Headcount not published",
+				"title": "Breach at review provider Yotpo",
+				"summary": "Yotpo notified customers on 10 December 2026. Ingka confirmed a breach in the provider’s systems on 17 December. Market notices then described which reviewers may be affected. The total number of IKEA customers remains unknown.",
+				"body": "Yotpo notified customers on 10 December 2026. Ingka confirmed a breach in the provider’s systems on 17 December. Market notices then described which reviewers may be affected. The total number of IKEA customers remains unknown.",
+				"exposed": [
+					"Names or nicknames, in market notices",
+					"Email addresses, in market notices",
+					"Reviewed-product details, in the Finland notice",
+					"Order numbers and dates, in the Singapore disclosure"
+				]
+			}
+		],
+		"compromised": [
+			{
+				"id": "data-2026",
+				"heading": "December 2026 Yotpo incident",
+				"confirmedLabel": "Confirmed by Ingka or a cited IKEA market notice",
+				"confirmed": [
+					"Ingka confirmed a data breach within Yotpo’s systems",
+					"IKEA Finland: name or nickname used on a product review",
+					"IKEA Finland: email address",
+					"IKEA Finland: information relating to the reviewed IKEA product",
+					"IKEA Finland: customers who submitted a review in 2024 or earlier may be affected",
+					"IKEA Denmark’s site: IKEA Family members who reviewed a product in 2024 or earlier had information accessed and downloaded"
+				],
+				"hibpLabel": "",
+				"hibp": [],
+				"hibpNote": "",
+				"notConfirmedLabel": "Market-specific items, unpublished counts, and unconfirmed markets",
+				"notConfirmed": [
+					"IKEA Singapore, as reported by Channel NewsAsia: first names and surname initials, emails, country, reviews, ratings, order numbers, and order dates",
+					"IKEA Singapore said there was no indication that payment details, passwords, or any other data were affected. That statement is about the Singapore disclosure",
+					"How many IKEA customers were affected",
+					"A complete list of countries involved",
+					"Whether IKEA customers in Spain were affected",
+					"How the attacker gained access, which Ingka’s statement has not explained"
+				],
+				"extra": "IKEA Finland said the provider confirmed that customer data was accessed and copied, that the breach was contained, and that additional security measures were implemented. It advised customers not to open links or attachments in unexpected messages about orders, refunds, warranties, or deliveries. Cyber Security News reported that, as of 21 December 2026, the company had not published a headcount or a complete country list. Notices identify groups of customers who may be affected, not a confirmed census of everyone whose data was copied."
+			}
+		],
+		"sources": [
+			{
+				"title": "IKEA Data Breach Exposes Customers’ Names and Emails in Hack of Review Partner",
+				"url": "https://cybersecuritynews.com/ikea-customer-data-breach/",
+				"publisher": "Cyber Security News"
+			},
+			{
+				"title": "Third-Party Data Security Incident — Yotpo",
+				"url": "https://www.ingka.com/newsroom/corporate-statements/third-party-data-security-incident-yotpo/",
+				"publisher": "Ingka Group"
+			},
+			{
+				"title": "Personal data breach involving a service provider managing IKEA product reviews",
+				"url": "https://www.ikea.com/fi/en/customer-service/personal-data-breach-involving-a-service-provider-managing-ikea-product-reviews-pubac5a45e0/",
+				"publisher": "IKEA Finland"
+			},
+			{
+				"title": "Ikea Singapore customer data exposed in breach involving third-party vendor Yotpo",
+				"url": "https://www.channelnewsasia.com/singapore/ikea-singapore-customer-data-exposed-data-breach-yotpo-6727826",
+				"publisher": "CNA"
+			},
+			{
+				"title": "IKEA Denmark notice on a data breach affecting some IKEA Family members",
+				"url": "https://www.ikea.com/dk/da/",
+				"publisher": "IKEA Denmark"
+			}
+		],
+		"related": [
+			{ "href": "/data-breaches/", "label": "Data Breaches register" },
+			{ "href": "/learning/identity/multi-factor-authentication/", "label": "Multi-factor authentication" },
+			{ "href": "/under-attack/", "label": "Under attack?" },
+			{ "href": "/solutions/customer-iam/", "label": "Customer IAM" }
+		]
+	},
+	"es": {
+		"llmsTitle": "Brecha de datos de clientes de IKEA",
+		"llmsDescription": "Ingka confirmó una brecha en el proveedor de reseñas Yotpo que afectó a algunos clientes de IKEA. Los avisos por mercado difieren y no se publicó un recuento total.",
+		"title": "Brecha de datos de IKEA: qué ocurrió | HumanAuthn",
+		"description": "Ingka Group confirmó en diciembre de 2026 una brecha en el proveedor de reseñas Yotpo. Finlandia listó nombres o apodos, correos y datos del producto reseñado. No se publicó un total de clientes.",
+		"h1": "Brecha de datos de IKEA: qué ocurrió",
+		"summary": "Ingka Group, el mayor franquiciado de IKEA, dijo que Yotpo, un proveedor externo que apoya las valoraciones y reseñas de productos en IKEA.com, avisó a sus clientes de un incidente de seguridad el 10 de diciembre de 2026. Ingka publicó una primera declaración el 16 de diciembre y confirmó el 17 de diciembre que se había producido una brecha en los sistemas del proveedor. IKEA Finlandia dijo el 19 de diciembre a los miembros Family que quienes reseñaron un producto en 2024 o antes pueden estar afectados, y listó el nombre o apodo usado en la reseña, el correo e información del producto reseñado. Channel NewsAsia informó que IKEA Singapur listó un conjunto más amplio, incluidos números y fechas de pedido, y dijo que no había indicios de que se hubieran visto afectadas contraseñas o datos de pago. A 21 de diciembre, la empresa no había publicado cuántos clientes resultaron afectados ni una lista completa de países. España no está confirmada en las fuentes usadas aquí.",
+		"facts": [
+			{
+				"label": "Aviso de Yotpo",
+				"value": "10 de diciembre de 2026",
+				"note": "Ingka dijo que Yotpo avisó a sus clientes de un incidente de seguridad de datos ese día."
+			},
+			{
+				"label": "Confirmación de Ingka",
+				"value": "17 de diciembre de 2026",
+				"note": "La declaración de Ingka del 16 de diciembre describió un incidente. Cyber Security News informó que Ingka confirmó la brecha el 17 de diciembre."
+			},
+			{
+				"label": "Aviso de Finlandia",
+				"value": "Reseñas de 2024 o anteriores",
+				"note": "IKEA Finlandia listó nombre o apodo, correo e información del producto reseñado. Dijo que el incidente afecta a un número limitado de clientes y no publicó un recuento."
+			},
+			{
+				"label": "Divulgación de Singapur",
+				"value": "Incluye números y fechas de pedido",
+				"note": "Channel NewsAsia recogió la lista de IKEA Singapur, incluidos números y fechas de pedido. Ese mercado dijo que no había indicios de que se hubieran visto afectadas contraseñas o datos de pago."
+			},
+			{
+				"label": "Recuento de la empresa",
+				"value": "No publicado",
+				"note": "A 21 de diciembre de 2026, Ingka no había dicho cuántos clientes resultaron afectados ni publicado una lista completa de países."
+			}
+		],
+		"timeline": [
+			{
+				"id": "incidente-2026",
+				"latest": true,
+				"date": "Diciembre 2026",
+				"datePill": "DICIEMBRE 2026",
+				"kicker": "Confirmación de Ingka el 17 dic 2026",
+				"metaPill": "Confirmado el 17 dic 2026",
+				"impact": "Recuento no publicado",
+				"title": "Brecha en el proveedor de reseñas Yotpo",
+				"summary": "Yotpo avisó a sus clientes el 10 de diciembre de 2026. Ingka confirmó una brecha en los sistemas del proveedor el 17 de diciembre. Los avisos por mercado describieron después qué autores de reseñas pueden estar afectados. El número total de clientes de IKEA sigue siendo desconocido.",
+				"body": "Yotpo avisó a sus clientes el 10 de diciembre de 2026. Ingka confirmó una brecha en los sistemas del proveedor el 17 de diciembre. Los avisos por mercado describieron después qué autores de reseñas pueden estar afectados. El número total de clientes de IKEA sigue siendo desconocido.",
+				"exposed": [
+					"Nombres o apodos, en avisos por mercado",
+					"Correos electrónicos, en avisos por mercado",
+					"Datos del producto reseñado, en el aviso de Finlandia",
+					"Números y fechas de pedido, en la divulgación de Singapur"
+				]
+			}
+		],
+		"compromised": [
+			{
+				"id": "datos-2026",
+				"heading": "Incidente de Yotpo de diciembre de 2026",
+				"confirmedLabel": "Confirmado por Ingka o por un aviso de mercado de IKEA citado",
+				"confirmed": [
+					"Ingka confirmó una brecha de datos en los sistemas de Yotpo",
+					"IKEA Finlandia: nombre o apodo usado en una reseña de producto",
+					"IKEA Finlandia: dirección de correo electrónico",
+					"IKEA Finlandia: información relativa al producto de IKEA reseñado",
+					"IKEA Finlandia: pueden estar afectados quienes enviaron una reseña en 2024 o antes",
+					"El sitio de IKEA Dinamarca: se accedió y se descargó información de miembros de IKEA Family que reseñaron un producto en 2024 o antes"
+				],
+				"hibpLabel": "",
+				"hibp": [],
+				"hibpNote": "",
+				"notConfirmedLabel": "Datos de un mercado, recuentos no publicados y mercados no confirmados",
+				"notConfirmed": [
+					"IKEA Singapur, según Channel NewsAsia: nombres y la inicial del apellido, correos, país, reseñas, valoraciones, números y fechas de pedido",
+					"IKEA Singapur dijo que no había indicios de que se hubieran visto afectados datos de pago, contraseñas u otros datos. Esa declaración se refiere a la divulgación de Singapur",
+					"Cuántos clientes de IKEA resultaron afectados",
+					"Una lista completa de los países implicados",
+					"Si resultaron afectados clientes de IKEA en España",
+					"Cómo obtuvo acceso el atacante, algo que la declaración de Ingka no ha explicado"
+				],
+				"extra": "IKEA Finlandia dijo que el proveedor confirmó que se accedió a datos de clientes y se copiaron, que la brecha quedó contenida y que se aplicaron medidas de seguridad adicionales. Aconsejó no abrir enlaces ni adjuntos en mensajes inesperados sobre pedidos, reembolsos, garantías o entregas. Cyber Security News informó que, a 21 de diciembre de 2026, la empresa no había publicado un recuento ni una lista completa de países. Los avisos identifican grupos de clientes que pueden estar afectados, no un censo confirmado de todas las personas cuyos datos se copiaron."
+			}
+		],
+		"sources": [
+			{
+				"title": "Una brecha de IKEA expone nombres y correos de clientes por el hackeo de un socio de reseñas",
+				"url": "https://cybersecuritynews.com/ikea-customer-data-breach/",
+				"publisher": "Cyber Security News"
+			},
+			{
+				"title": "Incidente de seguridad de datos de un tercero: Yotpo",
+				"url": "https://www.ingka.com/newsroom/corporate-statements/third-party-data-security-incident-yotpo/",
+				"publisher": "Ingka Group"
+			},
+			{
+				"title": "Brecha de datos personales en un proveedor que gestiona las reseñas de productos de IKEA",
+				"url": "https://www.ikea.com/fi/en/customer-service/personal-data-breach-involving-a-service-provider-managing-ikea-product-reviews-pubac5a45e0/",
+				"publisher": "IKEA Finlandia"
+			},
+			{
+				"title": "Datos de clientes de Ikea Singapur expuestos en una brecha del proveedor Yotpo",
+				"url": "https://www.channelnewsasia.com/singapore/ikea-singapore-customer-data-exposed-data-breach-yotpo-6727826",
+				"publisher": "CNA"
+			},
+			{
+				"title": "Aviso de IKEA Dinamarca sobre una brecha que afecta a algunos miembros de IKEA Family",
+				"url": "https://www.ikea.com/dk/da/",
+				"publisher": "IKEA Dinamarca"
+			}
+		],
+		"related": [
+			{ "href": "/es/brechas/", "label": "Registro de brechas de datos" },
+			{ "href": "/es/aprendizaje/identity/multi-factor-authentication/", "label": "Autenticación multifactor" },
+			{ "href": "/es/bajo-ataque/", "label": "¿Bajo ataque?" },
+			{ "href": "/es/solutions/customer-iam/", "label": "IAM de clientes" }
+		]
+	}
+}

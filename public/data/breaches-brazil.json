@@ -1,5 +1,56 @@
 [
   {
+    "id": "br-nubank-2026-12-18",
+    "country": "BR",
+    "date": "2026-12-18",
+    "organization": "Nubank",
+    "domain": "nubank.com.br",
+    "sector": "Digital banking",
+    "org_type": "private",
+    "data_types": [
+      "Names",
+      "Government ID numbers",
+      "Dates of birth",
+      "Contact details (phone, address)",
+      "Financial records"
+    ],
+    "data_types_es": [
+      "Nombres",
+      "Números de documento de identidad",
+      "Fechas de nacimiento",
+      "Datos de contacto (teléfono, dirección)",
+      "Registros financieros"
+    ],
+    "records_affected": null,
+    "risk": "high",
+    "status": "unconfirmed",
+    "summary_en": "Dark Web Informer posted on 18 December 2026 that 120 million alleged Nubank records were offered for $3,430. The post said the figure counts database records, not necessarily that many customers, and that the claim was unverified. On 19 December Nubank said the leak claims are false and that the disclosed data does not belong to Nubank.",
+    "summary_es": "Dark Web Informer publicó el 18 de diciembre de 2026 que se ofrecían 120 millones de presuntos registros de Nubank por 3.430 dólares. El post dijo que la cifra cuenta registros de una base de datos, no necesariamente esa cantidad de clientes, y que la afirmación no estaba verificada. El 19 de diciembre Nubank dijo que las alegaciones de filtración son falsas y que los datos divulgados no pertenecen a Nubank.",
+    "sources": [
+      {
+        "title": "Dark Web Informer post on the alleged Nubank dataset",
+        "url": "https://x.com/DarkWebInformer/status/2133977867386065114",
+        "publisher": "Dark Web Informer"
+      },
+      {
+        "title": "Statement: Nubank says claims of a customer data leak are false",
+        "url": "https://nu.com/en/newsroom/company/nubank-says-claims-of-a-customer-data-leak-are-false",
+        "publisher": "Nubank"
+      },
+      {
+        "title": "Nubank nega suposto vazamento de dados após anúncio na dark web",
+        "url": "https://www.seudinheiro.com/2026/empresas/nubank-nega-suposto-vazamento-de-dados-apos-anuncio-na-dark-web-veja-o-que-diz-a-fintech-miql/",
+        "publisher": "Seu Dinheiro"
+      }
+    ],
+    "records_note": "120 million is an unverified advertised record count, not a confirmed customer count. Nubank denied the claim.",
+    "flags": [
+      "scope_unconfirmed"
+    ],
+    "date_basis": "Dark Web Informer post of 18 Dec 2026; Nubank denial published 19 Dec 2026",
+    "company_slug": "nubank"
+  },
+  {
     "id": "br-gol-2026-12-15",
     "country": "BR",
     "date": "2026-12-15",

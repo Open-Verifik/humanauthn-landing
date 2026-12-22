@@ -1,18 +1,18 @@
 {
   "summary": {
-    "total": 599,
+    "total": 603,
     "countries": 57,
-    "data_breaches": 319,
+    "data_breaches": 323,
     "iam_hacks": 280,
-    "humanauthn": 124,
-    "hibp": 475
+    "humanauthn": 129,
+    "hibp": 474
   },
   "skipped": {
     "spam_or_fabricated_or_retired": 30,
     "no_domain": 27,
-    "duplicate_domain": 7,
+    "duplicate_domain": 8,
     "unmapped_country": 484,
     "unverified": 40
   },
-  "generated_at": "2026-12-21T17:33:32.353Z"
+  "generated_at": "2026-12-22T19:09:59.032Z"
 }

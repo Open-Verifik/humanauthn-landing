@@ -110,6 +110,42 @@ export const WAVE1_COMPANIES = [
 		domains: ["instructure.com", "canvas.instructure.com"],
 		country: "US",
 	},
+	{
+		slug: "w3c",
+		company: "W3C",
+		names: ["w3c", "worldwidewebconsortium", "worldwidewebconsortiumw3c"],
+		domains: ["w3.org"],
+		country: "US",
+	},
+	{
+		slug: "nubank",
+		company: "Nubank",
+		names: ["nubank", "nu"],
+		domains: ["nubank.com.br", "nubank.com", "nu.com.br", "nu.com"],
+		country: "BR",
+	},
+	{
+		slug: "usps",
+		company: "USPS",
+		names: ["usps", "unitedstatespostalservice", "uspostalservice"],
+		domains: ["usps.com", "usps.gov"],
+		country: "US",
+	},
+	{
+		slug: "ikea",
+		company: "IKEA",
+		names: ["ikea", "ingka", "ingkagroup"],
+		prefixes: ["ikea"],
+		domains: ["ikea.com", "ingka.com"],
+		country: "FI",
+	},
+	{
+		slug: "nestle",
+		company: "Nestlé",
+		names: ["nestle", "nestlé"],
+		domains: ["nestle.com"],
+		country: "CH",
+	},
 ];
 
 export function normalizeCompanyToken(value) {

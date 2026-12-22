@@ -121,7 +121,7 @@ HumanAuthn is a face verification product from Verifik. It checks a live person 
 
 ## Tools and registers
 
-- [Data Breaches Map](https://humanauthn.com/data-breaches/): Interactive 3D Data Breaches Map covering 599 cited data breaches and IAM hacks across 57 countries, combining HumanAuthn and HIBP records.
+- [Data Breaches Map](https://humanauthn.com/data-breaches/): Interactive 3D Data Breaches Map covering 603 cited data breaches and IAM hacks across 57 countries, combining HumanAuthn and HIBP records.
 - [Data breaches in Spain](https://humanauthn.com/data-breaches/spain/): Cited data breaches in Spain from the HumanAuthn register.
 - [Data breaches in Brazil](https://humanauthn.com/data-breaches/brazil/): Cited data breaches in Brazil from the HumanAuthn register.
 - [Data breaches in Colombia](https://humanauthn.com/data-breaches/colombia/): Cited data breaches in Colombia from the HumanAuthn register.
@@ -139,11 +139,16 @@ HumanAuthn is a face verification product from Verifik. It checks a live person 
 - [DoorDash data breach](https://humanauthn.com/data-breach/doordash/): What happened in the DoorDash breaches of 2019, 2022, and 2026, and what to do next.
 - [Equifax data breach](https://humanauthn.com/data-breach/equifax/): What happened in the 2017 Equifax breach, and what to do next.
 - [Facebook data breach](https://humanauthn.com/data-breach/facebook/): What happened in the Facebook contact-importer incident whose data was dumped in 2021, and what to do next.
+- [IKEA customer data breach](https://humanauthn.com/data-breach/ikea/): Ingka confirmed a Yotpo review-provider breach affecting some IKEA customers. Market notices differ, and no total headcount was published.
 - [Instructure Canvas data breach](https://humanauthn.com/data-breach/instructure/): Instructure’s 2026 Canvas breach, the unverified ShinyHunters headcount claims, and the September 2025 Salesforce incident.
+- [Nestlé data breach](https://humanauthn.com/data-breach/nestle/): Nestlé confirmed unauthorized access to employee, consumer, and partner data. Have I Been Pwned indexed over 1 million unique emails. Nestlé published no headcount.
+- [Nubank alleged data breach](https://humanauthn.com/data-breach/nubank/): The unverified 18 December 2026 claim of 120 million Nubank records, and Nubank’s 19 December denial.
 - [Santander data breach](https://humanauthn.com/data-breach/santander/): What Santander confirmed in its May 14, 2024 statement, and what to do next.
 - [T-Mobile data breach](https://humanauthn.com/data-breach/t-mobile/): What happened in the T-Mobile breaches disclosed in 2021 and 2023, and what to do next.
 - [Ticketmaster data breach](https://humanauthn.com/data-breach/ticketmaster/): What happened in the Ticketmaster incidents of 2024 and 2026, and what to do next.
 - [Uber data breach](https://humanauthn.com/data-breach/uber/): What happened in the Uber incidents of 2016 and 2022, and what to do next.
+- [USPS cyber incident](https://humanauthn.com/data-breach/usps/): USPS confirmed a December 2026 cybersecurity incident. The Cabal’s database-theft claim remains unverified, and USPS has not confirmed that data was stolen.
+- [W3C data breach](https://humanauthn.com/data-breach/w3c/): W3C’s confirmed December 2026 intrusion through the Nu HTML Checker, hashed account passwords, and what the organization has not counted.
 - [Under Attack](https://humanauthn.com/under-attack/): Talk to the HumanAuthn team about protection against data breaches.
 - [Signature Generator](https://humanauthn.com/signature-generator/): Free online signature generator. Draw or type a signature and download a PNG.
 - [Book a Meeting](https://humanauthn.com/en/book-meeting/): Choose a time for a meeting with HumanAuthn. A calendar invitation is sent by email.
@@ -257,7 +262,7 @@ HumanAuthn is a face verification product from Verifik. It checks a live person 
 
 ### Herramientas y registros
 
-- [Mapa de brechas de datos](https://humanauthn.com/es/brechas/): Mapa 3D interactivo de brechas de datos con 599 incidentes y ataques IAM citados en 57 países, combinando el registro de HumanAuthn y HIBP.
+- [Mapa de brechas de datos](https://humanauthn.com/es/brechas/): Mapa 3D interactivo de brechas de datos con 603 incidentes y ataques IAM citados en 57 países, combinando el registro de HumanAuthn y HIBP.
 - [Brechas en España](https://humanauthn.com/es/brechas/espana/): Brechas de datos citadas en España del registro de HumanAuthn.
 - [Brechas en Brasil](https://humanauthn.com/es/brechas/brasil/): Brechas de datos citadas en Brasil del registro de HumanAuthn.
 - [Brechas en Colombia](https://humanauthn.com/es/brechas/colombia/): Brechas de datos citadas en Colombia del registro de HumanAuthn.
@@ -275,11 +280,16 @@ HumanAuthn is a face verification product from Verifik. It checks a live person 
 - [Brecha de datos de DoorDash](https://humanauthn.com/es/brechas/doordash/): Qué ocurrió en las brechas de DoorDash de 2019, 2022 y 2026, y qué hacer a continuación.
 - [Brecha de datos de Equifax](https://humanauthn.com/es/brechas/equifax/): Qué ocurrió en la brecha de Equifax de 2017 y qué hacer a continuación.
 - [Brecha de datos de Facebook](https://humanauthn.com/es/brechas/facebook/): Qué ocurrió en el incidente del importador de contactos de Facebook cuyos datos se publicaron en 2021 y qué hacer a continuación.
+- [Brecha de datos de clientes de IKEA](https://humanauthn.com/es/brechas/ikea/): Ingka confirmó una brecha en el proveedor de reseñas Yotpo que afectó a algunos clientes de IKEA. Los avisos por mercado difieren y no se publicó un recuento total.
 - [Brecha de datos de Instructure Canvas](https://humanauthn.com/es/brechas/instructure/): La brecha de Canvas de Instructure en 2026, las cifras no verificadas de ShinyHunters y el incidente de Salesforce de septiembre de 2025.
+- [Brecha de datos de Nestlé](https://humanauthn.com/es/brechas/nestle/): Nestlé confirmó un acceso no autorizado a datos de empleados, consumidores y socios. Have I Been Pwned indexó más de 1 millón de correos únicos. Nestlé no publicó un recuento.
+- [Presunta brecha de datos de Nubank](https://humanauthn.com/es/brechas/nubank/): La afirmación no verificada del 18 de diciembre de 2026 sobre 120 millones de registros de Nubank, y la negativa de Nubank del 19 de diciembre.
 - [Brecha de datos de Santander](https://humanauthn.com/es/brechas/santander/): Qué confirmó Santander en su declaración del 14 de mayo de 2024 y qué hacer a continuación.
 - [Brecha de datos de T-Mobile](https://humanauthn.com/es/brechas/t-mobile/): Qué ocurrió en las brechas de T-Mobile reveladas en 2021 y 2023 y qué hacer a continuación.
 - [Brecha de datos de Ticketmaster](https://humanauthn.com/es/brechas/ticketmaster/): Qué ocurrió en los incidentes de Ticketmaster de 2024 y 2026 y qué hacer a continuación.
 - [Brecha de datos de Uber](https://humanauthn.com/es/brechas/uber/): Qué ocurrió en los incidentes de Uber de 2016 y 2022 y qué hacer a continuación.
+- [Incidente cibernético de USPS](https://humanauthn.com/es/brechas/usps/): USPS confirmó un incidente de ciberseguridad en diciembre de 2026. La afirmación de The Cabal sobre bases robadas sigue sin verificar, y USPS no ha confirmado que se sustrajeran datos.
+- [Brecha de datos del W3C](https://humanauthn.com/es/brechas/w3c/): La intrusión confirmada del W3C en diciembre de 2026 a través del Nu HTML Checker, las contraseñas con hash y lo que la organización no ha contado.
 - [Bajo ataque](https://humanauthn.com/es/bajo-ataque/): Habla con el equipo de HumanAuthn sobre protección ante brechas de datos.
 - [Generador de firmas](https://humanauthn.com/es/generador-de-firmas/): Generador de firmas en línea gratis. Dibuja o escribe una firma y descárgala en PNG.
 - [Agenda una reunión](https://humanauthn.com/es/book-meeting/): Elige un horario para una reunión con HumanAuthn. La invitación al calendario se envía por correo.

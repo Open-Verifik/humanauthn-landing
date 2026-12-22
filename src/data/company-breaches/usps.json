@@ -1,0 +1,228 @@
+{
+	"slug": "usps",
+	"company": "USPS",
+	"datePublished": "2026-12-22",
+	"dateModified": "2026-12-22",
+	"paths": {
+		"en": "/data-breach/usps/",
+		"es": "/es/brechas/usps/"
+	},
+	"en": {
+		"llmsTitle": "USPS cyber incident",
+		"llmsDescription": "USPS confirmed a December 2026 cybersecurity incident. The Cabal’s database-theft claim remains unverified, and USPS has not confirmed that data was stolen.",
+		"title": "USPS cyber incident: what happened | HumanAuthn",
+		"description": "USPS confirmed a December 2026 cybersecurity incident and said it was contained. The Cabal claimed stolen databases, including about 5,700 plaintext passwords. That theft claim is unverified.",
+		"h1": "USPS cyber incident: what happened",
+		"summary": "The U.S. Postal Service said it is aware of a cybersecurity incident, investigated and contained the activity, and found no indication of a widespread attack on the Postal Service enterprise. A group calling itself The Cabal listed USPS on 19 December 2026 and claimed it had stolen internal databases. USPS has not confirmed that any data was stolen. Reuters reported that the group did not post samples and that Reuters had not verified the claim. Cyber Security News likewise said officials had not confirmed that any data left the agency. Later reports differ on whether a sample was posted or held for payment. The Cabal’s claimed data classes, including at least 5,700 plaintext passwords, remain unverified.",
+		"facts": [
+			{
+				"label": "Claim listed",
+				"value": "19 December 2026",
+				"note": "The Cabal listed USPS on its site that day, according to Reuters reporting carried by CNA and Cyber Security News."
+			},
+			{
+				"label": "USPS confirmation",
+				"value": "Incident contained",
+				"note": "USPS said it investigated, contained, and remediated the activity, and that systems remained operational for the holiday season."
+			},
+			{
+				"label": "Data theft",
+				"value": "Not confirmed by USPS",
+				"note": "A USPS spokesperson did not answer whether data was stolen. Officials have not confirmed that data left the agency."
+			},
+			{
+				"label": "Unverified password claim",
+				"value": "At least 5,700 plaintext passwords",
+				"note": "The Cabal made this claim. Reuters and Cyber Security News said it was not independently verified."
+			},
+			{
+				"label": "Company headcount",
+				"value": "Not published",
+				"note": "USPS has not published a count of people, accounts, or records affected."
+			}
+		],
+		"timeline": [
+			{
+				"id": "incident-2026",
+				"latest": true,
+				"date": "December 2026",
+				"datePill": "DECEMBER 2026",
+				"kicker": "Claim 19 Dec; USPS statements 21–22 Dec",
+				"metaPill": "Claim Dec 19, 2026",
+				"impact": "Incident confirmed; theft unverified",
+				"title": "Confirmed incident, unverified database-theft claim",
+				"summary": "The Cabal claimed on 19 December 2026 that it had stolen USPS databases. USPS said it contained a cybersecurity incident and that mail systems remained available. USPS did not confirm data theft.",
+				"body": "The Cabal claimed on 19 December 2026 that it had stolen USPS databases. USPS said it contained a cybersecurity incident and that mail systems remained available. USPS did not confirm data theft.",
+				"exposed": [
+					"No data class confirmed as stolen by USPS",
+					"Claimed classes remain unverified"
+				]
+			}
+		],
+		"compromised": [
+			{
+				"id": "data-2026",
+				"heading": "December 2026 incident",
+				"confirmedLabel": "Confirmed by USPS",
+				"confirmed": [
+					"USPS said it is aware of the incident",
+					"USPS said it investigated, contained, and remediated the activity",
+					"USPS said it had no indication of a widespread attack on the Postal Service enterprise",
+					"USPS said systems remained available and operational for the holiday season"
+				],
+				"hibpLabel": "",
+				"hibp": [],
+				"hibpNote": "",
+				"notConfirmedLabel": "Unverified claims and items USPS has not confirmed",
+				"notConfirmed": [
+					"The Cabal claimed records tied to PostalOne, the business mailing program",
+					"The Cabal claimed customer business location ID numbers, an employee directory, and corporate locations",
+					"The Cabal claimed postage transactions, check payments, and user sign-in details",
+					"The Cabal claimed at least 5,700 passwords stored in readable form",
+					"USPS has not said that customer package data was taken",
+					"USPS has not published a headcount",
+					"Reports conflict on whether a sample was posted or held for payment"
+				],
+				"extra": "Cyber Security News, citing Reuters, said the group did not publish samples and that Reuters had not verified the claim. BleepingComputer later reported that the group was demanding payment to release a 7.7 MB sample archive, and said BleepingComputer had not independently verified the hackers’ claims. The Record reported that a small sample was posted. Those sample reports conflict. This page treats every claimed data class as unverified until USPS or an independent review confirms it."
+			}
+		],
+		"sources": [
+			{
+				"title": "USPS Investigating Cyberattack After Hackers Claimed to Have Stolen Internal Databases",
+				"url": "https://cybersecuritynews.com/usps-cyberattack-data-breach/",
+				"publisher": "Cyber Security News"
+			},
+			{
+				"title": "US Postal Service tackles cyber incident in wake of hacking group claims",
+				"url": "https://www.channelnewsasia.com/business/us-postal-service-cyber-incident-hacking-group-claims-6730846",
+				"publisher": "CNA / Reuters"
+			},
+			{
+				"title": "USPS confirms cyberattack after 'The Cabal' claims data theft",
+				"url": "https://www.bleepingcomputer.com/news/security/usps-confirms-cyberattack-after-the-cabal-claims-data-theft/",
+				"publisher": "BleepingComputer"
+			},
+			{
+				"title": "USPS says it contained cyberattack after finding suspicious activity on servers",
+				"url": "https://therecord.media/usps-contained-cyberattack-after-suspicious-activity",
+				"publisher": "The Record"
+			}
+		],
+		"related": [
+			{ "href": "/data-breaches/", "label": "Data Breaches register" },
+			{ "href": "/data-breaches/usa/", "label": "USPS in the USA register" },
+			{ "href": "/learning/identity/multi-factor-authentication/", "label": "Multi-factor authentication" },
+			{ "href": "/under-attack/", "label": "Under attack?" },
+			{ "href": "/solutions/customer-iam/", "label": "Customer IAM" }
+		]
+	},
+	"es": {
+		"llmsTitle": "Incidente cibernético de USPS",
+		"llmsDescription": "USPS confirmó un incidente de ciberseguridad en diciembre de 2026. La afirmación de The Cabal sobre bases robadas sigue sin verificar, y USPS no ha confirmado que se sustrajeran datos.",
+		"title": "Incidente cibernético de USPS: qué ocurrió | HumanAuthn",
+		"description": "USPS confirmó un incidente de ciberseguridad en diciembre de 2026 y dijo que lo contuvo. The Cabal afirmó bases robadas, incluidas unas 5.700 contraseñas en texto plano. Esa afirmación de robo no está verificada.",
+		"h1": "Incidente cibernético de USPS: qué ocurrió",
+		"summary": "El Servicio Postal de Estados Unidos dijo que conoce un incidente de ciberseguridad, que investigó y contuvo la actividad, y que no halló indicios de un ataque generalizado a la empresa postal. Un grupo que se hace llamar The Cabal listó a USPS el 19 de diciembre de 2026 y afirmó haber robado bases de datos internas. USPS no ha confirmado que se sustrajera ningún dato. Reuters informó que el grupo no publicó muestras y que Reuters no había verificado la afirmación. Cyber Security News también dijo que los funcionarios no habían confirmado que algún dato saliera de la agencia. Informes posteriores discrepan sobre si se publicó una muestra o se retuvo a cambio de un pago. Las clases de datos afirmadas por The Cabal, incluidas al menos 5.700 contraseñas en texto plano, siguen sin verificar.",
+		"facts": [
+			{
+				"label": "Afirmación publicada",
+				"value": "19 de diciembre de 2026",
+				"note": "The Cabal listó a USPS ese día, según la cobertura de Reuters recogida por CNA y Cyber Security News."
+			},
+			{
+				"label": "Confirmación de USPS",
+				"value": "Incidente contenido",
+				"note": "USPS dijo que investigó, contuvo y remedió la actividad, y que los sistemas siguieron operativos en la temporada navideña."
+			},
+			{
+				"label": "Robo de datos",
+				"value": "No confirmado por USPS",
+				"note": "Un portavoz de USPS no respondió si se sustrajeron datos. Los funcionarios no han confirmado que algún dato saliera de la agencia."
+			},
+			{
+				"label": "Afirmación no verificada",
+				"value": "Al menos 5.700 contraseñas en texto plano",
+				"note": "The Cabal hizo esta afirmación. Reuters y Cyber Security News dijeron que no estaba verificada de forma independiente."
+			},
+			{
+				"label": "Recuento de la agencia",
+				"value": "No publicado",
+				"note": "USPS no ha publicado un recuento de personas, cuentas o registros afectados."
+			}
+		],
+		"timeline": [
+			{
+				"id": "incidente-2026",
+				"latest": true,
+				"date": "Diciembre 2026",
+				"datePill": "DICIEMBRE 2026",
+				"kicker": "Afirmación 19 dic; declaraciones 21–22 dic",
+				"metaPill": "Afirmación 19 dic 2026",
+				"impact": "Incidente confirmado; robo no verificado",
+				"title": "Incidente confirmado y afirmación de robo no verificada",
+				"summary": "The Cabal afirmó el 19 de diciembre de 2026 que había robado bases de USPS. USPS dijo que contuvo un incidente de ciberseguridad y que los sistemas de correo siguieron disponibles. USPS no confirmó el robo de datos.",
+				"body": "The Cabal afirmó el 19 de diciembre de 2026 que había robado bases de USPS. USPS dijo que contuvo un incidente de ciberseguridad y que los sistemas de correo siguieron disponibles. USPS no confirmó el robo de datos.",
+				"exposed": [
+					"Ninguna clase de datos confirmada como sustraída por USPS",
+					"Las clases afirmadas siguen sin verificar"
+				]
+			}
+		],
+		"compromised": [
+			{
+				"id": "datos-2026",
+				"heading": "Incidente de diciembre de 2026",
+				"confirmedLabel": "Confirmado por USPS",
+				"confirmed": [
+					"USPS dijo que conoce el incidente",
+					"USPS dijo que investigó, contuvo y remedió la actividad",
+					"USPS dijo que no tenía indicios de un ataque generalizado a la empresa postal",
+					"USPS dijo que los sistemas siguieron disponibles y operativos en la temporada navideña"
+				],
+				"hibpLabel": "",
+				"hibp": [],
+				"hibpNote": "",
+				"notConfirmedLabel": "Afirmaciones no verificadas y puntos que USPS no ha confirmado",
+				"notConfirmed": [
+					"The Cabal afirmó registros ligados a PostalOne, el programa de correo empresarial",
+					"The Cabal afirmó identificadores de ubicación comercial de clientes, un directorio de empleados y ubicaciones corporativas",
+					"The Cabal afirmó transacciones de franqueo, pagos con cheque y datos de inicio de sesión",
+					"The Cabal afirmó al menos 5.700 contraseñas guardadas en forma legible",
+					"USPS no ha dicho que se sustrajeran datos de paquetes de clientes",
+					"USPS no ha publicado un recuento",
+					"Los informes discrepan sobre si se publicó una muestra o se retuvo a cambio de un pago"
+				],
+				"extra": "Cyber Security News, citando a Reuters, dijo que el grupo no publicó muestras y que Reuters no había verificado la afirmación. BleepingComputer informó después que el grupo pedía un pago para liberar un archivo de muestra de 7,7 MB, y dijo que no había verificado de forma independiente las afirmaciones de los atacantes. The Record informó que se publicó una muestra pequeña. Esos informes sobre la muestra discrepan. Esta página trata cada clase de datos afirmada como no verificada hasta que USPS o una revisión independiente la confirme."
+			}
+		],
+		"sources": [
+			{
+				"title": "USPS investiga un ciberataque después de que unos atacantes afirmaran haber robado bases internas",
+				"url": "https://cybersecuritynews.com/usps-cyberattack-data-breach/",
+				"publisher": "Cyber Security News"
+			},
+			{
+				"title": "El Servicio Postal de EE. UU. afronta un incidente cibernético tras afirmaciones de un grupo de atacantes",
+				"url": "https://www.channelnewsasia.com/business/us-postal-service-cyber-incident-hacking-group-claims-6730846",
+				"publisher": "CNA / Reuters"
+			},
+			{
+				"title": "USPS confirma un ciberataque después de que The Cabal afirmara un robo de datos",
+				"url": "https://www.bleepingcomputer.com/news/security/usps-confirms-cyberattack-after-the-cabal-claims-data-theft/",
+				"publisher": "BleepingComputer"
+			},
+			{
+				"title": "USPS dice que contuvo un ciberataque tras hallar actividad sospechosa en servidores",
+				"url": "https://therecord.media/usps-contained-cyberattack-after-suspicious-activity",
+				"publisher": "The Record"
+			}
+		],
+		"related": [
+			{ "href": "/es/brechas/", "label": "Registro de brechas de datos" },
+			{ "href": "/es/brechas/estados-unidos/", "label": "USPS en el registro de Estados Unidos" },
+			{ "href": "/es/aprendizaje/identity/multi-factor-authentication/", "label": "Autenticación multifactor" },
+			{ "href": "/es/bajo-ataque/", "label": "¿Bajo ataque?" },
+			{ "href": "/es/solutions/customer-iam/", "label": "IAM de clientes" }
+		]
+	}
+}
