@@ -1,5 +1,50 @@
 [
   {
+    "id": "co-clinica-uros-2026-12-17",
+    "country": "CO",
+    "date": "2026-12-17",
+    "organization": "Clínica UROS S.A.S.",
+    "domain": "clinicauros.com",
+    "sector": "Healthcare",
+    "org_type": "private",
+    "data_types": [
+      "Health / medical records",
+      "Financial records"
+    ],
+    "data_types_es": [
+      "Datos de salud e historiales médicos",
+      "Registros financieros"
+    ],
+    "records_affected": null,
+    "risk": "very_high",
+    "status": "unconfirmed",
+    "summary_en": "On 19 November 2026 DUPIN labeled as unverified a WhiteArmor claim against Clínica UROS S.A.S. and associated clinics, and said the company had not confirmed it. On 17 December Elhacker.NET, citing a 16 December investigation, reported that an operator using the WhiteArmor brand stole about 896 GB from five Colombian clinics that used UROSOFT and deleted databases at three of them. The December figures come from researcher review of the operator's server. No cited source says the clinics confirmed the incident.",
+    "summary_es": "El 19 de noviembre de 2026 DUPIN etiquetó como no verificado un reclamo de WhiteArmor contra Clínica UROS S.A.S. y clínicas asociadas, y dijo que la empresa no lo había confirmado. El 17 de diciembre Elhacker.NET, citando una investigación del 16 de diciembre, informó que un operador con la marca WhiteArmor robó unos 896 GB de cinco clínicas colombianas que usaban UROSOFT y borró bases de datos en tres de ellas. Las cifras de diciembre salen de la revisión de investigadores del servidor del operador. Ninguna fuente citada dice que las clínicas confirmaran el incidente.",
+    "sources": [
+      {
+        "title": "Roban 896GB de cinco clínicas colombianas y borran bases de datos en tres",
+        "url": "https://blog.elhacker.net/2026/12/roban-896gb-de-cinco-clinicas.html",
+        "publisher": "Elhacker.NET"
+      },
+      {
+        "title": "WhiteArmor Hackers Steal 896GB From Five Colombian Clinics and Wipe Databases at Three",
+        "url": "https://cybersecuritynews.com/whitearmor-hackers/",
+        "publisher": "Cyber Security News"
+      },
+      {
+        "title": "Presunto hackeo a Clínica UROS en Colombia: el grupo Whitearmor reivindica un ataque de ransomware",
+        "url": "https://noticias.dupin.com.ar/2026/11/presunto-hackeo-a-clinica-uros-en-colombia-el-grupo-whitearmor-reivindica-un-ataque-de",
+        "publisher": "DUPIN Noticias"
+      }
+    ],
+    "records_note": "The December investigation reported 742,729 patient records from the operator's records; that count may include duplicates. It is not a clinic-confirmed headcount. DUPIN's 19 November report said the claim did not detail volume.",
+    "flags": [
+      "scope_unconfirmed"
+    ],
+    "date_basis": "Elhacker.NET publication dated 17 Dec 2026 of a 16 Dec investigation; DUPIN reported the unverified WhiteArmor claim on 19 Nov 2026. Intrusions were dated 6–19 Nov 2026 in the December reporting.",
+    "company_slug": "clinica-uros"
+  },
+  {
     "id": "co-buda-2026-11-26",
     "country": "CO",
     "date": "2026-11-26",

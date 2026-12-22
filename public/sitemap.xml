@@ -1850,4 +1850,18 @@
 		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/blog/biggest-data-breaches-of-2026-in-australia/"/>
 		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/blog/biggest-data-breaches-of-2026-in-australia/"/>
 	</url>
+	<url>
+		<loc>https://humanauthn.com/data-breach/clinica-uros/</loc>
+		<lastmod>2026-12-22</lastmod>
+		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/data-breach/clinica-uros/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/brechas/clinica-uros/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/data-breach/clinica-uros/"/>
+	</url>
+	<url>
+		<loc>https://humanauthn.com/es/brechas/clinica-uros/</loc>
+		<lastmod>2026-12-22</lastmod>
+		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/data-breach/clinica-uros/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/brechas/clinica-uros/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/data-breach/clinica-uros/"/>
+	</url>
 </urlset>

@@ -146,6 +146,13 @@ export const WAVE1_COMPANIES = [
 		domains: ["nestle.com"],
 		country: "CH",
 	},
+	{
+		slug: "clinica-uros",
+		company: "Clínica UROS S.A.S.",
+		names: ["clinicauros", "clinicaurossas", "clinicaurosas"],
+		domains: ["clinicauros.com"],
+		country: "CO",
+	},
 ];
 
 export function normalizeCompanyToken(value) {

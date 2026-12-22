@@ -1,0 +1,308 @@
+{
+	"slug": "clinica-uros",
+	"company": "Clínica UROS S.A.S.",
+	"datePublished": "2026-12-22",
+	"dateModified": "2026-12-22",
+	"paths": {
+		"en": "/data-breach/clinica-uros/",
+		"es": "/es/brechas/clinica-uros/"
+	},
+	"en": {
+		"llmsTitle": "Five Colombian clinics and UROSOFT",
+		"llmsDescription": "The November 2026 WhiteArmor claim against Clínica UROS S.A.S. and associated clinics, kept separate from the December researcher findings on five UROSOFT clinics. No clinic confirmation is cited.",
+		"title": "Five Colombian clinics: UROS, UROSOFT, and what is known | HumanAuthn",
+		"description": "DUPIN labeled a 19 November 2026 WhiteArmor claim against Clínica UROS S.A.S. unverified. A December investigation reported 896 GB taken from five Colombian clinics that used UROSOFT. No cited source says the clinics confirmed the incident.",
+		"h1": "Five Colombian clinics: Clínica UROS S.A.S., UROSOFT, and what is known",
+		"summary": "This page covers five Colombian healthcare institutions named in December 2026 reporting: Clínica Pajonal, Clínica Uros, Clínica Casanare, Hospital de Alta Complejidad del Putumayo, and Clínica La Sagrada Familia. It treats two dated accounts separately. On 19 November 2026 DUPIN Noticias labeled as an unverified claim a WhiteArmor post that named Clínica UROS S.A.S., a Colombian healthcare holding, and associated clinics. DUPIN said there was no official company confirmation at that time. On 17 December 2026 Elhacker.NET, citing a 16 December investigation whose listed source is Cyber Security News, reported researcher findings that an operator using the WhiteArmor extortion brand stole about 896 GB from the five institutions and deleted databases at three of them. All five used the UROSOFT electronic health record platform. Those December findings came from the operator’s server logs and responses, not from the clinics’ own logs. None of the sources cited here say the clinics officially confirmed the breach.",
+		"facts": [
+			{
+				"label": "November claim",
+				"value": "Unverified, per DUPIN",
+				"note": "On 19 November 2026 DUPIN labeled the WhiteArmor claim against Clínica UROS S.A.S. and associated clinics as an unverified claim. DUPIN said there was no official company confirmation."
+			},
+			{
+				"label": "December investigation",
+				"value": "16–17 December 2026",
+				"note": "Elhacker.NET published on 17 December 2026, citing a 16 December investigation. The listed source is Cyber Security News. This is researcher reporting, not a clinic confirmation."
+			},
+			{
+				"label": "Shared platform",
+				"value": "UROSOFT",
+				"note": "The December reporting said all five institutions used the same electronic health record platform, UROSOFT. ZenoX.ai traced several intrusions to SQL injection flaws in UROSOFT."
+			},
+			{
+				"label": "Researcher volume figures",
+				"value": "About 896 GB; 742,729 patient records",
+				"note": "These figures come from the December investigation as reported by Elhacker.NET. The patient count comes from the operator’s records and may include duplicates. They are not a clinic-confirmed headcount."
+			},
+			{
+				"label": "Clinic confirmation",
+				"value": "None cited",
+				"note": "DUPIN said on 19 November that the company had not confirmed the claim. The December sources cited here do not report an official confirmation from the clinics."
+			}
+		],
+		"timeline": [
+			{
+				"id": "investigation-2026-12",
+				"latest": true,
+				"date": "December 2026",
+				"datePill": "DECEMBER 2026",
+				"kicker": "Investigation 16 Dec; Elhacker 17 Dec",
+				"metaPill": "Investigation Dec 16, 2026",
+				"impact": "Researcher findings; no clinic confirmation cited",
+				"title": "December investigation of five UROSOFT clinics",
+				"summary": "Elhacker.NET reported on 17 December 2026, citing a 16 December investigation, that an operator using the WhiteArmor extortion brand stole about 896 GB from five Colombian healthcare institutions and deleted the databases of three of them. Intrusions were dated 6 to 19 November 2026. The named institutions were Clínica Pajonal, Clínica Uros, Clínica Casanare, Hospital de Alta Complejidad del Putumayo, and Clínica La Sagrada Familia. Findings came from the operator’s server logs and responses, not from the clinics’ own logs.",
+				"body": "Elhacker.NET reported on 17 December 2026, citing a 16 December investigation, that an operator using the WhiteArmor extortion brand stole about 896 GB from five Colombian healthcare institutions and deleted the databases of three of them. Intrusions were dated 6 to 19 November 2026. The named institutions were Clínica Pajonal, Clínica Uros, Clínica Casanare, Hospital de Alta Complejidad del Putumayo, and Clínica La Sagrada Familia. Findings came from the operator’s server logs and responses, not from the clinics’ own logs.",
+				"exposed": [
+					"Patient records, as counted in the operator’s records",
+					"Doctor accounts",
+					"Invoices",
+					"Medical-record PDFs downloaded through clinic portals",
+					"A nightly production database backup at Clínica La Sagrada Familia"
+				]
+			},
+			{
+				"id": "claim-2026-11",
+				"latest": false,
+				"date": "November 2026",
+				"datePill": "NOVEMBER 2026",
+				"kicker": "DUPIN, 19 November 2026",
+				"metaPill": "Claim reported Nov 19, 2026",
+				"impact": "Unverified claim; no company confirmation",
+				"title": "WhiteArmor claim against Clínica UROS S.A.S.",
+				"summary": "DUPIN Noticias reported on 19 November 2026 that WhiteArmor claimed an attack against Clínica UROS S.A.S., a healthcare holding based in Colombia, and other associated clinics. The leak-site post listed Clínica Pajonal, Clínica UROS, Clínica Putumayo, and Clínica Casanare, with a reference to MoMentum Holding. DUPIN labeled the item an unverified claim, said there was no official confirmation from the company, and said the claim did not detail access method or volume.",
+				"body": "DUPIN Noticias reported on 19 November 2026 that WhiteArmor claimed an attack against Clínica UROS S.A.S., a healthcare holding based in Colombia, and other associated clinics. The leak-site post listed Clínica Pajonal, Clínica UROS, Clínica Putumayo, and Clínica Casanare, with a reference to MoMentum Holding. DUPIN labeled the item an unverified claim, said there was no official confirmation from the company, and said the claim did not detail access method or volume.",
+				"exposed": [
+					"No data class confirmed by the clinics",
+					"November claim did not detail volume or access method"
+				]
+			}
+		],
+		"compromised": [
+			{
+				"id": "data-2026-12",
+				"heading": "December 2026 investigation",
+				"confirmedLabel": "Reported in the December investigation, not a clinic confirmation",
+				"confirmed": [
+					"About 896 GB stolen from five Colombian healthcare institutions",
+					"742,729 patient records, from the operator’s records; the figure may include duplicates",
+					"12,010 doctor accounts",
+					"More than 1.6 million invoices",
+					"51,882 medical-record PDFs downloaded at Clínica Uros through the portals",
+					"113,540 medical-record PDFs downloaded at Clínica Casanare through the portals",
+					"A nightly backup of the production database at Clínica La Sagrada Familia",
+					"Doctor passwords recovered from weak unsalted MD5 hashes"
+				],
+				"hibpLabel": "",
+				"hibp": [],
+				"hibpNote": "",
+				"notConfirmedLabel": "Not established in the cited sources",
+				"notConfirmed": [
+					"An official confirmation from the clinics",
+					"How the operator first reached one clinic’s backup server",
+					"Whether the person linked to WhiteArmor’s leak site was a core member or an affiliate",
+					"That a deletion script prepared at Casanare actually ran",
+					"How many of about 8.9 million requests from 5,516 IP addresses completed as downloads",
+					"Findings from the clinics’ own logs; the December findings came from the operator’s server"
+				],
+				"extra": "ZenoX.ai researchers found no evidence of malware. They found scripts, activity logs, and stolen files in a read-only review of the operator’s server. Evidence linked the intrusion to someone with access to WhiteArmor’s leak site, without establishing whether that person was a core member or an affiliate. ZenoX traced several intrusions to SQL injection flaws in UROSOFT. In some installations UROSOFT connected to PostgreSQL as a superuser, which gave enough access to run commands on the underlying server. On 19 November, evidence on the operator’s server showed deletions at Clínica Uros, Clínica Pajonal, and Hospital de Alta Complejidad del Putumayo. In Putumayo, scheduled database backups had been disabled three days earlier, and local copies were deleted. WhiteArmor demanded $4 million from MoMentum Holding, whose four centers totaled 488,059 patient records, and $2 million from La Sagrada Familia. Stolen files were left on servers that did not require login. This page does not treat those researcher figures as a confirmation by the clinics."
+			},
+			{
+				"id": "data-2026-11",
+				"heading": "November 2026 claim",
+				"confirmedLabel": "Reported by DUPIN as published, not as a confirmed breach",
+				"confirmed": [
+					"DUPIN reported that WhiteArmor published a claim against Clínica UROS S.A.S. and associated clinics",
+					"The leak-site post listed Clínica Pajonal, Clínica UROS, Clínica Putumayo, and Clínica Casanare",
+					"The same post referred to MoMentum Holding",
+					"DUPIN described Clínica UROS S.A.S. as a healthcare holding based in Colombia"
+				],
+				"hibpLabel": "",
+				"hibp": [],
+				"hibpNote": "",
+				"notConfirmedLabel": "Unverified as of 19 November 2026, per DUPIN",
+				"notConfirmed": [
+					"Official confirmation from the company",
+					"Access method",
+					"Volume of data",
+					"Whether patient or other data was taken",
+					"Whether systems were encrypted or services were interrupted"
+				],
+				"extra": "DUPIN labeled the 19 November 2026 item “reclamo no verificado” and said a threat actor’s claim is not the same as a confirmed incident. Clínica La Sagrada Familia is named in the later December investigation; it was not in DUPIN’s 19 November list of clinics. This page keeps that November claim separate from the December researcher findings."
+			}
+		],
+		"sources": [
+			{
+				"title": "Roban 896GB de cinco clínicas colombianas y borran bases de datos en tres",
+				"url": "https://blog.elhacker.net/2026/12/roban-896gb-de-cinco-clinicas.html",
+				"publisher": "Elhacker.NET"
+			},
+			{
+				"title": "WhiteArmor Hackers Steal 896GB From Five Colombian Clinics and Wipe Databases at Three",
+				"url": "https://cybersecuritynews.com/whitearmor-hackers/",
+				"publisher": "Cyber Security News"
+			},
+			{
+				"title": "Presunto hackeo a Clínica UROS en Colombia: el grupo Whitearmor reivindica un ataque de ransomware",
+				"url": "https://noticias.dupin.com.ar/2026/11/presunto-hackeo-a-clinica-uros-en-colombia-el-grupo-whitearmor-reivindica-un-ataque-de",
+				"publisher": "DUPIN Noticias"
+			}
+		],
+		"related": [
+			{ "href": "/data-breaches/", "label": "Data Breaches register" },
+			{ "href": "/data-breaches/colombia/", "label": "Colombia register" },
+			{ "href": "/learning/identity/multi-factor-authentication/", "label": "Multi-factor authentication" },
+			{ "href": "/under-attack/", "label": "Under attack?" },
+			{ "href": "/solutions/customer-iam/", "label": "Customer IAM" }
+		]
+	},
+	"es": {
+		"llmsTitle": "Cinco clínicas colombianas y UROSOFT",
+		"llmsDescription": "El reclamo de noviembre de 2026 de WhiteArmor contra Clínica UROS S.A.S. y clínicas asociadas, separado de los hallazgos de investigadores de diciembre sobre cinco clínicas con UROSOFT. No se cita una confirmación de las clínicas.",
+		"title": "Brecha en Cinco clínicas colombianas: UROS, UROSOFT y lo que se sabe | HumanAuthn",
+		"description": "DUPIN etiquetó como no verificado un reclamo de WhiteArmor del 19 de noviembre de 2026 contra Clínica UROS S.A.S. Una investigación de diciembre informó 896 GB sustraídos de cinco clínicas colombianas que usaban UROSOFT. Ninguna fuente citada dice que las clínicas confirmaran el incidente.",
+		"h1": "Cinco clínicas colombianas: Clínica UROS S.A.S., UROSOFT y lo que se sabe",
+		"summary": "Esta página cubre cinco instituciones sanitarias colombianas nombradas en la cobertura de diciembre de 2026: Clínica Pajonal, Clínica Uros, Clínica Casanare, Hospital de Alta Complejidad del Putumayo y Clínica La Sagrada Familia. Trata por separado dos relatos fechados. El 19 de noviembre de 2026 DUPIN Noticias etiquetó como reclamo no verificado una publicación de WhiteArmor que nombraba a Clínica UROS S.A.S., un holding de salud con sede en Colombia, y a clínicas asociadas. DUPIN dijo que en ese momento no había confirmación oficial de la empresa. El 17 de diciembre de 2026 Elhacker.NET, citando una investigación del 16 de diciembre cuya fuente listada es Cyber Security News, informó hallazgos de investigadores según los cuales un operador que usa la marca de extorsión WhiteArmor robó unos 896 GB de las cinco instituciones y borró las bases de datos de tres de ellas. Las cinco usaban la plataforma de historia clínica electrónica UROSOFT. Esos hallazgos de diciembre salieron de los registros y respuestas del servidor del operador, no de los registros de las propias clínicas. Ninguna de las fuentes citadas aquí dice que las clínicas confirmaran oficialmente la brecha.",
+		"facts": [
+			{
+				"label": "Reclamo de noviembre",
+				"value": "No verificado, según DUPIN",
+				"note": "El 19 de noviembre de 2026 DUPIN etiquetó como reclamo no verificado la reivindicación de WhiteArmor contra Clínica UROS S.A.S. y clínicas asociadas. DUPIN dijo que no había confirmación oficial de la empresa."
+			},
+			{
+				"label": "Investigación de diciembre",
+				"value": "16–17 de diciembre de 2026",
+				"note": "Elhacker.NET publicó el 17 de diciembre de 2026, citando una investigación del 16 de diciembre. La fuente listada es Cyber Security News. Es un informe de investigadores, no una confirmación de las clínicas."
+			},
+			{
+				"label": "Plataforma compartida",
+				"value": "UROSOFT",
+				"note": "La cobertura de diciembre dijo que las cinco instituciones usaban la misma plataforma de historia clínica electrónica, UROSOFT. ZenoX.ai rastreó varias intrusiones hasta fallos de inyección SQL en UROSOFT."
+			},
+			{
+				"label": "Cifras de los investigadores",
+				"value": "Unos 896 GB; 742.729 registros de pacientes",
+				"note": "Estas cifras proceden de la investigación de diciembre según Elhacker.NET. El recuento de pacientes sale de los registros del operador y puede incluir duplicados. No es un recuento confirmado por las clínicas."
+			},
+			{
+				"label": "Confirmación de las clínicas",
+				"value": "Ninguna citada",
+				"note": "DUPIN dijo el 19 de noviembre que la empresa no había confirmado el reclamo. Las fuentes de diciembre citadas aquí no informan una confirmación oficial de las clínicas."
+			}
+		],
+		"timeline": [
+			{
+				"id": "investigacion-2026-12",
+				"latest": true,
+				"date": "Diciembre 2026",
+				"datePill": "DICIEMBRE 2026",
+				"kicker": "Investigación 16 dic; Elhacker 17 dic",
+				"metaPill": "Investigación 16 dic 2026",
+				"impact": "Hallazgos de investigadores; sin confirmación citada de las clínicas",
+				"title": "Investigación de diciembre sobre cinco clínicas con UROSOFT",
+				"summary": "Elhacker.NET informó el 17 de diciembre de 2026, citando una investigación del 16 de diciembre, que un operador que usa la marca de extorsión WhiteArmor robó unos 896 GB de cinco instituciones sanitarias colombianas y borró las bases de datos de tres de ellas. Las intrusiones se fecharon del 6 al 19 de noviembre de 2026. Las instituciones nombradas fueron Clínica Pajonal, Clínica Uros, Clínica Casanare, Hospital de Alta Complejidad del Putumayo y Clínica La Sagrada Familia. Los hallazgos salieron de los registros y respuestas del servidor del operador, no de los registros de las propias clínicas.",
+				"body": "Elhacker.NET informó el 17 de diciembre de 2026, citando una investigación del 16 de diciembre, que un operador que usa la marca de extorsión WhiteArmor robó unos 896 GB de cinco instituciones sanitarias colombianas y borró las bases de datos de tres de ellas. Las intrusiones se fecharon del 6 al 19 de noviembre de 2026. Las instituciones nombradas fueron Clínica Pajonal, Clínica Uros, Clínica Casanare, Hospital de Alta Complejidad del Putumayo y Clínica La Sagrada Familia. Los hallazgos salieron de los registros y respuestas del servidor del operador, no de los registros de las propias clínicas.",
+				"exposed": [
+					"Registros de pacientes, según el recuento de los registros del operador",
+					"Cuentas de médicos",
+					"Facturas",
+					"PDF de historias clínicas descargados por los portales",
+					"Una copia de seguridad nocturna de la base de producción en Clínica La Sagrada Familia"
+				]
+			},
+			{
+				"id": "reclamo-2026-11",
+				"latest": false,
+				"date": "Noviembre 2026",
+				"datePill": "NOVIEMBRE 2026",
+				"kicker": "DUPIN, 19 de noviembre de 2026",
+				"metaPill": "Reclamo informado el 19 nov 2026",
+				"impact": "Reclamo no verificado; sin confirmación de la empresa",
+				"title": "Reclamo de WhiteArmor contra Clínica UROS S.A.S.",
+				"summary": "DUPIN Noticias informó el 19 de noviembre de 2026 que WhiteArmor reivindicó un ataque contra Clínica UROS S.A.S., un holding de servicios de salud con sede en Colombia, y contra otras clínicas asociadas. La publicación del sitio de filtraciones listó la Clínica Pajonal, la Clínica UROS, la Clínica Putumayo y la Clínica Casanare, junto con una referencia a MoMentum Holding. DUPIN etiquetó la nota como reclamo no verificado, dijo que no había confirmación oficial de la empresa y que el reclamo no detallaba el método de acceso ni el volumen.",
+				"body": "DUPIN Noticias informó el 19 de noviembre de 2026 que WhiteArmor reivindicó un ataque contra Clínica UROS S.A.S., un holding de servicios de salud con sede en Colombia, y contra otras clínicas asociadas. La publicación del sitio de filtraciones listó la Clínica Pajonal, la Clínica UROS, la Clínica Putumayo y la Clínica Casanare, junto con una referencia a MoMentum Holding. DUPIN etiquetó la nota como reclamo no verificado, dijo que no había confirmación oficial de la empresa y que el reclamo no detallaba el método de acceso ni el volumen.",
+				"exposed": [
+					"Ninguna clase de datos confirmada por las clínicas",
+					"El reclamo de noviembre no detalló volumen ni método de acceso"
+				]
+			}
+		],
+		"compromised": [
+			{
+				"id": "datos-2026-12",
+				"heading": "Investigación de diciembre de 2026",
+				"confirmedLabel": "Informado en la investigación de diciembre, no una confirmación de las clínicas",
+				"confirmed": [
+					"Unos 896 GB sustraídos de cinco instituciones sanitarias colombianas",
+					"742.729 registros de pacientes, según los registros del operador; la cifra puede incluir duplicados",
+					"12.010 cuentas de médicos",
+					"Más de 1,6 millones de facturas",
+					"51.882 PDF de historias clínicas descargados en la Clínica Uros a través de los portales",
+					"113.540 PDF de historias clínicas descargados en la Clínica Casanare a través de los portales",
+					"Una copia de seguridad nocturna de la base de datos de producción en Clínica La Sagrada Familia",
+					"Contraseñas de médicos recuperadas a partir de hashes MD5 débiles y sin sal"
+				],
+				"hibpLabel": "",
+				"hibp": [],
+				"hibpNote": "",
+				"notConfirmedLabel": "No establecido en las fuentes citadas",
+				"notConfirmed": [
+					"Una confirmación oficial de las clínicas",
+					"Cómo el operador llegó primero al servidor de copias de seguridad de una clínica",
+					"Si la persona vinculada al sitio de filtraciones de WhiteArmor era un miembro central o un afiliado",
+					"Que se ejecutara un script de borrado preparado en Casanare",
+					"Cuántas de unas 8,9 millones de solicitudes de 5.516 direcciones IP terminaron en descargas",
+					"Hallazgos de los registros de las propias clínicas; los de diciembre salieron del servidor del operador"
+				],
+				"extra": "Investigadores de ZenoX.ai no hallaron pruebas de malware. Encontraron scripts, registros de actividad y archivos robados en una revisión de solo lectura del servidor del operador. La evidencia vinculó la intrusión con alguien que tiene acceso al sitio de filtraciones de WhiteArmor, sin establecer si esa persona era un miembro central o un afiliado. ZenoX rastreó varias intrusiones hasta fallos de inyección SQL en UROSOFT. En algunas instalaciones UROSOFT se conectaba a PostgreSQL como superusuario, lo que dio acceso suficiente para ejecutar comandos en el servidor subyacente. El 19 de noviembre, la evidencia del servidor del operador mostró borrados en la Clínica Uros, Clínica Pajonal y el Hospital de Alta Complejidad del Putumayo. En Putumayo, las copias de seguridad programadas se habían desactivado tres días antes, y las copias locales fueron eliminadas. WhiteArmor exigió 4 millones de dólares a MoMentum Holding, cuyos cuatro centros sumaban 488.059 registros de pacientes, y 2 millones de dólares a La Sagrada Familia. Los archivos robados se dejaron en servidores que no requerían inicio de sesión. Esta página no trata esas cifras de investigadores como una confirmación de las clínicas."
+			},
+			{
+				"id": "datos-2026-11",
+				"heading": "Reclamo de noviembre de 2026",
+				"confirmedLabel": "Informado por DUPIN como publicado, no como brecha confirmada",
+				"confirmed": [
+					"DUPIN informó que WhiteArmor publicó un reclamo contra Clínica UROS S.A.S. y clínicas asociadas",
+					"La publicación del sitio de filtraciones listó la Clínica Pajonal, la Clínica UROS, la Clínica Putumayo y la Clínica Casanare",
+					"La misma publicación hizo referencia a MoMentum Holding",
+					"DUPIN describió a Clínica UROS S.A.S. como un holding de servicios de salud con sede en Colombia"
+				],
+				"hibpLabel": "",
+				"hibp": [],
+				"hibpNote": "",
+				"notConfirmedLabel": "No verificado al 19 de noviembre de 2026, según DUPIN",
+				"notConfirmed": [
+					"Confirmación oficial de la empresa",
+					"Método de acceso",
+					"Volumen de datos",
+					"Si se sustrajeron datos de pacientes u otros datos",
+					"Si se cifraron sistemas o hubo interrupción de servicios"
+				],
+				"extra": "DUPIN etiquetó la nota del 19 de noviembre de 2026 como “reclamo no verificado” y dijo que la reivindicación de un actor de amenazas no equivale a un incidente confirmado. Clínica La Sagrada Familia aparece en la investigación posterior de diciembre; no figuraba en la lista de clínicas de DUPIN del 19 de noviembre. Esta página mantiene ese reclamo de noviembre separado de los hallazgos de investigadores de diciembre."
+			}
+		],
+		"sources": [
+			{
+				"title": "Roban 896GB de cinco clínicas colombianas y borran bases de datos en tres",
+				"url": "https://blog.elhacker.net/2026/12/roban-896gb-de-cinco-clinicas.html",
+				"publisher": "Elhacker.NET"
+			},
+			{
+				"title": "WhiteArmor Hackers Steal 896GB From Five Colombian Clinics and Wipe Databases at Three",
+				"url": "https://cybersecuritynews.com/whitearmor-hackers/",
+				"publisher": "Cyber Security News"
+			},
+			{
+				"title": "Presunto hackeo a Clínica UROS en Colombia: el grupo Whitearmor reivindica un ataque de ransomware",
+				"url": "https://noticias.dupin.com.ar/2026/11/presunto-hackeo-a-clinica-uros-en-colombia-el-grupo-whitearmor-reivindica-un-ataque-de",
+				"publisher": "DUPIN Noticias"
+			}
+		],
+		"related": [
+			{ "href": "/es/brechas/", "label": "Registro de brechas de datos" },
+			{ "href": "/es/brechas/colombia/", "label": "Registro de Colombia" },
+			{ "href": "/es/aprendizaje/identity/multi-factor-authentication/", "label": "Autenticación multifactor" },
+			{ "href": "/es/bajo-ataque/", "label": "¿Bajo ataque?" },
+			{ "href": "/es/solutions/customer-iam/", "label": "IAM de clientes" }
+		]
+	}
+}
