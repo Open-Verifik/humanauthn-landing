@@ -2220,8 +2220,10 @@ body.va .va-nav__mobile .va-attack {
 }
 
 .ha-price__heading {
-	max-width: 760px;
-	margin: 0 auto 22px;
+	display: block;
+	width: 100%;
+	margin-inline: auto;
+	margin-bottom: 22px;
 	text-align: center;
 }
 
@@ -2313,6 +2315,18 @@ body.va .va-nav__mobile .va-attack {
 	white-space: nowrap;
 }
 
+.ha-price__head {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 10px;
+	min-height: 68px;
+}
+
+.ha-price__head > div {
+	min-width: 0;
+}
+
 .ha-price__title {
 	font-family: var(--font-display);
 	font-size: 22px;
@@ -2323,7 +2337,7 @@ body.va .va-nav__mobile .va-attack {
 }
 
 .ha-price__sub {
-	margin-top: -8px !important;
+	margin-top: 4px !important;
 	font: 400 14px/1.4 var(--font-body);
 	color: #64748b;
 }
@@ -2342,13 +2356,15 @@ body.va .va-nav__mobile .va-attack {
 }
 
 .ha-price__tabs {
-	display: grid;
-	grid-template-columns: 1fr 1fr;
+	display: inline-grid;
+	flex-shrink: 0;
+	grid-template-columns: auto auto;
 	gap: 4px;
 	padding: 4px;
 	border: 1px solid #e2e8f0;
 	border-radius: 10px;
 	background: #fff;
+	white-space: nowrap;
 }
 
 .ha-price__tab {
@@ -2356,9 +2372,10 @@ body.va .va-nav__mobile .va-attack {
 	border-radius: 8px;
 	background: transparent;
 	color: #64748b;
-	font: 600 13px/1 var(--font-display);
-	min-height: 36px;
-	padding: 8px 6px;
+	font: 600 12px/1 var(--font-display);
+	min-height: 32px;
+	padding: 8px 10px;
+	white-space: nowrap;
 	cursor: pointer;
 }
 
@@ -2410,7 +2427,9 @@ body.va .va-nav__mobile .va-attack {
 	display: flex;
 	flex-direction: column;
 	align-items: flex-start;
+	justify-content: flex-start;
 	gap: 4px;
+	min-height: 62px;
 }
 
 .ha-price__amount b {
@@ -2428,6 +2447,10 @@ body.va .va-nav__mobile .va-attack {
 }
 
 .ha-price__callout {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	min-height: 108px;
 	padding: 14px 16px;
 	border-radius: 10px;
 	background: #f4f2ff;
@@ -2510,6 +2533,16 @@ body.va .va-nav__mobile .va-attack {
 	.ha-price__grid {
 		grid-template-columns: 1fr;
 		gap: 28px;
+	}
+
+	.ha-price__head {
+		min-height: 0;
+	}
+}
+
+@media (max-width: 420px) {
+	.ha-price__head {
+		flex-wrap: wrap;
 	}
 }
 

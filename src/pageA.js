@@ -367,7 +367,16 @@ const priceCheck = `<svg class="ha-price__check" width="16" height="16" viewBox=
 const priceAmount = (amount, period) => `<p class="ha-price__amount"><b>${esc(amount)}</b><span>${esc(period)}</span></p>`;
 
 const priceCallout = (title, body, line) =>
-	`<div class="ha-price__callout"><p class="ha-price__callout-title">${esc(title)}</p>${line ? `<p class="ha-price__callout-line">${esc(line)}</p>` : ""}<p class="ha-price__callout-body">${esc(body)}</p></div>`;
+	`<div class="ha-price__callout"><p class="ha-price__callout-title">${esc(title)}</p>${line ? `<p class="ha-price__callout-line">${esc(line)}</p>` : ""}${body ? `<p class="ha-price__callout-body">${esc(body)}</p>` : ""}</div>`;
+
+const priceHead = (title, subtitle, extra = "") => `
+	<header class="ha-price__head">
+		<div>
+			<h3 class="ha-price__title">${esc(title)}</h3>
+			<p class="ha-price__sub${subtitle.swap ? " ha-price__sub--swap" : ""}">${subtitle.html || esc(subtitle)}</p>
+		</div>
+		${extra}
+	</header>`;
 
 const priceCycle = (cycle, name) => `
 	<div class="ha-price__cycle ha-price__cycle--${name}">
@@ -408,31 +417,34 @@ export function pricing(t, lang, links) {
 			</div>
 			<div class="ha-price__grid">
 				<article class="ha-price__tier">
-					<h3 class="ha-price__title">${esc(p.free.title)}</h3>
-					<p class="ha-price__sub">${esc(p.free.subtitle)}</p>
+					${priceHead(p.free.title, p.free.subtitle)}
 					${planBody(p.free)}
 					${priceCta(links.trial, p.free.cta, "pricing_get_started", false)}
 				</article>
 				<article class="ha-price__tier ha-price__tier--paid">
 					<p class="ha-price__badge">${esc(paid.badge)}</p>
-					<h3 class="ha-price__title">${esc(paid.title)}</h3>
-					<p class="ha-price__sub ha-price__sub--swap"><span class="ha-price__cycle-label ha-price__cycle-label--month">${esc(paid.subtitleMonth)}</span><span class="ha-price__cycle-label ha-price__cycle-label--year">${esc(paid.subtitleYear)}</span></p>
-					<div class="ha-price__tabs" role="tablist" aria-label="${esc(paid.tabsLabel)}" data-price-tabs>
+					${priceHead(
+						paid.title,
+						{
+							swap: true,
+							html: `<span class="ha-price__cycle-label ha-price__cycle-label--month">${esc(paid.subtitleMonth)}</span><span class="ha-price__cycle-label ha-price__cycle-label--year">${esc(paid.subtitleYear)}</span>`,
+						},
+						`<div class="ha-price__tabs" role="tablist" aria-label="${esc(paid.tabsLabel)}" data-price-tabs>
 						${paid.plans
 							.map(
 								(plan, i) => `
 						<button type="button" class="ha-price__tab${i === 0 ? " is-active" : ""}" id="pricing-tab-${plan.id}" role="tab" aria-selected="${i === 0}" aria-controls="pricing-panel-${plan.id}" tabindex="${i === 0 ? "0" : "-1"}" data-price-tab data-cta="${esc(plan.cta)}" data-track-cta="pricing_choose_${plan.id}">${esc(plan.tab)}</button>`,
 							)
 							.join("")}
-					</div>
+					</div>`,
+					)}
 					<div class="ha-price__panels">
 						${paid.plans.map((plan, i) => paidPanel(plan, i === 0)).join("")}
 					</div>
 					${priceCta(book, startup.cta, "pricing_choose_startup", true)}
 				</article>
 				<article class="ha-price__tier">
-					<h3 class="ha-price__title">${esc(p.enterprise.title)}</h3>
-					<p class="ha-price__sub">${esc(p.enterprise.subtitle)}</p>
+					${priceHead(p.enterprise.title, p.enterprise.subtitle)}
 					${planBody(p.enterprise)}
 					${priceCta(book, p.enterprise.cta, "pricing_contact_sales", false)}
 				</article>
