@@ -131,6 +131,14 @@ export const WAVE1_COMPANIES = [
 		domains: ["usps.com", "usps.gov"],
 		country: "US",
 	},
+	{
+		slug: "ikea",
+		company: "IKEA",
+		names: ["ikea", "ingka", "ingkagroup"],
+		prefixes: ["ikea"],
+		domains: ["ikea.com", "ingka.com"],
+		country: "FI",
+	},
 ];
 
 export function normalizeCompanyToken(value) {

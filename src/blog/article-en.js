@@ -2,13 +2,14 @@
 
 export const articleEn = {
 	intro: [
-		`Eight companies in the HumanAuthn <a href="/data-breaches/">Data Breaches</a> register had 2026 incidents or claims: W3C, USPS, Nubank, DoorDash, Ticketmaster Brasil, Carnival Corporation, Booking.com, and Instructure, the company behind Canvas. The published numbers do not measure the same thing. Carnival started notifying 5,995,277 customers. Have I Been Pwned indexed 273.9 million unique DoorDash email addresses. ShinyHunters claimed 275 million Instructure records. A Dark Web Informer post claimed 120 million Nubank records; Nubank said that claim is false. W3C, USPS, Booking.com, and Ticketmaster Brasil published no headcount.`,
+		`Nine companies in the HumanAuthn <a href="/data-breaches/">Data Breaches</a> register had 2026 incidents or claims: IKEA, W3C, USPS, Nubank, DoorDash, Ticketmaster Brasil, Carnival Corporation, Booking.com, and Instructure, the company behind Canvas. The published numbers do not measure the same thing. Carnival started notifying 5,995,277 customers. Have I Been Pwned indexed 273.9 million unique DoorDash email addresses. ShinyHunters claimed 275 million Instructure records. A Dark Web Informer post claimed 120 million Nubank records; Nubank said that claim is false. IKEA, W3C, USPS, Booking.com, and Ticketmaster Brasil published no headcount.`,
 		`A ranking that treats those figures as interchangeable is wrong. A company or regulator notification count, a HIBP dataset count, an attacker claim, and a missing headcount answer different questions. This comparison keeps the labels on every figure, then walks each incident with the dates and data classes the sources actually support.`,
 	],
 	takeaways: [
-		"Carnival is the only one of these eight with a reported customer-notification count: 5,995,277, as reported when letters went out from May 27, 2026.",
+		"Carnival is the only one of these nine with a reported customer-notification count: 5,995,277, as reported when letters went out from May 27, 2026.",
 		"DoorDash has not confirmed a 2026 headcount. The 273.9 million figure is the unique-email count in the Have I Been Pwned dataset added on December 7, 2026.",
 		"ShinyHunters claimed 275 million Instructure records. That is an unverified claim. Instructure confirmed names, email addresses, student ID numbers, and messages among users.",
+		"IKEA’s largest franchisee confirmed a breach at review provider Yotpo. Market notices differ, and no customer total was published.",
 		"W3C confirmed an intrusion and treated hashed passwords, mailboxes, and member records as exposed. It published no headcount.",
 		"USPS confirmed a cybersecurity incident and did not confirm data theft. The Cabal’s database claims, including at least 5,700 plaintext passwords, are unverified.",
 		"The 120 million Nubank figure is an unverified record claim. Nubank said the leak claims are false and that the disclosed data does not belong to Nubank.",
@@ -20,6 +21,16 @@ export const articleEn = {
 			id: "comparison",
 			heading: "Side-by-side 2026 comparison",
 			html: "TABLE",
+		},
+		{
+			id: "ikea",
+			heading: "IKEA: confirmed review-provider breach, no headcount",
+			paragraphs: [
+				`Ingka Group said Yotpo, a provider that supports customer ratings and product reviews on IKEA.com, notified its customers of a data security incident on 10 December 2026. Ingka issued a first statement on 16 December and confirmed a breach in the provider’s systems on 17 December. Cyber Security News reported that, as of 21 December, the company had not said how many customers were affected or published a complete country list.`,
+				`IKEA Finland told Family members on 19 December that people who reviewed a product in 2024 or earlier may be affected. It listed the name or nickname used on the review, the email address, and information about the reviewed product, and said the provider confirmed that customer data was accessed and copied. IKEA Denmark’s site said information about IKEA Family members who reviewed a product in 2024 or earlier was accessed and downloaded.`,
+				`Channel NewsAsia reported that IKEA Singapore listed first names and surname initials, email addresses, country, reviews, ratings, order numbers, and order dates, and said there was no indication that passwords or payment details were affected. That Singapore statement does not settle what was exposed in other markets. Spain is not confirmed in the sources used here. No source on this page publishes a total customer count.`,
+			],
+			cta: { href: "/data-breach/ikea/", label: "Read the IKEA dossier" },
 		},
 		{
 			id: "w3c",
@@ -75,7 +86,7 @@ export const articleEn = {
 			heading: "Carnival Corporation: 5,995,277 customers notified",
 			paragraphs: [
 				`Carnival Corporation said that on April 14, 2026 its IT security team identified unauthorized activity involving an employee's account. An unauthorized actor used social engineering to deceive an employee and gain access to a limited portion of the IT system. On April 22, 2026 the company first determined that the actor had copied personal information. Notification letters went out starting May 27, 2026. The HumanAuthn register dates the public notice to May 28, 2026.`,
-				`BleepingComputer reported that Carnival started notifying 5,995,277 customers. The register lists the same figure, with BleepingComputer's "nearly 6 million" wording and BreachTally as the source of the exact count. That 5,995,277 figure is a reported notification count. It is the only confirmed-style headcount among these eight 2026 incidents.`,
+				`BleepingComputer reported that Carnival started notifying 5,995,277 customers. The register lists the same figure, with BleepingComputer's "nearly 6 million" wording and BreachTally as the source of the exact count. That 5,995,277 figure is a reported notification count. It is the only confirmed-style headcount among these nine 2026 incidents.`,
 				`Carnival's notice listed name, address, email address, phone number, date of birth, and government-issued identification numbers such as a driver's license or passport. Have I Been Pwned analyzed data leaked by the extortion gang and listed names, dates of birth, email addresses, genders, geographic locations, and loyalty-program details, including Holland America's Mariner Society. ShinyHunters claimed the April breach and said it stole documents with over 8.7 million records. Carnival had not attributed the attack when BleepingComputer published. The 8.7 million figure is an unverified claim. U.S. individuals were offered two years of TransUnion credit monitoring.`,
 			],
 			cta: { href: "/data-breach/carnival/", label: "Read the Carnival dossier" },
@@ -104,7 +115,7 @@ export const articleEn = {
 			id: "patterns",
 			heading: "Key 2026 patterns and practical takeaways",
 			paragraphs: [
-				`Several of these eight incidents run through a party or a public service other than the customer-facing login. Ticketmaster Brasil tied its notice to a third-party data-analysis tool and said the ticket-sales platform was not the affected system. Carnival described social engineering of an employee. W3C said a public HTML validator flaw opened a path into internal systems. DoorDash's 2022 incident was vendor phishing; the 2026 case is an AI-assisted attack on DoorDash systems, with HIBP later indexing a huge email set. A vendor, employee, or public-service path still dumps contact data into the same phishing economy.`,
+				`Several of these nine incidents run through a party or a public service other than the customer-facing login. Ticketmaster Brasil tied its notice to a third-party data-analysis tool and said the ticket-sales platform was not the affected system. IKEA’s confirmed breach sat in Yotpo, the provider that held review data. Carnival described social engineering of an employee. W3C said a public HTML validator flaw opened a path into internal systems. DoorDash's 2022 incident was vendor phishing; the 2026 case is an AI-assisted attack on DoorDash systems, with HIBP later indexing a huge email set. A vendor, employee, or public-service path still dumps contact data into the same phishing economy.`,
 				`Hospitality and travel notices create a second incident after the first. Booking.com warned that criminals impersonate the property or the platform and push guests to pay outside official channels. Carnival's exposed government IDs and dates of birth raise identity-theft risk beyond a password reset. Ticketmaster Brasil's CPF exposure does the same in Brazil. After a leak like this, a message that knows your stay, your cruise, or your ticket purchase is not proof that the sender is the company.`,
 				`Mass email collections feed credential stuffing wherever people reused a password. DoorDash said passwords were not in the 2026 set. That does not protect a reused password on another site that already leaked. Check the address on Have I Been Pwned, replace reused passwords with unique ones, and turn on phishing-resistant MFA. A password manager such as <a href="https://zelf.world/password-manager" target="_blank" rel="noopener sponsored">Zelf Secur</a> is one way to keep those unique credentials. Passkeys remove the reusable secret. A live 1:1 face check on login, recovery, and high-risk actions stops a stolen name, email, or phone number from standing in for the account holder.`,
 				`Use the <a href="/data-breaches/">Data Breaches register</a> for the cited rows, country lists, and sources. Use each company dossier for the incident timeline. Do not add 273.9 million HIBP emails to 5,995,277 Carnival notices to 275 million claimed Instructure records to 120 million claimed Nubank records. Those figures count different things, and the Nubank figure is an unverified claim that Nubank denied.`,
@@ -116,7 +127,7 @@ export const articleEn = {
 			id: "faq-biggest",
 			question: "Which 2026 breach on this list is the largest?",
 			answer:
-				"It depends on the label. Carnival has the only reported notification count here: 5,995,277 customers. DoorDash has the largest HIBP dataset count: 273.9 million unique emails, with no company headcount. ShinyHunters claimed 275 million Instructure records. That claim is unverified. A post claimed 120 million Nubank records; Nubank said the claim is false. W3C, USPS, Booking.com, and Ticketmaster Brasil published no count.",
+				"It depends on the label. Carnival has the only reported notification count here: 5,995,277 customers. DoorDash has the largest HIBP dataset count: 273.9 million unique emails, with no company headcount. ShinyHunters claimed 275 million Instructure records. That claim is unverified. A post claimed 120 million Nubank records; Nubank said the claim is false. IKEA, W3C, USPS, Booking.com, and Ticketmaster Brasil published no count.",
 		},
 		{
 			id: "faq-hibp",
@@ -205,8 +216,32 @@ export const articleEn = {
 			href: "https://nu.com/en/newsroom/company/nubank-says-claims-of-a-customer-data-leak-are-false",
 			label: "Nubank: claims of a customer data leak are false",
 		},
+		{
+			href: "https://cybersecuritynews.com/ikea-customer-data-breach/",
+			label: "Cyber Security News: IKEA customer data breach at review partner Yotpo",
+		},
+		{
+			href: "https://www.ingka.com/newsroom/corporate-statements/third-party-data-security-incident-yotpo/",
+			label: "Ingka Group: third-party data security incident at Yotpo",
+		},
+		{
+			href: "https://www.ikea.com/fi/en/customer-service/personal-data-breach-involving-a-service-provider-managing-ikea-product-reviews-pubac5a45e0/",
+			label: "IKEA Finland: personal data breach involving a review provider",
+		},
+		{
+			href: "https://www.channelnewsasia.com/singapore/ikea-singapore-customer-data-exposed-data-breach-yotpo-6727826",
+			label: "CNA: Ikea Singapore customer data exposed in Yotpo breach",
+		},
 	],
 	rows: [
+		{
+			company: "IKEA",
+			date: "Yotpo notice 10 December 2026; Ingka confirmation 17 December 2026",
+			scope: "Headcount not published",
+			badge: "none",
+			what: "Confirmed breach at review provider Yotpo. Finland listed name or nickname, email, and reviewed-product details for reviews from 2024 or earlier. Singapore reported order numbers and dates. No total count.",
+			href: "/data-breach/ikea/",
+		},
 		{
 			company: "W3C",
 			date: "Intrusion 19–20 December 2026; W3C report 21 December 2026",

@@ -2,13 +2,14 @@
 
 export const articleEs = {
 	intro: [
-		`Ocho empresas del registro de <a href="/es/brechas/">brechas de datos</a> de HumanAuthn tuvieron incidentes o afirmaciones en 2026: W3C, USPS, Nubank, DoorDash, Ticketmaster Brasil, Carnival Corporation, Booking.com e Instructure, la empresa detrás de Canvas. Las cifras publicadas no miden lo mismo. Carnival empezó a notificar a 5.995.277 clientes. Have I Been Pwned indexó 273,9 millones de correos únicos de DoorDash. ShinyHunters afirmó 275 millones de registros de Instructure. Un post de Dark Web Informer afirmó 120 millones de registros de Nubank; Nubank dijo que esa afirmación es falsa. W3C, USPS, Booking.com y Ticketmaster Brasil no publicaron el número de afectados.`,
+		`Nueve empresas del registro de <a href="/es/brechas/">brechas de datos</a> de HumanAuthn tuvieron incidentes o afirmaciones en 2026: IKEA, W3C, USPS, Nubank, DoorDash, Ticketmaster Brasil, Carnival Corporation, Booking.com e Instructure, la empresa detrás de Canvas. Las cifras publicadas no miden lo mismo. Carnival empezó a notificar a 5.995.277 clientes. Have I Been Pwned indexó 273,9 millones de correos únicos de DoorDash. ShinyHunters afirmó 275 millones de registros de Instructure. Un post de Dark Web Informer afirmó 120 millones de registros de Nubank; Nubank dijo que esa afirmación es falsa. IKEA, W3C, USPS, Booking.com y Ticketmaster Brasil no publicaron el número de afectados.`,
 		`Un ranking que trate esas cifras como intercambiables es incorrecto. Un recuento de notificación de la empresa o del regulador, un recuento de un conjunto de HIBP, una afirmación de un atacante y un recuento ausente responden preguntas distintas. Esta comparación deja la etiqueta en cada cifra y recorre cada incidente con las fechas y clases de datos que las fuentes sí sostienen.`,
 	],
 	takeaways: [
-		"Carnival es la única de estas ocho con un recuento de notificación a clientes: 5.995.277, según se informó cuando salieron las cartas desde el 27 de mayo de 2026.",
+		"Carnival es la única de estas nueve con un recuento de notificación a clientes: 5.995.277, según se informó cuando salieron las cartas desde el 27 de mayo de 2026.",
 		"DoorDash no ha confirmado el número de afectados en 2026. La cifra de 273,9 millones es el recuento de correos únicos del conjunto de Have I Been Pwned añadido el 7 de diciembre de 2026.",
 		"ShinyHunters afirmó 275 millones de registros de Instructure. Es una afirmación no verificada. Instructure confirmó nombres, correos, números de identificación estudiantil y mensajes entre usuarios.",
+		"El mayor franquiciado de IKEA confirmó una brecha en el proveedor de reseñas Yotpo. Los avisos por mercado difieren y no se publicó un total de clientes.",
 		"El W3C confirmó una intrusión y trató como expuestos hashes de contraseñas, buzones y registros de miembros. No publicó un recuento.",
 		"USPS confirmó un incidente de ciberseguridad y no confirmó el robo de datos. Las afirmaciones de The Cabal, incluidas al menos 5.700 contraseñas en texto plano, no están verificadas.",
 		"La cifra de 120 millones de Nubank es una afirmación no verificada de registros. Nubank dijo que las alegaciones de filtración son falsas y que los datos divulgados no pertenecen a Nubank.",
@@ -20,6 +21,16 @@ export const articleEs = {
 			id: "comparacion",
 			heading: "Comparación lado a lado de 2026",
 			html: "TABLE",
+		},
+		{
+			id: "ikea",
+			heading: "IKEA: brecha confirmada en el proveedor de reseñas, sin recuento",
+			paragraphs: [
+				`Ingka Group dijo que Yotpo, un proveedor que apoya las valoraciones y reseñas de productos en IKEA.com, avisó a sus clientes de un incidente de seguridad el 10 de diciembre de 2026. Ingka publicó una primera declaración el 16 de diciembre y confirmó una brecha en los sistemas del proveedor el 17 de diciembre. Cyber Security News informó que, a 21 de diciembre, la empresa no había dicho cuántos clientes resultaron afectados ni publicado una lista completa de países.`,
+				`IKEA Finlandia dijo el 19 de diciembre a los miembros Family que quienes reseñaron un producto en 2024 o antes pueden estar afectados. Listó el nombre o apodo usado en la reseña, el correo e información del producto reseñado, y dijo que el proveedor confirmó que se accedió a datos de clientes y se copiaron. El sitio de IKEA Dinamarca dijo que se accedió y se descargó información de miembros de IKEA Family que reseñaron un producto en 2024 o antes.`,
+				`Channel NewsAsia informó que IKEA Singapur listó nombres y la inicial del apellido, correos, país, reseñas, valoraciones, números y fechas de pedido, y dijo que no había indicios de que se hubieran visto afectadas contraseñas o datos de pago. Esa declaración de Singapur no resuelve qué se expuso en otros mercados. España no está confirmada en las fuentes usadas aquí. Ninguna fuente de esta página publica un recuento total de clientes.`,
+			],
+			cta: { href: "/es/brechas/ikea/", label: "Leer el dossier de IKEA" },
 		},
 		{
 			id: "w3c",
@@ -75,7 +86,7 @@ export const articleEs = {
 			heading: "Carnival Corporation: 5.995.277 clientes notificados",
 			paragraphs: [
 				`Carnival Corporation dijo que el 14 de abril de 2026 su equipo de seguridad identificó actividad no autorizada en la cuenta de un empleado. Un actor no autorizado usó ingeniería social para engañar a un empleado y acceder a una parte limitada del sistema de TI. El 22 de abril de 2026 la empresa determinó por primera vez que el actor había copiado información personal. Las cartas de notificación salieron a partir del 27 de mayo de 2026. El registro de HumanAuthn fecha el aviso público el 28 de mayo de 2026.`,
-				`BleepingComputer informó que Carnival empezó a notificar a 5.995.277 clientes. El registro lista la misma cifra, con la formulación de BleepingComputer de casi 6 millones y BreachTally como fuente del recuento exacto. Esa cifra de 5.995.277 es un recuento de notificación reportado. Es el único recuento de este tipo entre estos ocho incidentes de 2026.`,
+				`BleepingComputer informó que Carnival empezó a notificar a 5.995.277 clientes. El registro lista la misma cifra, con la formulación de BleepingComputer de casi 6 millones y BreachTally como fuente del recuento exacto. Esa cifra de 5.995.277 es un recuento de notificación reportado. Es el único recuento de este tipo entre estos nueve incidentes de 2026.`,
 				`El aviso de Carnival listó nombre, dirección, correo, teléfono, fecha de nacimiento y números de identificación oficial, como licencia de conducir o pasaporte. Have I Been Pwned analizó datos filtrados por el grupo de extorsión y listó nombres, fechas de nacimiento, correos, género, ubicaciones geográficas y datos del programa de fidelidad, incluido Mariner Society de Holland America. ShinyHunters reivindicó la brecha de abril y dijo haber robado documentos con más de 8,7 millones de registros. Carnival no había atribuido el ataque cuando publicó BleepingComputer. La cifra de 8,7 millones es una afirmación no verificada. A las personas en EE. UU. se les ofrecieron dos años de monitoreo de crédito con TransUnion.`,
 			],
 			cta: { href: "/es/brechas/carnival/", label: "Leer el dossier de Carnival" },
@@ -104,7 +115,7 @@ export const articleEs = {
 			id: "patrones",
 			heading: "Patrones clave de 2026 y conclusiones prácticas",
 			paragraphs: [
-				`Varios de estos ocho incidentes pasan por un tercero o un servicio público distinto del inicio de sesión que ve el cliente. Ticketmaster Brasil ligó su aviso a una herramienta de análisis de datos de terceros y dijo que la plataforma de venta no era el sistema afectado. Carnival describió ingeniería social contra un empleado. El W3C dijo que un fallo del validador HTML público abrió un camino hacia sistemas internos. El incidente de DoorDash de 2022 fue phishing a un proveedor; el caso de 2026 es un ataque asistido por IA a sistemas de DoorDash, y HIBP indexó después un conjunto enorme de correos. Un camino de proveedor, de empleado o de servicio público sigue volcando datos de contacto en la misma economía del phishing.`,
+				`Varios de estos nueve incidentes pasan por un tercero o un servicio público distinto del inicio de sesión que ve el cliente. Ticketmaster Brasil ligó su aviso a una herramienta de análisis de datos de terceros y dijo que la plataforma de venta no era el sistema afectado. La brecha confirmada de IKEA estuvo en Yotpo, el proveedor que custodiaba los datos de reseñas. Carnival describió ingeniería social contra un empleado. El W3C dijo que un fallo del validador HTML público abrió un camino hacia sistemas internos. El incidente de DoorDash de 2022 fue phishing a un proveedor; el caso de 2026 es un ataque asistido por IA a sistemas de DoorDash, y HIBP indexó después un conjunto enorme de correos. Un camino de proveedor, de empleado o de servicio público sigue volcando datos de contacto en la misma economía del phishing.`,
 				`Los avisos de hostelería y viajes crean un segundo incidente después del primero. Booking.com advirtió que los delincuentes se hacen pasar por el alojamiento o por la plataforma y empujan a los huéspedes a pagar fuera de los canales oficiales. Los documentos oficiales y las fechas de nacimiento expuestos en Carnival elevan el riesgo de robo de identidad más allá de un cambio de contraseña. La exposición del CPF en Ticketmaster Brasil hace lo mismo en Brasil. Tras una filtración así, un mensaje que conoce tu estancia, tu crucero o tu compra de entradas no prueba que el remitente sea la empresa.`,
 				`Las colecciones masivas de correos alimentan el relleno de credenciales allí donde alguien reutilizó una contraseña. DoorDash dijo que las contraseñas no estaban en el conjunto de 2026. Eso no protege una contraseña reutilizada en otro sitio que ya se filtró. Busca la dirección en Have I Been Pwned, sustituye las contraseñas reutilizadas por otras únicas y activa MFA resistente al phishing. Un gestor como <a href="https://zelf.world/password-manager" target="_blank" rel="noopener sponsored">Zelf Secur</a> es una forma de guardar esas credenciales únicas. Las passkeys eliminan el secreto reutilizable. Una verificación facial 1:1 en vivo en el acceso, la recuperación y las acciones de alto riesgo impide que un nombre, correo o teléfono robado sustituya al titular de la cuenta.`,
 				`Usa el <a href="/es/brechas/">registro de brechas</a> para las filas citadas, las listas por país y las fuentes. Usa cada dossier de empresa para la cronología. No sumes 273,9 millones de correos de HIBP con 5.995.277 avisos de Carnival, 275 millones de registros afirmados de Instructure y 120 millones de registros afirmados de Nubank. Esas cifras cuentan cosas distintas, y la cifra de Nubank es una afirmación no verificada que Nubank negó.`,
@@ -116,7 +127,7 @@ export const articleEs = {
 			id: "faq-mayor",
 			question: "¿Cuál es la mayor brecha de 2026 de esta lista?",
 			answer:
-				"Depende de la etiqueta. Carnival tiene el único recuento de notificación reportado aquí: 5.995.277 clientes. DoorDash tiene el mayor recuento de conjunto de HIBP: 273,9 millones de correos únicos, sin recuento de la empresa. ShinyHunters afirmó 275 millones de registros de Instructure. Esa afirmación no está verificada. Un post afirmó 120 millones de registros de Nubank; Nubank dijo que la afirmación es falsa. W3C, USPS, Booking.com y Ticketmaster Brasil no publicaron un recuento.",
+				"Depende de la etiqueta. Carnival tiene el único recuento de notificación reportado aquí: 5.995.277 clientes. DoorDash tiene el mayor recuento de conjunto de HIBP: 273,9 millones de correos únicos, sin recuento de la empresa. ShinyHunters afirmó 275 millones de registros de Instructure. Esa afirmación no está verificada. Un post afirmó 120 millones de registros de Nubank; Nubank dijo que la afirmación es falsa. IKEA, W3C, USPS, Booking.com y Ticketmaster Brasil no publicaron un recuento.",
 		},
 		{
 			id: "faq-hibp",
@@ -205,8 +216,32 @@ export const articleEs = {
 			href: "https://nu.com/en/newsroom/company/nubank-says-claims-of-a-customer-data-leak-are-false",
 			label: "Nubank: las alegaciones de filtración de datos de clientes son falsas",
 		},
+		{
+			href: "https://cybersecuritynews.com/ikea-customer-data-breach/",
+			label: "Cyber Security News: brecha de datos de clientes de IKEA en el socio de reseñas Yotpo",
+		},
+		{
+			href: "https://www.ingka.com/newsroom/corporate-statements/third-party-data-security-incident-yotpo/",
+			label: "Ingka Group: incidente de seguridad de datos de un tercero en Yotpo",
+		},
+		{
+			href: "https://www.ikea.com/fi/en/customer-service/personal-data-breach-involving-a-service-provider-managing-ikea-product-reviews-pubac5a45e0/",
+			label: "IKEA Finlandia: brecha de datos personales en un proveedor de reseñas",
+		},
+		{
+			href: "https://www.channelnewsasia.com/singapore/ikea-singapore-customer-data-exposed-data-breach-yotpo-6727826",
+			label: "CNA: datos de clientes de Ikea Singapur expuestos en la brecha de Yotpo",
+		},
 	],
 	rows: [
+		{
+			company: "IKEA",
+			date: "Aviso de Yotpo el 10 de diciembre de 2026; confirmación de Ingka el 17 de diciembre de 2026",
+			scope: "Cifra de afectados no publicada",
+			badge: "none",
+			what: "Brecha confirmada en el proveedor de reseñas Yotpo. Finlandia listó nombre o apodo, correo y datos del producto reseñado para reseñas de 2024 o anteriores. Singapur informó números y fechas de pedido. Sin recuento total.",
+			href: "/es/brechas/ikea/",
+		},
 		{
 			company: "W3C",
 			date: "Intrusión 19–20 de diciembre de 2026; informe del W3C el 21 de diciembre de 2026",
