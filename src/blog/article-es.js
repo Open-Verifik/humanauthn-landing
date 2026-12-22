@@ -123,6 +123,14 @@ export const articleEs = {
 			cta: { href: "/es/brechas/instructure/", label: "Leer el dossier de Instructure" },
 		},
 		{
+			id: "paises",
+			heading: "Resúmenes por país de este grupo",
+			paragraphs: [
+				`La comparación de diez empresas de arriba es el eje. Cada página de país usa el registro de HumanAuthn, las fuentes ya citadas y los conjuntos de Have I Been Pwned ya mapeados en el globo. Las cifras siguen etiquetadas. Una fecha de 2026 en el registro no se trata como prueba de que el incidente subyacente ocurrió en 2026.`,
+				`Abre la página del país y, cuando existe, el registro: <a href="/es/blog/biggest-data-breaches-of-2026-in-colombia/">Colombia</a> (<a href="/es/brechas/colombia/">registro</a>), <a href="/es/blog/biggest-data-breaches-of-2026-in-peru/">Perú</a> (<a href="/es/brechas/peru/">registro</a>), <a href="/es/blog/biggest-data-breaches-of-2026-in-spain/">España</a> (<a href="/es/brechas/espana/">registro</a>), <a href="/es/blog/biggest-data-breaches-of-2026-in-mexico/">México</a> (<a href="/es/brechas/mexico/">registro</a>), <a href="/es/blog/biggest-data-breaches-of-2026-in-brazil/">Brasil</a> (<a href="/es/brechas/brasil/">registro</a>), <a href="/es/blog/biggest-data-breaches-of-2026-in-usa/">Estados Unidos</a> (<a href="/es/brechas/estados-unidos/">registro</a>) y <a href="/es/blog/biggest-data-breaches-of-2026-in-uk/">Reino Unido</a> (<a href="/es/brechas/reino-unido/">registro</a>). <a href="/es/blog/biggest-data-breaches-of-2026-in-canada/">Canadá</a> y <a href="/es/blog/biggest-data-breaches-of-2026-in-australia/">Australia</a> no tienen página de registro propia. Esos dos resúmenes dicen lo que el registro con nombre y el globo sí recogen.`,
+			],
+		},
+		{
 			id: "patrones",
 			heading: "Patrones clave de 2026 y conclusiones prácticas",
 			paragraphs: [
