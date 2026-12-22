@@ -3,6 +3,8 @@ import { esc, logo, IA } from "../pageA.js";
 import { breadcrumbList, graph, jsonLdScript, orgRef, websiteRef } from "../seo/schema.js";
 import { articleEn } from "./article-en.js";
 import { articleEs } from "./article-es.js";
+import { CLUSTER_COUNTRIES, CLUSTER_PUBLISHED, countryPostPath } from "./cluster.js";
+import { countryArticle, countryPostMeta } from "./country-articles.js";
 import { blogEn, blogEs, PUBLISHED } from "./content.js";
 
 const SITE = "https://humanauthn.com";
@@ -17,8 +19,45 @@ const SOCIAL = [
 	["x", "https://x.com/humanauthn", { en: "HumanAuthn on X", es: "HumanAuthn en X" }],
 ];
 
+function clusterPosts(lang) {
+	return CLUSTER_COUNTRIES.map((country) => {
+		const article = countryArticle(country, lang);
+		const post = countryPostMeta(country, lang, article);
+		return {
+			country,
+			article,
+			post,
+			path: countryPostPath(lang, country),
+			altPath: countryPostPath(lang === "es" ? "en" : "es", country),
+		};
+	});
+}
+
 function bundleFor(lang) {
-	return lang === "es" ? { ...blogEs, article: articleEs } : { ...blogEn, article: articleEn };
+	const base = lang === "es" ? { ...blogEs, article: articleEs } : { ...blogEn, article: articleEn };
+	return { ...base, cluster: clusterPosts(lang), published: PUBLISHED, altPostPath: base.altPostPath };
+}
+
+function countryBundle(lang, item) {
+	const base = lang === "es" ? blogEs : blogEn;
+	return {
+		...base,
+		article: item.article,
+		post: item.post,
+		postPath: item.path,
+		altPostPath: item.altPath,
+		cluster: clusterPosts(lang),
+		published: CLUSTER_PUBLISHED,
+		ui: {
+			...base.ui,
+			tableCaption: item.article.tableCaption,
+			colCompany: lang === "es" ? "Organización" : "Organization",
+			colDate: lang === "es" ? "Fecha del registro" : "Register date",
+			colDossier: lang === "es" ? "Ficha" : "Record",
+			dossierShort: lang === "es" ? "Abrir" : "Open",
+			read: lang === "es" ? "Leer el resumen" : "Read the roundup",
+		},
+	};
 }
 
 function abs(path) {
@@ -269,6 +308,17 @@ function indexMain(bundle) {
 					<p>${esc(post.summary)}</p>
 					<span class="ln-card__meta"><span>${esc(post.dateLabel)}</span><span>${esc(`${post.minutes} ${ui.readSuffix}`)}</span><span class="ln-arrow" aria-hidden="true">${IA.arrow}</span></span>
 				</a>
+				${(bundle.cluster || [])
+					.map(
+						(item, index) => `<a class="ln-card" href="${esc(item.path)}">
+					<span class="ln-card__index" aria-hidden="true">${String(index + 2).padStart(2, "0")}</span>
+					<span class="ln-kicker">${esc(item.post.category)}</span>
+					<h3>${esc(item.post.title)}</h3>
+					<p>${esc(item.post.summary)}</p>
+					<span class="ln-card__meta"><span>${esc(item.post.dateLabel)}</span><span>${esc(`${item.post.minutes} ${ui.readSuffix}`)}</span><span class="ln-arrow" aria-hidden="true">${IA.arrow}</span></span>
+				</a>`,
+					)
+					.join("")}
 			</div>
 		</div>
 	</section>`;
@@ -301,7 +351,7 @@ function postMain(bundle) {
 	const sources = `<section><h2 id="sources">${esc(ui.sourcesTitle)}</h2><ol class="ln-refs">${article.sources
 		.map((source) => `<li><a href="${esc(source.href)}" rel="noopener noreferrer">${esc(source.label)}</a></li>`)
 		.join("")}</ol></section>`;
-	const alt = bundle.lang === "es" ? blogEn.postPath : blogEs.postPath;
+	const alt = bundle.altPostPath;
 	return `
 	<article class="ln-entry">
 		<header class="ln-entry__head">
@@ -316,7 +366,7 @@ function postMain(bundle) {
 				<p class="ln-kicker"><a href="${esc(bundle.blogPath)}">${esc(post.category)}</a></p>
 				<h1>${esc(post.title)}</h1>
 				<p class="ln-byline">
-					<time datetime="${PUBLISHED}">${esc(post.dateLabel)}</time>
+					<time datetime="${esc(bundle.published || PUBLISHED)}">${esc(post.dateLabel)}</time>
 					<span>${esc(`${post.minutes} ${ui.readSuffix}`)}</span>
 					<a rel="author" href="${esc(bundle.homeHref)}">${esc(ui.author)}</a>
 					<a class="bl-lang" href="${esc(alt)}" hreflang="${bundle.lang === "es" ? "en" : "es"}">${esc(ui.langToggle)}</a>
@@ -371,6 +421,12 @@ function indexJsonLd(bundle) {
 						url: abs(bundle.postPath),
 						name: bundle.post.title,
 					},
+					...(bundle.cluster || []).map((item, index) => ({
+						"@type": "ListItem",
+						position: index + 2,
+						url: abs(item.path),
+						name: item.post.title,
+					})),
 				],
 			},
 		},
@@ -390,8 +446,8 @@ function postJsonLd(bundle) {
 			headline: bundle.post.title,
 			description: bundle.post.description,
 			image: OG_IMAGE,
-			datePublished: PUBLISHED,
-			dateModified: PUBLISHED,
+			datePublished: bundle.published || PUBLISHED,
+			dateModified: bundle.published || PUBLISHED,
 			inLanguage: bundle.lang,
 			author: orgRef(),
 			publisher: orgRef(),
@@ -440,6 +496,23 @@ export function blogPages() {
 			progress: true,
 			page: "article",
 		});
+		for (const item of bundle.cluster) {
+			const country = countryBundle(lang, item);
+			const canonical = abs(country.postPath);
+			pages[`${country.postPath.replace(/^\//, "")}index.html`] = documentShell({
+				bundle: country,
+				title: country.post.metaTitle,
+				description: country.post.description,
+				canonical,
+				enUrl: abs(countryPostPath("en", item.country)),
+				esUrl: abs(countryPostPath("es", item.country)),
+				ogType: "article",
+				jsonLd: postJsonLd(country),
+				main: postMain(country),
+				progress: true,
+				page: "article",
+			});
+		}
 	}
 	return pages;
 }

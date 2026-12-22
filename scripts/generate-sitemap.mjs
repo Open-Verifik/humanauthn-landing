@@ -77,6 +77,10 @@ function contentDates() {
 		"/blog/biggest-data-breaches-of-2026/",
 		"/es/blog/",
 		"/es/blog/biggest-data-breaches-of-2026/",
+		...["colombia", "peru", "spain", "mexico", "brazil", "usa", "uk", "canada", "australia"].flatMap((slug) => [
+			`/blog/biggest-data-breaches-of-2026-in-${slug}/`,
+			`/es/blog/biggest-data-breaches-of-2026-in-${slug}/`,
+		]),
 	]) {
 		dates.set(`${ORIGIN}${path}`, "2026-12-22");
 	}
@@ -87,6 +91,10 @@ function blogSitemapEntries() {
 	const pairs = [
 		["/blog/", "/es/blog/"],
 		["/blog/biggest-data-breaches-of-2026/", "/es/blog/biggest-data-breaches-of-2026/"],
+		...["colombia", "peru", "spain", "mexico", "brazil", "usa", "uk", "canada", "australia"].map((slug) => [
+			`/blog/biggest-data-breaches-of-2026-in-${slug}/`,
+			`/es/blog/biggest-data-breaches-of-2026-in-${slug}/`,
+		]),
 	];
 	return pairs.flatMap(([enPath, esPath]) => {
 		const en = `${ORIGIN}${enPath}`;
@@ -146,7 +154,7 @@ export function generateSitemap(root = defaultRoot) {
 	}
 	const known = contentDates();
 	const urls = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => match[1]);
-	const expected = 207 + companies.length * 2;
+	const expected = 225 + companies.length * 2;
 	if (urls.length !== expected) {
 		throw new Error(`Expected ${expected} sitemap URLs, found ${urls.length}`);
 	}

@@ -118,6 +118,15 @@ HumanAuthn is a face verification product from Verifik. It checks a live person 
 
 - [HumanAuthn Blog](https://humanauthn.com/blog/): Cited breach roundups and company analyses, with confirmed counts, HIBP datasets, and unverified claims labeled separately.
 - [Biggest Data Breaches of 2026](https://humanauthn.com/blog/biggest-data-breaches-of-2026/): Comparison of DoorDash, Ticketmaster Brasil, Carnival, Booking.com, and Instructure incidents in 2026, with each scope figure labeled by source type.
+- [Biggest Data Breaches of 2026 in Colombia](https://humanauthn.com/blog/biggest-data-breaches-of-2026-in-colombia/): Country roundup of 2026 incidents recorded for Colombia, with confirmed counts, HIBP datasets, and unverified claims labeled separately.
+- [Biggest Data Breaches of 2026 in Peru](https://humanauthn.com/blog/biggest-data-breaches-of-2026-in-peru/): Country roundup of 2026 incidents recorded for Peru, with confirmed counts, HIBP datasets, and unverified claims labeled separately.
+- [Biggest Data Breaches of 2026 in Spain](https://humanauthn.com/blog/biggest-data-breaches-of-2026-in-spain/): Country roundup of 2026 incidents recorded for Spain, with confirmed counts, HIBP datasets, and unverified claims labeled separately.
+- [Biggest Data Breaches of 2026 in Mexico](https://humanauthn.com/blog/biggest-data-breaches-of-2026-in-mexico/): Country roundup of 2026 incidents recorded for Mexico, with confirmed counts, HIBP datasets, and unverified claims labeled separately.
+- [Biggest Data Breaches of 2026 in Brazil](https://humanauthn.com/blog/biggest-data-breaches-of-2026-in-brazil/): Country roundup of 2026 incidents recorded for Brazil, with confirmed counts, HIBP datasets, and unverified claims labeled separately.
+- [Biggest Data Breaches of 2026 in the USA](https://humanauthn.com/blog/biggest-data-breaches-of-2026-in-usa/): Country roundup of 2026 incidents recorded for the USA, with confirmed counts, HIBP datasets, and unverified claims labeled separately.
+- [Biggest Data Breaches of 2026 in the UK](https://humanauthn.com/blog/biggest-data-breaches-of-2026-in-uk/): Country roundup of 2026 incidents recorded for the UK, with confirmed counts, HIBP datasets, and unverified claims labeled separately.
+- [Biggest Data Breaches of 2026 in Canada](https://humanauthn.com/blog/biggest-data-breaches-of-2026-in-canada/): Country roundup of 2026 incidents recorded for Canada, with confirmed counts, HIBP datasets, and unverified claims labeled separately.
+- [Biggest Data Breaches of 2026 in Australia](https://humanauthn.com/blog/biggest-data-breaches-of-2026-in-australia/): Country roundup of 2026 incidents recorded for Australia, with confirmed counts, HIBP datasets, and unverified claims labeled separately.
 
 ## Tools and registers
 
@@ -259,6 +268,15 @@ HumanAuthn is a face verification product from Verifik. It checks a live person 
 
 - [Blog de HumanAuthn](https://humanauthn.com/es/blog/): Resúmenes citados de brechas y análisis por empresa, con cifras confirmadas, conjuntos de HIBP y afirmaciones no verificadas etiquetadas por separado.
 - [Las mayores brechas de datos de 2026](https://humanauthn.com/es/blog/biggest-data-breaches-of-2026/): Comparación de los incidentes de 2026 de DoorDash, Ticketmaster Brasil, Carnival, Booking.com e Instructure, con cada cifra de alcance etiquetada según su tipo de fuente.
+- [Las mayores brechas de datos de 2026 en Colombia](https://humanauthn.com/es/blog/biggest-data-breaches-of-2026-in-colombia/): Resumen por país de los incidentes de 2026 registrados para Colombia, con cifras confirmadas, conjuntos de HIBP y afirmaciones no verificadas etiquetadas por separado.
+- [Las mayores brechas de datos de 2026 en Perú](https://humanauthn.com/es/blog/biggest-data-breaches-of-2026-in-peru/): Resumen por país de los incidentes de 2026 registrados para Perú, con cifras confirmadas, conjuntos de HIBP y afirmaciones no verificadas etiquetadas por separado.
+- [Las mayores brechas de datos de 2026 en España](https://humanauthn.com/es/blog/biggest-data-breaches-of-2026-in-spain/): Resumen por país de los incidentes de 2026 registrados para España, con cifras confirmadas, conjuntos de HIBP y afirmaciones no verificadas etiquetadas por separado.
+- [Las mayores brechas de datos de 2026 en México](https://humanauthn.com/es/blog/biggest-data-breaches-of-2026-in-mexico/): Resumen por país de los incidentes de 2026 registrados para México, con cifras confirmadas, conjuntos de HIBP y afirmaciones no verificadas etiquetadas por separado.
+- [Las mayores brechas de datos de 2026 en Brasil](https://humanauthn.com/es/blog/biggest-data-breaches-of-2026-in-brazil/): Resumen por país de los incidentes de 2026 registrados para Brasil, con cifras confirmadas, conjuntos de HIBP y afirmaciones no verificadas etiquetadas por separado.
+- [Las mayores brechas de datos de 2026 en Estados Unidos](https://humanauthn.com/es/blog/biggest-data-breaches-of-2026-in-usa/): Resumen por país de los incidentes de 2026 registrados para Estados Unidos, con cifras confirmadas, conjuntos de HIBP y afirmaciones no verificadas etiquetadas por separado.
+- [Las mayores brechas de datos de 2026 en el Reino Unido](https://humanauthn.com/es/blog/biggest-data-breaches-of-2026-in-uk/): Resumen por país de los incidentes de 2026 registrados para el Reino Unido, con cifras confirmadas, conjuntos de HIBP y afirmaciones no verificadas etiquetadas por separado.
+- [Las mayores brechas de datos de 2026 en Canadá](https://humanauthn.com/es/blog/biggest-data-breaches-of-2026-in-canada/): Resumen por país de los incidentes de 2026 registrados para Canadá, con cifras confirmadas, conjuntos de HIBP y afirmaciones no verificadas etiquetadas por separado.
+- [Las mayores brechas de datos de 2026 en Australia](https://humanauthn.com/es/blog/biggest-data-breaches-of-2026-in-australia/): Resumen por país de los incidentes de 2026 registrados para Australia, con cifras confirmadas, conjuntos de HIBP y afirmaciones no verificadas etiquetadas por separado.
 
 ### Herramientas y registros
 

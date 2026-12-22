@@ -123,6 +123,14 @@ export const articleEn = {
 			cta: { href: "/data-breach/instructure/", label: "Read the Instructure dossier" },
 		},
 		{
+			id: "countries",
+			heading: "Country roundups in this cluster",
+			paragraphs: [
+				`The ten-company comparison above is the hub. Each country page below uses the HumanAuthn register, already-cited sources, and Have I Been Pwned datasets already mapped on the globe. Figures stay labeled. A 2026 register date is not treated as proof that the underlying incident happened in 2026.`,
+				`Open the country page, then the country register when one exists: <a href="/blog/biggest-data-breaches-of-2026-in-colombia/">Colombia</a> (<a href="/data-breaches/colombia/">register</a>), <a href="/blog/biggest-data-breaches-of-2026-in-peru/">Peru</a> (<a href="/data-breaches/peru/">register</a>), <a href="/blog/biggest-data-breaches-of-2026-in-spain/">Spain</a> (<a href="/data-breaches/spain/">register</a>), <a href="/blog/biggest-data-breaches-of-2026-in-mexico/">Mexico</a> (<a href="/data-breaches/mexico/">register</a>), <a href="/blog/biggest-data-breaches-of-2026-in-brazil/">Brazil</a> (<a href="/data-breaches/brazil/">register</a>), <a href="/blog/biggest-data-breaches-of-2026-in-usa/">the USA</a> (<a href="/data-breaches/usa/">register</a>), and <a href="/blog/biggest-data-breaches-of-2026-in-uk/">the UK</a> (<a href="/data-breaches/uk/">register</a>). <a href="/blog/biggest-data-breaches-of-2026-in-canada/">Canada</a> covers the 2026 Have I Been Pwned datasets for that country. <a href="/blog/biggest-data-breaches-of-2026-in-australia/">Australia</a> covers Woolworths, Australia Post, Quest, Origin, and the other notable 2026 incidents.`,
+			],
+		},
+		{
 			id: "patterns",
 			heading: "Key 2026 patterns and practical takeaways",
 			paragraphs: [

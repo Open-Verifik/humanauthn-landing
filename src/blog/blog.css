@@ -10,6 +10,13 @@
 	text-decoration: underline;
 }
 
+.page-blog .ln-prose a {
+	color: var(--ln-accent);
+	font-weight: 600;
+	text-decoration: underline;
+	text-underline-offset: 2px;
+}
+
 .page-blog .bl-badge {
 	display: inline-flex;
 	align-items: center;
