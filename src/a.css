@@ -2449,8 +2449,8 @@ body.va .va-nav__mobile .va-attack {
 .ha-price__callout {
 	display: flex;
 	flex-direction: column;
-	justify-content: center;
-	min-height: 108px;
+	justify-content: flex-start;
+	min-height: 132px;
 	padding: 14px 16px;
 	border-radius: 10px;
 	background: #f4f2ff;
@@ -2466,10 +2466,6 @@ body.va .va-nav__mobile .va-attack {
 	padding-right: 12px;
 }
 
-.ha-price__callout--free .ha-price__callout-title {
-	font-size: 13px;
-}
-
 .ha-price__callout-line {
 	margin-top: 4px !important;
 	font: 500 13.5px/1.45 var(--font-body);
@@ -2480,6 +2476,19 @@ body.va .va-nav__mobile .va-attack {
 	margin-top: 4px !important;
 	font: 400 13.5px/1.45 var(--font-body);
 	color: #64748b;
+}
+
+.ha-price__callout-lines {
+	display: grid;
+	gap: 4px;
+	margin: 8px 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.ha-price__callout-lines li {
+	font: 400 13.5px/1.45 var(--font-body);
+	color: #0b0d17;
 }
 
 .ha-price__lines {

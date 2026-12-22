@@ -366,8 +366,13 @@ const priceCheck = `<svg class="ha-price__check" width="16" height="16" viewBox=
 
 const priceAmount = (amount, period) => `<p class="ha-price__amount"><b>${esc(amount)}</b><span>${esc(period)}</span></p>`;
 
-const priceCallout = (title, body, line, extraClass = "") =>
-	`<div class="ha-price__callout${extraClass}"><p class="ha-price__callout-title">${esc(title)}</p>${line ? `<p class="ha-price__callout-line">${esc(line)}</p>` : ""}${body ? `<p class="ha-price__callout-body">${esc(body)}</p>` : ""}</div>`;
+const priceCallout = (title, body, line, extraClass = "", lines = []) => {
+	const items = Array.isArray(lines) ? lines : [];
+	const details = items.length
+		? `<ul class="ha-price__callout-lines">${items.map((item) => `<li>${esc(item)}</li>`).join("")}</ul>`
+		: `${line ? `<p class="ha-price__callout-line">${esc(line)}</p>` : ""}${body ? `<p class="ha-price__callout-body">${esc(body)}</p>` : ""}`;
+	return `<div class="ha-price__callout${extraClass}"><p class="ha-price__callout-title">${esc(title)}</p>${details}</div>`;
+};
 
 const priceHead = (title, subtitle, extra = "") => `
 	<header class="ha-price__head">
@@ -381,7 +386,8 @@ const priceHead = (title, subtitle, extra = "") => `
 const priceCycle = (cycle, name) => `
 	<div class="ha-price__cycle ha-price__cycle--${name}">
 		${priceAmount(cycle.amount, cycle.period)}
-		${priceCallout(cycle.calloutTitle, cycle.calloutBody, cycle.calloutLine)}
+		${priceCallout(cycle.calloutTitle, "", "", "", cycle.calloutLines)}
+		${priceList(cycle.lines)}
 	</div>`;
 
 const priceList = (lines) =>
@@ -397,7 +403,7 @@ export function pricing(t, lang, links) {
 	const startup = paid.plans[0];
 	const planBody = (plan, calloutClass = "") => `
 		${priceAmount(plan.amount, plan.period)}
-		${priceCallout(plan.calloutTitle, plan.calloutBody, "", calloutClass)}
+		${priceCallout(plan.calloutTitle, plan.calloutBody, "", calloutClass, plan.calloutLines)}
 		${priceList(plan.lines)}`;
 	const paidPanel = (plan, active) => `
 		<div class="ha-price__panel${active ? " is-active" : ""}" id="pricing-panel-${plan.id}" role="tabpanel" aria-labelledby="pricing-tab-${plan.id}"${active ? "" : ' aria-hidden="true" inert'}>
@@ -405,7 +411,6 @@ export function pricing(t, lang, links) {
 				${priceCycle(plan.month, "month")}
 				${priceCycle(plan.year, "year")}
 			</div>
-			${priceList(plan.lines)}
 		</div>`;
 	return `
 	<section class="va-section ha-price" id="pricing" data-billing="month" aria-labelledby="pricing-title">
