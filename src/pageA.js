@@ -366,8 +366,8 @@ const priceCheck = `<svg class="ha-price__check" width="16" height="16" viewBox=
 
 const priceAmount = (amount, period) => `<p class="ha-price__amount"><b>${esc(amount)}</b><span>${esc(period)}</span></p>`;
 
-const priceCallout = (title, body, line) =>
-	`<div class="ha-price__callout"><p class="ha-price__callout-title">${esc(title)}</p>${line ? `<p class="ha-price__callout-line">${esc(line)}</p>` : ""}${body ? `<p class="ha-price__callout-body">${esc(body)}</p>` : ""}</div>`;
+const priceCallout = (title, body, line, extraClass = "") =>
+	`<div class="ha-price__callout${extraClass}"><p class="ha-price__callout-title">${esc(title)}</p>${line ? `<p class="ha-price__callout-line">${esc(line)}</p>` : ""}${body ? `<p class="ha-price__callout-body">${esc(body)}</p>` : ""}</div>`;
 
 const priceHead = (title, subtitle, extra = "") => `
 	<header class="ha-price__head">
@@ -395,9 +395,9 @@ export function pricing(t, lang, links) {
 	const paid = p.paid;
 	const book = lang === "es" ? "/es/book-meeting/" : "/en/book-meeting/";
 	const startup = paid.plans[0];
-	const planBody = (plan) => `
+	const planBody = (plan, calloutClass = "") => `
 		${priceAmount(plan.amount, plan.period)}
-		${priceCallout(plan.calloutTitle, plan.calloutBody)}
+		${priceCallout(plan.calloutTitle, plan.calloutBody, "", calloutClass)}
 		${priceList(plan.lines)}`;
 	const paidPanel = (plan, active) => `
 		<div class="ha-price__panel${active ? " is-active" : ""}" id="pricing-panel-${plan.id}" role="tabpanel" aria-labelledby="pricing-tab-${plan.id}"${active ? "" : ' aria-hidden="true" inert'}>
@@ -418,7 +418,7 @@ export function pricing(t, lang, links) {
 			<div class="ha-price__grid">
 				<article class="ha-price__tier">
 					${priceHead(p.free.title, p.free.subtitle)}
-					${planBody(p.free)}
+					${planBody(p.free, " ha-price__callout--free")}
 					${priceCta(links.trial, p.free.cta, "pricing_get_started", false)}
 				</article>
 				<article class="ha-price__tier ha-price__tier--paid">
