@@ -38,6 +38,16 @@ function flagEmoji(code) {
 	return String.fromCodePoint(...[...code.toUpperCase()].map((char) => 127397 + char.charCodeAt(0)));
 }
 
+function incidentOrg(row) {
+	return row.organization || row.org || "";
+}
+
+function byNewestDate(a, b) {
+	const dateCmp = String(b.date || "").localeCompare(String(a.date || ""));
+	if (dateCmp) return dateCmp;
+	return incidentOrg(a).localeCompare(incidentOrg(b));
+}
+
 function riskFromClasses(classes = []) {
 	const text = classes.join(" ").toLowerCase();
 	if (/(health|medical|genetic|biometric|passport|government|social security|tax file|credit card|password.*credit)/.test(text) && /(health|medical|genetic|biometric|passport|government id|social security|credit card)/.test(text)) {
@@ -192,13 +202,14 @@ function rowHtml(row, copy, { riskPop = false, older = true } = {}) {
 		.join("");
 	const country = countryByCode(row.country);
 	const countryName = country ? country[copy.lang] : row.country;
+	const flag = country?.flag || flagEmoji(row.country);
 	const slugAttr = row.company_slug ? ` data-company-slug="${esc(row.company_slug)}"` : "";
 	return `
 		<details class="db-row" id="${esc(row.id)}" data-country="${esc(row.country)}" data-risk="${esc(row.risk)}" data-status="${esc(row.status)}" data-search="${esc(searchBlob(row))}"${slugAttr}>
 			<summary>
 				<span class="db-date"><span class="db-k">${esc(copy.colDate)}</span>${esc(row.date)}</span>
 				<span class="db-who">
-					<span class="db-flag" title="${esc(countryName)}"><span aria-hidden="true">${country?.flag || ""}</span><span class="db-sr">${esc(countryName)}</span></span>
+					<span class="db-flag" title="${esc(countryName)}"><span aria-hidden="true">${flag}</span><span class="db-sr">${esc(countryName)}</span></span>
 					<span class="db-org"><span class="db-k">${esc(copy.colOrg)}</span><span class="db-org__name">${esc(row.organization)}</span>${analysisPill(row, copy)}${tags(row, copy, { older })}</span>
 				</span>
 				<span class="db-data"><span class="db-k">${esc(copy.colData)}</span>${esc(types.join(", "))}</span>
@@ -402,7 +413,9 @@ export function breachDocument(lang, code = null) {
 	const country = code ? countryByCode(code) : null;
 	const name = country ? country[lang] : "";
 	const context = loadContext();
-	const rows = loadBreaches().filter((row) => !code || row.country === code);
+	const rows = loadBreaches()
+		.filter((row) => !code || row.country === code)
+		.sort(byNewestDate);
 	const self = pagePath(lang, code);
 	const url = `${SITE}${self}`;
 	const enUrl = `${SITE}${pagePath("en", code)}`;
@@ -422,6 +435,7 @@ export function breachDocument(lang, code = null) {
 	const extraRows = globeTable
 		? globeTable.incidents
 				.filter((incident) => incident.country && !REGISTER_COUNTRY_CODES.has(incident.country))
+				.sort(byNewestDate)
 				.map((incident) => globeRowHtml(incident, globeTable.details, copy))
 				.join("")
 		: "";
