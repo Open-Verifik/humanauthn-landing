@@ -1,0 +1,278 @@
+{
+	"slug": "hargreaves-lansdown",
+	"company": "Hargreaves Lansdown",
+	"datePublished": "2026-12-23",
+	"dateModified": "2026-12-23",
+	"paths": {
+		"en": "/data-breach/hargreaves-lansdown/",
+		"es": "/es/brechas/hargreaves-lansdown/"
+	},
+	"en": {
+		"llmsTitle": "Hargreaves Lansdown data breach",
+		"llmsDescription": "Hargreaves Lansdown confirmed on 9 December 2026 that an unauthorised third party obtained client data, including National Insurance numbers and holdings balances. No affected-client count was published.",
+		"title": "Hargreaves Lansdown data breach: what happened | HumanAuthn",
+		"description": "Hargreaves Lansdown confirmed on 9 December 2026 that an unauthorised third party obtained names, dates of birth, National Insurance numbers, contact details, and holdings balances. The firm has not published how many clients were affected.",
+		"h1": "Hargreaves Lansdown data breach: what happened",
+		"summary": "Hargreaves Lansdown, the UK investment platform, confirmed on 9 December 2026 that an unauthorised third party obtained some client data. Its service-update page, last reviewed on 21 December 2026, lists personal information such as name, date of birth and National Insurance number, contact information, and HL account information such as balances of holdings. The firm said client money and investments are safe, and that it found no evidence that bank account details, copies of identity documents, or client passwords including Secure Numbers were obtained. It said the incident was contained and resolved, with no evidence of ongoing unauthorised access, and that it had notified the relevant authorities. The Information Commissioner’s Office confirmed it had received a breach report. Hargreaves Lansdown has not published how many clients were affected, when the intrusion began, or how access began. The BBC reported that the firm said reports linking the breach to its AI chatbot were incorrect. The Guardian wrote that it was not yet clear how many of the 2.2 million people who use the platform were affected; that platform figure is not an affected-client count.",
+		"facts": [
+			{
+				"label": "Company confirmation",
+				"value": "9 December 2026",
+				"note": "Hargreaves Lansdown emailed clients that day. The BBC and ShareSoc reported the confirmation on 9 December."
+			},
+			{
+				"label": "Confirmed exposed classes",
+				"value": "Names, NI numbers, holdings balances",
+				"note": "HL’s status page lists name, date of birth, National Insurance number, contact information, and account information such as balances of holdings."
+			},
+			{
+				"label": "Company headcount",
+				"value": "Not published",
+				"note": "HL has not said how many clients were affected. The Guardian’s 2.2 million figure is the number of people who use the platform, not a breach count."
+			},
+			{
+				"label": "Money and credentials",
+				"value": "HL says money is safe",
+				"note": "HL said it found no evidence that bank details, identity-document copies, or passwords including Secure Numbers were obtained."
+			},
+			{
+				"label": "Client contact",
+				"value": "All affected clients contacted by 14 December",
+				"note": "MoneySavingExpert reported that HL confirmed on 14 December that all affected customers had been contacted by email or post."
+			}
+		],
+		"timeline": [
+			{
+				"id": "incident-2026",
+				"latest": true,
+				"date": "December 2026",
+				"datePill": "DECEMBER 2026",
+				"kicker": "Confirmed 9 December 2026",
+				"metaPill": "Confirmed Dec 9, 2026",
+				"impact": "Headcount not published",
+				"title": "Unauthorised third party obtained client data",
+				"summary": "Hargreaves Lansdown confirmed on 9 December 2026 that an unauthorised third party obtained some client data. It later published a service-update page and said all affected clients had been contacted by 14 December. It has not published a headcount or the access method.",
+				"body": "Hargreaves Lansdown confirmed on 9 December 2026 that an unauthorised third party obtained some client data. It later published a service-update page and said all affected clients had been contacted by 14 December. It has not published a headcount or the access method.",
+				"exposed": [
+					"Names, dates of birth, and National Insurance numbers",
+					"Contact details",
+					"HL account information, including balances of holdings"
+				]
+			}
+		],
+		"compromised": [
+			{
+				"id": "data-2026",
+				"heading": "December 2026 incident",
+				"confirmedLabel": "Confirmed by Hargreaves Lansdown",
+				"confirmed": [
+					"An unauthorised third party obtained some client data",
+					"Name, date of birth, and National Insurance number",
+					"Contact information",
+					"HL account information such as balances of holdings",
+					"HL said client money and investments are safe",
+					"HL said the incident was contained and resolved, with no evidence of ongoing unauthorised access",
+					"HL said it notified the relevant authorities"
+				],
+				"hibpLabel": "",
+				"hibp": [],
+				"hibpNote": "",
+				"notConfirmedLabel": "Not published, or not found, per HL",
+				"notConfirmed": [
+					"How many clients were affected",
+					"When the intrusion began",
+					"How access began",
+					"Who was behind the intrusion",
+					"HL said it found no evidence that bank account details were obtained",
+					"HL said it found no evidence that copies of identity documents were obtained",
+					"HL said it found no evidence that client passwords, including Secure Numbers, were obtained",
+					"The BBC reported that HL said reports linking the breach to its AI chatbot were incorrect"
+				],
+				"extra": "HL’s status page, last reviewed on 21 December 2026, says genuine breach emails were sent from HargreavesLansdown@service.contact.hl.co.uk and that affected clients were offered 12 months of free TrueIdentity monitoring from TransUnion. MoneySavingExpert reported that activation codes must be used by 20 March 2027, and that former customers may be among those affected. The Guardian’s 10 December article said clients had been given free access for three months; the later HL status page says 12 months. HL told clients it never asks for login credentials or a Secure Number, and never asks people to move money to another account. ShareSoc reported that, as of 12 December, HL still had not said how many clients were affected or when the intrusion began."
+			}
+		],
+		"sources": [
+			{
+				"title": "Service update",
+				"url": "https://www.hl.co.uk/status",
+				"publisher": "Hargreaves Lansdown"
+			},
+			{
+				"title": "Privacy notice, updated 14 December 2026",
+				"url": "https://www.hl.co.uk/privacy-policy",
+				"publisher": "Hargreaves Lansdown"
+			},
+			{
+				"title": "NI numbers and account information stolen in Hargreaves Lansdown cyber-attack",
+				"url": "https://www.bbc.co.uk/news/articles/c6vg2zw3z7wqo",
+				"publisher": "BBC News"
+			},
+			{
+				"title": "Hargreaves Lansdown customers struggle to access checking service after cyber-attack",
+				"url": "https://www.bbc.co.uk/news/articles/c8lydr5k9wryo",
+				"publisher": "BBC News"
+			},
+			{
+				"title": "Hargreaves Lansdown hack: are customers’ money and data safe?",
+				"url": "https://www.theguardian.com/business/2026/dec/10/hargreaves-lansdown-hack-are-customers-money-and-data-safe",
+				"publisher": "The Guardian"
+			},
+			{
+				"title": "UK's Hargreaves hit by cyberattack, says investments are safe",
+				"url": "https://www.reuters.com/legal/government/uks-hargreaves-hit-by-cyberattack-says-investments-are-safe-2026-12-09/",
+				"publisher": "Reuters"
+			},
+			{
+				"title": "Hargreaves Lansdown data breach: what HL clients should do now",
+				"url": "https://www.sharesoc.org/sharesoc-news/hargreaves-lansdown-data-breach/",
+				"publisher": "ShareSoc"
+			},
+			{
+				"title": "Hargreaves Lansdown cyber-attack: we put your questions to the firm",
+				"url": "https://www.moneysavingexpert.com/news/2026/12/hargreaves-lansdown-cyber-attack/",
+				"publisher": "MoneySavingExpert"
+			}
+		],
+		"related": [
+			{ "href": "/data-breaches/", "label": "Data Breaches register" },
+			{ "href": "/data-breaches/uk/", "label": "Hargreaves Lansdown in the UK register" },
+			{ "href": "/learning/identity/multi-factor-authentication/", "label": "Multi-factor authentication" },
+			{ "href": "/under-attack/", "label": "Under attack?" },
+			{ "href": "/solutions/customer-iam/", "label": "Customer IAM" }
+		]
+	},
+	"es": {
+		"llmsTitle": "Brecha de datos de Hargreaves Lansdown",
+		"llmsDescription": "Hargreaves Lansdown confirmó el 9 de diciembre de 2026 que un tercero no autorizado obtuvo datos de clientes, incluidos números de Seguro Nacional y saldos de inversiones. No publicó un recuento de afectados.",
+		"title": "Brecha de datos de Hargreaves Lansdown: qué ocurrió | HumanAuthn",
+		"description": "Hargreaves Lansdown confirmó el 9 de diciembre de 2026 que un tercero no autorizado obtuvo nombres, fechas de nacimiento, números de Seguro Nacional, datos de contacto y saldos de inversiones. La firma no ha publicado cuántos clientes resultaron afectados.",
+		"h1": "Brecha de datos de Hargreaves Lansdown: qué ocurrió",
+		"summary": "Hargreaves Lansdown, la plataforma británica de inversión, confirmó el 9 de diciembre de 2026 que un tercero no autorizado obtuvo algunos datos de clientes. Su página de actualización del servicio, revisada por última vez el 21 de diciembre de 2026, lista información personal como nombre, fecha de nacimiento y número de Seguro Nacional, datos de contacto e información de cuenta de HL, como saldos de inversiones. La firma dijo que el dinero y las inversiones de los clientes están a salvo, y que no encontró pruebas de que se obtuvieran datos de cuentas bancarias, copias de documentos de identidad o contraseñas de clientes, incluidos los Secure Numbers. Dijo que el incidente estaba contenido y resuelto, sin pruebas de acceso no autorizado en curso, y que había notificado a las autoridades competentes. La Information Commissioner’s Office confirmó que había recibido un informe de la brecha. Hargreaves Lansdown no ha publicado cuántos clientes resultaron afectados, cuándo empezó la intrusión ni cómo empezó el acceso. La BBC informó que la firma dijo que eran incorrectos los reportes que vinculaban la brecha con su chatbot de IA. The Guardian escribió que aún no estaba claro cuántas de las 2,2 millones de personas que usan la plataforma resultaron afectadas; esa cifra de la plataforma no es un recuento de clientes afectados.",
+		"facts": [
+			{
+				"label": "Confirmación de la empresa",
+				"value": "9 de diciembre de 2026",
+				"note": "Hargreaves Lansdown envió un correo a clientes ese día. La BBC y ShareSoc informaron la confirmación el 9 de diciembre."
+			},
+			{
+				"label": "Clases confirmadas como expuestas",
+				"value": "Nombres, números NI, saldos",
+				"note": "La página de estado de HL lista nombre, fecha de nacimiento, número de Seguro Nacional, datos de contacto e información de cuenta, como saldos de inversiones."
+			},
+			{
+				"label": "Recuento de la empresa",
+				"value": "No publicado",
+				"note": "HL no ha dicho cuántos clientes resultaron afectados. La cifra de 2,2 millones de The Guardian es el número de personas que usan la plataforma, no un recuento de la brecha."
+			},
+			{
+				"label": "Dinero y credenciales",
+				"value": "HL dice que el dinero está a salvo",
+				"note": "HL dijo que no encontró pruebas de que se obtuvieran datos bancarios, copias de documentos de identidad o contraseñas, incluidos los Secure Numbers."
+			},
+			{
+				"label": "Contacto con clientes",
+				"value": "Todos los afectados contactados al 14 de diciembre",
+				"note": "MoneySavingExpert informó que HL confirmó el 14 de diciembre que todos los clientes afectados habían sido contactados por correo o por carta."
+			}
+		],
+		"timeline": [
+			{
+				"id": "incidente-2026",
+				"latest": true,
+				"date": "Diciembre 2026",
+				"datePill": "DICIEMBRE 2026",
+				"kicker": "Confirmado el 9 dic 2026",
+				"metaPill": "Confirmado el 9 dic 2026",
+				"impact": "Recuento no publicado",
+				"title": "Un tercero no autorizado obtuvo datos de clientes",
+				"summary": "Hargreaves Lansdown confirmó el 9 de diciembre de 2026 que un tercero no autorizado obtuvo algunos datos de clientes. Después publicó una página de actualización del servicio y dijo que todos los clientes afectados habían sido contactados al 14 de diciembre. No ha publicado un recuento ni el método de acceso.",
+				"body": "Hargreaves Lansdown confirmó el 9 de diciembre de 2026 que un tercero no autorizado obtuvo algunos datos de clientes. Después publicó una página de actualización del servicio y dijo que todos los clientes afectados habían sido contactados al 14 de diciembre. No ha publicado un recuento ni el método de acceso.",
+				"exposed": [
+					"Nombres, fechas de nacimiento y números de Seguro Nacional",
+					"Datos de contacto",
+					"Información de cuenta de HL, incluidos saldos de inversiones"
+				]
+			}
+		],
+		"compromised": [
+			{
+				"id": "datos-2026",
+				"heading": "Incidente de diciembre de 2026",
+				"confirmedLabel": "Confirmado por Hargreaves Lansdown",
+				"confirmed": [
+					"Un tercero no autorizado obtuvo algunos datos de clientes",
+					"Nombre, fecha de nacimiento y número de Seguro Nacional",
+					"Datos de contacto",
+					"Información de cuenta de HL, como saldos de inversiones",
+					"HL dijo que el dinero y las inversiones de los clientes están a salvo",
+					"HL dijo que el incidente estaba contenido y resuelto, sin pruebas de acceso no autorizado en curso",
+					"HL dijo que notificó a las autoridades competentes"
+				],
+				"hibpLabel": "",
+				"hibp": [],
+				"hibpNote": "",
+				"notConfirmedLabel": "No publicado, o no hallado, según HL",
+				"notConfirmed": [
+					"Cuántos clientes resultaron afectados",
+					"Cuándo empezó la intrusión",
+					"Cómo empezó el acceso",
+					"Quién estuvo detrás de la intrusión",
+					"HL dijo que no encontró pruebas de que se obtuvieran datos de cuentas bancarias",
+					"HL dijo que no encontró pruebas de que se obtuvieran copias de documentos de identidad",
+					"HL dijo que no encontró pruebas de que se obtuvieran contraseñas de clientes, incluidos los Secure Numbers",
+					"La BBC informó que HL dijo que eran incorrectos los reportes que vinculaban la brecha con su chatbot de IA"
+				],
+				"extra": "La página de estado de HL, revisada por última vez el 21 de diciembre de 2026, dice que los correos genuinos sobre la brecha se enviaron desde HargreavesLansdown@service.contact.hl.co.uk y que a los clientes afectados se les ofreció 12 meses de monitorización gratuita TrueIdentity de TransUnion. MoneySavingExpert informó que los códigos de activación deben usarse antes del 20 de marzo de 2027, y que antiguos clientes pueden estar entre los afectados. El artículo de The Guardian del 10 de diciembre dijo que a los clientes se les había dado acceso gratuito durante tres meses; la página de estado posterior de HL dice 12 meses. HL dijo a los clientes que nunca pide credenciales de acceso ni un Secure Number, y que nunca pide mover dinero a otra cuenta. ShareSoc informó que, al 12 de diciembre, HL aún no había dicho cuántos clientes resultaron afectados ni cuándo empezó la intrusión."
+			}
+		],
+		"sources": [
+			{
+				"title": "Actualización del servicio",
+				"url": "https://www.hl.co.uk/status",
+				"publisher": "Hargreaves Lansdown"
+			},
+			{
+				"title": "Aviso de privacidad, actualizado el 14 de diciembre de 2026",
+				"url": "https://www.hl.co.uk/privacy-policy",
+				"publisher": "Hargreaves Lansdown"
+			},
+			{
+				"title": "Números NI e información de cuenta robados en el ciberataque a Hargreaves Lansdown",
+				"url": "https://www.bbc.co.uk/news/articles/c6vg2zw3z7wqo",
+				"publisher": "BBC News"
+			},
+			{
+				"title": "Clientes de Hargreaves Lansdown tienen dificultades para acceder al servicio de comprobación tras el ciberataque",
+				"url": "https://www.bbc.co.uk/news/articles/c8lydr5k9wryo",
+				"publisher": "BBC News"
+			},
+			{
+				"title": "Hackeo a Hargreaves Lansdown: ¿están a salvo el dinero y los datos de los clientes?",
+				"url": "https://www.theguardian.com/business/2026/dec/10/hargreaves-lansdown-hack-are-customers-money-and-data-safe",
+				"publisher": "The Guardian"
+			},
+			{
+				"title": "Hargreaves, del Reino Unido, sufre un ciberataque y dice que las inversiones están a salvo",
+				"url": "https://www.reuters.com/legal/government/uks-hargreaves-hit-by-cyberattack-says-investments-are-safe-2026-12-09/",
+				"publisher": "Reuters"
+			},
+			{
+				"title": "Brecha de datos de Hargreaves Lansdown: qué deben hacer ahora los clientes de HL",
+				"url": "https://www.sharesoc.org/sharesoc-news/hargreaves-lansdown-data-breach/",
+				"publisher": "ShareSoc"
+			},
+			{
+				"title": "Ciberataque a Hargreaves Lansdown: planteamos a la firma las preguntas de los clientes",
+				"url": "https://www.moneysavingexpert.com/news/2026/12/hargreaves-lansdown-cyber-attack/",
+				"publisher": "MoneySavingExpert"
+			}
+		],
+		"related": [
+			{ "href": "/es/brechas/", "label": "Registro de brechas de datos" },
+			{ "href": "/es/brechas/reino-unido/", "label": "Hargreaves Lansdown en el registro del Reino Unido" },
+			{ "href": "/es/aprendizaje/identity/multi-factor-authentication/", "label": "Autenticación multifactor" },
+			{ "href": "/es/bajo-ataque/", "label": "¿Bajo ataque?" },
+			{ "href": "/es/solutions/customer-iam/", "label": "IAM de clientes" }
+		]
+	}
+}

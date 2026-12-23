@@ -1,0 +1,260 @@
+{
+	"slug": "gol",
+	"company": "Gol",
+	"datePublished": "2026-12-23",
+	"dateModified": "2026-12-23",
+	"paths": {
+		"en": "/data-breach/gol/",
+		"es": "/es/brechas/gol/"
+	},
+	"en": {
+		"llmsTitle": "Gol passenger data breach",
+		"llmsDescription": "Gol confirmed unauthorised access on 10 December 2026 that exposed passenger names, CPF, contact details, and booking data. It has not published how many people were affected.",
+		"title": "Gol data breach: what happened | HumanAuthn",
+		"description": "Gol Linhas Aéreas confirmed on 15 December 2026 that unauthorised access identified on 10 December exposed names, CPF, dates of birth, contact details, and booking data. Passwords and payment data were not compromised. No headcount was published.",
+		"h1": "Gol data breach: what happened",
+		"summary": "Gol Linhas Aéreas told customers on 15 December 2026 that on 10 December it identified unauthorised access to a technological environment of the airline. The customer notice, reproduced by g1, said personal information accessed during the incident included booking data (travel date, origin and destination, and booking locator), identification data (name, CPF, and date of birth), and contact data (phone and/or email). If a passenger had given a passport number instead of a CPF at booking, that passport number was also accessed. Gol said it had not identified compromise of passwords, credit cards, or payment information, nor unauthorised access to customer accounts or changes to bookings. It said it had started an independent technical investigation and was reporting the incident to Brazil’s National Data Protection Authority (ANPD). Gol has not published how many customers were affected, which environment was accessed, or how access began. UOL reported that customers with active tickets for future Gol flights were affected; that scope statement is UOL’s reporting of the notice, not a published Gol headcount. Exame reported passenger accounts of WhatsApp messages that used real booking details to demand boarding fees.",
+		"facts": [
+			{
+				"label": "Access identified",
+				"value": "10 December 2026",
+				"note": "Gol’s customer notice said it identified unauthorised access to a technological environment on 10 December 2026."
+			},
+			{
+				"label": "Customer notice",
+				"value": "15 December 2026",
+				"note": "g1, Valor, UOL, and Exame reported the notice on 15 December."
+			},
+			{
+				"label": "Confirmed exposed classes",
+				"value": "Name, CPF, booking, contact",
+				"note": "Gol listed booking data, name, CPF, date of birth, phone and/or email, and passport number where a passport was given instead of a CPF."
+			},
+			{
+				"label": "Company headcount",
+				"value": "Not published",
+				"note": "Gol’s notice did not say how many customers were affected. Exame and UOL also reported that the company did not give a count."
+			},
+			{
+				"label": "Passwords and payment",
+				"value": "Not compromised, per Gol",
+				"note": "Gol said it had not identified compromise of passwords, credit cards, or payment information."
+			}
+		],
+		"timeline": [
+			{
+				"id": "incident-2026",
+				"latest": true,
+				"date": "December 2026",
+				"datePill": "DECEMBER 2026",
+				"kicker": "Identified 10 Dec; notice 15 Dec",
+				"metaPill": "Notice Dec 15, 2026",
+				"impact": "Headcount not published",
+				"title": "Unauthorised access to passenger and booking data",
+				"summary": "Gol said it identified unauthorised access on 10 December 2026 and notified customers on 15 December. Names, CPF, dates of birth, contact details, booking data, and in some cases passport numbers were accessed. Gol has not published a headcount.",
+				"body": "Gol said it identified unauthorised access on 10 December 2026 and notified customers on 15 December. Names, CPF, dates of birth, contact details, booking data, and in some cases passport numbers were accessed. Gol has not published a headcount.",
+				"exposed": [
+					"Name, CPF, and date of birth",
+					"Phone and/or email",
+					"Travel date, origin, destination, and booking locator",
+					"Passport number, where given instead of CPF"
+				]
+			}
+		],
+		"compromised": [
+			{
+				"id": "data-2026",
+				"heading": "December 2026 incident",
+				"confirmedLabel": "Confirmed by Gol",
+				"confirmed": [
+					"Unauthorised access to a technological environment of Gol, identified on 10 December 2026",
+					"Booking data: travel date, origin and destination, and locator",
+					"Identification data: name, CPF, and date of birth",
+					"Contact data: phone and/or email",
+					"Passport number, where the passenger gave a passport instead of a CPF at booking",
+					"Gol said it contained the incident and reinforced protections",
+					"Gol said it started an independent technical investigation and was reporting the incident to the ANPD"
+				],
+				"hibpLabel": "",
+				"hibp": [],
+				"hibpNote": "",
+				"notConfirmedLabel": "Not published by Gol, or reported separately",
+				"notConfirmed": [
+					"How many customers were affected",
+					"Which technological environment was accessed",
+					"How access began",
+					"Who was behind the access",
+					"How long the environment was exposed",
+					"Gol said it had not identified compromise of passwords, credit cards, or payment information",
+					"Gol said it had not identified unauthorised access to customer accounts or changes to bookings",
+					"UOL reported that customers with active tickets for future flights were affected; Gol’s published notice does not state that limit in the text quoted by g1"
+				],
+				"extra": "Gol told customers it does not send WhatsApp or other chat messages asking for extra boarding-fee payments or settlement of tickets already issued, and that it does not send customers to links outside its official channels. It asked customers to check that email comes from @voegol.com.br. Exame reported that passengers had received WhatsApp messages using real booking details to demand boarding fees, including a message received by an Exame reporter, and said there was still no information on how many passengers suffered financial loss. On 21 December, PROCON-RJ and SEDCON opened a preliminary consumer investigation and asked Gol, among other points, for the number of affected consumers; the opening of that inquiry is not a finding of a violation."
+			}
+		],
+		"sources": [
+			{
+				"title": "Gol confirma acesso indevido a dados de passageiros e alerta para risco de golpes",
+				"url": "https://g1.globo.com/economia/noticia/2026/12/15/gol-confirma-acesso-indevido-a-dados-de-passageiros-e-alerta-para-risco-de-golpes.ghtml",
+				"publisher": "g1"
+			},
+			{
+				"title": "Gol identifica acesso não autorizado a dados pessoais de passageiros, como CPF e passaporte",
+				"url": "https://valor.globo.com/empresas/noticia/2026/12/15/gol-identifica-acesso-nao-autorizado-a-dados-pessoais-de-passageiros-como-cpf-e-passaporte.ghtml",
+				"publisher": "Valor Econômico"
+			},
+			{
+				"title": "Gol comunica vazamento de dados de passageiros e clientes apontam tentativas de golpe",
+				"url": "https://exame.com/invest/mercados/gol-comunica-vazamento-de-dados-de-passageiros-e-clientes-apontam-tentativas-de-golpe/",
+				"publisher": "Exame"
+			},
+			{
+				"title": "Gol sofre acesso indevido e informações de clientes são expostas",
+				"url": "https://noticias.uol.com.br/cotidiano/ultimas-noticias/2026/12/15/comunicado-informacoes-gol.ghtm",
+				"publisher": "UOL"
+			},
+			{
+				"title": "Gol sofre ataque cibernético; hacker acessou CPF de clientes",
+				"url": "https://tecnoblog.net/noticias/gol-sofre-ataque-cibernetico-hacker-acessou-cpf-de-clientes/",
+				"publisher": "Tecnoblog"
+			},
+			{
+				"title": "SEDCON e PROCON-RJ investigam GOL após incidente de segurança",
+				"url": "https://novaiguassuonline.com.br/sedcon-e-procon-rj-investigam-gol-apos-incidente-de-seguranca-envolvendo-dados-de-passageiros-e-relatos-de-golpes/",
+				"publisher": "Nova Iguaçu Online"
+			}
+		],
+		"related": [
+			{ "href": "/data-breaches/", "label": "Data Breaches register" },
+			{ "href": "/data-breaches/brazil/", "label": "Gol in the Brazil register" },
+			{ "href": "/learning/identity/multi-factor-authentication/", "label": "Multi-factor authentication" },
+			{ "href": "/under-attack/", "label": "Under attack?" },
+			{ "href": "/solutions/customer-iam/", "label": "Customer IAM" }
+		]
+	},
+	"es": {
+		"llmsTitle": "Brecha de datos de pasajeros de Gol",
+		"llmsDescription": "Gol confirmó un acceso no autorizado el 10 de diciembre de 2026 que expuso nombres, CPF, datos de contacto y de reserva. No ha publicado cuántas personas resultaron afectadas.",
+		"title": "Brecha de datos de Gol: qué ocurrió | HumanAuthn",
+		"description": "Gol Linhas Aéreas confirmó el 15 de diciembre de 2026 que un acceso no autorizado identificado el 10 de diciembre expuso nombres, CPF, fechas de nacimiento, datos de contacto y de reserva. No se comprometieron contraseñas ni datos de pago. No se publicó un recuento.",
+		"h1": "Brecha de datos de Gol: qué ocurrió",
+		"summary": "Gol Linhas Aéreas dijo a sus clientes el 15 de diciembre de 2026 que el 10 de diciembre identificó un acceso no autorizado a un entorno tecnológico de la aerolínea. El aviso a clientes, reproducido por g1, dijo que la información personal accedida durante el incidente incluía datos de la reserva (fecha del viaje, origen y destino, y localizador), datos de identificación (nombre, CPF y fecha de nacimiento) y datos de contacto (teléfono y/o correo). Si un pasajero había dado un número de pasaporte en lugar del CPF al reservar, ese número de pasaporte también fue accedido. Gol dijo que no había identificado compromiso de contraseñas, tarjetas de crédito o información de pago, ni accesos indebidos a cuentas de clientes o cambios en las reservas. Dijo que había iniciado una investigación técnica independiente y que estaba comunicando el incidente a la Autoridad Nacional de Protección de Datos de Brasil (ANPD). Gol no ha publicado cuántos clientes resultaron afectados, qué entorno fue accedido ni cómo empezó el acceso. UOL informó que resultaron afectados clientes con billetes activos de vuelos futuros de Gol; esa delimitación es el relato de UOL sobre el aviso, no un recuento publicado por Gol. Exame informó relatos de pasajeros sobre mensajes de WhatsApp que usaban datos reales de reserva para cobrar tasas de embarque.",
+		"facts": [
+			{
+				"label": "Acceso identificado",
+				"value": "10 de diciembre de 2026",
+				"note": "El aviso de Gol a clientes dijo que identificó un acceso no autorizado a un entorno tecnológico el 10 de diciembre de 2026."
+			},
+			{
+				"label": "Aviso a clientes",
+				"value": "15 de diciembre de 2026",
+				"note": "g1, Valor, UOL y Exame informaron el aviso el 15 de diciembre."
+			},
+			{
+				"label": "Clases confirmadas como expuestas",
+				"value": "Nombre, CPF, reserva, contacto",
+				"note": "Gol listó datos de reserva, nombre, CPF, fecha de nacimiento, teléfono y/o correo, y número de pasaporte cuando se dio el pasaporte en lugar del CPF."
+			},
+			{
+				"label": "Recuento de la empresa",
+				"value": "No publicado",
+				"note": "El aviso de Gol no dijo cuántos clientes resultaron afectados. Exame y UOL también informaron que la empresa no dio un recuento."
+			},
+			{
+				"label": "Contraseñas y pago",
+				"value": "No comprometidos, según Gol",
+				"note": "Gol dijo que no había identificado compromiso de contraseñas, tarjetas de crédito o información de pago."
+			}
+		],
+		"timeline": [
+			{
+				"id": "incidente-2026",
+				"latest": true,
+				"date": "Diciembre 2026",
+				"datePill": "DICIEMBRE 2026",
+				"kicker": "Identificado el 10 dic; aviso el 15 dic",
+				"metaPill": "Aviso el 15 dic 2026",
+				"impact": "Recuento no publicado",
+				"title": "Acceso no autorizado a datos de pasajeros y reservas",
+				"summary": "Gol dijo que identificó un acceso no autorizado el 10 de diciembre de 2026 y avisó a los clientes el 15 de diciembre. Se accedió a nombres, CPF, fechas de nacimiento, datos de contacto, datos de reserva y, en algunos casos, números de pasaporte. Gol no ha publicado un recuento.",
+				"body": "Gol dijo que identificó un acceso no autorizado el 10 de diciembre de 2026 y avisó a los clientes el 15 de diciembre. Se accedió a nombres, CPF, fechas de nacimiento, datos de contacto, datos de reserva y, en algunos casos, números de pasaporte. Gol no ha publicado un recuento.",
+				"exposed": [
+					"Nombre, CPF y fecha de nacimiento",
+					"Teléfono y/o correo",
+					"Fecha del viaje, origen, destino y localizador",
+					"Número de pasaporte, cuando se dio en lugar del CPF"
+				]
+			}
+		],
+		"compromised": [
+			{
+				"id": "datos-2026",
+				"heading": "Incidente de diciembre de 2026",
+				"confirmedLabel": "Confirmado por Gol",
+				"confirmed": [
+					"Acceso no autorizado a un entorno tecnológico de Gol, identificado el 10 de diciembre de 2026",
+					"Datos de la reserva: fecha del viaje, origen y destino, y localizador",
+					"Datos de identificación: nombre, CPF y fecha de nacimiento",
+					"Datos de contacto: teléfono y/o correo",
+					"Número de pasaporte, cuando el pasajero dio el pasaporte en lugar del CPF al reservar",
+					"Gol dijo que contuvo el incidente y reforzó las protecciones",
+					"Gol dijo que inició una investigación técnica independiente y que estaba comunicando el incidente a la ANPD"
+				],
+				"hibpLabel": "",
+				"hibp": [],
+				"hibpNote": "",
+				"notConfirmedLabel": "No publicado por Gol, o informado por separado",
+				"notConfirmed": [
+					"Cuántos clientes resultaron afectados",
+					"Qué entorno tecnológico fue accedido",
+					"Cómo empezó el acceso",
+					"Quién estuvo detrás del acceso",
+					"Cuánto tiempo estuvo expuesto el entorno",
+					"Gol dijo que no había identificado compromiso de contraseñas, tarjetas de crédito o información de pago",
+					"Gol dijo que no había identificado accesos indebidos a cuentas de clientes ni cambios en las reservas",
+					"UOL informó que resultaron afectados clientes con billetes activos de vuelos futuros; el aviso publicado de Gol no formula ese límite en el texto citado por g1"
+				],
+				"extra": "Gol dijo a los clientes que no envía mensajes por WhatsApp u otras aplicaciones de conversación pidiendo pagos adicionales de tasas de embarque o la regularización de billetes ya emitidos, y que no dirige a los clientes a enlaces fuera de sus canales oficiales. Pidió comprobar que el correo procede de @voegol.com.br. Exame informó que pasajeros habían recibido mensajes de WhatsApp con datos reales de reserva para cobrar tasas de embarque, incluido un mensaje recibido por un reportero de Exame, y dijo que aún no había información sobre cuántos pasajeros sufrieron un perjuicio económico. El 21 de diciembre, PROCON-RJ y SEDCON abrieron una investigación preliminar de consumo y pidieron a Gol, entre otros puntos, el número de consumidores afectados; la apertura de esa investigación no es una declaración de infracción."
+			}
+		],
+		"sources": [
+			{
+				"title": "Gol confirma acceso indebido a datos de pasajeros y alerta del riesgo de estafas",
+				"url": "https://g1.globo.com/economia/noticia/2026/12/15/gol-confirma-acesso-indevido-a-dados-de-passageiros-e-alerta-para-risco-de-golpes.ghtml",
+				"publisher": "g1"
+			},
+			{
+				"title": "Gol identifica acceso no autorizado a datos personales de pasajeros, como CPF y pasaporte",
+				"url": "https://valor.globo.com/empresas/noticia/2026/12/15/gol-identifica-acesso-nao-autorizado-a-dados-pessoais-de-passageiros-como-cpf-e-passaporte.ghtml",
+				"publisher": "Valor Econômico"
+			},
+			{
+				"title": "Gol comunica filtración de datos de pasajeros y clientes señalan intentos de estafa",
+				"url": "https://exame.com/invest/mercados/gol-comunica-vazamento-de-dados-de-passageiros-e-clientes-apontam-tentativas-de-golpe/",
+				"publisher": "Exame"
+			},
+			{
+				"title": "Gol sufre un acceso indebido y se exponen informaciones de clientes",
+				"url": "https://noticias.uol.com.br/cotidiano/ultimas-noticias/2026/12/15/comunicado-informacoes-gol.ghtm",
+				"publisher": "UOL"
+			},
+			{
+				"title": "Gol sufre un ataque cibernético; un hacker accedió al CPF de clientes",
+				"url": "https://tecnoblog.net/noticias/gol-sofre-ataque-cibernetico-hacker-acessou-cpf-de-clientes/",
+				"publisher": "Tecnoblog"
+			},
+			{
+				"title": "SEDCON y PROCON-RJ investigan a GOL tras un incidente de seguridad",
+				"url": "https://novaiguassuonline.com.br/sedcon-e-procon-rj-investigam-gol-apos-incidente-de-seguranca-envolvendo-dados-de-passageiros-e-relatos-de-golpes/",
+				"publisher": "Nova Iguaçu Online"
+			}
+		],
+		"related": [
+			{ "href": "/es/brechas/", "label": "Registro de brechas de datos" },
+			{ "href": "/es/brechas/brasil/", "label": "Gol en el registro de Brasil" },
+			{ "href": "/es/aprendizaje/identity/multi-factor-authentication/", "label": "Autenticación multifactor" },
+			{ "href": "/es/bajo-ataque/", "label": "¿Bajo ataque?" },
+			{ "href": "/es/solutions/customer-iam/", "label": "IAM de clientes" }
+		]
+	}
+}

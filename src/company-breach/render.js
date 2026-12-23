@@ -7,7 +7,12 @@ import { companyBreachCopy } from "./copy.js";
 const SITE = "https://humanauthn.com";
 const FONT_HREF =
 	"https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap";
-const OG_IMAGE = "https://humanauthn.com/og/og-humanauthn.png";
+const OG_IMAGE_BREACH_EN = "https://humanauthn.com/og/og-data-breach.png";
+const OG_IMAGE_BREACH_ES = "https://humanauthn.com/og/og-data-breach-es.png";
+
+function ogImageFor(lang) {
+	return lang === "en" ? OG_IMAGE_BREACH_EN : OG_IMAGE_BREACH_ES;
+}
 
 const esc = (value) =>
 	String(value ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -16,7 +21,7 @@ function chips(items, kind) {
 	return `<ul class="cb-chips cb-chips--${esc(kind)}">${items.map((item) => `<li>${esc(item)}</li>`).join("")}</ul>`;
 }
 
-function jsonLd(company, locale, copy, url, alternateUrl) {
+function jsonLd(company, locale, copy, url, alternateUrl, ogImage) {
 	return pageGraph([
 		breadcrumbList([
 			{ name: copy.crumbHome, url: `${SITE}${copy.home === "/" ? "/" : copy.home}` },
@@ -27,7 +32,7 @@ function jsonLd(company, locale, copy, url, alternateUrl) {
 			"@type": "Article",
 			headline: locale.h1,
 			description: locale.description,
-			image: OG_IMAGE,
+			image: ogImage,
 			datePublished: company.datePublished,
 			dateModified: company.dateModified,
 			inLanguage: copy.lang,
@@ -44,7 +49,7 @@ function jsonLd(company, locale, copy, url, alternateUrl) {
 			inLanguage: copy.lang,
 			isPartOf: websiteRef(),
 			about: { "@type": "Organization", name: company.company },
-			primaryImageOfPage: OG_IMAGE,
+			primaryImageOfPage: ogImage,
 			relatedLink: alternateUrl,
 		},
 	]);
@@ -61,6 +66,7 @@ export function companyBreachDocument(company, lang) {
 	const esUrl = `${SITE}${company.paths.es}`;
 	const home = copy.home;
 	const foot = { logoHref: home, hashBase: home, playLogo: true, lang };
+	const ogImage = ogImageFor(lang);
 
 	const facts = locale.facts
 		.map(
@@ -268,7 +274,7 @@ export function companyBreachDocument(company, lang) {
 	<meta property="og:url" content="${esc(url)}" />
 	<meta property="og:title" content="${esc(locale.title)}" />
 	<meta property="og:description" content="${esc(locale.description)}" />
-	<meta property="og:image" content="${OG_IMAGE}" />
+	<meta property="og:image" content="${ogImage}" />
 	<meta name="twitter:card" content="summary_large_image" />
 	<meta name="twitter:title" content="${esc(locale.title)}" />
 	<meta name="twitter:description" content="${esc(locale.description)}" />
@@ -281,7 +287,7 @@ export function companyBreachDocument(company, lang) {
 			.cb-tabs { display: none; }
 		</style>
 	</noscript>
-	<script type="application/ld+json">${jsonLd(company, locale, copy, url, lang === "en" ? esUrl : enUrl)}</script>
+	<script type="application/ld+json">${jsonLd(company, locale, copy, url, lang === "en" ? esUrl : enUrl, ogImage)}</script>
 </head>
 <body class="va page-company-breach">
 	${body}
