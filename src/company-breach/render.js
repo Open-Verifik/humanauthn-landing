@@ -7,11 +7,11 @@ import { companyBreachCopy } from "./copy.js";
 const SITE = "https://humanauthn.com";
 const FONT_HREF =
 	"https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap";
-const OG_IMAGE = "https://humanauthn.com/og/og-humanauthn.png";
 const OG_IMAGE_BREACH_EN = "https://humanauthn.com/og/og-data-breach.png";
+const OG_IMAGE_BREACH_ES = "https://humanauthn.com/og/og-data-breach-es.png";
 
 function ogImageFor(lang) {
-	return lang === "en" ? OG_IMAGE_BREACH_EN : OG_IMAGE;
+	return lang === "en" ? OG_IMAGE_BREACH_EN : OG_IMAGE_BREACH_ES;
 }
 
 const esc = (value) =>
