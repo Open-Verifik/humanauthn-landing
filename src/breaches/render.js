@@ -38,6 +38,16 @@ function flagEmoji(code) {
 	return String.fromCodePoint(...[...code.toUpperCase()].map((char) => 127397 + char.charCodeAt(0)));
 }
 
+function incidentOrg(row) {
+	return row.organization || row.org || "";
+}
+
+function byNewestDate(a, b) {
+	const dateCmp = String(b.date || "").localeCompare(String(a.date || ""));
+	if (dateCmp) return dateCmp;
+	return incidentOrg(a).localeCompare(incidentOrg(b));
+}
+
 function riskFromClasses(classes = []) {
 	const text = classes.join(" ").toLowerCase();
 	if (/(health|medical|genetic|biometric|passport|government|social security|tax file|credit card|password.*credit)/.test(text) && /(health|medical|genetic|biometric|passport|government id|social security|credit card)/.test(text)) {
@@ -403,7 +413,9 @@ export function breachDocument(lang, code = null) {
 	const country = code ? countryByCode(code) : null;
 	const name = country ? country[lang] : "";
 	const context = loadContext();
-	const rows = loadBreaches().filter((row) => !code || row.country === code);
+	const rows = loadBreaches()
+		.filter((row) => !code || row.country === code)
+		.sort(byNewestDate);
 	const self = pagePath(lang, code);
 	const url = `${SITE}${self}`;
 	const enUrl = `${SITE}${pagePath("en", code)}`;
@@ -423,6 +435,7 @@ export function breachDocument(lang, code = null) {
 	const extraRows = globeTable
 		? globeTable.incidents
 				.filter((incident) => incident.country && !REGISTER_COUNTRY_CODES.has(incident.country))
+				.sort(byNewestDate)
 				.map((incident) => globeRowHtml(incident, globeTable.details, copy))
 				.join("")
 		: "";
