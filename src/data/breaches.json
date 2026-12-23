@@ -388,7 +388,8 @@
     "url": "https://exame.com/invest/mercados/gol-comunica-vazamento-de-dados-de-passageiros-e-clientes-apontam-tentativas-de-golpe/",
     "publisher": "Exame"
    }
-  ]
+  ],
+  "company_slug": "gol"
  },
  {
   "id": "pe-cineplanet-2026-12-15",
@@ -455,7 +456,8 @@
     "publisher": "Cadena SER"
    }
   ],
-  "records_note": "About 500,000 cards (not cardholders), per Redsys."
+  "records_note": "About 500,000 cards (not cardholders), per Redsys.",
+  "company_slug": "redsys"
  },
  {
   "id": "mx-kio-2026-12-13",
@@ -551,7 +553,8 @@
     "publisher": "Hosteltur"
    }
   ],
-  "records_note": "About 500,000 passengers, per press reports of Ryanair's notice; the Spanish share is not published."
+  "records_note": "About 500,000 passengers, per press reports of Ryanair's notice; the Spanish share is not published.",
+  "company_slug": "ryanair"
  },
  {
   "id": "es-ont-2026-12-11",
@@ -629,7 +632,8 @@
     "publisher": "LaLiga"
    }
   ],
-  "date_basis": "company press note dated 11 Dec 2026"
+  "date_basis": "company press note dated 11 Dec 2026",
+  "company_slug": "laliga"
  },
  {
   "id": "es-iberostar-2026-12-11",
@@ -804,7 +808,8 @@
     "url": "https://www.sharesoc.org/sharesoc-news/hargreaves-lansdown-data-breach/",
     "publisher": "ShareSoc"
    }
-  ]
+  ],
+  "company_slug": "hargreaves-lansdown"
  },
  {
   "id": "us-avant-2026-12-09",
@@ -846,7 +851,8 @@
     "publisher": "SecurityWeek"
    }
   ],
-  "records_note": "'Nearly 11 million' per SecurityWeek; exact figure as listed by BreachTally from the Texas AG filing."
+  "records_note": "'Nearly 11 million' per SecurityWeek; exact figure as listed by BreachTally from the Texas AG filing.",
+  "company_slug": "avant"
  },
  {
   "id": "us-doordash-2026-12-07",
