@@ -1,0 +1,250 @@
+{
+	"slug": "adecco-group",
+	"company": "Adecco Group",
+	"datePublished": "2026-12-23",
+	"dateModified": "2026-12-23",
+	"paths": {
+		"en": "/data-breach/adecco-group/",
+		"es": "/es/brechas/adecco-group/"
+	},
+	"en": {
+		"llmsTitle": "Adecco Group alleged Falcon claim",
+		"llmsDescription": "Falcon listed Adecco Group AG on 23 December 2026 with a final-deadline warning and no data type or volume. Adecco said it was investigating a possible incident and did not say whether data was taken.",
+		"title": "Adecco Group alleged data claim: what is known | HumanAuthn",
+		"description": "Falcon listed Adecco Group AG on 23 December 2026 and posted a final-deadline warning. The listing does not describe the data type or volume. Adecco told AWP it was investigating a possible cyberattack and did not say whether data was taken.",
+		"h1": "Adecco Group alleged data claim: what is known",
+		"summary": "On 23 December 2026 the Falcon group listed Adecco Group AG on its leak site. Ransomware.live first saw the listing at 09:22 UTC. The recorded message calls the listing a final warning, tells the company to contact the group, and says failure to respond will result in publication of data. The listing does not describe the type or volume of any data. Nau.ch and cash.ch, carrying the Swiss news agency AWP, reported that an Adecco spokesperson said the group had learned of a potential cybersecurity incident and activated its security team. The spokesperson said no impact on business operations had been found so far, and left open whether data had been taken. Falcon’s claim that it entered Adecco’s systems and stole data remains alleged. DPO Partage wrote that the claim does not specify volume or the nature of the data, and that no file had been published when that article appeared. Adecco Belgium’s December confirmation of a supplier breach affecting about 60,000 people, and Akkodis France’s notice to staff about a similar provider incident, are separate events. DPO Partage and FrenchBreaches said no link to the Falcon claim had been established. Have I Been Pwned lists an older Adecco breach dated January 2021, added on 31 May 2022, covering adecco.com. That dataset is not a record of the December 2026 claim.",
+		"facts": [
+			{
+				"label": "Falcon listing",
+				"value": "23 December 2026",
+				"note": "Ransomware.live first saw the Adecco Group AG listing at 09:22 UTC. The listing is an alleged claim."
+			},
+			{
+				"label": "Claimed data type or volume",
+				"value": "Not described",
+				"note": "The Falcon message recorded by Ransomware.live does not name data classes or a volume. DPO Partage reported the same limit."
+			},
+			{
+				"label": "Adecco statement to AWP",
+				"value": "Investigating a possible incident",
+				"note": "A spokesperson said Adecco had learned of a potential cybersecurity incident and activated its security team. Operations were said to be unaffected so far."
+			},
+			{
+				"label": "Data theft",
+				"value": "Not confirmed",
+				"note": "AWP reported that the spokesperson left open whether data had been taken. Falcon’s theft claim remains alleged."
+			},
+			{
+				"label": "Publication deadline",
+				"value": "26 December 2026",
+				"note": "Ransomware.live recorded a Falcon deadline of 26 December 2026 at 09:10 UTC. That deadline is part of the alleged claim."
+			}
+		],
+		"timeline": [
+			{
+				"id": "claim-2026-12",
+				"latest": true,
+				"date": "December 2026",
+				"datePill": "DECEMBER 2026",
+				"kicker": "Falcon listing 23 Dec; AWP report the same day",
+				"metaPill": "Claim Dec 23, 2026",
+				"impact": "Alleged claim; data theft not confirmed",
+				"title": "Falcon leak-site warning, and Adecco’s investigation",
+				"summary": "Falcon listed Adecco Group AG on 23 December 2026 and posted a final-deadline warning without describing data type or volume. Adecco told AWP it was investigating a possible cyberattack, said operations were not affected, and did not say whether data was taken.",
+				"body": "Falcon listed Adecco Group AG on 23 December 2026 and posted a final-deadline warning without describing data type or volume. Adecco told AWP it was investigating a possible cyberattack, said operations were not affected, and did not say whether data was taken.",
+				"exposed": [
+					"No December data class confirmed by Adecco",
+					"Falcon listing does not describe data type or volume"
+				]
+			}
+		],
+		"compromised": [
+			{
+				"id": "data-2026-12",
+				"heading": "December 2026 Falcon claim",
+				"confirmedLabel": "What Adecco told AWP, and what trackers recorded",
+				"confirmed": [
+					"An Adecco spokesperson told AWP the group had learned of a potential cybersecurity incident",
+					"Adecco said it had activated its security team",
+					"Adecco said no impact on business operations had been found so far",
+					"The spokesperson left open whether data had been taken",
+					"Ransomware.live recorded a Falcon listing for Adecco Group AG on 23 December 2026",
+					"The recorded Falcon message is a final warning that data will be published if the company does not respond"
+				],
+				"hibpLabel": "",
+				"hibp": [],
+				"hibpNote": "",
+				"notConfirmedLabel": "Alleged claims and separate incidents",
+				"notConfirmed": [
+					"Falcon claimed it had entered Adecco’s systems and stolen data. That claim is alleged",
+					"The listing does not describe the data type or volume",
+					"Adecco has not confirmed the Falcon claim in the sources used here",
+					"Adecco Belgium confirmed a December supplier-related breach affecting about 60,000 people. No cited source links that incident to Falcon",
+					"Akkodis France notified staff of a similar external-provider incident. DPO Partage said no link to Falcon is established",
+					"Have I Been Pwned’s Adecco entry is a January 2021 breach of adecco.com, added on 31 May 2022. It is not a December 2026 listing",
+					"FrenchBreaches said the roughly 60,000 people identified in Belgium correspond to the earlier Belgian incident, and that the number of people potentially affected by the current claim remains unknown"
+				],
+				"extra": "Nau.ch and cash.ch carried the AWP report on 23 December 2026. DPO Partage wrote that a leak-site announcement does not by itself establish an intrusion, a theft, or the people affected, and that client companies should ask Adecco, Akkodis, or LHH whether an incident is confirmed. This page does not link to a leak site. The Belgium and Akkodis incidents are recorded here only to keep them separate from the Falcon claim."
+			}
+		],
+		"sources": [
+			{
+				"title": "Adecco untersucht möglichen Cyberangriff",
+				"url": "https://www.nau.ch/news/wirtschaft/adecco-untersucht-moglichen-cyberangriff-67218925",
+				"publisher": "Nau.ch / Keystone-SDA, citing AWP"
+			},
+			{
+				"title": "Adecco untersucht möglichen Cyberangriff",
+				"url": "https://www.cash.ch/news/top-news/adecco-untersucht-moglichen-cyberangriff-994736",
+				"publisher": "cash.ch / AWP"
+			},
+			{
+				"title": "Fuite de données Adecco Group revendiquée par Falcon",
+				"url": "https://www.dpo-partage.fr/fuite-donnees-adecco-group-revendication-falcon-entreprises-clientes/",
+				"publisher": "DPO Partage"
+			},
+			{
+				"title": "Ransomware.live: Adecco Group AG",
+				"url": "https://ransomware.live/id/QWRlY2NvIEdyb3VwIEFHQEZhbGNvbg",
+				"publisher": "Ransomware.live"
+			},
+			{
+				"title": "After data leaks in France and Belgium, staffing giant Adecco threatened by hackers",
+				"url": "https://frenchbreaches.com/en/alertes/adecco-group-hack-cyberattack-ransomware-data-leak-france-belgium-my05oszw4ls1so96rh",
+				"publisher": "FrenchBreaches"
+			},
+			{
+				"title": "Have I Been Pwned: Adecco",
+				"url": "https://haveibeenpwned.com/Breach/Adecco",
+				"publisher": "Have I Been Pwned"
+			}
+		],
+		"related": [
+			{ "href": "/data-breaches/", "label": "Data Breaches register" },
+			{ "href": "/learning/identity/multi-factor-authentication/", "label": "Multi-factor authentication" },
+			{ "href": "/under-attack/", "label": "Under attack?" },
+			{ "href": "/solutions/customer-iam/", "label": "Customer IAM" }
+		]
+	},
+	"es": {
+		"llmsTitle": "Presunta reclamación de Falcon contra Adecco Group",
+		"llmsDescription": "Falcon listó a Adecco Group AG el 23 de diciembre de 2026 con un aviso de plazo final y sin tipo ni volumen de datos. Adecco dijo que investigaba un posible incidente y no dijo si se habían sustraído datos.",
+		"title": "Presunta reclamación de datos de Adecco Group: qué se sabe | HumanAuthn",
+		"description": "Falcon listó a Adecco Group AG el 23 de diciembre de 2026 y publicó un aviso de plazo final. El listado no describe el tipo ni el volumen de datos. Adecco dijo a AWP que investigaba un posible ciberataque y no dijo si se habían sustraído datos.",
+		"h1": "Presunta reclamación de datos de Adecco Group: qué se sabe",
+		"summary": "El 23 de diciembre de 2026 el grupo Falcon listó a Adecco Group AG en su sitio de filtraciones. Ransomware.live vio el listado por primera vez a las 09:22 UTC. El mensaje registrado presenta el listado como un aviso final, pide a la empresa que contacte al grupo y dice que si no responde se publicarán los datos. El listado no describe el tipo ni el volumen de ningún dato. Nau.ch y cash.ch, recogiendo a la agencia suiza AWP, informaron que un portavoz de Adecco dijo que el grupo había tenido conocimiento de un posible incidente de ciberseguridad y había activado su equipo de seguridad. El portavoz dijo que hasta entonces no se habían constatado afectaciones a la actividad y dejó abierto si se habían sustraído datos. La afirmación de Falcon de haber entrado en los sistemas de Adecco y haber robado datos sigue siendo presunta. DPO Partage escribió que la reclamación no precisa el volumen ni la naturaleza de los datos, y que no se había publicado ningún archivo cuando apareció ese artículo. La confirmación de Adecco Bélgica en diciembre de una brecha de un proveedor que afectó a unas 60.000 personas, y el aviso de Akkodis Francia a su personal sobre un incidente similar de un proveedor, son hechos distintos. DPO Partage y FrenchBreaches dijeron que no se había establecido un vínculo con la reclamación de Falcon. Have I Been Pwned lista una brecha anterior de Adecco fechada en enero de 2021, añadida el 31 de mayo de 2022, sobre adecco.com. Ese conjunto no es un registro de la reclamación de diciembre de 2026.",
+		"facts": [
+			{
+				"label": "Listado de Falcon",
+				"value": "23 de diciembre de 2026",
+				"note": "Ransomware.live vio por primera vez el listado de Adecco Group AG a las 09:22 UTC. El listado es una reclamación presunta."
+			},
+			{
+				"label": "Tipo o volumen de datos reclamado",
+				"value": "No descrito",
+				"note": "El mensaje de Falcon registrado por Ransomware.live no nombra clases de datos ni un volumen. DPO Partage informó del mismo límite."
+			},
+			{
+				"label": "Declaración de Adecco a AWP",
+				"value": "Investiga un posible incidente",
+				"note": "Un portavoz dijo que Adecco había tenido conocimiento de un posible incidente de ciberseguridad y había activado su equipo de seguridad. Se dijo que la actividad no estaba afectada hasta entonces."
+			},
+			{
+				"label": "Sustracción de datos",
+				"value": "No confirmada",
+				"note": "AWP informó que el portavoz dejó abierto si se habían sustraído datos. La afirmación de robo de Falcon sigue siendo presunta."
+			},
+			{
+				"label": "Plazo de publicación",
+				"value": "26 de diciembre de 2026",
+				"note": "Ransomware.live registró un plazo de Falcon del 26 de diciembre de 2026 a las 09:10 UTC. Ese plazo forma parte de la reclamación presunta."
+			}
+		],
+		"timeline": [
+			{
+				"id": "reclamacion-2026-12",
+				"latest": true,
+				"date": "Diciembre 2026",
+				"datePill": "DICIEMBRE 2026",
+				"kicker": "Listado de Falcon el 23 dic; informe de AWP el mismo día",
+				"metaPill": "Reclamación el 23 dic 2026",
+				"impact": "Reclamación presunta; robo de datos no confirmado",
+				"title": "Aviso de Falcon y la investigación de Adecco",
+				"summary": "Falcon listó a Adecco Group AG el 23 de diciembre de 2026 y publicó un aviso de plazo final sin describir el tipo ni el volumen de datos. Adecco dijo a AWP que investigaba un posible ciberataque, que la actividad no estaba afectada y no dijo si se habían sustraído datos.",
+				"body": "Falcon listó a Adecco Group AG el 23 de diciembre de 2026 y publicó un aviso de plazo final sin describir el tipo ni el volumen de datos. Adecco dijo a AWP que investigaba un posible ciberataque, que la actividad no estaba afectada y no dijo si se habían sustraído datos.",
+				"exposed": [
+					"Ninguna clase de datos de diciembre confirmada por Adecco",
+					"El listado de Falcon no describe el tipo ni el volumen de datos"
+				]
+			}
+		],
+		"compromised": [
+			{
+				"id": "datos-2026-12",
+				"heading": "Reclamación de Falcon de diciembre de 2026",
+				"confirmedLabel": "Lo que Adecco dijo a AWP, y lo que registraron los rastreadores",
+				"confirmed": [
+					"Un portavoz de Adecco dijo a AWP que el grupo había tenido conocimiento de un posible incidente de ciberseguridad",
+					"Adecco dijo que había activado su equipo de seguridad",
+					"Adecco dijo que hasta entonces no se habían constatado afectaciones a la actividad",
+					"El portavoz dejó abierto si se habían sustraído datos",
+					"Ransomware.live registró un listado de Falcon sobre Adecco Group AG el 23 de diciembre de 2026",
+					"El mensaje registrado de Falcon es un aviso final de que se publicarán datos si la empresa no responde"
+				],
+				"hibpLabel": "",
+				"hibp": [],
+				"hibpNote": "",
+				"notConfirmedLabel": "Reclamaciones presuntas e incidentes distintos",
+				"notConfirmed": [
+					"Falcon afirmó haber entrado en los sistemas de Adecco y haber robado datos. Esa afirmación es presunta",
+					"El listado no describe el tipo ni el volumen de datos",
+					"Adecco no ha confirmado la reclamación de Falcon en las fuentes usadas aquí",
+					"Adecco Bélgica confirmó en diciembre una brecha ligada a un proveedor que afectó a unas 60.000 personas. Ninguna fuente citada vincula ese incidente con Falcon",
+					"Akkodis Francia avisó a su personal de un incidente similar de un proveedor externo. DPO Partage dijo que no hay un vínculo establecido con Falcon",
+					"La ficha de Adecco en Have I Been Pwned es una brecha de enero de 2021 de adecco.com, añadida el 31 de mayo de 2022. No es un listado de diciembre de 2026",
+					"FrenchBreaches dijo que las unas 60.000 personas identificadas en Bélgica corresponden al incidente belga anterior, y que sigue sin conocerse el número de personas potencialmente afectadas por la reclamación actual"
+				],
+				"extra": "Nau.ch y cash.ch recogieron el informe de AWP el 23 de diciembre de 2026. DPO Partage escribió que un anuncio en un sitio de filtraciones no establece por sí solo una intrusión, un robo ni las personas afectadas, y que las empresas clientes deben preguntar a Adecco, Akkodis o LHH si se confirma un incidente. Esta página no enlaza a un sitio de filtraciones. Los incidentes de Bélgica y Akkodis se recogen aquí solo para mantenerlos separados de la reclamación de Falcon."
+			}
+		],
+		"sources": [
+			{
+				"title": "Adecco investiga un posible ciberataque",
+				"url": "https://www.nau.ch/news/wirtschaft/adecco-untersucht-moglichen-cyberangriff-67218925",
+				"publisher": "Nau.ch / Keystone-SDA, citando a AWP"
+			},
+			{
+				"title": "Adecco investiga un posible ciberataque",
+				"url": "https://www.cash.ch/news/top-news/adecco-untersucht-moglichen-cyberangriff-994736",
+				"publisher": "cash.ch / AWP"
+			},
+			{
+				"title": "Filtración de datos de Adecco Group reivindicada por Falcon",
+				"url": "https://www.dpo-partage.fr/fuite-donnees-adecco-group-revendication-falcon-entreprises-clientes/",
+				"publisher": "DPO Partage"
+			},
+			{
+				"title": "Ransomware.live: Adecco Group AG",
+				"url": "https://ransomware.live/id/QWRlY2NvIEdyb3VwIEFHQEZhbGNvbg",
+				"publisher": "Ransomware.live"
+			},
+			{
+				"title": "Tras filtraciones en Francia y Bélgica, el grupo Adecco, amenazado por atacantes",
+				"url": "https://frenchbreaches.com/en/alertes/adecco-group-hack-cyberattack-ransomware-data-leak-france-belgium-my05oszw4ls1so96rh",
+				"publisher": "FrenchBreaches"
+			},
+			{
+				"title": "Have I Been Pwned: Adecco",
+				"url": "https://haveibeenpwned.com/Breach/Adecco",
+				"publisher": "Have I Been Pwned"
+			}
+		],
+		"related": [
+			{ "href": "/es/brechas/", "label": "Registro de brechas de datos" },
+			{ "href": "/es/aprendizaje/identity/multi-factor-authentication/", "label": "Autenticación multifactor" },
+			{ "href": "/es/bajo-ataque/", "label": "¿Bajo ataque?" },
+			{ "href": "/es/solutions/customer-iam/", "label": "IAM de clientes" }
+		]
+	}
+}

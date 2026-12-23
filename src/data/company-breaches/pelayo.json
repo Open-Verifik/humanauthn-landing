@@ -1,0 +1,344 @@
+{
+	"slug": "pelayo",
+	"company": "Pelayo Seguros",
+	"datePublished": "2026-12-23",
+	"dateModified": "2026-12-23",
+	"paths": {
+		"en": "/data-breach/pelayo/",
+		"es": "/es/brechas/pelayo/"
+	},
+	"en": {
+		"llmsTitle": "Pelayo Seguros alleged data claim",
+		"llmsDescription": "TakeOver listed Pelayo Seguros on 23 December 2026. The claimed payment, CRM, policy, DNI, and bank-account figures are unverified. Pelayo confirmed a separate November 2026 customer-data incident.",
+		"title": "Pelayo Seguros data incidents: what is known | HumanAuthn",
+		"description": "TakeOver listed Pelayo Seguros on 23 December 2026 and claimed payment, CRM, policy, and claims data. Figures such as about 2.0 million Spanish DNI numbers and 219,210 bank accounts are attacker claims. Pelayo confirmed a separate November 2026 incident.",
+		"h1": "Pelayo Seguros data incidents: what is known",
+		"summary": "On 23 December 2026 the emerging group TakeOver listed Spanish insurer Pelayo Seguros on its leak site. Ransomware.live recorded the listing at 20:18 UTC and said the claim should be treated with caution until independently verified. The group claimed it held the production payment engine named MUTUA_SINIES, the customer/CRM master, the policy and claims tables, the document archive index, and the employee directory. It claimed 2,015,927 unique Spanish NIF/DNI numbers, 6.95 million payments worth €11.57 billion, 219,210 bank accounts, 5.16 million vehicle plates, and 120 GB. It also claimed write access to a live payment table and said one transfer was redirected to its account. Ransomware.live recorded a demand of 5 BTC or 666 XMR and a deadline of 30 December 2026. Those figures and system names are attacker claims. No company, regulator, or reputable confirmation of the December claim has been published in the sources used here. Separately, Pelayo said on 20 November 2026 that it had detected unauthorized access to customer information. It said identifying and contact data were compromised and, in some cases, policy information and the registered IBAN. It said it notified the AEPD and informed affected people, and that systems and services were not affected. Pelayo published no headcount for the November incident. This page keeps the November company statement separate from the December leak-site claim.",
+		"facts": [
+			{
+				"label": "TakeOver listing",
+				"value": "23 December 2026",
+				"note": "Ransomware.live first saw the Pelayo Seguros listing at 20:18 UTC and labeled TakeOver an emerging group."
+			},
+			{
+				"label": "Claimed DNI count",
+				"value": "2,015,927 unique NIF/DNI",
+				"note": "This figure is from the TakeOver listing as recorded by Ransomware.live. It is an attacker claim, not a Pelayo confirmation."
+			},
+			{
+				"label": "Claimed bank accounts",
+				"value": "219,210 accounts",
+				"note": "TakeOver claimed this count. It is unverified."
+			},
+			{
+				"label": "December confirmation",
+				"value": "None published",
+				"note": "The sources used here do not report a Pelayo, AEPD, or other official confirmation of the 23 December claim."
+			},
+			{
+				"label": "November company notice",
+				"value": "20 November 2026",
+				"note": "Pelayo confirmed unauthorized access to customer identifying and contact data and, in some cases, policy information and the registered IBAN. It published no headcount."
+			}
+		],
+		"timeline": [
+			{
+				"id": "claim-2026-12",
+				"latest": true,
+				"date": "December 2026",
+				"datePill": "DECEMBER 2026",
+				"kicker": "TakeOver listing 23 Dec",
+				"metaPill": "Claim Dec 23, 2026",
+				"impact": "Unverified leak-site claim",
+				"title": "TakeOver leak-site claim",
+				"summary": "TakeOver listed Pelayo Seguros on 23 December 2026 and claimed payment, CRM, policy, claims, archive, and employee data. The claimed counts, including about 2.0 million DNI numbers and 219,210 bank accounts, are unverified.",
+				"body": "TakeOver listed Pelayo Seguros on 23 December 2026 and claimed payment, CRM, policy, claims, archive, and employee data. The claimed counts, including about 2.0 million DNI numbers and 219,210 bank accounts, are unverified.",
+				"exposed": [
+					"No December data class confirmed by Pelayo",
+					"Claimed classes remain unverified"
+				]
+			},
+			{
+				"id": "incident-2026-11",
+				"latest": false,
+				"date": "November 2026",
+				"datePill": "NOVEMBER 2026",
+				"kicker": "Pelayo statement 20 Nov",
+				"metaPill": "Confirmed Nov 20, 2026",
+				"impact": "Headcount not published",
+				"title": "Confirmed unauthorized access to customer data",
+				"summary": "Pelayo said on 20 November 2026 that it had detected unauthorized access to customer information. Identifying and contact data were compromised and, in some cases, policy information and the registered IBAN. Pelayo published no headcount.",
+				"body": "Pelayo said on 20 November 2026 that it had detected unauthorized access to customer information. Identifying and contact data were compromised and, in some cases, policy information and the registered IBAN. Pelayo published no headcount.",
+				"exposed": [
+					"Identifying data, per Pelayo",
+					"Contact data, per Pelayo",
+					"Policy information, in some cases, per Pelayo",
+					"Registered IBAN, in some cases, per Pelayo"
+				]
+			}
+		],
+		"compromised": [
+			{
+				"id": "data-2026-12",
+				"heading": "December 2026 leak-site claim",
+				"confirmedLabel": "What public trackers recorded about the listing",
+				"confirmed": [
+					"Ransomware.live recorded a TakeOver listing for Pelayo Seguros on 23 December 2026",
+					"Ransomware.live said TakeOver is an emerging group and that the claim should be treated with caution",
+					"Ransomware.live recorded a demand of 5 BTC or 666 XMR",
+					"Ransomware.live recorded a publication deadline of 30 December 2026"
+				],
+				"hibpLabel": "",
+				"hibp": [],
+				"hibpNote": "",
+				"notConfirmedLabel": "Attacker claims, labeled as alleged",
+				"notConfirmed": [
+					"TakeOver claimed the production payment engine MUTUA_SINIES",
+					"TakeOver claimed the customer/CRM master",
+					"TakeOver claimed the policy and claims tables",
+					"TakeOver claimed the document archive index and the employee directory",
+					"TakeOver claimed 2,015,927 unique Spanish NIF/DNI numbers",
+					"TakeOver claimed 6.95 million payments worth €11.57 billion",
+					"TakeOver claimed 219,210 bank accounts",
+					"TakeOver claimed 5.16 million vehicle plates and 120 GB",
+					"TakeOver claimed write access to a live payment table and a redirected transfer",
+					"Pelayo has not confirmed the December claim in the sources used here",
+					"No source used here ties the December claim to the November incident"
+				],
+				"extra": "Ransomware.live said listings reflect claims by criminal groups and have not been verified. This page does not link to a leak site, a sample, or a payment channel. The claimed DNI, bank-account, payment, and plate counts are attacker claims."
+			},
+			{
+				"id": "data-2026-11",
+				"heading": "November 2026 incident",
+				"confirmedLabel": "Confirmed by Pelayo, as quoted in the cited reports",
+				"confirmed": [
+					"Pelayo detected unauthorized access to certain customer information",
+					"Identifying data were compromised",
+					"Contact data were compromised",
+					"In some cases, information associated with policies was compromised",
+					"In some cases, the registered IBAN was compromised",
+					"Pelayo said the incident did not affect the functioning of its systems or the provision of its services",
+					"Pelayo said it notified the AEPD and the competent authorities",
+					"Pelayo said it informed affected people directly"
+				],
+				"hibpLabel": "",
+				"hibp": [],
+				"hibpNote": "",
+				"notConfirmedLabel": "Items Pelayo has not published for November",
+				"notConfirmed": [
+					"How many customers were affected",
+					"When the unauthorized access began",
+					"Who Pelayo says was behind the access",
+					"Whether every affected customer had an IBAN exposed"
+				],
+				"extra": "SegurosNews and Servimedia, carried by 20minutos, quoted Pelayo’s 20 November statement. Pelayo recommended that customers watch for suspicious communications, calls, or messages and avoid sharing personal or financial information with unverified requests. It published the free phone number 900 102 551 and the address dpd@pelayo.com for questions. Índice24 noted that Pelayo had reported a separate October 2024 customer-database incident. That earlier incident is outside the December claim."
+			}
+		],
+		"sources": [
+			{
+				"title": "Ransomware.live: Pelayo Seguros",
+				"url": "https://ransomware.live/id/UGVsYXlvIFNlZ3Vyb3NAVGFrZU92ZXI",
+				"publisher": "Ransomware.live"
+			},
+			{
+				"title": "TakeOver claims it stole 120 GB of data from Pelayo Seguros",
+				"url": "https://www.securityyy.com/es/events/NDI-2026-1445",
+				"publisher": "The Night Desk"
+			},
+			{
+				"title": "Un ciberataque a Pelayo se hace con los datos personales de clientes, sus pólizas e IBAN",
+				"url": "https://segurosnews.com/news/un-ciberataque-a-pelayo-se-hace-con-los-datos-personales-de-clientes-sus-polizas-e-iban",
+				"publisher": "SegurosNews"
+			},
+			{
+				"title": "La aseguradora Pelayo sufre un ciberataque que afecta a los datos personales de sus clientes",
+				"url": "https://www.20minutos.es/lainformacion/economia-y-finanzas/aseguradora-pelayo-sufre-un-ciberataque-que-afecta-los-datos-personales-sus-clientes-incluyendo-informacion-sobre-sus-polizas-iban-registrado_7063791_0.html",
+				"publisher": "20minutos / Servimedia"
+			},
+			{
+				"title": "Pelayo informa de un incidente de ciberseguridad que afecta a datos personales de clientes",
+				"url": "https://www.infobae.com/espana/agencias/2026/11/20/pelayo-informa-de-un-incidente-de-ciberseguridad-que-afecta-a-datos-personales-de-clientes/",
+				"publisher": "Infobae / EFE"
+			},
+			{
+				"title": "Pelayo: ciberataque expuso datos de clientes y algunos IBAN",
+				"url": "https://indice24.com/pelayo-ciberataque-expuso-datos-de-clientes-y-algunos-iban/",
+				"publisher": "Índice24"
+			}
+		],
+		"related": [
+			{ "href": "/data-breaches/", "label": "Data Breaches register" },
+			{ "href": "/data-breaches/spain/", "label": "Pelayo Seguros in the Spain register" },
+			{ "href": "/learning/identity/multi-factor-authentication/", "label": "Multi-factor authentication" },
+			{ "href": "/under-attack/", "label": "Under attack?" },
+			{ "href": "/solutions/customer-iam/", "label": "Customer IAM" }
+		]
+	},
+	"es": {
+		"llmsTitle": "Presunta reclamación de datos de Pelayo Seguros",
+		"llmsDescription": "TakeOver listó a Pelayo Seguros el 23 de diciembre de 2026. Las cifras reclamadas de pagos, CRM, pólizas, DNI y cuentas bancarias no están verificadas. Pelayo confirmó un incidente distinto en noviembre de 2026.",
+		"title": "Incidentes de datos de Pelayo Seguros: qué se sabe | HumanAuthn",
+		"description": "TakeOver listó a Pelayo Seguros el 23 de diciembre de 2026 y afirmó tener datos de pagos, CRM, pólizas y siniestros. Cifras como unos 2,0 millones de DNI y 219.210 cuentas bancarias son afirmaciones del atacante. Pelayo confirmó un incidente distinto en noviembre de 2026.",
+		"h1": "Incidentes de datos de Pelayo Seguros: qué se sabe",
+		"summary": "El 23 de diciembre de 2026 el grupo emergente TakeOver listó a la aseguradora española Pelayo Seguros en su sitio de filtraciones. Ransomware.live registró el listado a las 20:18 UTC y dijo que la reclamación debe tratarse con cautela hasta que se verifique de forma independiente. El grupo afirmó tener el motor de pagos de producción llamado MUTUA_SINIES, el maestro de clientes/CRM, las tablas de pólizas y siniestros, el índice del archivo documental y el directorio de empleados. Afirmó 2.015.927 NIF/DNI españoles únicos, 6,95 millones de pagos por valor de 11.570 millones de euros, 219.210 cuentas bancarias, 5,16 millones de matrículas y 120 GB. También afirmó acceso de escritura a una tabla de pagos en vivo y dijo que una transferencia se redirigió a su cuenta. Ransomware.live registró una exigencia de 5 BTC o 666 XMR y un plazo del 30 de diciembre de 2026. Esas cifras y nombres de sistemas son afirmaciones del atacante. En las fuentes usadas aquí no se ha publicado una confirmación de la empresa, de un regulador o de un medio reputado sobre la reclamación de diciembre. Por separado, Pelayo dijo el 20 de noviembre de 2026 que había detectado un acceso no autorizado a información de clientes. Dijo que se habían visto comprometidos datos identificativos y de contacto y, en algunos casos, información asociada a las pólizas y el IBAN registrado. Dijo que notificó a la AEPD e informó a las personas afectadas, y que los sistemas y los servicios no se vieron afectados. Pelayo no publicó un recuento del incidente de noviembre. Esta página mantiene separada la declaración de noviembre de la reclamación de diciembre.",
+		"facts": [
+			{
+				"label": "Listado de TakeOver",
+				"value": "23 de diciembre de 2026",
+				"note": "Ransomware.live vio por primera vez el listado de Pelayo Seguros a las 20:18 UTC y calificó a TakeOver de grupo emergente."
+			},
+			{
+				"label": "Recuento de DNI reclamado",
+				"value": "2.015.927 NIF/DNI únicos",
+				"note": "Esta cifra sale del listado de TakeOver según Ransomware.live. Es una afirmación del atacante, no una confirmación de Pelayo."
+			},
+			{
+				"label": "Cuentas bancarias reclamadas",
+				"value": "219.210 cuentas",
+				"note": "TakeOver afirmó este recuento. No está verificado."
+			},
+			{
+				"label": "Confirmación de diciembre",
+				"value": "Ninguna publicada",
+				"note": "Las fuentes usadas aquí no recogen una confirmación de Pelayo, de la AEPD u otra confirmación oficial de la reclamación del 23 de diciembre."
+			},
+			{
+				"label": "Aviso de la empresa en noviembre",
+				"value": "20 de noviembre de 2026",
+				"note": "Pelayo confirmó un acceso no autorizado a datos identificativos y de contacto de clientes y, en algunos casos, a información de pólizas y al IBAN registrado. No publicó un recuento."
+			}
+		],
+		"timeline": [
+			{
+				"id": "reclamacion-2026-12",
+				"latest": true,
+				"date": "Diciembre 2026",
+				"datePill": "DICIEMBRE 2026",
+				"kicker": "Listado de TakeOver el 23 dic",
+				"metaPill": "Reclamación el 23 dic 2026",
+				"impact": "Reclamación no verificada",
+				"title": "Reclamación de TakeOver en un sitio de filtraciones",
+				"summary": "TakeOver listó a Pelayo Seguros el 23 de diciembre de 2026 y afirmó tener datos de pagos, CRM, pólizas, siniestros, archivo y empleados. Los recuentos reclamados, incluidos unos 2,0 millones de DNI y 219.210 cuentas bancarias, no están verificados.",
+				"body": "TakeOver listó a Pelayo Seguros el 23 de diciembre de 2026 y afirmó tener datos de pagos, CRM, pólizas, siniestros, archivo y empleados. Los recuentos reclamados, incluidos unos 2,0 millones de DNI y 219.210 cuentas bancarias, no están verificados.",
+				"exposed": [
+					"Ninguna clase de diciembre confirmada por Pelayo",
+					"Las clases reclamadas siguen sin verificar"
+				]
+			},
+			{
+				"id": "incidente-2026-11",
+				"latest": false,
+				"date": "Noviembre 2026",
+				"datePill": "NOVIEMBRE 2026",
+				"kicker": "Declaración de Pelayo el 20 nov",
+				"metaPill": "Confirmado el 20 nov 2026",
+				"impact": "Recuento no publicado",
+				"title": "Acceso no autorizado confirmado a datos de clientes",
+				"summary": "Pelayo dijo el 20 de noviembre de 2026 que había detectado un acceso no autorizado a información de clientes. Se comprometieron datos identificativos y de contacto y, en algunos casos, información de pólizas y el IBAN registrado. Pelayo no publicó un recuento.",
+				"body": "Pelayo dijo el 20 de noviembre de 2026 que había detectado un acceso no autorizado a información de clientes. Se comprometieron datos identificativos y de contacto y, en algunos casos, información de pólizas y el IBAN registrado. Pelayo no publicó un recuento.",
+				"exposed": [
+					"Datos identificativos, según Pelayo",
+					"Datos de contacto, según Pelayo",
+					"Información de pólizas, en algunos casos, según Pelayo",
+					"IBAN registrado, en algunos casos, según Pelayo"
+				]
+			}
+		],
+		"compromised": [
+			{
+				"id": "datos-2026-12",
+				"heading": "Reclamación de diciembre de 2026",
+				"confirmedLabel": "Lo que los rastreadores públicos registraron sobre el listado",
+				"confirmed": [
+					"Ransomware.live registró un listado de TakeOver sobre Pelayo Seguros el 23 de diciembre de 2026",
+					"Ransomware.live dijo que TakeOver es un grupo emergente y que la reclamación debe tratarse con cautela",
+					"Ransomware.live registró una exigencia de 5 BTC o 666 XMR",
+					"Ransomware.live registró un plazo de publicación del 30 de diciembre de 2026"
+				],
+				"hibpLabel": "",
+				"hibp": [],
+				"hibpNote": "",
+				"notConfirmedLabel": "Afirmaciones del atacante, etiquetadas como presuntas",
+				"notConfirmed": [
+					"TakeOver afirmó el motor de pagos de producción MUTUA_SINIES",
+					"TakeOver afirmó el maestro de clientes/CRM",
+					"TakeOver afirmó las tablas de pólizas y siniestros",
+					"TakeOver afirmó el índice del archivo documental y el directorio de empleados",
+					"TakeOver afirmó 2.015.927 NIF/DNI españoles únicos",
+					"TakeOver afirmó 6,95 millones de pagos por valor de 11.570 millones de euros",
+					"TakeOver afirmó 219.210 cuentas bancarias",
+					"TakeOver afirmó 5,16 millones de matrículas y 120 GB",
+					"TakeOver afirmó acceso de escritura a una tabla de pagos en vivo y una transferencia redirigida",
+					"Pelayo no ha confirmado la reclamación de diciembre en las fuentes usadas aquí",
+					"Ninguna fuente usada aquí vincula la reclamación de diciembre con el incidente de noviembre"
+				],
+				"extra": "Ransomware.live dijo que los listados recogen afirmaciones de grupos criminales y no han sido verificadas. Esta página no enlaza a un sitio de filtraciones, a una muestra ni a un canal de pago. Los recuentos reclamados de DNI, cuentas bancarias, pagos y matrículas son afirmaciones del atacante."
+			},
+			{
+				"id": "datos-2026-11",
+				"heading": "Incidente de noviembre de 2026",
+				"confirmedLabel": "Confirmado por Pelayo, según las citas de los informes",
+				"confirmed": [
+					"Pelayo detectó un acceso no autorizado a determinada información de clientes",
+					"Se comprometieron datos identificativos",
+					"Se comprometieron datos de contacto",
+					"En algunos casos se comprometió información asociada a las pólizas",
+					"En algunos casos se comprometió el IBAN registrado",
+					"Pelayo dijo que el incidente no afectó al funcionamiento de sus sistemas ni a la prestación de sus servicios",
+					"Pelayo dijo que lo puso en conocimiento de la AEPD y de las autoridades competentes",
+					"Pelayo dijo que informó directamente a las personas afectadas"
+				],
+				"hibpLabel": "",
+				"hibp": [],
+				"hibpNote": "",
+				"notConfirmedLabel": "Puntos que Pelayo no ha publicado sobre noviembre",
+				"notConfirmed": [
+					"Cuántos clientes resultaron afectados",
+					"Cuándo empezó el acceso no autorizado",
+					"Quién dice Pelayo que estuvo detrás del acceso",
+					"Si todos los clientes afectados tenían el IBAN expuesto"
+				],
+				"extra": "SegurosNews y Servimedia, recogido por 20minutos, citaron la declaración de Pelayo del 20 de noviembre. Pelayo recomendó a los clientes permanecer atentos ante comunicaciones, llamadas o mensajes sospechosos y no facilitar información personal o financiera ante solicitudes cuya procedencia no pueda verificarse. Publicó el teléfono gratuito 900 102 551 y la dirección dpd@pelayo.com para consultas. Índice24 señaló que Pelayo había informado de un incidente distinto en octubre de 2024 sobre su base de datos de clientes. Ese incidente anterior queda fuera de la reclamación de diciembre."
+			}
+		],
+		"sources": [
+			{
+				"title": "Ransomware.live: Pelayo Seguros",
+				"url": "https://ransomware.live/id/UGVsYXlvIFNlZ3Vyb3NAVGFrZU92ZXI",
+				"publisher": "Ransomware.live"
+			},
+			{
+				"title": "TakeOver afirma que robó 120 GB de datos de Pelayo Seguros",
+				"url": "https://www.securityyy.com/es/events/NDI-2026-1445",
+				"publisher": "The Night Desk"
+			},
+			{
+				"title": "Un ciberataque a Pelayo se hace con los datos personales de clientes, sus pólizas e IBAN",
+				"url": "https://segurosnews.com/news/un-ciberataque-a-pelayo-se-hace-con-los-datos-personales-de-clientes-sus-polizas-e-iban",
+				"publisher": "SegurosNews"
+			},
+			{
+				"title": "La aseguradora Pelayo sufre un ciberataque que afecta a los datos personales de sus clientes",
+				"url": "https://www.20minutos.es/lainformacion/economia-y-finanzas/aseguradora-pelayo-sufre-un-ciberataque-que-afecta-los-datos-personales-sus-clientes-incluyendo-informacion-sobre-sus-polizas-iban-registrado_7063791_0.html",
+				"publisher": "20minutos / Servimedia"
+			},
+			{
+				"title": "Pelayo informa de un incidente de ciberseguridad que afecta a datos personales de clientes",
+				"url": "https://www.infobae.com/espana/agencias/2026/11/20/pelayo-informa-de-un-incidente-de-ciberseguridad-que-afecta-a-datos-personales-de-clientes/",
+				"publisher": "Infobae / EFE"
+			},
+			{
+				"title": "Pelayo: el ciberataque expuso datos de clientes y algunos IBAN",
+				"url": "https://indice24.com/pelayo-ciberataque-expuso-datos-de-clientes-y-algunos-iban/",
+				"publisher": "Índice24"
+			}
+		],
+		"related": [
+			{ "href": "/es/brechas/", "label": "Registro de brechas de datos" },
+			{ "href": "/es/brechas/espana/", "label": "Pelayo Seguros en el registro de España" },
+			{ "href": "/es/aprendizaje/identity/multi-factor-authentication/", "label": "Autenticación multifactor" },
+			{ "href": "/es/bajo-ataque/", "label": "¿Bajo ataque?" },
+			{ "href": "/es/solutions/customer-iam/", "label": "IAM de clientes" }
+		]
+	}
+}

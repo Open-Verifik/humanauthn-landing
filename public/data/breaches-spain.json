@@ -1,5 +1,146 @@
 [
   {
+    "id": "es-pelayo-2026-12-23",
+    "country": "ES",
+    "date": "2026-12-23",
+    "organization": "Pelayo Seguros",
+    "domain": "pelayo.com",
+    "sector": "Insurance",
+    "org_type": "private",
+    "data_types": [
+      "Personal data (not specified)",
+      "Government ID numbers",
+      "Financial records"
+    ],
+    "data_types_es": [
+      "Datos personales (sin detallar)",
+      "Números de documento de identidad",
+      "Registros financieros"
+    ],
+    "records_affected": null,
+    "risk": "very_high",
+    "status": "unconfirmed",
+    "summary_en": "TakeOver listed Pelayo Seguros on 23 December 2026 and claimed payment, CRM, policy and claims data, including 2,015,927 Spanish NIF/DNI numbers and 219,210 bank accounts. Those figures are attacker claims. Pelayo has not confirmed the December listing. Separately, Pelayo confirmed on 20 November 2026 that customer identifying and contact data, and in some cases policy information and the registered IBAN, were compromised.",
+    "summary_es": "TakeOver listó a Pelayo Seguros el 23 de diciembre de 2026 y afirmó tener datos de pagos, CRM, pólizas y siniestros, incluidos 2.015.927 NIF/DNI españoles y 219.210 cuentas bancarias. Esas cifras son afirmaciones del atacante. Pelayo no ha confirmado el listado de diciembre. Por separado, Pelayo confirmó el 20 de noviembre de 2026 que se comprometieron datos identificativos y de contacto de clientes y, en algunos casos, información de pólizas y el IBAN registrado.",
+    "sources": [
+      {
+        "title": "Ransomware.live: Pelayo Seguros",
+        "url": "https://ransomware.live/id/UGVsYXlvIFNlZ3Vyb3NAVGFrZU92ZXI",
+        "publisher": "Ransomware.live"
+      },
+      {
+        "title": "Un ciberataque a Pelayo se hace con los datos personales de clientes, sus pólizas e IBAN",
+        "url": "https://segurosnews.com/news/un-ciberataque-a-pelayo-se-hace-con-los-datos-personales-de-clientes-sus-polizas-e-iban",
+        "publisher": "SegurosNews"
+      },
+      {
+        "title": "Pelayo informa de un incidente de ciberseguridad que afecta a datos personales de clientes",
+        "url": "https://www.infobae.com/espana/agencias/2026/11/20/pelayo-informa-de-un-incidente-de-ciberseguridad-que-afecta-a-datos-personales-de-clientes/",
+        "publisher": "Infobae / EFE"
+      }
+    ],
+    "records_note": "2,015,927 NIF/DNI numbers and 219,210 bank accounts are TakeOver claims recorded by Ransomware.live. They are not a Pelayo confirmation. Pelayo published no headcount for the November incident.",
+    "flags": [
+      "scope_unconfirmed"
+    ],
+    "date_basis": "TakeOver listing recorded by Ransomware.live on 23 Dec 2026; Pelayo confirmed a separate customer-data incident on 20 Nov 2026",
+    "company_slug": "pelayo"
+  },
+  {
+    "id": "es-agencia-tributaria-2026-12-17",
+    "country": "ES",
+    "date": "2026-12-17",
+    "organization": "Agencia Tributaria",
+    "domain": "agenciatributaria.gob.es",
+    "sector": "Tax administration",
+    "org_type": "public",
+    "data_types": [
+      "Names",
+      "Government ID numbers"
+    ],
+    "data_types_es": [
+      "Nombres",
+      "Números de documento de identidad"
+    ],
+    "records_affected": null,
+    "risk": "high",
+    "status": "confirmed",
+    "summary_en": "The Agencia Tributaria said unauthorized mass lookups ran from 4 to 9 December 2026 through a Modelo 289 help tool. Entering a NIF returned the associated name or corporate name. The agency said tax returns, bank accounts and passwords could not be consulted that way, and it published no headcount.",
+    "summary_es": "La Agencia Tributaria dijo que entre el 4 y el 9 de diciembre de 2026 hubo consultas masivas no autorizadas mediante una ayuda del modelo 289. Al introducir un NIF se devolvía el nombre o la razón social asociados. La agencia dijo que por esa vía no se podían consultar declaraciones, cuentas bancarias ni contraseñas, y no publicó un recuento.",
+    "sources": [
+      {
+        "title": "Consulta no autorizada de nombres y apellidos a partir del NIF en la Sede electrónica",
+        "url": "https://sede.agenciatributaria.gob.es/Sede/todas-noticias/2026/diciembre/17/consulta-no-autorizada-nombres-apellidos-electronica.html",
+        "publisher": "Agencia Tributaria"
+      },
+      {
+        "title": "La Agencia Tributaria alerta de consultas masivas no autorizadas de datos de contribuyentes en su web",
+        "url": "https://elpais.com/economia/2026-12-17/la-agencia-tributaria-alerta-de-consultas-masivas-no-autorizadas-de-datos-de-contribuyentes-en-su-web.html",
+        "publisher": "El País"
+      },
+      {
+        "title": "Una avalancha de peticiones anómala alertó a Hacienda de la fuga masiva de datos de la Agencia Tributaria",
+        "url": "https://elpais.com/economia/2026-12-18/una-avalancha-de-peticiones-anomala-alerto-a-hacienda-de-la-fuga-masiva-de-datos-de-la-agencia-tributaria.html",
+        "publisher": "El País"
+      }
+    ],
+    "records_note": "The Agencia Tributaria has not published how many taxpayers were affected. El País reported that Hacienda described the leak as massive.",
+    "flags": [
+      "scope_unconfirmed"
+    ],
+    "date_basis": "Agencia Tributaria public notice dated 17 Dec 2026 about lookups between 4 and 9 Dec 2026",
+    "company_slug": "agencia-tributaria"
+  },
+  {
+    "id": "es-aena-2026-12-14",
+    "country": "ES",
+    "date": "2026-12-14",
+    "organization": "Aena",
+    "domain": "aena.es",
+    "sector": "Airports",
+    "org_type": "public",
+    "data_types": [
+      "Personal data (not specified)",
+      "Email addresses",
+      "Phone numbers",
+      "Vehicle / licence plate data"
+    ],
+    "data_types_es": [
+      "Datos personales (sin detallar)",
+      "Direcciones de correo electrónico",
+      "Números de teléfono",
+      "Datos de vehículo o matrícula"
+    ],
+    "records_affected": null,
+    "risk": "medium",
+    "status": "confirmed",
+    "summary_en": "Aena said it learned on 14 December 2026 of unauthorized external access and a leak from document repositories. Airport operations in Spain were unaffected. Aena notified the AEPD and other authorities and published no headcount. Customer notices reported by Xataka listed Aena Parking names, emails, phones and vehicle plates.",
+    "summary_es": "Aena dijo que el 14 de diciembre de 2026 tuvo conocimiento de un acceso no autorizado externo y de una filtración de repositorios documentales. La operativa aeroportuaria en España no se vio afectada. Aena avisó a la AEPD y a otras autoridades y no publicó un recuento. Avisos a clientes recogidos por Xataka listaron nombres, correos, teléfonos y matrículas de Aena Parking.",
+    "sources": [
+      {
+        "title": "Comunicado de prensa, 16 de diciembre de 2026",
+        "url": "https://www.aena.es/doc/detalleprensa/261216-aena-comunicado-prensa.pdf",
+        "publisher": "Aena"
+      },
+      {
+        "title": "Aena sufre un acceso no autorizado externo y la filtración de datos",
+        "url": "https://www.europapress.es/economia/noticia-aena-sufre-acceso-no-autorizado-externo-filtracion-datos-20261216195521.html",
+        "publisher": "Europa Press"
+      },
+      {
+        "title": "Aena y SEUR confirman incidentes de seguridad en plena oleada de ciberataques contra empresas españolas",
+        "url": "https://www.xataka.com/seguridad/aena-seur-confirman-incidentes-seguridad-plena-oleada-ciberataques-empresas-espanolas",
+        "publisher": "Xataka"
+      }
+    ],
+    "records_note": "Aena has not published how many people were affected. Parking data classes come from customer notices reported by Xataka and Telemadrid, not from Aena's public statement.",
+    "flags": [
+      "scope_unconfirmed"
+    ],
+    "date_basis": "Aena said it learned of the incident on 14 Dec 2026 and published a statement on 16 Dec 2026",
+    "company_slug": "aena"
+  },
+  {
     "id": "es-redsys-2026-12-14",
     "country": "ES",
     "date": "2026-12-14",

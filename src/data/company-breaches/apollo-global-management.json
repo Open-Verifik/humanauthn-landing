@@ -1,0 +1,260 @@
+{
+	"slug": "apollo-global-management",
+	"company": "Apollo Global Management",
+	"datePublished": "2026-12-23",
+	"dateModified": "2026-12-23",
+	"paths": {
+		"en": "/data-breach/apollo-global-management/",
+		"es": "/es/brechas/apollo-global-management/"
+	},
+	"en": {
+		"llmsTitle": "Apollo Global Management alleged Paradox claim",
+		"llmsDescription": "Paradox listed Apollo Global Management on 23 December 2026 and claimed 160.23 GB. The listing does not describe the data. Apollo has not confirmed the claim.",
+		"title": "Apollo Global Management alleged data claim: what is known | HumanAuthn",
+		"description": "Paradox listed Apollo Global Management on 23 December 2026 and claimed 160.23 GB, with a publication deadline of 24 December 2026. The listing does not describe the data. Apollo has not confirmed the claim.",
+		"h1": "Apollo Global Management alleged data claim: what is known",
+		"summary": "On 23 December 2026 the emerging group Paradox listed Apollo Global Management on its leak site. Ransomware.live first saw the listing at 17:06 UTC, recorded a claimed volume of 160.23 GB, and said the claim should be treated with caution until independently verified. The listing text recorded by Ransomware.live describes Apollo as an asset manager. It does not describe the data. Ransomware.live recorded a publication deadline of 24 December 2026 at 12:07 UTC. The Night Desk reported that Apollo had not issued a statement in that source, and that the claimed volume is asserted by the group alone. Apollo’s investor press-release page showed no breach announcement among its December 2026 releases. Have I Been Pwned has no December 2026 Apollo Global Management entry. This page treats the Paradox listing as an alleged claim. Apollo’s confirmed August 2026 breach is a different incident: TechCrunch reported that Apollo disclosed unauthorized access to cloud platforms between 6 and 10 July 2026 and that names, birth dates, contact information, home addresses, and Social Security numbers were taken. Athene, Apollo’s insurance subsidiary, filed a separate 14 December 2026 disclosure about unauthorized activity detected on 9 December. No source used here links either of those incidents to the Paradox listing. Have I Been Pwned’s Apollo entry is the July 2018 exposure of apollo.io, a different company.",
+		"facts": [
+			{
+				"label": "Paradox listing",
+				"value": "23 December 2026",
+				"note": "Ransomware.live first saw the Apollo Global Management listing at 17:06 UTC and labeled Paradox an emerging group."
+			},
+			{
+				"label": "Claimed volume",
+				"value": "160.23 GB",
+				"note": "Ransomware.live recorded this figure as stated by the group. It is an alleged claim, not an Apollo confirmation."
+			},
+			{
+				"label": "Claimed data classes",
+				"value": "Not described",
+				"note": "The listing text recorded by Ransomware.live does not describe the data."
+			},
+			{
+				"label": "Publication deadline",
+				"value": "24 December 2026",
+				"note": "Ransomware.live recorded a deadline of 24 December 2026 at 12:07 UTC."
+			},
+			{
+				"label": "Confirmation",
+				"value": "None found",
+				"note": "No confirmation from Apollo, a regulator, or Have I Been Pwned was found for the December claim."
+			}
+		],
+		"timeline": [
+			{
+				"id": "claim-2026-12",
+				"latest": true,
+				"date": "December 2026",
+				"datePill": "DECEMBER 2026",
+				"kicker": "Paradox listing 23 Dec; deadline 24 Dec",
+				"metaPill": "Claim Dec 23, 2026",
+				"impact": "Alleged claim; 160.23 GB unverified",
+				"title": "Paradox leak-site claim",
+				"summary": "Paradox listed Apollo Global Management on 23 December 2026 and claimed 160.23 GB, with a publication deadline of 24 December 2026. The listing does not describe the data. Apollo has not confirmed the claim.",
+				"body": "Paradox listed Apollo Global Management on 23 December 2026 and claimed 160.23 GB, with a publication deadline of 24 December 2026. The listing does not describe the data. Apollo has not confirmed the claim.",
+				"exposed": [
+					"No December data class confirmed by Apollo",
+					"The listing does not describe the data"
+				]
+			}
+		],
+		"compromised": [
+			{
+				"id": "data-2026-12",
+				"heading": "December 2026 Paradox claim",
+				"confirmedLabel": "What public trackers recorded about the listing",
+				"confirmed": [
+					"Ransomware.live recorded a Paradox listing for Apollo Global Management on 23 December 2026",
+					"Ransomware.live said Paradox is an emerging group and that the claim should be treated with caution",
+					"Ransomware.live recorded a claimed volume of 160.23 GB as stated by the group",
+					"Ransomware.live recorded a publication deadline of 24 December 2026 at 12:07 UTC",
+					"The listing text recorded by Ransomware.live describes the company and does not describe the data"
+				],
+				"hibpLabel": "",
+				"hibp": [],
+				"hibpNote": "",
+				"notConfirmedLabel": "Alleged claim, and incidents that are not this claim",
+				"notConfirmed": [
+					"160.23 GB is an alleged volume claimed by Paradox",
+					"Apollo has not confirmed the December claim in the sources used here",
+					"No regulator confirmation of the December claim was found",
+					"Have I Been Pwned has not added a December 2026 Apollo Global Management breach",
+					"Apollo’s August 2026 disclosure of a July cloud-platform incident is a different confirmed incident",
+					"Athene’s 14 December 2026 SEC disclosure is a separate subsidiary incident. No cited source links it to the Paradox listing",
+					"Have I Been Pwned’s Apollo entry is the July 2018 apollo.io exposure, a different company"
+				],
+				"extra": "TechCrunch reported on 21 August 2026 that Apollo confirmed, in a California attorney general filing, unauthorized access to cloud platforms between 6 and 10 July 2026, and that the data taken included names, birth dates, contact information, home addresses, and Social Security numbers. That August reporting is not confirmation of the December Paradox claim. The Night Desk said the claimed December volume is asserted by the group alone. This page does not link to a leak site."
+			}
+		],
+		"sources": [
+			{
+				"title": "Ransomware.live: Apollo Global Management",
+				"url": "https://ransomware.live/id/QXBvbGxvIEdsb2JhbCBNYW5hZ2VtZW50QFBhcmFkb3g",
+				"publisher": "Ransomware.live"
+			},
+			{
+				"title": "Paradox claims 160 GB breach of Apollo Global Management",
+				"url": "https://www.securityyy.com/en/incidents/1ff2vw8wyo",
+				"publisher": "The Night Desk"
+			},
+			{
+				"title": "Apollo Global Management press releases",
+				"url": "https://ir.apollo.com/news-events/press-releases",
+				"publisher": "Apollo Global Management"
+			},
+			{
+				"title": "Private equity firm Apollo confirms data breach amid hacking wave targeting financial giants",
+				"url": "https://techcrunch.com/2026/08/21/private-equity-firm-apollo-confirms-data-breach-amid-hacking-wave-targeting-financial-giants/",
+				"publisher": "TechCrunch"
+			},
+			{
+				"title": "Apollo data breach notification letter, 21 August 2026",
+				"url": "https://oag.ca.gov/system/files/L01%20CA%20Notice.pdf",
+				"publisher": "California Attorney General"
+			},
+			{
+				"title": "Retirement services companies Athene and Principal report cybersecurity incidents",
+				"url": "https://www.pymnts.com/cybersecurity/2026/retirement-services-companies-athene-principal-report-cybersecurity-incidents/",
+				"publisher": "PYMNTS"
+			},
+			{
+				"title": "Have I Been Pwned: Apollo",
+				"url": "https://haveibeenpwned.com/breach/Apollo",
+				"publisher": "Have I Been Pwned"
+			}
+		],
+		"related": [
+			{ "href": "/data-breaches/", "label": "Data Breaches register" },
+			{ "href": "/data-breaches/usa/", "label": "Apollo Global Management in the USA register" },
+			{ "href": "/learning/identity/multi-factor-authentication/", "label": "Multi-factor authentication" },
+			{ "href": "/under-attack/", "label": "Under attack?" },
+			{ "href": "/solutions/customer-iam/", "label": "Customer IAM" }
+		]
+	},
+	"es": {
+		"llmsTitle": "Presunta reclamación de Paradox contra Apollo Global Management",
+		"llmsDescription": "Paradox listó a Apollo Global Management el 23 de diciembre de 2026 y afirmó 160,23 GB. El listado no describe los datos. Apollo no ha confirmado la reclamación.",
+		"title": "Presunta reclamación de datos de Apollo Global Management: qué se sabe | HumanAuthn",
+		"description": "Paradox listó a Apollo Global Management el 23 de diciembre de 2026 y afirmó 160,23 GB, con un plazo de publicación del 24 de diciembre de 2026. El listado no describe los datos. Apollo no ha confirmado la reclamación.",
+		"h1": "Presunta reclamación de datos de Apollo Global Management: qué se sabe",
+		"summary": "El 23 de diciembre de 2026 el grupo emergente Paradox listó a Apollo Global Management en su sitio de filtraciones. Ransomware.live vio el listado por primera vez a las 17:06 UTC, registró un volumen reclamado de 160,23 GB y dijo que la reclamación debe tratarse con cautela hasta que se verifique de forma independiente. El texto del listado registrado por Ransomware.live describe a Apollo como un gestor de activos. No describe los datos. Ransomware.live registró un plazo de publicación del 24 de diciembre de 2026 a las 12:07 UTC. The Night Desk informó que Apollo no había emitido una declaración en esa fuente, y que el volumen reclamado lo afirma solo el grupo. La página de notas para inversores de Apollo no mostraba un anuncio de brecha entre sus notas de diciembre de 2026. Have I Been Pwned no tiene una ficha de Apollo Global Management de diciembre de 2026. Esta página trata el listado de Paradox como una reclamación presunta. La brecha confirmada de Apollo en agosto de 2026 es un incidente distinto: TechCrunch informó que Apollo reveló un acceso no autorizado a plataformas en la nube entre el 6 y el 10 de julio de 2026 y que se sustrajeron nombres, fechas de nacimiento, datos de contacto, domicilios y números de la Seguridad Social. Athene, la filial aseguradora de Apollo, presentó el 14 de diciembre de 2026 una divulgación distinta sobre actividad no autorizada detectada el 9 de diciembre. Ninguna fuente usada aquí vincula esos incidentes con el listado de Paradox. La ficha Apollo de Have I Been Pwned es la exposición de julio de 2018 de apollo.io, una empresa distinta.",
+		"facts": [
+			{
+				"label": "Listado de Paradox",
+				"value": "23 de diciembre de 2026",
+				"note": "Ransomware.live vio por primera vez el listado de Apollo Global Management a las 17:06 UTC y calificó a Paradox de grupo emergente."
+			},
+			{
+				"label": "Volumen reclamado",
+				"value": "160,23 GB",
+				"note": "Ransomware.live registró esta cifra según el grupo. Es una reclamación presunta, no una confirmación de Apollo."
+			},
+			{
+				"label": "Clases de datos reclamadas",
+				"value": "No descritas",
+				"note": "El texto del listado registrado por Ransomware.live no describe los datos."
+			},
+			{
+				"label": "Plazo de publicación",
+				"value": "24 de diciembre de 2026",
+				"note": "Ransomware.live registró un plazo del 24 de diciembre de 2026 a las 12:07 UTC."
+			},
+			{
+				"label": "Confirmación",
+				"value": "Ninguna encontrada",
+				"note": "No se encontró una confirmación de Apollo, de un regulador o de Have I Been Pwned sobre la reclamación de diciembre."
+			}
+		],
+		"timeline": [
+			{
+				"id": "reclamacion-2026-12",
+				"latest": true,
+				"date": "Diciembre 2026",
+				"datePill": "DICIEMBRE 2026",
+				"kicker": "Listado de Paradox el 23 dic; plazo el 24 dic",
+				"metaPill": "Reclamación el 23 dic 2026",
+				"impact": "Reclamación presunta; 160,23 GB sin verificar",
+				"title": "Reclamación de Paradox en un sitio de filtraciones",
+				"summary": "Paradox listó a Apollo Global Management el 23 de diciembre de 2026 y afirmó 160,23 GB, con un plazo de publicación del 24 de diciembre de 2026. El listado no describe los datos. Apollo no ha confirmado la reclamación.",
+				"body": "Paradox listó a Apollo Global Management el 23 de diciembre de 2026 y afirmó 160,23 GB, con un plazo de publicación del 24 de diciembre de 2026. El listado no describe los datos. Apollo no ha confirmado la reclamación.",
+				"exposed": [
+					"Ninguna clase de datos de diciembre confirmada por Apollo",
+					"El listado no describe los datos"
+				]
+			}
+		],
+		"compromised": [
+			{
+				"id": "datos-2026-12",
+				"heading": "Reclamación de Paradox de diciembre de 2026",
+				"confirmedLabel": "Lo que los rastreadores públicos registraron sobre el listado",
+				"confirmed": [
+					"Ransomware.live registró un listado de Paradox sobre Apollo Global Management el 23 de diciembre de 2026",
+					"Ransomware.live dijo que Paradox es un grupo emergente y que la reclamación debe tratarse con cautela",
+					"Ransomware.live registró un volumen reclamado de 160,23 GB según el grupo",
+					"Ransomware.live registró un plazo de publicación del 24 de diciembre de 2026 a las 12:07 UTC",
+					"El texto del listado registrado por Ransomware.live describe la empresa y no describe los datos"
+				],
+				"hibpLabel": "",
+				"hibp": [],
+				"hibpNote": "",
+				"notConfirmedLabel": "Reclamación presunta, e incidentes que no son esta reclamación",
+				"notConfirmed": [
+					"160,23 GB es un volumen presunto reclamado por Paradox",
+					"Apollo no ha confirmado la reclamación de diciembre en las fuentes usadas aquí",
+					"No se encontró una confirmación de un regulador sobre la reclamación de diciembre",
+					"Have I Been Pwned no ha añadido una brecha de Apollo Global Management de diciembre de 2026",
+					"La divulgación de Apollo de agosto de 2026 sobre un incidente de julio en plataformas en la nube es un incidente confirmado distinto",
+					"La divulgación de Athene ante la SEC del 14 de diciembre de 2026 es un incidente distinto de una filial. Ninguna fuente citada lo vincula con el listado de Paradox",
+					"La ficha Apollo de Have I Been Pwned es la exposición de julio de 2018 de apollo.io, una empresa distinta"
+				],
+				"extra": "TechCrunch informó el 21 de agosto de 2026 que Apollo confirmó, en una presentación ante el fiscal general de California, un acceso no autorizado a plataformas en la nube entre el 6 y el 10 de julio de 2026, y que los datos sustraídos incluían nombres, fechas de nacimiento, datos de contacto, domicilios y números de la Seguridad Social. Esa cobertura de agosto no confirma la reclamación de Paradox de diciembre. The Night Desk dijo que el volumen reclamado en diciembre lo afirma solo el grupo. Esta página no enlaza a un sitio de filtraciones."
+			}
+		],
+		"sources": [
+			{
+				"title": "Ransomware.live: Apollo Global Management",
+				"url": "https://ransomware.live/id/QXBvbGxvIEdsb2JhbCBNYW5hZ2VtZW50QFBhcmFkb3g",
+				"publisher": "Ransomware.live"
+			},
+			{
+				"title": "Paradox afirma una brecha de 160 GB en Apollo Global Management",
+				"url": "https://www.securityyy.com/en/incidents/1ff2vw8wyo",
+				"publisher": "The Night Desk"
+			},
+			{
+				"title": "Notas de prensa de Apollo Global Management",
+				"url": "https://ir.apollo.com/news-events/press-releases",
+				"publisher": "Apollo Global Management"
+			},
+			{
+				"title": "Apollo confirma una brecha de datos en una oleada de ataques a grandes financieras",
+				"url": "https://techcrunch.com/2026/08/21/private-equity-firm-apollo-confirms-data-breach-amid-hacking-wave-targeting-financial-giants/",
+				"publisher": "TechCrunch"
+			},
+			{
+				"title": "Carta de notificación de brecha de Apollo, 21 de agosto de 2026",
+				"url": "https://oag.ca.gov/system/files/L01%20CA%20Notice.pdf",
+				"publisher": "Fiscal general de California"
+			},
+			{
+				"title": "Athene y Principal informan de incidentes de ciberseguridad",
+				"url": "https://www.pymnts.com/cybersecurity/2026/retirement-services-companies-athene-principal-report-cybersecurity-incidents/",
+				"publisher": "PYMNTS"
+			},
+			{
+				"title": "Have I Been Pwned: Apollo",
+				"url": "https://haveibeenpwned.com/breach/Apollo",
+				"publisher": "Have I Been Pwned"
+			}
+		],
+		"related": [
+			{ "href": "/es/brechas/", "label": "Registro de brechas de datos" },
+			{ "href": "/es/brechas/estados-unidos/", "label": "Apollo Global Management en el registro de Estados Unidos" },
+			{ "href": "/es/aprendizaje/identity/multi-factor-authentication/", "label": "Autenticación multifactor" },
+			{ "href": "/es/bajo-ataque/", "label": "¿Bajo ataque?" },
+			{ "href": "/es/solutions/customer-iam/", "label": "IAM de clientes" }
+		]
+	}
+}

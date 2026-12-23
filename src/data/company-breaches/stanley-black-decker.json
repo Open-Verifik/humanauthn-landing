@@ -1,0 +1,270 @@
+{
+	"slug": "stanley-black-decker",
+	"company": "Stanley Black & Decker",
+	"datePublished": "2026-12-23",
+	"dateModified": "2026-12-23",
+	"paths": {
+		"en": "/data-breach/stanley-black-decker/",
+		"es": "/es/brechas/stanley-black-decker/"
+	},
+	"en": {
+		"llmsTitle": "Stanley Black & Decker data breach",
+		"llmsDescription": "Have I Been Pwned added a verified Stanley Black & Decker dataset on 23 December 2026 with 4,571,203 email addresses. The company has not confirmed the incident.",
+		"title": "Stanley Black & Decker data breach: what happened | HumanAuthn",
+		"description": "Have I Been Pwned added Stanley Black & Decker on 23 December 2026 and listed 4,571,203 email addresses. Redwire claimed the data around 17 December. The company has not confirmed the breach.",
+		"h1": "Stanley Black & Decker data breach: what happened",
+		"summary": "Have I Been Pwned added a Stanley Black & Decker breach on 23 December 2026. The public record lists 4,571,203 email addresses, marks the entry verified, and gives 17 December 2026 as the breach date. Have I Been Pwned said the Redwire extortion group claimed the breach and later published more than 7 million support tickets and 9 million customer records, allegedly from the company’s global Zendesk support platform. The indexed data contained 4.6 million unique email addresses, plus names, phone numbers, and physical addresses. Support tickets also contained product, purchase, and warranty information. Have I Been Pwned said victims later reported emails purporting to be from Redwire with an “SBD Data Breach Notice” and a link to the leaked data. BreachNews reported on 17 December 2026 that Redwire listed the company and claimed about 9.2 million customer records, about 7.2 million support tickets, and 972 GB. Those figures are attacker claims. As of 23 December, Stanley Black & Decker had not published a customer incident notice. Developers Codex found no matching notice in the company’s press center. The Have I Been Pwned count is a dataset count of email addresses, not a company headcount.",
+		"facts": [
+			{
+				"label": "Leak-site claim",
+				"value": "17 December 2026",
+				"note": "BreachNews reported that Redwire listed Stanley Black & Decker that day. Have I Been Pwned uses 17 December 2026 as the breach date."
+			},
+			{
+				"label": "HIBP listing",
+				"value": "23 December 2026",
+				"note": "Have I Been Pwned added the dataset at 18:38 UTC and marked it verified. The listing has no official disclosure URL."
+			},
+			{
+				"label": "HIBP email count",
+				"value": "4,571,203 addresses",
+				"note": "This is a Have I Been Pwned dataset count of unique email addresses. It is not a Stanley Black & Decker headcount."
+			},
+			{
+				"label": "Company confirmation",
+				"value": "Not published",
+				"note": "As of 23 December 2026, the company press center showed no customer incident notice. Developers Codex also found none."
+			},
+			{
+				"label": "Redwire volume claims",
+				"value": "About 9.2 million customer records",
+				"note": "BreachNews reported Redwire’s claims of about 9.2 million customer records, about 7.2 million support tickets, and 972 GB. Those are attacker claims."
+			}
+		],
+		"timeline": [
+			{
+				"id": "incident-2026",
+				"latest": true,
+				"date": "December 2026",
+				"datePill": "DECEMBER 2026",
+				"kicker": "Claim 17 Dec; HIBP 23 Dec",
+				"metaPill": "HIBP added Dec 23, 2026",
+				"impact": "HIBP: 4,571,203 emails",
+				"title": "Redwire claim, then a verified HIBP dataset",
+				"summary": "Redwire listed Stanley Black & Decker on 17 December 2026, according to BreachNews. Have I Been Pwned added a verified dataset on 23 December with 4,571,203 email addresses. The company has not confirmed the incident.",
+				"body": "Redwire listed Stanley Black & Decker on 17 December 2026, according to BreachNews. Have I Been Pwned added a verified dataset on 23 December with 4,571,203 email addresses. The company has not confirmed the incident.",
+				"exposed": [
+					"Email addresses, per Have I Been Pwned",
+					"Names, phone numbers, and physical addresses, per Have I Been Pwned",
+					"Support tickets and warranty claims, per Have I Been Pwned",
+					"Product, purchase, and warranty details in tickets, per Have I Been Pwned"
+				]
+			}
+		],
+		"compromised": [
+			{
+				"id": "data-2026",
+				"heading": "December 2026 incident",
+				"confirmedLabel": "Listed by Have I Been Pwned as a verified dataset",
+				"confirmed": [
+					"Have I Been Pwned added the breach on 23 December 2026",
+					"The public record lists 4,571,203 email addresses",
+					"Have I Been Pwned marked the entry verified",
+					"Have I Been Pwned listed names, phone numbers, physical addresses, support tickets, and warranty claims",
+					"Have I Been Pwned said the data contained 4.6 million unique email addresses",
+					"Have I Been Pwned said support tickets also contained product, purchase, and warranty information"
+				],
+				"hibpLabel": "Have I Been Pwned dataset classes",
+				"hibp": [
+					"Email addresses",
+					"Names",
+					"Phone numbers",
+					"Physical addresses",
+					"Support tickets",
+					"Warranty claims"
+				],
+				"hibpNote": "Have I Been Pwned lists 4,571,203 affected addresses and describes the count as 4.6 million unique email addresses. That is a dataset count, not a company confirmation. The listing shows no official disclosure URL.",
+				"notConfirmedLabel": "Attacker claims and items the company has not published",
+				"notConfirmed": [
+					"Stanley Black & Decker has not confirmed the breach in the sources cited here",
+					"How many customers the company says were affected",
+					"Redwire claimed about 9.2 million customer records, about 7.2 million support tickets, and 972 GB. Those are attacker claims",
+					"Have I Been Pwned said the published records were allegedly sourced from a global Zendesk support platform. BreachNews said the 17 December listing did not name a platform",
+					"Which brands, countries, or warranty records were included",
+					"How access began",
+					"A 14 December Form 8-K about a retirement-plan blackout after Principal Financial Group took systems offline. BreachNews said nothing public connects that filing to the Redwire listing"
+				],
+				"extra": "Have I Been Pwned said victims later reported emails purporting to be from Redwire containing an “SBD Data Breach Notice” and a link to the leaked data. BreachNews advised people not to click links in unexpected messages about warranties, recalls, or refunds, and not to download files posted by extortion groups. Developers Codex found no customer incident notice in the company press center or a matching notice in the Washington attorney general’s public breach dataset as of 23 December 2026. The company press center’s latest listed release on that date was a 21 December earnings-date notice."
+			}
+		],
+		"sources": [
+			{
+				"title": "Have I Been Pwned: Stanley Black & Decker",
+				"url": "https://haveibeenpwned.com/Breach/StanleyBlackAndDecker",
+				"publisher": "Have I Been Pwned"
+			},
+			{
+				"title": "Have I Been Pwned API: StanleyBlackAndDecker",
+				"url": "https://haveibeenpwned.com/api/v3/breach/StanleyBlackAndDecker",
+				"publisher": "Have I Been Pwned"
+			},
+			{
+				"title": "Redwire Claims 9.2M Stanley Black & Decker Customer Records",
+				"url": "https://breachnews.com/breaches/stanley-black-decker-redwire-data-leak-claim/",
+				"publisher": "BreachNews"
+			},
+			{
+				"title": "Stanley Black & Decker data breach entry lists 4.6 million email addresses",
+				"url": "https://developerscodex.com/stanley-black-decker-data-breach/",
+				"publisher": "Developers Codex"
+			},
+			{
+				"title": "Stanley Black & Decker press releases",
+				"url": "https://newsroom.stanleyblackanddecker.com/press-releases",
+				"publisher": "Stanley Black & Decker"
+			},
+			{
+				"title": "Form 8-K filed 14 December 2026 on a retirement-plan blackout",
+				"url": "https://www.sec.gov/Archives/edgar/data/93556/000119312526494877/d160047d8k.htm",
+				"publisher": "U.S. Securities and Exchange Commission"
+			}
+		],
+		"related": [
+			{ "href": "/data-breaches/", "label": "Data Breaches register" },
+			{ "href": "/data-breaches/usa/", "label": "Stanley Black & Decker in the USA register" },
+			{ "href": "/learning/identity/multi-factor-authentication/", "label": "Multi-factor authentication" },
+			{ "href": "/under-attack/", "label": "Under attack?" },
+			{ "href": "/solutions/customer-iam/", "label": "Customer IAM" }
+		]
+	},
+	"es": {
+		"llmsTitle": "Brecha de datos de Stanley Black & Decker",
+		"llmsDescription": "Have I Been Pwned añadió el 23 de diciembre de 2026 un conjunto verificado de Stanley Black & Decker con 4.571.203 correos. La empresa no ha confirmado el incidente.",
+		"title": "Brecha de datos de Stanley Black & Decker: qué ocurrió | HumanAuthn",
+		"description": "Have I Been Pwned añadió a Stanley Black & Decker el 23 de diciembre de 2026 y listó 4.571.203 correos. Redwire reclamó los datos hacia el 17 de diciembre. La empresa no ha confirmado la brecha.",
+		"h1": "Brecha de datos de Stanley Black & Decker: qué ocurrió",
+		"summary": "Have I Been Pwned añadió una brecha de Stanley Black & Decker el 23 de diciembre de 2026. La ficha pública lista 4.571.203 correos, marca la entrada como verificada y da el 17 de diciembre de 2026 como fecha de la brecha. Have I Been Pwned dijo que el grupo de extorsión Redwire reclamó la brecha y publicó después más de 7 millones de tickets de soporte y 9 millones de registros de clientes, presuntamente de la plataforma global Zendesk de soporte de la empresa. Los datos indexados contenían 4,6 millones de correos únicos, además de nombres, teléfonos y direcciones físicas. Los tickets de soporte también contenían información de producto, compra y garantía. Have I Been Pwned dijo que las víctimas informaron después de correos que pretendían ser de Redwire con un “SBD Data Breach Notice” y un enlace a los datos filtrados. BreachNews informó el 17 de diciembre de 2026 que Redwire listó a la empresa y afirmó unos 9,2 millones de registros de clientes, unos 7,2 millones de tickets de soporte y 972 GB. Esas cifras son afirmaciones del atacante. A 23 de diciembre, Stanley Black & Decker no había publicado un aviso de incidente para clientes. Developers Codex no encontró un aviso coincidente en el centro de prensa de la empresa. El recuento de Have I Been Pwned es un recuento de correos del conjunto, no un recuento de la empresa.",
+		"facts": [
+			{
+				"label": "Reclamación en el sitio de filtraciones",
+				"value": "17 de diciembre de 2026",
+				"note": "BreachNews informó que Redwire listó a Stanley Black & Decker ese día. Have I Been Pwned usa el 17 de diciembre de 2026 como fecha de la brecha."
+			},
+			{
+				"label": "Alta en HIBP",
+				"value": "23 de diciembre de 2026",
+				"note": "Have I Been Pwned añadió el conjunto a las 18:38 UTC y lo marcó como verificado. La ficha no tiene URL de divulgación oficial."
+			},
+			{
+				"label": "Recuento de correos de HIBP",
+				"value": "4.571.203 direcciones",
+				"note": "Es un recuento de correos únicos del conjunto de Have I Been Pwned. No es un recuento de Stanley Black & Decker."
+			},
+			{
+				"label": "Confirmación de la empresa",
+				"value": "No publicada",
+				"note": "A 23 de diciembre de 2026, el centro de prensa de la empresa no mostraba un aviso de incidente para clientes. Developers Codex tampoco encontró ninguno."
+			},
+			{
+				"label": "Cifras de volumen de Redwire",
+				"value": "Unos 9,2 millones de registros de clientes",
+				"note": "BreachNews recogió las afirmaciones de Redwire de unos 9,2 millones de registros de clientes, unos 7,2 millones de tickets de soporte y 972 GB. Son afirmaciones del atacante."
+			}
+		],
+		"timeline": [
+			{
+				"id": "incidente-2026",
+				"latest": true,
+				"date": "Diciembre 2026",
+				"datePill": "DICIEMBRE 2026",
+				"kicker": "Reclamación el 17 dic; HIBP el 23 dic",
+				"metaPill": "Añadido a HIBP el 23 dic 2026",
+				"impact": "HIBP: 4.571.203 correos",
+				"title": "Reclamación de Redwire y después un conjunto verificado en HIBP",
+				"summary": "Redwire listó a Stanley Black & Decker el 17 de diciembre de 2026, según BreachNews. Have I Been Pwned añadió el 23 de diciembre un conjunto verificado con 4.571.203 correos. La empresa no ha confirmado el incidente.",
+				"body": "Redwire listó a Stanley Black & Decker el 17 de diciembre de 2026, según BreachNews. Have I Been Pwned añadió el 23 de diciembre un conjunto verificado con 4.571.203 correos. La empresa no ha confirmado el incidente.",
+				"exposed": [
+					"Direcciones de correo, según Have I Been Pwned",
+					"Nombres, teléfonos y direcciones físicas, según Have I Been Pwned",
+					"Tickets de soporte y reclamaciones de garantía, según Have I Been Pwned",
+					"Datos de producto, compra y garantía en los tickets, según Have I Been Pwned"
+				]
+			}
+		],
+		"compromised": [
+			{
+				"id": "datos-2026",
+				"heading": "Incidente de diciembre de 2026",
+				"confirmedLabel": "Listado por Have I Been Pwned como conjunto verificado",
+				"confirmed": [
+					"Have I Been Pwned añadió la brecha el 23 de diciembre de 2026",
+					"La ficha pública lista 4.571.203 direcciones de correo",
+					"Have I Been Pwned marcó la entrada como verificada",
+					"Have I Been Pwned listó nombres, teléfonos, direcciones físicas, tickets de soporte y reclamaciones de garantía",
+					"Have I Been Pwned dijo que los datos contenían 4,6 millones de correos únicos",
+					"Have I Been Pwned dijo que los tickets de soporte también contenían información de producto, compra y garantía"
+				],
+				"hibpLabel": "Clases del conjunto de Have I Been Pwned",
+				"hibp": [
+					"Direcciones de correo electrónico",
+					"Nombres",
+					"Números de teléfono",
+					"Direcciones físicas",
+					"Tickets de soporte",
+					"Reclamaciones de garantía"
+				],
+				"hibpNote": "Have I Been Pwned lista 4.571.203 direcciones afectadas y describe el recuento como 4,6 millones de correos únicos. Es un recuento de conjunto, no una confirmación de la empresa. La ficha no muestra una URL de divulgación oficial.",
+				"notConfirmedLabel": "Afirmaciones del atacante y puntos que la empresa no ha publicado",
+				"notConfirmed": [
+					"Stanley Black & Decker no ha confirmado la brecha en las fuentes citadas aquí",
+					"Cuántos clientes dice la empresa que resultaron afectados",
+					"Redwire afirmó unos 9,2 millones de registros de clientes, unos 7,2 millones de tickets de soporte y 972 GB. Son afirmaciones del atacante",
+					"Have I Been Pwned dijo que los registros publicados procedían presuntamente de una plataforma global Zendesk de soporte. BreachNews dijo que el listado del 17 de diciembre no nombraba una plataforma",
+					"Qué marcas, países o registros de garantía estaban incluidos",
+					"Cómo empezó el acceso",
+					"Un Form 8-K del 14 de diciembre sobre un periodo de bloqueo del plan de pensiones después de que Principal Financial Group desconectara sistemas. BreachNews dijo que nada público conecta esa presentación con el listado de Redwire"
+				],
+				"extra": "Have I Been Pwned dijo que las víctimas informaron después de correos que pretendían ser de Redwire con un “SBD Data Breach Notice” y un enlace a los datos filtrados. BreachNews aconsejó no pulsar enlaces en mensajes inesperados sobre garantías, retiradas o reembolsos, y no descargar archivos publicados por grupos de extorsión. Developers Codex no encontró un aviso de incidente para clientes en el centro de prensa de la empresa ni un aviso coincidente en el conjunto público de brechas del fiscal general de Washington a 23 de diciembre de 2026. La última nota listada ese día en el centro de prensa era un aviso del 21 de diciembre sobre la fecha de resultados."
+			}
+		],
+		"sources": [
+			{
+				"title": "Have I Been Pwned: Stanley Black & Decker",
+				"url": "https://haveibeenpwned.com/Breach/StanleyBlackAndDecker",
+				"publisher": "Have I Been Pwned"
+			},
+			{
+				"title": "API de Have I Been Pwned: StanleyBlackAndDecker",
+				"url": "https://haveibeenpwned.com/api/v3/breach/StanleyBlackAndDecker",
+				"publisher": "Have I Been Pwned"
+			},
+			{
+				"title": "Redwire afirma 9,2 millones de registros de clientes de Stanley Black & Decker",
+				"url": "https://breachnews.com/breaches/stanley-black-decker-redwire-data-leak-claim/",
+				"publisher": "BreachNews"
+			},
+			{
+				"title": "La ficha de la brecha de Stanley Black & Decker lista 4,6 millones de correos",
+				"url": "https://developerscodex.com/stanley-black-decker-data-breach/",
+				"publisher": "Developers Codex"
+			},
+			{
+				"title": "Notas de prensa de Stanley Black & Decker",
+				"url": "https://newsroom.stanleyblackanddecker.com/press-releases",
+				"publisher": "Stanley Black & Decker"
+			},
+			{
+				"title": "Form 8-K presentado el 14 de diciembre de 2026 sobre un bloqueo del plan de pensiones",
+				"url": "https://www.sec.gov/Archives/edgar/data/93556/000119312526494877/d160047d8k.htm",
+				"publisher": "U.S. Securities and Exchange Commission"
+			}
+		],
+		"related": [
+			{ "href": "/es/brechas/", "label": "Registro de brechas de datos" },
+			{ "href": "/es/brechas/estados-unidos/", "label": "Stanley Black & Decker en el registro de Estados Unidos" },
+			{ "href": "/es/aprendizaje/identity/multi-factor-authentication/", "label": "Autenticación multifactor" },
+			{ "href": "/es/bajo-ataque/", "label": "¿Bajo ataque?" },
+			{ "href": "/es/solutions/customer-iam/", "label": "IAM de clientes" }
+		]
+	}
+}
