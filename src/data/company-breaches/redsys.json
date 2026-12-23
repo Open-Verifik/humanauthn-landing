@@ -1,0 +1,278 @@
+{
+	"slug": "redsys",
+	"company": "Redsys",
+	"datePublished": "2026-12-23",
+	"dateModified": "2026-12-23",
+	"paths": {
+		"en": "/data-breach/redsys/",
+		"es": "/es/brechas/redsys/"
+	},
+	"en": {
+		"llmsTitle": "Redsys card-data breach",
+		"llmsDescription": "Redsys said a 30 November 2026 attack exposed card number, expiry, and CVV for about 500,000 cards typed by hand in online shops. Banking sources cited 2 to 3 million cards.",
+		"title": "Redsys data breach: what happened | HumanAuthn",
+		"description": "Redsys confirmed a 30 November 2026 attack on part of its e-commerce gateway. It said about 500,000 cards were potentially affected. Banking sources cited by El Confidencial put the figure at 2 to 3 million cards.",
+		"h1": "Redsys data breach: what happened",
+		"summary": "Redsys, the Spanish card-payment platform used by most banks in Spain, said it identified and neutralised on 30 November 2026 an incident limited to a reduced part of its e-commerce gateway. In a statement reported by Europa Press, it said the incident affected certain operations in which customers typed card details by hand, and that about 500,000 issued cards could have been susceptible to the theft of information, equal to 0.34% of the payment instruments that operate on Redsys. RTVE reported that the exposed card data included the number, CVV, and expiry date, and not customers’ names. Redsys said in-store payments, Bizum, and online purchases with previously saved cards were not affected. It said no fraudulent operations associated with the incident had been identified, and that payment gateways were not interrupted. It said it had notified the National Centre for Critical Infrastructure Protection, the Cybersecurity Coordination Office, the Spanish Data Protection Agency, and the Bank of Spain. Banking sources cited by El Confidencial put the impact at 2% to 3% of cards, or 2 to 3 million. That banking figure is not a Redsys confirmation. Later reporting attributed to Redsys a split of 397,000 cards from Spanish issuers and 103,000 from international issuers.",
+		"facts": [
+			{
+				"label": "Incident detected",
+				"value": "30 November 2026",
+				"note": "Redsys said it identified and neutralised the incident that day. Coverage placed it on Cyber Monday, after Black Friday."
+			},
+			{
+				"label": "Public confirmation",
+				"value": "14 December 2026",
+				"note": "Redsys posted a public statement and issued a fuller note reported by Europa Press, RTVE, and El País."
+			},
+			{
+				"label": "Redsys card count",
+				"value": "About 500,000 cards",
+				"note": "Redsys said this is 0.34% of the payment instruments that operate on its system. The count is cards, not a published cardholder census."
+			},
+			{
+				"label": "Banking-source figure",
+				"value": "2 to 3 million cards",
+				"note": "El Confidencial cited affected banking entities for a 2% to 3% estimate. Redsys said the affected number was much lower than 3 million."
+			},
+			{
+				"label": "Fraud, per Redsys",
+				"value": "None identified",
+				"note": "Redsys said no fraudulent operations associated with the incident had been identified. El Confidencial cited sources saying some banks had stopped attempted fraudulent payments."
+			}
+		],
+		"timeline": [
+			{
+				"id": "incident-2026",
+				"latest": true,
+				"date": "December 2026",
+				"datePill": "DECEMBER 2026",
+				"kicker": "Detected 30 Nov; confirmed 14 Dec",
+				"metaPill": "Confirmed Dec 14, 2026",
+				"impact": "About 500,000 cards, per Redsys",
+				"title": "Card data copied from hand-typed online payments",
+				"summary": "Redsys said it detected and neutralised on 30 November 2026 an incident on part of its e-commerce gateway. It confirmed the incident publicly on 14 December and said about 500,000 cards were potentially affected. Banking sources cited a higher range.",
+				"body": "Redsys said it detected and neutralised on 30 November 2026 an incident on part of its e-commerce gateway. It confirmed the incident publicly on 14 December and said about 500,000 cards were potentially affected. Banking sources cited a higher range.",
+				"exposed": [
+					"Card number, per Redsys reporting",
+					"Expiry date",
+					"CVV or CVC security code",
+					"Hand-typed online checkout data only, per Redsys"
+				]
+			}
+		],
+		"compromised": [
+			{
+				"id": "data-2026",
+				"heading": "November–December 2026 incident",
+				"confirmedLabel": "Confirmed by Redsys, as quoted in the cited reports",
+				"confirmed": [
+					"An incident limited to a reduced part of the e-commerce gateway, identified and neutralised on 30 November 2026",
+					"Certain operations in which customers typed card details by hand",
+					"About 500,000 issued cards potentially susceptible to the theft of information",
+					"0.34% of the payment instruments that operate on Redsys",
+					"In-store payments, Bizum, and purchases with previously saved cards were not affected",
+					"No fraudulent operations associated with the incident had been identified, per Redsys",
+					"Payment gateways were not interrupted",
+					"Redsys said it notified CNPIC, the Cybersecurity Coordination Office, the AEPD, and the Bank of Spain"
+				],
+				"hibpLabel": "",
+				"hibp": [],
+				"hibpNote": "",
+				"notConfirmedLabel": "Figures and claims Redsys has not confirmed",
+				"notConfirmed": [
+					"The 2 to 3 million card estimate from banking sources cited by El Confidencial",
+					"El Confidencial’s report that some entities had detected and stopped fraudulent payments worth 200 to 300 million euros",
+					"How the attackers entered the platform; El Confidencial said the technical details were still unknown",
+					"A published count of cardholders, as distinct from cards",
+					"RTVE reported that names and surnames were not exposed; Redsys’s short public post did not list data classes",
+					"Infobae reported a 27–30 November window from banking and analyst comments; Redsys’s public statements cited here date the detection to 30 November"
+				],
+				"extra": "Europa Press reported that Redsys described the incident as a possible unauthorised extraction of information, and that the firm delayed public notice because, it said, data-protection rules allow later communication when later measures make a high risk no longer likely. El País reported that Redsys invoked GDPR article 34.3.b. El Confidencial reported that Andorran banks notified customers on 11 December and pointed to Redsys, while Redsys at first told local media it had no knowledge of an incident. Reuters, as carried by Yahoo Finance, reported the 397,000 national and 103,000 international split. EFE reported the same split from financial sources. Infobae cited banking sources for a mainly Andorran share of the international cards. Direct notice to cardholders, RTVE reported, was left to the banks."
+			}
+		],
+		"sources": [
+			{
+				"title": "Redsys detecta un ciberataque en Black Friday que se salda con el robo de datos de 500.000 tarjetas",
+				"url": "https://www.europapress.es/economia/finanzas-00340/noticia-redsys-detecta-ciberataque-black-friday-salda-robo-datos-500000-tarjeta-20261214224053.html",
+				"publisher": "Europa Press"
+			},
+			{
+				"title": "La plataforma de pagos Redsys reconoce un ciberataque el 30 de noviembre que afectó a 500.000 tarjetas",
+				"url": "https://www.rtve.es/noticias/20261214/plataforma-pagos-redsys-reconoce-ciberataque-pasado-30-noviembre-pero-sin-danos-a-clientes/17357763.shtml",
+				"publisher": "RTVE"
+			},
+			{
+				"title": "Un ciberataque a Redsys roba los datos de medio millón de tarjetas de bancos españoles",
+				"url": "https://cadenaser.com/nacional/2026/12/14/un-ciberataque-a-redsys-roba-los-datos-de-medio-millon-de-tarjetas-de-bancos-espanoles-cadena-ser/",
+				"publisher": "Cadena SER"
+			},
+			{
+				"title": "Redsys reconoce un ciberataque durante el Cyber Monday sobre medio millón de tarjetas bancarias",
+				"url": "https://elpais.com/economia/2026-12-14/redsys-reconoce-un-ciberataque-que-habria-comprometido-los-datos-de-hasta-tres-millones-de-tarjetas-bancarias.html",
+				"publisher": "El País"
+			},
+			{
+				"title": "Ciberataque a la banca española: robo masivo de datos de tarjetas de crédito",
+				"url": "https://www.elconfidencial.com/tecnologia/2026-12-14/ciberataque-redsys-banca-tarjetas-credito-visa-mastercard_4484234/",
+				"publisher": "El Confidencial"
+			},
+			{
+				"title": "Qué se sabe del ciberataque a Redsys",
+				"url": "https://www.infobae.com/espana/2026/12/16/que-se-sabe-del-ciberataque-a-redsys-que-datos-han-robado-por-que-no-avisaron-antes-y-que-riesgos-hay-si-tu-tarjeta-esta-afectada/",
+				"publisher": "Infobae"
+			},
+			{
+				"title": "La banca vigila y monitoriza tarjetas potencialmente afectadas por el ciberataque a Redsys",
+				"url": "https://efe.com/economia/2026-12-15/banca-vigila-monitoriza-tarjetas-potencialmente-afectadas-ciberataque-a-redsys/",
+				"publisher": "EFE"
+			},
+			{
+				"title": "La española Redsys dice que un ciberataque afectó a 500.000 tarjetas bancarias",
+				"url": "https://es.finance.yahoo.com/noticias/espa%C3%B1ola-redsys-ciberataque-afect%C3%B3-500-110817895.html",
+				"publisher": "Reuters, via Yahoo Finance"
+			}
+		],
+		"related": [
+			{ "href": "/data-breaches/", "label": "Data Breaches register" },
+			{ "href": "/data-breaches/spain/", "label": "Redsys in the Spain register" },
+			{ "href": "/learning/identity/multi-factor-authentication/", "label": "Multi-factor authentication" },
+			{ "href": "/under-attack/", "label": "Under attack?" },
+			{ "href": "/solutions/customer-iam/", "label": "Customer IAM" }
+		]
+	},
+	"es": {
+		"llmsTitle": "Brecha de datos de tarjetas de Redsys",
+		"llmsDescription": "Redsys dijo que un ataque del 30 de noviembre de 2026 expuso número, caducidad y CVV de unas 500.000 tarjetas tecleadas a mano en tiendas en línea. Fuentes bancarias citaron de 2 a 3 millones de tarjetas.",
+		"title": "Brecha de datos de Redsys: qué ocurrió | HumanAuthn",
+		"description": "Redsys confirmó un ataque del 30 de noviembre de 2026 en una parte de su pasarela de comercio electrónico. Dijo que unas 500.000 tarjetas podían estar afectadas. Fuentes bancarias citadas por El Confidencial situaron la cifra en 2 a 3 millones de tarjetas.",
+		"h1": "Brecha de datos de Redsys: qué ocurrió",
+		"summary": "Redsys, la plataforma española de pagos con tarjeta usada por la mayoría de los bancos en España, dijo que identificó y neutralizó el 30 de noviembre de 2026 una incidencia circunscrita a una parte reducida de su pasarela de comercio electrónico. En un comunicado recogido por Europa Press, dijo que la incidencia afectó a determinadas operaciones en las que los clientes introdujeron a mano los datos de la tarjeta, y que unas 500.000 tarjetas emitidas podrían haber sido susceptibles del robo de información, el 0,34% de los instrumentos de pago que operan en Redsys. RTVE informó que los datos de tarjeta expuestos incluían el número, el CVV y la fecha de caducidad, y no los nombres de los clientes. Redsys dijo que no se vieron afectados los pagos en comercios físicos, Bizum ni las compras en línea con tarjetas previamente guardadas. Dijo que no se habían identificado operaciones fraudulentas asociadas al incidente y que las pasarelas de pago no se interrumpieron. Dijo que había comunicado el ataque al Centro Nacional de Protección de las Infraestructuras Críticas, a la Oficina de Coordinación de Ciberseguridad, a la Agencia Española de Protección de Datos y al Banco de España. Fuentes bancarias citadas por El Confidencial situaron el impacto en el 2% al 3% de las tarjetas, es decir, de 2 a 3 millones. Esa cifra bancaria no es una confirmación de Redsys. Coberturas posteriores atribuyeron a Redsys un desglose de 397.000 tarjetas de emisores españoles y 103.000 de emisores internacionales.",
+		"facts": [
+			{
+				"label": "Incidencia detectada",
+				"value": "30 de noviembre de 2026",
+				"note": "Redsys dijo que identificó y neutralizó la incidencia ese día. La cobertura la situó en el Cyber Monday, después del Black Friday."
+			},
+			{
+				"label": "Confirmación pública",
+				"value": "14 de diciembre de 2026",
+				"note": "Redsys publicó un comunicado y una nota más amplia recogida por Europa Press, RTVE y El País."
+			},
+			{
+				"label": "Recuento de tarjetas de Redsys",
+				"value": "Unas 500.000 tarjetas",
+				"note": "Redsys dijo que esto es el 0,34% de los instrumentos de pago que operan en su sistema. El recuento es de tarjetas, no un censo publicado de titulares."
+			},
+			{
+				"label": "Cifra de fuentes bancarias",
+				"value": "De 2 a 3 millones de tarjetas",
+				"note": "El Confidencial citó a entidades bancarias afectadas para una estimación del 2% al 3%. Redsys dijo que el número afectado era mucho menor que 3 millones."
+			},
+			{
+				"label": "Fraude, según Redsys",
+				"value": "Ninguno identificado",
+				"note": "Redsys dijo que no se habían identificado operaciones fraudulentas asociadas al incidente. El Confidencial citó fuentes según las cuales algunos bancos habían detenido intentos de pago fraudulento."
+			}
+		],
+		"timeline": [
+			{
+				"id": "incidente-2026",
+				"latest": true,
+				"date": "Diciembre 2026",
+				"datePill": "DICIEMBRE 2026",
+				"kicker": "Detectado el 30 nov; confirmado el 14 dic",
+				"metaPill": "Confirmado el 14 dic 2026",
+				"impact": "Unas 500.000 tarjetas, según Redsys",
+				"title": "Datos de tarjeta copiados de pagos en línea tecleados a mano",
+				"summary": "Redsys dijo que detectó y neutralizó el 30 de noviembre de 2026 una incidencia en una parte de su pasarela de comercio electrónico. Confirmó el incidente en público el 14 de diciembre y dijo que unas 500.000 tarjetas podían estar afectadas. Fuentes bancarias citaron un rango más alto.",
+				"body": "Redsys dijo que detectó y neutralizó el 30 de noviembre de 2026 una incidencia en una parte de su pasarela de comercio electrónico. Confirmó el incidente en público el 14 de diciembre y dijo que unas 500.000 tarjetas podían estar afectadas. Fuentes bancarias citaron un rango más alto.",
+				"exposed": [
+					"Número de tarjeta, según la cobertura de Redsys",
+					"Fecha de caducidad",
+					"Código de seguridad CVV o CVC",
+					"Solo datos de pago en línea tecleados a mano, según Redsys"
+				]
+			}
+		],
+		"compromised": [
+			{
+				"id": "datos-2026",
+				"heading": "Incidente de noviembre y diciembre de 2026",
+				"confirmedLabel": "Confirmado por Redsys, según las citas de los informes",
+				"confirmed": [
+					"Una incidencia circunscrita a una parte reducida de la pasarela de comercio electrónico, identificada y neutralizada el 30 de noviembre de 2026",
+					"Determinadas operaciones en las que los clientes introdujeron a mano los datos de la tarjeta",
+					"Unas 500.000 tarjetas emitidas potencialmente susceptibles del robo de información",
+					"El 0,34% de los instrumentos de pago que operan en Redsys",
+					"No se vieron afectados los pagos en comercios físicos, Bizum ni las compras con tarjetas previamente guardadas",
+					"No se habían identificado operaciones fraudulentas asociadas al incidente, según Redsys",
+					"Las pasarelas de pago no se interrumpieron",
+					"Redsys dijo que comunicó el ataque al CNPIC, a la Oficina de Coordinación de Ciberseguridad, a la AEPD y al Banco de España"
+				],
+				"hibpLabel": "",
+				"hibp": [],
+				"hibpNote": "",
+				"notConfirmedLabel": "Cifras y afirmaciones que Redsys no ha confirmado",
+				"notConfirmed": [
+					"La estimación de 2 a 3 millones de tarjetas de fuentes bancarias citadas por El Confidencial",
+					"El informe de El Confidencial según el cual algunas entidades habían detectado y detenido pagos fraudulentos por valor de 200 a 300 millones de euros",
+					"Cómo entraron los atacantes en la plataforma; El Confidencial dijo que los detalles técnicos aún se desconocían",
+					"Un recuento publicado de titulares, distinto del de tarjetas",
+					"RTVE informó que no se expusieron nombres ni apellidos; el comunicado breve de Redsys no listó clases de datos",
+					"Infobae informó una ventana del 27 al 30 de noviembre a partir de comentarios bancarios y de analistas; los comunicados públicos de Redsys citados aquí fechan la detección el 30 de noviembre"
+				],
+				"extra": "Europa Press informó que Redsys describió la incidencia como una posible extracción no autorizada de información, y que la firma retrasó el aviso público porque, según dijo, la normativa de protección de datos permite retrasar la comunicación cuando las medidas posteriores hacen que el alto riesgo ya no sea probable. El País informó que Redsys invocó el artículo 34.3.b del RGPD. El Confidencial informó que bancos andorranos avisaron a sus clientes el 11 de diciembre y señalaron a Redsys, mientras Redsys dijo al principio a medios locales que no tenía constancia de un incidente. Reuters, recogido por Yahoo Finance, informó el desglose de 397.000 tarjetas nacionales y 103.000 internacionales. EFE informó el mismo desglose a partir de fuentes financieras. Infobae citó fuentes bancarias para una parte principalmente andorrana de las tarjetas internacionales. El aviso directo a los titulares, según RTVE, correspondía a los bancos."
+			}
+		],
+		"sources": [
+			{
+				"title": "Redsys detecta un ciberataque en Black Friday que se salda con el robo de datos de 500.000 tarjetas",
+				"url": "https://www.europapress.es/economia/finanzas-00340/noticia-redsys-detecta-ciberataque-black-friday-salda-robo-datos-500000-tarjeta-20261214224053.html",
+				"publisher": "Europa Press"
+			},
+			{
+				"title": "La plataforma de pagos Redsys reconoce un ciberataque el 30 de noviembre que afectó a 500.000 tarjetas",
+				"url": "https://www.rtve.es/noticias/20261214/plataforma-pagos-redsys-reconoce-ciberataque-pasado-30-noviembre-pero-sin-danos-a-clientes/17357763.shtml",
+				"publisher": "RTVE"
+			},
+			{
+				"title": "Un ciberataque a Redsys roba los datos de medio millón de tarjetas de bancos españoles",
+				"url": "https://cadenaser.com/nacional/2026/12/14/un-ciberataque-a-redsys-roba-los-datos-de-medio-millon-de-tarjetas-de-bancos-espanoles-cadena-ser/",
+				"publisher": "Cadena SER"
+			},
+			{
+				"title": "Redsys reconoce un ciberataque durante el Cyber Monday sobre medio millón de tarjetas bancarias",
+				"url": "https://elpais.com/economia/2026-12-14/redsys-reconoce-un-ciberataque-que-habria-comprometido-los-datos-de-hasta-tres-millones-de-tarjetas-bancarias.html",
+				"publisher": "El País"
+			},
+			{
+				"title": "Ciberataque a la banca española: robo masivo de datos de tarjetas de crédito",
+				"url": "https://www.elconfidencial.com/tecnologia/2026-12-14/ciberataque-redsys-banca-tarjetas-credito-visa-mastercard_4484234/",
+				"publisher": "El Confidencial"
+			},
+			{
+				"title": "Qué se sabe del ciberataque a Redsys",
+				"url": "https://www.infobae.com/espana/2026/12/16/que-se-sabe-del-ciberataque-a-redsys-que-datos-han-robado-por-que-no-avisaron-antes-y-que-riesgos-hay-si-tu-tarjeta-esta-afectada/",
+				"publisher": "Infobae"
+			},
+			{
+				"title": "La banca vigila y monitoriza tarjetas potencialmente afectadas por el ciberataque a Redsys",
+				"url": "https://efe.com/economia/2026-12-15/banca-vigila-monitoriza-tarjetas-potencialmente-afectadas-ciberataque-a-redsys/",
+				"publisher": "EFE"
+			},
+			{
+				"title": "La española Redsys dice que un ciberataque afectó a 500.000 tarjetas bancarias",
+				"url": "https://es.finance.yahoo.com/noticias/espa%C3%B1ola-redsys-ciberataque-afect%C3%B3-500-110817895.html",
+				"publisher": "Reuters, vía Yahoo Finance"
+			}
+		],
+		"related": [
+			{ "href": "/es/brechas/", "label": "Registro de brechas de datos" },
+			{ "href": "/es/brechas/espana/", "label": "Redsys en el registro de España" },
+			{ "href": "/es/aprendizaje/identity/multi-factor-authentication/", "label": "Autenticación multifactor" },
+			{ "href": "/es/bajo-ataque/", "label": "¿Bajo ataque?" },
+			{ "href": "/es/solutions/customer-iam/", "label": "IAM de clientes" }
+		]
+	}
+}

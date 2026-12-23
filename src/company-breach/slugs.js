@@ -153,6 +153,49 @@ export const WAVE1_COMPANIES = [
 		domains: ["clinicauros.com"],
 		country: "CO",
 	},
+	{
+		slug: "hargreaves-lansdown",
+		company: "Hargreaves Lansdown",
+		names: ["hargreaveslansdown"],
+		domains: ["hl.co.uk"],
+		country: "GB",
+	},
+	{
+		slug: "avant",
+		company: "Avant",
+		names: ["avant", "avantllc"],
+		domains: ["avant.com"],
+		country: "US",
+	},
+	{
+		slug: "redsys",
+		company: "Redsys",
+		names: ["redsys"],
+		domains: ["redsys.es"],
+		country: "ES",
+	},
+	{
+		slug: "ryanair",
+		company: "Ryanair",
+		names: ["ryanair", "ryanairviapaymentproviderapexx"],
+		prefixes: ["ryanair"],
+		domains: ["ryanair.com"],
+		country: "ES",
+	},
+	{
+		slug: "gol",
+		company: "Gol",
+		names: ["gol", "gollinhasaereas", "gollinhasaereasinteligentes"],
+		domains: ["voegol.com.br"],
+		country: "BR",
+	},
+	{
+		slug: "laliga",
+		company: "LaLiga",
+		names: ["laliga"],
+		domains: ["laliga.com"],
+		country: "ES",
+	},
 ];
 
 export function normalizeCompanyToken(value) {

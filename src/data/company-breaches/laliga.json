@@ -1,0 +1,268 @@
+{
+	"slug": "laliga",
+	"company": "LaLiga",
+	"datePublished": "2026-12-23",
+	"dateModified": "2026-12-23",
+	"paths": {
+		"en": "/data-breach/laliga/",
+		"es": "/es/brechas/laliga/"
+	},
+	"en": {
+		"llmsTitle": "LaLiga fan data breach",
+		"llmsDescription": "LaLiga said a fan-services platform was accessed in November 2026 and that registered users’ data, including DNI where provided, was extracted. No affected-fan count was published.",
+		"title": "LaLiga data breach: what happened | HumanAuthn",
+		"description": "LaLiga said an attacker accessed a fan-services platform in November 2026 and extracted registered users’ data. In every case the user identifier and email were affected; DNI and other profile fields depended on what the fan had provided. No headcount was published.",
+		"h1": "LaLiga data breach: what happened",
+		"summary": "LaLiga said a cybercriminal accessed one of its fan-services technology platforms and extracted personal data of users registered with LaLiga’s digital services and those of some clubs. A 23 November 2026 statement quoted by Cadena SER dated that access to 14–16 November. LaLiga’s 11 December 2026 press note, and the FAQ published with it, date the access to 13–16 November. Both accounts say the attack was contained on 16 November. A letter to affected users, dated in the 17 December PDF, says LaLiga learned of unauthorised access to the fan database on 18 November. In every case, the letter says, the user identifier and the email given at registration were affected. If the fan had provided them, nickname, first and last names, national ID number, phone, gender, date of birth, country, language, and postal address may also have been affected. LaLiga said passwords, card or bank-account data, and special-category data were not among the affected information. It has not published how many fans were affected. It said it notified the Spanish Data Protection Agency and filed a complaint with the National Police cybercrime unit.",
+		"facts": [
+			{
+				"label": "First public statement",
+				"value": "23 November 2026",
+				"note": "Cadena SER and Europa Press reported LaLiga’s statement that day. That statement dated the access to 14–16 November."
+			},
+			{
+				"label": "Later official window",
+				"value": "13–16 November 2026",
+				"note": "LaLiga’s 11 December press note and FAQ date the access to 13–16 November. Containment is dated 16 November in both accounts."
+			},
+			{
+				"label": "Always affected, per the letter",
+				"value": "User ID and email",
+				"note": "The affected-user letter says the user identifier and registration email were affected in every case. Other fields depended on what the fan had provided, including DNI."
+			},
+			{
+				"label": "Company headcount",
+				"value": "Not published",
+				"note": "LaLiga has not published how many registered users were affected. Affected people were told they would receive an individual email."
+			},
+			{
+				"label": "Passwords and bank data",
+				"value": "Not affected, per LaLiga",
+				"note": "LaLiga said passwords, card or bank-account data, and special-category data were not among the affected information."
+			}
+		],
+		"timeline": [
+			{
+				"id": "incident-2026",
+				"latest": true,
+				"date": "November–December 2026",
+				"datePill": "NOVEMBER 2026",
+				"kicker": "Contained 16 Nov; data classes detailed later",
+				"metaPill": "Contained Nov 16, 2026",
+				"impact": "Headcount not published",
+				"title": "Fan-platform data extracted",
+				"summary": "LaLiga said an attacker accessed a fan-services platform in November 2026 and extracted registered users’ data. It first spoke publicly on 23 November, restated the incident on 11 December, and later sent individual notices listing the fields affected for each person. It has not published a headcount.",
+				"body": "LaLiga said an attacker accessed a fan-services platform in November 2026 and extracted registered users’ data. It first spoke publicly on 23 November, restated the incident on 11 December, and later sent individual notices listing the fields affected for each person. It has not published a headcount.",
+				"exposed": [
+					"User identifier and registration email, in every case",
+					"Name, DNI, phone, and postal address, if provided",
+					"Nickname, gender, date of birth, country, and language, if provided"
+				]
+			}
+		],
+		"compromised": [
+			{
+				"id": "data-2026",
+				"heading": "November 2026 incident",
+				"confirmedLabel": "Confirmed by LaLiga",
+				"confirmed": [
+					"Unauthorised access to a fan-services technology platform",
+					"Extraction of personal data of users registered with LaLiga digital services and some clubs",
+					"Containment on 16 November 2026",
+					"The incident was limited to that platform and did not affect LaLiga’s other systems or the competition",
+					"User identifier and registration email affected in every case, per the affected-user letter",
+					"Nickname, name, DNI, phone, gender, date of birth, country, language, and postal address, if the fan had provided them",
+					"LaLiga notified the AEPD and filed a complaint with the National Police cybercrime unit"
+				],
+				"hibpLabel": "",
+				"hibp": [],
+				"hibpNote": "",
+				"notConfirmedLabel": "Not published by LaLiga, or inconsistent across its own statements",
+				"notConfirmed": [
+					"How many fans were affected",
+					"How the attacker accessed the platform",
+					"Who the attacker was",
+					"The start date of the access: 14 November in the 23 November statement, 13 November in the 11 December note and FAQ",
+					"LaLiga said passwords were not affected",
+					"LaLiga said card or bank-account data were not affected",
+					"LaLiga said special-category data were not affected",
+					"LaLiga said that, to date, it had no record that the data had been published or used fraudulently"
+				],
+				"extra": "The FAQ says affected people receive an individual email listing the data involved, with no attachments or links, and that people who did not receive that email were not affected. The 11 December FAQ named the sender as dpo@fans.laliga.com; the 17 December FAQ named no-reply@fans.laliga.com. LaLiga warned that if a DNI was affected together with other identifying data, third parties might try to use it to take out products or services, such as loans or phone lines, or to request a SIM duplicate. 20minutos reported on 17 December that LaLiga still had not said how many fans were affected. The HumanAuthn register dates the row to the 11 December press note."
+			}
+		],
+		"sources": [
+			{
+				"title": "LALIGA ha sido víctima de un ciberataque que ha afectado a datos personales de aficionados",
+				"url": "https://www.laliga.com/noticias/laliga-ha-sido-victima-de-un-ciberataque-que-ha-afectado-a-datos-personales-de-aficionados",
+				"publisher": "LaLiga"
+			},
+			{
+				"title": "LALIGA has been the victim of a cyberattack that has affected fans’ personal data",
+				"url": "https://www.laliga.com/en-GB/news/laliga-has-been-the-victim-of-a-cyberattack-that-has-affected-fans-personal-data",
+				"publisher": "LaLiga"
+			},
+			{
+				"title": "Preguntas frecuentes: incidente de ciberseguridad en LALIGA",
+				"url": "https://assets.laliga.com/assets/2026/12/17/originals/82e642ab209ee7430c16eb6d66a2f0b0.pdf",
+				"publisher": "LaLiga"
+			},
+			{
+				"title": "Información importante para los usuarios afectados por el incidente de seguridad",
+				"url": "https://assets.laliga.com/assets/2026/12/17/originals/a61f3a12ed5da938792268e86b657314.pdf",
+				"publisher": "LaLiga"
+			},
+			{
+				"title": "LaLiga sufre un ciberataque con extracción de datos de aficionados y de clubes",
+				"url": "https://cadenaser.com/nacional/2026/11/23/laliga-sufre-un-ciberataque-con-extraccion-de-datos-de-aficionados-y-de-clubes-cadena-ser/",
+				"publisher": "Cadena SER"
+			},
+			{
+				"title": "LaLiga sufre un ciberataque que compromete datos personales de los aficionados",
+				"url": "https://www.europapress.es/deportes/futbol-00162/noticia-laliga-sufre-ciberataque-compromete-datos-personales-aficionados-20261123103817.html",
+				"publisher": "Europa Press"
+			},
+			{
+				"title": "Un mes después del ciberataque, LaLiga revela qué datos pudieron robar a los aficionados",
+				"url": "https://www.20minutos.es/tecnologia/ciberseguridad/ciberataque-laliga-robo-datos-dni-aficionados_7074573_0.html",
+				"publisher": "20minutos"
+			}
+		],
+		"related": [
+			{ "href": "/data-breaches/", "label": "Data Breaches register" },
+			{ "href": "/data-breaches/spain/", "label": "LaLiga in the Spain register" },
+			{ "href": "/learning/identity/multi-factor-authentication/", "label": "Multi-factor authentication" },
+			{ "href": "/under-attack/", "label": "Under attack?" },
+			{ "href": "/solutions/customer-iam/", "label": "Customer IAM" }
+		]
+	},
+	"es": {
+		"llmsTitle": "Brecha de datos de aficionados de LaLiga",
+		"llmsDescription": "LaLiga dijo que una plataforma de servicios a aficionados fue accedida en noviembre de 2026 y que se extrajeron datos de usuarios registrados, incluido el DNI cuando se había facilitado. No se publicó un recuento de aficionados afectados.",
+		"title": "Brecha de datos de LaLiga: qué ocurrió | HumanAuthn",
+		"description": "LaLiga dijo que un atacante accedió a una plataforma de servicios a aficionados en noviembre de 2026 y extrajo datos de usuarios registrados. En todos los casos se vieron afectados el identificador de usuario y el correo; el DNI y otros campos dependían de lo que el aficionado hubiera facilitado. No se publicó un recuento.",
+		"h1": "Brecha de datos de LaLiga: qué ocurrió",
+		"summary": "LaLiga dijo que un ciberdelincuente accedió a una de sus plataformas tecnológicas de servicios a aficionados y extrajo datos personales de usuarios registrados en los servicios digitales de LaLiga y de algunos clubes. Un comunicado del 23 de noviembre de 2026 citado por Cadena SER fechó ese acceso del 14 al 16 de noviembre. La nota de prensa de LaLiga del 11 de diciembre de 2026, y las preguntas frecuentes publicadas con ella, fechan el acceso del 13 al 16 de noviembre. Ambos relatos dicen que el ataque se contuvo el 16 de noviembre. Una carta a los usuarios afectados, en el PDF del 17 de diciembre, dice que LaLiga tuvo conocimiento el 18 de noviembre de un acceso no autorizado a la base de datos de aficionados. En todos los casos, dice la carta, se vieron afectados el identificador de usuario y el correo facilitado en el alta. Si el aficionado los había facilitado, también podrían haberse visto afectados el alias, el nombre y los apellidos, el número de DNI, el teléfono, el género, la fecha de nacimiento, el país, el idioma y la dirección postal. LaLiga dijo que las contraseñas, los datos de tarjetas o cuentas bancarias y los datos de categorías especiales no estaban entre la información afectada. No ha publicado cuántos aficionados resultaron afectados. Dijo que comunicó el incidente a la Agencia Española de Protección de Datos y presentó una denuncia ante la unidad de ciberdelincuencia de la Policía Nacional.",
+		"facts": [
+			{
+				"label": "Primer comunicado público",
+				"value": "23 de noviembre de 2026",
+				"note": "Cadena SER y Europa Press informaron ese día el comunicado de LaLiga. Ese comunicado fechó el acceso del 14 al 16 de noviembre."
+			},
+			{
+				"label": "Ventana oficial posterior",
+				"value": "13–16 de noviembre de 2026",
+				"note": "La nota de prensa y las preguntas frecuentes de LaLiga del 11 de diciembre fechan el acceso del 13 al 16 de noviembre. La contención se fecha el 16 de noviembre en ambos relatos."
+			},
+			{
+				"label": "Siempre afectados, según la carta",
+				"value": "Identificador de usuario y correo",
+				"note": "La carta a usuarios afectados dice que el identificador de usuario y el correo de alta se vieron afectados en todos los casos. Otros campos dependían de lo facilitado, incluido el DNI."
+			},
+			{
+				"label": "Recuento de la empresa",
+				"value": "No publicado",
+				"note": "LaLiga no ha publicado cuántos usuarios registrados resultaron afectados. A las personas afectadas se les dijo que recibirían un correo individual."
+			},
+			{
+				"label": "Contraseñas y datos bancarios",
+				"value": "No afectados, según LaLiga",
+				"note": "LaLiga dijo que las contraseñas, los datos de tarjetas o cuentas bancarias y los datos de categorías especiales no estaban entre la información afectada."
+			}
+		],
+		"timeline": [
+			{
+				"id": "incidente-2026",
+				"latest": true,
+				"date": "Noviembre–diciembre 2026",
+				"datePill": "NOVIEMBRE 2026",
+				"kicker": "Contenido el 16 nov; clases de datos detalladas después",
+				"metaPill": "Contenido el 16 nov 2026",
+				"impact": "Recuento no publicado",
+				"title": "Datos extraídos de la plataforma de aficionados",
+				"summary": "LaLiga dijo que un atacante accedió a una plataforma de servicios a aficionados en noviembre de 2026 y extrajo datos de usuarios registrados. Habló en público por primera vez el 23 de noviembre, reiteró el incidente el 11 de diciembre y después envió avisos individuales con los campos afectados de cada persona. No ha publicado un recuento.",
+				"body": "LaLiga dijo que un atacante accedió a una plataforma de servicios a aficionados en noviembre de 2026 y extrajo datos de usuarios registrados. Habló en público por primera vez el 23 de noviembre, reiteró el incidente el 11 de diciembre y después envió avisos individuales con los campos afectados de cada persona. No ha publicado un recuento.",
+				"exposed": [
+					"Identificador de usuario y correo de alta, en todos los casos",
+					"Nombre, DNI, teléfono y dirección postal, si se habían facilitado",
+					"Alias, género, fecha de nacimiento, país e idioma, si se habían facilitado"
+				]
+			}
+		],
+		"compromised": [
+			{
+				"id": "datos-2026",
+				"heading": "Incidente de noviembre de 2026",
+				"confirmedLabel": "Confirmado por LaLiga",
+				"confirmed": [
+					"Acceso no autorizado a una plataforma tecnológica de servicios a aficionados",
+					"Extracción de datos personales de usuarios registrados en servicios digitales de LaLiga y de algunos clubes",
+					"Contención el 16 de noviembre de 2026",
+					"El incidente se limitó a esa plataforma y no afectó al resto de sistemas de LaLiga ni al desarrollo de la competición",
+					"Identificador de usuario y correo de alta afectados en todos los casos, según la carta a usuarios afectados",
+					"Alias, nombre, DNI, teléfono, género, fecha de nacimiento, país, idioma y dirección postal, si el aficionado los había facilitado",
+					"LaLiga comunicó el incidente a la AEPD y presentó una denuncia ante la unidad de ciberdelincuencia de la Policía Nacional"
+				],
+				"hibpLabel": "",
+				"hibp": [],
+				"hibpNote": "",
+				"notConfirmedLabel": "No publicado por LaLiga, o inconsistente entre sus propios comunicados",
+				"notConfirmed": [
+					"Cuántos aficionados resultaron afectados",
+					"Cómo accedió el atacante a la plataforma",
+					"Quién fue el atacante",
+					"La fecha de inicio del acceso: 14 de noviembre en el comunicado del 23 de noviembre, 13 de noviembre en la nota y las preguntas frecuentes del 11 de diciembre",
+					"LaLiga dijo que las contraseñas no se vieron afectadas",
+					"LaLiga dijo que los datos de tarjetas o cuentas bancarias no se vieron afectados",
+					"LaLiga dijo que los datos de categorías especiales no se vieron afectados",
+					"LaLiga dijo que, hasta la fecha, no le constaba que los datos se hubieran publicado ni utilizado de forma fraudulenta"
+				],
+				"extra": "Las preguntas frecuentes dicen que las personas afectadas reciben un correo individual que indica los datos implicados, sin adjuntos ni enlaces, y que quienes no recibieron ese correo no resultaron afectados. Las preguntas frecuentes del 11 de diciembre nombraban como remitente dpo@fans.laliga.com; las del 17 de diciembre nombraban no-reply@fans.laliga.com. LaLiga advirtió de que, si el DNI se vio afectado junto con otros datos identificativos, terceros podrían intentar usarlo para contratar productos o servicios, como préstamos o líneas telefónicas, o para solicitar un duplicado de la tarjeta SIM. 20minutos informó el 17 de diciembre que LaLiga aún no había dicho cuántos aficionados resultaron afectados. El registro de HumanAuthn fecha la fila en la nota de prensa del 11 de diciembre."
+			}
+		],
+		"sources": [
+			{
+				"title": "LALIGA ha sido víctima de un ciberataque que ha afectado a datos personales de aficionados",
+				"url": "https://www.laliga.com/noticias/laliga-ha-sido-victima-de-un-ciberataque-que-ha-afectado-a-datos-personales-de-aficionados",
+				"publisher": "LaLiga"
+			},
+			{
+				"title": "LALIGA has been the victim of a cyberattack that has affected fans’ personal data",
+				"url": "https://www.laliga.com/en-GB/news/laliga-has-been-the-victim-of-a-cyberattack-that-has-affected-fans-personal-data",
+				"publisher": "LaLiga"
+			},
+			{
+				"title": "Preguntas frecuentes: incidente de ciberseguridad en LALIGA",
+				"url": "https://assets.laliga.com/assets/2026/12/17/originals/82e642ab209ee7430c16eb6d66a2f0b0.pdf",
+				"publisher": "LaLiga"
+			},
+			{
+				"title": "Información importante para los usuarios afectados por el incidente de seguridad",
+				"url": "https://assets.laliga.com/assets/2026/12/17/originals/a61f3a12ed5da938792268e86b657314.pdf",
+				"publisher": "LaLiga"
+			},
+			{
+				"title": "LaLiga sufre un ciberataque con extracción de datos de aficionados y de clubes",
+				"url": "https://cadenaser.com/nacional/2026/11/23/laliga-sufre-un-ciberataque-con-extraccion-de-datos-de-aficionados-y-de-clubes-cadena-ser/",
+				"publisher": "Cadena SER"
+			},
+			{
+				"title": "LaLiga sufre un ciberataque que compromete datos personales de los aficionados",
+				"url": "https://www.europapress.es/deportes/futbol-00162/noticia-laliga-sufre-ciberataque-compromete-datos-personales-aficionados-20261123103817.html",
+				"publisher": "Europa Press"
+			},
+			{
+				"title": "Un mes después del ciberataque, LaLiga revela qué datos pudieron robar a los aficionados",
+				"url": "https://www.20minutos.es/tecnologia/ciberseguridad/ciberataque-laliga-robo-datos-dni-aficionados_7074573_0.html",
+				"publisher": "20minutos"
+			}
+		],
+		"related": [
+			{ "href": "/es/brechas/", "label": "Registro de brechas de datos" },
+			{ "href": "/es/brechas/espana/", "label": "LaLiga en el registro de España" },
+			{ "href": "/es/aprendizaje/identity/multi-factor-authentication/", "label": "Autenticación multifactor" },
+			{ "href": "/es/bajo-ataque/", "label": "¿Bajo ataque?" },
+			{ "href": "/es/solutions/customer-iam/", "label": "IAM de clientes" }
+		]
+	}
+}

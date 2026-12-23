@@ -30,7 +30,8 @@
         "publisher": "Cadena SER"
       }
     ],
-    "records_note": "About 500,000 cards (not cardholders), per Redsys."
+    "records_note": "About 500,000 cards (not cardholders), per Redsys.",
+    "company_slug": "redsys"
   },
   {
     "id": "es-ryanair-2026-12-11",
@@ -67,7 +68,8 @@
         "publisher": "Hosteltur"
       }
     ],
-    "records_note": "About 500,000 passengers, per press reports of Ryanair's notice; the Spanish share is not published."
+    "records_note": "About 500,000 passengers, per press reports of Ryanair's notice; the Spanish share is not published.",
+    "company_slug": "ryanair"
   },
   {
     "id": "es-ont-2026-12-11",
@@ -145,7 +147,8 @@
         "publisher": "LaLiga"
       }
     ],
-    "date_basis": "company press note dated 11 Dec 2026"
+    "date_basis": "company press note dated 11 Dec 2026",
+    "company_slug": "laliga"
   },
   {
     "id": "es-iberostar-2026-12-11",

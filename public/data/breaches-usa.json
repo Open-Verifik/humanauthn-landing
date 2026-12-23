@@ -159,7 +159,8 @@
         "publisher": "SecurityWeek"
       }
     ],
-    "records_note": "'Nearly 11 million' per SecurityWeek; exact figure as listed by BreachTally from the Texas AG filing."
+    "records_note": "'Nearly 11 million' per SecurityWeek; exact figure as listed by BreachTally from the Texas AG filing.",
+    "company_slug": "avant"
   },
   {
     "id": "us-doordash-2026-12-07",

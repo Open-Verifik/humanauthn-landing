@@ -1864,4 +1864,88 @@
 		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/brechas/clinica-uros/"/>
 		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/data-breach/clinica-uros/"/>
 	</url>
+	<url>
+		<loc>https://humanauthn.com/data-breach/hargreaves-lansdown/</loc>
+		<lastmod>2026-12-23</lastmod>
+		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/data-breach/hargreaves-lansdown/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/brechas/hargreaves-lansdown/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/data-breach/hargreaves-lansdown/"/>
+	</url>
+	<url>
+		<loc>https://humanauthn.com/es/brechas/hargreaves-lansdown/</loc>
+		<lastmod>2026-12-23</lastmod>
+		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/data-breach/hargreaves-lansdown/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/brechas/hargreaves-lansdown/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/data-breach/hargreaves-lansdown/"/>
+	</url>
+	<url>
+		<loc>https://humanauthn.com/data-breach/avant/</loc>
+		<lastmod>2026-12-23</lastmod>
+		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/data-breach/avant/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/brechas/avant/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/data-breach/avant/"/>
+	</url>
+	<url>
+		<loc>https://humanauthn.com/es/brechas/avant/</loc>
+		<lastmod>2026-12-23</lastmod>
+		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/data-breach/avant/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/brechas/avant/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/data-breach/avant/"/>
+	</url>
+	<url>
+		<loc>https://humanauthn.com/data-breach/redsys/</loc>
+		<lastmod>2026-12-23</lastmod>
+		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/data-breach/redsys/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/brechas/redsys/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/data-breach/redsys/"/>
+	</url>
+	<url>
+		<loc>https://humanauthn.com/es/brechas/redsys/</loc>
+		<lastmod>2026-12-23</lastmod>
+		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/data-breach/redsys/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/brechas/redsys/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/data-breach/redsys/"/>
+	</url>
+	<url>
+		<loc>https://humanauthn.com/data-breach/ryanair/</loc>
+		<lastmod>2026-12-23</lastmod>
+		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/data-breach/ryanair/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/brechas/ryanair/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/data-breach/ryanair/"/>
+	</url>
+	<url>
+		<loc>https://humanauthn.com/es/brechas/ryanair/</loc>
+		<lastmod>2026-12-23</lastmod>
+		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/data-breach/ryanair/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/brechas/ryanair/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/data-breach/ryanair/"/>
+	</url>
+	<url>
+		<loc>https://humanauthn.com/data-breach/gol/</loc>
+		<lastmod>2026-12-23</lastmod>
+		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/data-breach/gol/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/brechas/gol/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/data-breach/gol/"/>
+	</url>
+	<url>
+		<loc>https://humanauthn.com/es/brechas/gol/</loc>
+		<lastmod>2026-12-23</lastmod>
+		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/data-breach/gol/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/brechas/gol/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/data-breach/gol/"/>
+	</url>
+	<url>
+		<loc>https://humanauthn.com/data-breach/laliga/</loc>
+		<lastmod>2026-12-23</lastmod>
+		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/data-breach/laliga/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/brechas/laliga/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/data-breach/laliga/"/>
+	</url>
+	<url>
+		<loc>https://humanauthn.com/es/brechas/laliga/</loc>
+		<lastmod>2026-12-23</lastmod>
+		<xhtml:link rel="alternate" hreflang="en" href="https://humanauthn.com/data-breach/laliga/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://humanauthn.com/es/brechas/laliga/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://humanauthn.com/data-breach/laliga/"/>
+	</url>
 </urlset>

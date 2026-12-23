@@ -1,0 +1,276 @@
+{
+	"slug": "ryanair",
+	"company": "Ryanair",
+	"datePublished": "2026-12-23",
+	"dateModified": "2026-12-23",
+	"paths": {
+		"en": "/data-breach/ryanair/",
+		"es": "/es/brechas/ryanair/"
+	},
+	"en": {
+		"llmsTitle": "Ryanair data breach via APEXX",
+		"llmsDescription": "Ryanair confirmed on 11 December 2026 that a breach at payment provider APEXX affected about 500,000 passengers’ names, contact details, and booking references. No payment data was exposed.",
+		"title": "Ryanair data breach: what happened | HumanAuthn",
+		"description": "Ryanair confirmed on 11 December 2026 that a breach at third-party payment provider APEXX affected personal data of about 500,000 passengers. Names, contact details, and booking references were exposed. Payment information was not.",
+		"h1": "Ryanair data breach: what happened",
+		"summary": "Ryanair confirmed on Friday 11 December 2026 that a data breach at a third-party payment service provider, APEXX, affected personal data, names, contact details, and booking reference numbers, but no payment information, of approximately 500,000 Ryanair passengers. The airline said the incident occurred within APEXX’s systems and did not affect Ryanair’s own IT systems. It said it was notifying affected customers, protecting the bookings from unauthorised interference, and that APEXX was not processing any Ryanair payments pending full resolution. It said it had notified the data protection authorities. BleepingComputer, which said it saw the customer notifications, reported that Ryanair dated the unauthorised access to APEXX’s database to on or around 3 December 2026, and that Ryanair reported the incident to Ireland’s Data Protection Commission. The register row for this incident is filed under Spain; the Spanish share of the 500,000 passengers has not been published. Jet2 and Virgin Atlantic also reported APEXX-related incidents; those counts are separate from Ryanair’s figure.",
+		"facts": [
+			{
+				"label": "Ryanair confirmation",
+				"value": "11 December 2026",
+				"note": "Ryanair issued its statement on Friday 11 December. The Guardian, Irish Times, BBC, and BleepingComputer carried it that day or the next."
+			},
+			{
+				"label": "Passengers affected",
+				"value": "Approximately 500,000",
+				"note": "This is Ryanair’s figure for its own passengers. The Spanish share is not published."
+			},
+			{
+				"label": "Access date, per notifications",
+				"value": "On or around 3 December 2026",
+				"note": "BleepingComputer reported this date from notifications sent to affected customers. Ryanair’s public statement did not give the access date."
+			},
+			{
+				"label": "Payment data",
+				"value": "Not exposed, per Ryanair",
+				"note": "Ryanair said no payment information of the approximately 500,000 passengers was affected."
+			},
+			{
+				"label": "Where the breach occurred",
+				"value": "APEXX systems",
+				"note": "Ryanair said the incident occurred within APEXX’s systems and did not affect Ryanair’s own IT systems."
+			}
+		],
+		"timeline": [
+			{
+				"id": "incident-2026",
+				"latest": true,
+				"date": "December 2026",
+				"datePill": "DECEMBER 2026",
+				"kicker": "Confirmed 11 December 2026",
+				"metaPill": "Confirmed Dec 11, 2026",
+				"impact": "About 500,000 passengers",
+				"title": "Passenger data exposed at payment provider APEXX",
+				"summary": "Ryanair confirmed on 11 December 2026 that a breach at APEXX affected names, contact details, and booking references of about 500,000 passengers, with no payment information. Customer notifications seen by BleepingComputer dated the APEXX database access to on or around 3 December.",
+				"body": "Ryanair confirmed on 11 December 2026 that a breach at APEXX affected names, contact details, and booking references of about 500,000 passengers, with no payment information. Customer notifications seen by BleepingComputer dated the APEXX database access to on or around 3 December.",
+				"exposed": [
+					"Passenger names",
+					"Contact details",
+					"Booking reference numbers"
+				]
+			}
+		],
+		"compromised": [
+			{
+				"id": "data-2026",
+				"heading": "December 2026 incident",
+				"confirmedLabel": "Confirmed by Ryanair",
+				"confirmed": [
+					"A data breach at third-party payment service provider APEXX",
+					"Personal data, names, contact details, and booking reference numbers of approximately 500,000 Ryanair passengers",
+					"No payment information of those passengers, per Ryanair",
+					"The incident occurred within APEXX’s systems and did not affect Ryanair’s own IT systems",
+					"Ryanair said it was notifying all affected customers",
+					"Ryanair said it was protecting the bookings from unauthorised interference",
+					"APEXX was not processing any Ryanair payments pending full resolution",
+					"Ryanair said it had notified the data protection authorities"
+				],
+				"hibpLabel": "",
+				"hibp": [],
+				"hibpNote": "",
+				"notConfirmedLabel": "Not published by Ryanair, or reported by other airlines",
+				"notConfirmed": [
+					"How many of the approximately 500,000 passengers are in Spain",
+					"How the attackers accessed APEXX; APEXX declined to share further details while investigating",
+					"Who was behind the intrusion",
+					"Ryanair’s public statement did not give the 3 December access date; that date comes from BleepingComputer’s account of the customer notifications",
+					"Jet2 said about 75,000 of its customers had limited personal data affected, and that 23 had payment details accessed. That is Jet2’s figure, not Ryanair’s",
+					"Virgin Atlantic said about 100 customers were affected, with no payment information compromised"
+				],
+				"extra": "BleepingComputer reported that Ryanair disabled online changes to passenger names, flight dates, times, or routes for affected bookings, while adding baggage or reserving seats remained available, and that Ryanair warned of targeted phishing using real booking details. APEXX told BleepingComputer and the BBC that it had identified a security incident affecting part of its systems, that the incident was quickly contained, and that independent specialists had confirmed containment. Hosteltur grouped Ryanair, Jet2, and Virgin Atlantic as more than 575,000 affected customers; that combined figure is not Ryanair’s count. The HumanAuthn register records this incident under Spain because the cited Spanish-language reports covered Ryanair passengers; Ryanair has not published a Spain-only total."
+			}
+		],
+		"sources": [
+			{
+				"title": "Ryanair data breach exposes details of half a million passengers",
+				"url": "https://www.theguardian.com/business/2026/dec/11/ryanair-data-breach-exposes-details-of-half-a-million-passengers",
+				"publisher": "The Guardian"
+			},
+			{
+				"title": "Ryanair says third-party data breach affected about 500,000 customers’ personal data",
+				"url": "https://www.reuters.com/legal/litigation/ryanair-says-third-party-data-breach-affected-about-500000-customers-personal-2026-12-11/",
+				"publisher": "Reuters"
+			},
+			{
+				"title": "Ryanair data breach at payment provider impacts 500,000 passengers",
+				"url": "https://www.bleepingcomputer.com/news/security/ryanair-data-breach-at-payment-provider-impacts-500-000-passengers/",
+				"publisher": "BleepingComputer"
+			},
+			{
+				"title": "Personal details of half a million Ryanair passengers compromised in data breach",
+				"url": "https://www.irishtimes.com/business/2026/12/11/personal-details-of-half-a-million-ryanair-passengers-compromised-in-data-breach/",
+				"publisher": "The Irish Times"
+			},
+			{
+				"title": "Ryanair and Jet2 hit by data breach on 575,000 passengers",
+				"url": "https://www.bbc.com/news/articles/cwgkl47djn35o",
+				"publisher": "BBC News"
+			},
+			{
+				"title": "Airlines say data from over half a million customers has been compromised",
+				"url": "https://apnews.com/article/ryanair-jet2-wizz-air-data-breach-f55b74dd4ef656c81f7b755b0c1205fd",
+				"publisher": "Associated Press"
+			},
+			{
+				"title": "Ryanair notifica una brecha de seguridad que afecta a datos personales, pero no bancarios, de 500.000 personas",
+				"url": "https://www.pressdigital.es/articulo/economia/2026-12-11/6129363-ryanair-notifica-brecha-seguridad-afecta-datos-personales-pero-no-bancarios-500000-personas",
+				"publisher": "Press Digital"
+			},
+			{
+				"title": "Los datos de más de 500.000 pasajeros de Ryanair, Jet2, Wizz Air y Virgin Atlantic quedan expuestos",
+				"url": "https://hosteltur.com/180573_los-datos-de-mas-de-500000-pasajeros-de-ryanair-jet2-wizz-air-y-virgin-atlantic-quedan-expuestos.html",
+				"publisher": "Hosteltur"
+			}
+		],
+		"related": [
+			{ "href": "/data-breaches/", "label": "Data Breaches register" },
+			{ "href": "/data-breaches/spain/", "label": "Ryanair in the Spain register" },
+			{ "href": "/learning/identity/multi-factor-authentication/", "label": "Multi-factor authentication" },
+			{ "href": "/under-attack/", "label": "Under attack?" },
+			{ "href": "/solutions/customer-iam/", "label": "Customer IAM" }
+		]
+	},
+	"es": {
+		"llmsTitle": "Brecha de datos de Ryanair a través de APEXX",
+		"llmsDescription": "Ryanair confirmó el 11 de diciembre de 2026 que una brecha en el proveedor de pagos APEXX afectó a nombres, datos de contacto y localizadores de unos 500.000 pasajeros. No se expusieron datos de pago.",
+		"title": "Brecha de datos de Ryanair: qué ocurrió | HumanAuthn",
+		"description": "Ryanair confirmó el 11 de diciembre de 2026 que una brecha en el proveedor externo de pagos APEXX afectó a datos personales de unos 500.000 pasajeros. Se expusieron nombres, datos de contacto y localizadores. No se expuso información de pago.",
+		"h1": "Brecha de datos de Ryanair: qué ocurrió",
+		"summary": "Ryanair confirmó el viernes 11 de diciembre de 2026 que una brecha de datos en un proveedor externo de servicios de pago, APEXX, afectó a datos personales, nombres, datos de contacto y localizadores de reserva, pero no a información de pago, de aproximadamente 500.000 pasajeros de Ryanair. La aerolínea dijo que el incidente ocurrió en los sistemas de APEXX y no afectó a los sistemas informáticos propios de Ryanair. Dijo que estaba notificando a los clientes afectados, protegiendo las reservas frente a interferencias no autorizadas, y que APEXX no estaba procesando ningún pago de Ryanair hasta la resolución completa. Dijo que había notificado a las autoridades de protección de datos. BleepingComputer, que dijo haber visto las notificaciones a clientes, informó que Ryanair fechó el acceso no autorizado a la base de datos de APEXX en torno al 3 de diciembre de 2026, y que Ryanair comunicó el incidente a la Data Protection Commission de Irlanda. La fila del registro de este incidente está archivada en España; no se ha publicado la parte española de los 500.000 pasajeros. Jet2 y Virgin Atlantic también informaron incidentes relacionados con APEXX; esos recuentos son distintos de la cifra de Ryanair.",
+		"facts": [
+			{
+				"label": "Confirmación de Ryanair",
+				"value": "11 de diciembre de 2026",
+				"note": "Ryanair emitió su comunicado el viernes 11 de diciembre. The Guardian, Irish Times, BBC y BleepingComputer lo recogieron ese día o al siguiente."
+			},
+			{
+				"label": "Pasajeros afectados",
+				"value": "Aproximadamente 500.000",
+				"note": "Esta es la cifra de Ryanair para sus propios pasajeros. No se ha publicado la parte española."
+			},
+			{
+				"label": "Fecha de acceso, según las notificaciones",
+				"value": "En torno al 3 de diciembre de 2026",
+				"note": "BleepingComputer informó esta fecha a partir de notificaciones enviadas a clientes afectados. El comunicado público de Ryanair no dio la fecha de acceso."
+			},
+			{
+				"label": "Datos de pago",
+				"value": "No expuestos, según Ryanair",
+				"note": "Ryanair dijo que no se vio afectada información de pago de los aproximadamente 500.000 pasajeros."
+			},
+			{
+				"label": "Dónde ocurrió la brecha",
+				"value": "Sistemas de APEXX",
+				"note": "Ryanair dijo que el incidente ocurrió en los sistemas de APEXX y no afectó a los sistemas informáticos propios de Ryanair."
+			}
+		],
+		"timeline": [
+			{
+				"id": "incidente-2026",
+				"latest": true,
+				"date": "Diciembre 2026",
+				"datePill": "DICIEMBRE 2026",
+				"kicker": "Confirmado el 11 dic 2026",
+				"metaPill": "Confirmado el 11 dic 2026",
+				"impact": "Unos 500.000 pasajeros",
+				"title": "Datos de pasajeros expuestos en el proveedor de pagos APEXX",
+				"summary": "Ryanair confirmó el 11 de diciembre de 2026 que una brecha en APEXX afectó a nombres, datos de contacto y localizadores de unos 500.000 pasajeros, sin información de pago. Las notificaciones a clientes vistas por BleepingComputer fecharon el acceso a la base de datos de APEXX en torno al 3 de diciembre.",
+				"body": "Ryanair confirmó el 11 de diciembre de 2026 que una brecha en APEXX afectó a nombres, datos de contacto y localizadores de unos 500.000 pasajeros, sin información de pago. Las notificaciones a clientes vistas por BleepingComputer fecharon el acceso a la base de datos de APEXX en torno al 3 de diciembre.",
+				"exposed": [
+					"Nombres de pasajeros",
+					"Datos de contacto",
+					"Localizadores de reserva"
+				]
+			}
+		],
+		"compromised": [
+			{
+				"id": "datos-2026",
+				"heading": "Incidente de diciembre de 2026",
+				"confirmedLabel": "Confirmado por Ryanair",
+				"confirmed": [
+					"Una brecha de datos en el proveedor externo de servicios de pago APEXX",
+					"Datos personales, nombres, datos de contacto y localizadores de reserva de aproximadamente 500.000 pasajeros de Ryanair",
+					"Ninguna información de pago de esos pasajeros, según Ryanair",
+					"El incidente ocurrió en los sistemas de APEXX y no afectó a los sistemas informáticos propios de Ryanair",
+					"Ryanair dijo que estaba notificando a todos los clientes afectados",
+					"Ryanair dijo que protegía las reservas frente a interferencias no autorizadas",
+					"APEXX no estaba procesando ningún pago de Ryanair hasta la resolución completa",
+					"Ryanair dijo que había notificado a las autoridades de protección de datos"
+				],
+				"hibpLabel": "",
+				"hibp": [],
+				"hibpNote": "",
+				"notConfirmedLabel": "No publicado por Ryanair, o informado por otras aerolíneas",
+				"notConfirmed": [
+					"Cuántos de los aproximadamente 500.000 pasajeros están en España",
+					"Cómo accedieron los atacantes a APEXX; APEXX se negó a dar más detalles mientras investigaba",
+					"Quién estuvo detrás de la intrusión",
+					"El comunicado público de Ryanair no dio la fecha de acceso del 3 de diciembre; esa fecha procede del relato de BleepingComputer sobre las notificaciones a clientes",
+					"Jet2 dijo que unos 75.000 de sus clientes tuvieron afectados datos personales limitados, y que 23 tuvieron datos de pago accedidos. Esa es la cifra de Jet2, no la de Ryanair",
+					"Virgin Atlantic dijo que unos 100 clientes resultaron afectados, sin información de pago comprometida"
+				],
+				"extra": "BleepingComputer informó que Ryanair desactivó los cambios en línea de nombres de pasajeros, fechas, horas o rutas de vuelo en las reservas afectadas, mientras seguían disponibles añadir equipaje o reservar asientos, y que Ryanair advirtió de phishing dirigido con datos reales de reserva. APEXX dijo a BleepingComputer y a la BBC que había identificado un incidente de seguridad que afectaba a parte de sus sistemas, que el incidente se contuvo con rapidez y que especialistas independientes habían confirmado la contención. Hosteltur agrupó a Ryanair, Jet2 y Virgin Atlantic como más de 575.000 clientes afectados; esa cifra combinada no es el recuento de Ryanair. El registro de HumanAuthn recoge este incidente en España porque los informes en español citados cubrían a pasajeros de Ryanair; Ryanair no ha publicado un total solo de España."
+			}
+		],
+		"sources": [
+			{
+				"title": "La brecha de datos de Ryanair expone detalles de medio millón de pasajeros",
+				"url": "https://www.theguardian.com/business/2026/dec/11/ryanair-data-breach-exposes-details-of-half-a-million-passengers",
+				"publisher": "The Guardian"
+			},
+			{
+				"title": "Ryanair dice que una brecha de un tercero afectó a datos personales de unos 500.000 clientes",
+				"url": "https://www.reuters.com/legal/litigation/ryanair-says-third-party-data-breach-affected-about-500000-customers-personal-2026-12-11/",
+				"publisher": "Reuters"
+			},
+			{
+				"title": "La brecha en el proveedor de pagos de Ryanair afecta a 500.000 pasajeros",
+				"url": "https://www.bleepingcomputer.com/news/security/ryanair-data-breach-at-payment-provider-impacts-500-000-passengers/",
+				"publisher": "BleepingComputer"
+			},
+			{
+				"title": "Datos personales de medio millón de pasajeros de Ryanair comprometidos en una brecha",
+				"url": "https://www.irishtimes.com/business/2026/12/11/personal-details-of-half-a-million-ryanair-passengers-compromised-in-data-breach/",
+				"publisher": "The Irish Times"
+			},
+			{
+				"title": "Ryanair y Jet2, afectados por una brecha de datos de 575.000 pasajeros",
+				"url": "https://www.bbc.com/news/articles/cwgkl47djn35o",
+				"publisher": "BBC News"
+			},
+			{
+				"title": "Aerolíneas dicen que se comprometieron datos de más de medio millón de clientes",
+				"url": "https://apnews.com/article/ryanair-jet2-wizz-air-data-breach-f55b74dd4ef656c81f7b755b0c1205fd",
+				"publisher": "Associated Press"
+			},
+			{
+				"title": "Ryanair notifica una brecha de seguridad que afecta a datos personales, pero no bancarios, de 500.000 personas",
+				"url": "https://www.pressdigital.es/articulo/economia/2026-12-11/6129363-ryanair-notifica-brecha-seguridad-afecta-datos-personales-pero-no-bancarios-500000-personas",
+				"publisher": "Press Digital"
+			},
+			{
+				"title": "Los datos de más de 500.000 pasajeros de Ryanair, Jet2, Wizz Air y Virgin Atlantic quedan expuestos",
+				"url": "https://hosteltur.com/180573_los-datos-de-mas-de-500000-pasajeros-de-ryanair-jet2-wizz-air-y-virgin-atlantic-quedan-expuestos.html",
+				"publisher": "Hosteltur"
+			}
+		],
+		"related": [
+			{ "href": "/es/brechas/", "label": "Registro de brechas de datos" },
+			{ "href": "/es/brechas/espana/", "label": "Ryanair en el registro de España" },
+			{ "href": "/es/aprendizaje/identity/multi-factor-authentication/", "label": "Autenticación multifactor" },
+			{ "href": "/es/bajo-ataque/", "label": "¿Bajo ataque?" },
+			{ "href": "/es/solutions/customer-iam/", "label": "IAM de clientes" }
+		]
+	}
+}

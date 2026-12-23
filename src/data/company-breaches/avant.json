@@ -1,0 +1,250 @@
+{
+	"slug": "avant",
+	"company": "Avant",
+	"datePublished": "2026-12-23",
+	"dateModified": "2026-12-23",
+	"paths": {
+		"en": "/data-breach/avant/",
+		"es": "/es/brechas/avant/"
+	},
+	"en": {
+		"llmsTitle": "Avant data breach",
+		"llmsDescription": "Avant disclosed a breach affecting 10,986,148 people. An unauthorised third party used a vendor’s credentials from 8 April 2026. Data varies by person and can include SSNs and bank details.",
+		"title": "Avant data breach: what happened | HumanAuthn",
+		"description": "Avant disclosed a 2026 breach affecting 10,986,148 people. Oregon’s filing lists that total. Access began as early as 8 April 2026 through a third-party vendor’s credentials. Exposed data varies by person.",
+		"h1": "Avant data breach: what happened",
+		"summary": "Avant, LLC, a Chicago online lender that partners with banks to offer consumer loans and credit cards, notified individuals of a data security incident on 7 December 2026. Avant said that on 27 October 2026 it identified an alert it later learned was evidence that an unauthorised third party accessed data it stores by using a third-party vendor’s credentials. It believes the earliest date of unauthorised access was 8 April 2026. On 7 November 2026 it determined that personal information was involved. Oregon’s Department of Justice breach list records 10,986,148 people affected, with a reported breach window of 8 April 2026 to 26 October 2026. SecurityWeek reported that a Texas Attorney General filing listed approximately 1.2 million Texas residents. The Iowa notice letter names the vendor as Qubole, Inc. Avant’s public 7 December notice does not name the vendor. The affected information varies by person and can include names, Social Security numbers, dates of birth, contact details, government-issued identification, and bank account or routing numbers. For a limited subset, credit card information for Avant-branded cards was involved. SecurityWeek reported that the N0n extortion group listed Avant on 2 December 2026; Avant has not named an attacker.",
+		"facts": [
+			{
+				"label": "People affected",
+				"value": "10,986,148",
+				"note": "Oregon’s Department of Justice list records this figure as filed by Avant, LLC on 7 December 2026. SecurityWeek described it as nearly 11 million people."
+			},
+			{
+				"label": "Earliest access",
+				"value": "8 April 2026",
+				"note": "Avant said it believes this was the earliest date of unauthorised access. Oregon lists the breach window as 8 April 2026 to 26 October 2026."
+			},
+			{
+				"label": "Alert identified",
+				"value": "27 October 2026",
+				"note": "Avant said it identified an alert that day and later learned it was evidence of unauthorised access using a vendor’s credentials."
+			},
+			{
+				"label": "Personal information confirmed",
+				"value": "7 November 2026",
+				"note": "Avant said that on this date it determined the incident involved personal information."
+			},
+			{
+				"label": "Texas residents",
+				"value": "Approximately 1.2 million",
+				"note": "SecurityWeek reported this Texas figure from a filing with the Texas Attorney General. It is a resident count, not a second national total."
+			}
+		],
+		"timeline": [
+			{
+				"id": "incident-2026",
+				"latest": true,
+				"date": "December 2026",
+				"datePill": "DECEMBER 2026",
+				"kicker": "Notices from 7 December 2026",
+				"metaPill": "Notices Dec 7, 2026",
+				"impact": "10,986,148 people, per Oregon filing",
+				"title": "Vendor credentials used to access stored data",
+				"summary": "Avant said an unauthorised third party used a third-party vendor’s credentials to access data Avant stores, with the earliest access dated 8 April 2026. It identified an alert on 27 October, determined on 7 November that personal information was involved, and began notifying people on or about 7 December 2026.",
+				"body": "Avant said an unauthorised third party used a third-party vendor’s credentials to access data Avant stores, with the earliest access dated 8 April 2026. It identified an alert on 27 October, determined on 7 November that personal information was involved, and began notifying people on or about 7 December 2026.",
+				"exposed": [
+					"Names, plus one or more other identifiers, depending on the person",
+					"Social Security numbers, dates of birth, and government-issued identification",
+					"Phone numbers, addresses, email addresses, and internal customer IDs",
+					"Bank account and/or routing numbers",
+					"Avant-branded card information, for a limited subset"
+				]
+			}
+		],
+		"compromised": [
+			{
+				"id": "data-2026",
+				"heading": "2026 incident",
+				"confirmedLabel": "Confirmed by Avant",
+				"confirmed": [
+					"An unauthorised third party accessed data Avant stores by using a third-party vendor’s credentials",
+					"Earliest unauthorised access believed to be 8 April 2026",
+					"Alert identified on 27 October 2026",
+					"Personal information determined to be involved on 7 November 2026",
+					"Names, plus one or more of: Social Security number, date of birth, telephone number, address, email address, internal customer identification number, government-issued identification, bank account number and/or bank routing number",
+					"Credit card information for Avant-branded cards, for a limited subset",
+					"Avant said it contained the incident, revoked the vendor credentials, and notified law enforcement",
+					"Avant said customer-facing operations were not impacted"
+				],
+				"hibpLabel": "",
+				"hibp": [],
+				"hibpNote": "",
+				"notConfirmedLabel": "Not published by Avant, or reported separately",
+				"notConfirmed": [
+					"Avant’s 7 December public notice does not name the vendor; the Iowa attorney-general letter names Qubole, Inc.",
+					"Avant has not named the attacker",
+					"How many Social Security numbers, bank accounts, or cards were exposed; the 10,986,148 figure is a people count, not a count of each data class",
+					"Whether the information has been misused",
+					"The Iowa letter says affected card numbers did not include CVVs; Avant’s public notice does not mention CVVs",
+					"SecurityWeek reported that N0n listed Avant on 2 December 2026 and claimed it published stolen data. That listing is not an Avant confirmation"
+				],
+				"extra": "The Iowa letter, dated 7 December 2026, says Avant is notifying approximately 38,790 Iowa residents, that compromised keys were disabled, that the main Qubole role was deleted, and that affected Avant-branded cards were reissued even though CVVs were not included. The sample notice offers 24 months of TransUnion credit monitoring from enrollment and says people must enroll within 90 days. SecurityWeek reported that N0n listed the company on 2 December and said the company refused to pay a ransom. Avant’s notices do not confirm that listing. The 10,986,148 total is the figure filed with Oregon; it is not a count of Social Security numbers or bank accounts."
+			}
+		],
+		"sources": [
+			{
+				"title": "Avant Notifies Individuals of Data Security Incident",
+				"url": "https://www.prnewswire.com/news-releases/avant-notifies-individuals-of-data-security-incident-885302182.html",
+				"publisher": "Avant / PR Newswire"
+			},
+			{
+				"title": "Oregon Department of Justice data breach list",
+				"url": "https://justice.oregon.gov/consumer/DataBreach/",
+				"publisher": "Oregon DOJ"
+			},
+			{
+				"title": "Notification of Security Incident, Avant, LLC",
+				"url": "https://www.iowaattorneygeneral.gov/media/cms/1272026_Avant_LLC_BF3BF5C5AAC99.pdf",
+				"publisher": "Iowa Attorney General"
+			},
+			{
+				"title": "Submitted Breach Notification Sample, Avant, LLC",
+				"url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634041",
+				"publisher": "California Attorney General"
+			},
+			{
+				"title": "Avant Data Breach Impacts Close to 11 Million People",
+				"url": "https://www.securityweek.com/avant-data-breach-impacts-close-to-11-million-people/",
+				"publisher": "SecurityWeek"
+			}
+		],
+		"related": [
+			{ "href": "/data-breaches/", "label": "Data Breaches register" },
+			{ "href": "/data-breaches/usa/", "label": "Avant in the USA register" },
+			{ "href": "/learning/identity/multi-factor-authentication/", "label": "Multi-factor authentication" },
+			{ "href": "/under-attack/", "label": "Under attack?" },
+			{ "href": "/solutions/customer-iam/", "label": "Customer IAM" }
+		]
+	},
+	"es": {
+		"llmsTitle": "Brecha de datos de Avant",
+		"llmsDescription": "Avant comunicó una brecha que afecta a 10.986.148 personas. Un tercero no autorizado usó credenciales de un proveedor desde el 8 de abril de 2026. Los datos varían por persona e incluyen números de la Seguridad Social y datos bancarios.",
+		"title": "Brecha de datos de Avant: qué ocurrió | HumanAuthn",
+		"description": "Avant comunicó una brecha de 2026 que afecta a 10.986.148 personas. El listado de Oregón recoge ese total. El acceso empezó como pronto el 8 de abril de 2026 con credenciales de un proveedor externo. Los datos expuestos varían por persona.",
+		"h1": "Brecha de datos de Avant: qué ocurrió",
+		"summary": "Avant, LLC, un prestamista en línea de Chicago que colabora con bancos para ofrecer préstamos y tarjetas de crédito al consumo, notificó a las personas un incidente de seguridad de datos el 7 de diciembre de 2026. Avant dijo que el 27 de octubre de 2026 identificó una alerta que después supo que era prueba de que un tercero no autorizado accedió a datos que almacena usando las credenciales de un proveedor externo. Cree que la fecha más temprana de acceso no autorizado fue el 8 de abril de 2026. El 7 de noviembre de 2026 determinó que había información personal implicada. El listado de brechas del Departamento de Justicia de Oregón registra 10.986.148 personas afectadas, con una ventana declarada del 8 de abril de 2026 al 26 de octubre de 2026. SecurityWeek informó que una presentación ante el fiscal general de Texas listó aproximadamente 1,2 millones de residentes de Texas. La carta de notificación a Iowa nombra al proveedor como Qubole, Inc. El aviso público de Avant del 7 de diciembre no nombra al proveedor. La información afectada varía por persona e incluye nombres, números de la Seguridad Social, fechas de nacimiento, datos de contacto, identificación oficial y números de cuenta o de ruta bancaria. En un subconjunto limitado intervino información de tarjetas de crédito de marca Avant. SecurityWeek informó que el grupo de extorsión N0n listó a Avant el 2 de diciembre de 2026; Avant no ha nombrado a un atacante.",
+		"facts": [
+			{
+				"label": "Personas afectadas",
+				"value": "10.986.148",
+				"note": "El listado del Departamento de Justicia de Oregón registra esta cifra presentada por Avant, LLC el 7 de diciembre de 2026. SecurityWeek la describió como cerca de 11 millones de personas."
+			},
+			{
+				"label": "Acceso más temprano",
+				"value": "8 de abril de 2026",
+				"note": "Avant dijo que cree que esta fue la fecha más temprana de acceso no autorizado. Oregón lista la ventana de la brecha del 8 de abril de 2026 al 26 de octubre de 2026."
+			},
+			{
+				"label": "Alerta identificada",
+				"value": "27 de octubre de 2026",
+				"note": "Avant dijo que identificó una alerta ese día y después supo que era prueba de un acceso no autorizado con credenciales de un proveedor."
+			},
+			{
+				"label": "Información personal confirmada",
+				"value": "7 de noviembre de 2026",
+				"note": "Avant dijo que en esta fecha determinó que el incidente implicaba información personal."
+			},
+			{
+				"label": "Residentes de Texas",
+				"value": "Aproximadamente 1,2 millones",
+				"note": "SecurityWeek informó esta cifra de Texas a partir de una presentación ante el fiscal general de Texas. Es un recuento de residentes, no un segundo total nacional."
+			}
+		],
+		"timeline": [
+			{
+				"id": "incidente-2026",
+				"latest": true,
+				"date": "Diciembre 2026",
+				"datePill": "DICIEMBRE 2026",
+				"kicker": "Avisos desde el 7 dic 2026",
+				"metaPill": "Avisos el 7 dic 2026",
+				"impact": "10.986.148 personas, según el listado de Oregón",
+				"title": "Credenciales de un proveedor usadas para acceder a datos almacenados",
+				"summary": "Avant dijo que un tercero no autorizado usó las credenciales de un proveedor externo para acceder a datos que Avant almacena, con el acceso más temprano fechado el 8 de abril de 2026. Identificó una alerta el 27 de octubre, determinó el 7 de noviembre que había información personal implicada y empezó a notificar a las personas hacia el 7 de diciembre de 2026.",
+				"body": "Avant dijo que un tercero no autorizado usó las credenciales de un proveedor externo para acceder a datos que Avant almacena, con el acceso más temprano fechado el 8 de abril de 2026. Identificó una alerta el 27 de octubre, determinó el 7 de noviembre que había información personal implicada y empezó a notificar a las personas hacia el 7 de diciembre de 2026.",
+				"exposed": [
+					"Nombres, más uno o más identificadores, según la persona",
+					"Números de la Seguridad Social, fechas de nacimiento e identificación oficial",
+					"Teléfonos, direcciones, correos e identificadores internos de cliente",
+					"Números de cuenta y/o de ruta bancaria",
+					"Información de tarjetas de marca Avant, en un subconjunto limitado"
+				]
+			}
+		],
+		"compromised": [
+			{
+				"id": "datos-2026",
+				"heading": "Incidente de 2026",
+				"confirmedLabel": "Confirmado por Avant",
+				"confirmed": [
+					"Un tercero no autorizado accedió a datos que Avant almacena usando las credenciales de un proveedor externo",
+					"El acceso no autorizado más temprano se cree que fue el 8 de abril de 2026",
+					"Alerta identificada el 27 de octubre de 2026",
+					"Información personal determinada como implicada el 7 de noviembre de 2026",
+					"Nombres, más uno o más de: número de la Seguridad Social, fecha de nacimiento, teléfono, dirección, correo, identificador interno de cliente, identificación oficial, número de cuenta y/o de ruta bancaria",
+					"Información de tarjetas de crédito de marca Avant, en un subconjunto limitado",
+					"Avant dijo que contuvo el incidente, revocó las credenciales del proveedor y notificó a las fuerzas del orden",
+					"Avant dijo que las operaciones de cara al cliente no se vieron afectadas"
+				],
+				"hibpLabel": "",
+				"hibp": [],
+				"hibpNote": "",
+				"notConfirmedLabel": "No publicado por Avant, o informado por separado",
+				"notConfirmed": [
+					"El aviso público de Avant del 7 de diciembre no nombra al proveedor; la carta al fiscal general de Iowa nombra a Qubole, Inc.",
+					"Avant no ha nombrado al atacante",
+					"Cuántos números de la Seguridad Social, cuentas bancarias o tarjetas se expusieron; la cifra de 10.986.148 es un recuento de personas, no de cada clase de dato",
+					"Si la información se ha usado de forma indebida",
+					"La carta de Iowa dice que los números de tarjeta afectados no incluían CVV; el aviso público de Avant no menciona CVV",
+					"SecurityWeek informó que N0n listó a Avant el 2 de diciembre de 2026 y afirmó haber publicado datos robados. Ese listado no es una confirmación de Avant"
+				],
+				"extra": "La carta de Iowa, fechada el 7 de diciembre de 2026, dice que Avant notifica a aproximadamente 38.790 residentes de Iowa, que se desactivaron las claves comprometidas, que se eliminó el rol principal de Qubole y que se reemitieron las tarjetas de marca Avant afectadas aunque no se incluían CVV. El aviso de muestra ofrece 24 meses de monitorización de crédito de TransUnion desde la inscripción y dice que hay que inscribirse en un plazo de 90 días. SecurityWeek informó que N0n listó a la empresa el 2 de diciembre y dijo que la empresa se negó a pagar un rescate. Los avisos de Avant no confirman ese listado. El total de 10.986.148 es la cifra presentada a Oregón; no es un recuento de números de la Seguridad Social ni de cuentas bancarias."
+			}
+		],
+		"sources": [
+			{
+				"title": "Avant notifica a las personas un incidente de seguridad de datos",
+				"url": "https://www.prnewswire.com/news-releases/avant-notifies-individuals-of-data-security-incident-885302182.html",
+				"publisher": "Avant / PR Newswire"
+			},
+			{
+				"title": "Listado de brechas de datos del Departamento de Justicia de Oregón",
+				"url": "https://justice.oregon.gov/consumer/DataBreach/",
+				"publisher": "Oregon DOJ"
+			},
+			{
+				"title": "Notificación de incidente de seguridad, Avant, LLC",
+				"url": "https://www.iowaattorneygeneral.gov/media/cms/1272026_Avant_LLC_BF3BF5C5AAC99.pdf",
+				"publisher": "Fiscal general de Iowa"
+			},
+			{
+				"title": "Muestra de notificación de brecha presentada, Avant, LLC",
+				"url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634041",
+				"publisher": "Fiscal general de California"
+			},
+			{
+				"title": "La brecha de datos de Avant afecta a cerca de 11 millones de personas",
+				"url": "https://www.securityweek.com/avant-data-breach-impacts-close-to-11-million-people/",
+				"publisher": "SecurityWeek"
+			}
+		],
+		"related": [
+			{ "href": "/es/brechas/", "label": "Registro de brechas de datos" },
+			{ "href": "/es/brechas/estados-unidos/", "label": "Avant en el registro de Estados Unidos" },
+			{ "href": "/es/aprendizaje/identity/multi-factor-authentication/", "label": "Autenticación multifactor" },
+			{ "href": "/es/bajo-ataque/", "label": "¿Bajo ataque?" },
+			{ "href": "/es/solutions/customer-iam/", "label": "IAM de clientes" }
+		]
+	}
+}
