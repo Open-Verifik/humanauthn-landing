@@ -192,13 +192,14 @@ function rowHtml(row, copy, { riskPop = false, older = true } = {}) {
 		.join("");
 	const country = countryByCode(row.country);
 	const countryName = country ? country[copy.lang] : row.country;
+	const flag = country?.flag || flagEmoji(row.country);
 	const slugAttr = row.company_slug ? ` data-company-slug="${esc(row.company_slug)}"` : "";
 	return `
 		<details class="db-row" id="${esc(row.id)}" data-country="${esc(row.country)}" data-risk="${esc(row.risk)}" data-status="${esc(row.status)}" data-search="${esc(searchBlob(row))}"${slugAttr}>
 			<summary>
 				<span class="db-date"><span class="db-k">${esc(copy.colDate)}</span>${esc(row.date)}</span>
 				<span class="db-who">
-					<span class="db-flag" title="${esc(countryName)}"><span aria-hidden="true">${country?.flag || ""}</span><span class="db-sr">${esc(countryName)}</span></span>
+					<span class="db-flag" title="${esc(countryName)}"><span aria-hidden="true">${flag}</span><span class="db-sr">${esc(countryName)}</span></span>
 					<span class="db-org"><span class="db-k">${esc(copy.colOrg)}</span><span class="db-org__name">${esc(row.organization)}</span>${analysisPill(row, copy)}${tags(row, copy, { older })}</span>
 				</span>
 				<span class="db-data"><span class="db-k">${esc(copy.colData)}</span>${esc(types.join(", "))}</span>
