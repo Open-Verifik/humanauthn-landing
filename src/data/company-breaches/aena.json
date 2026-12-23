@@ -1,0 +1,260 @@
+{
+	"slug": "aena",
+	"company": "Aena",
+	"datePublished": "2026-12-23",
+	"dateModified": "2026-12-23",
+	"paths": {
+		"en": "/data-breach/aena/",
+		"es": "/es/brechas/aena/"
+	},
+	"en": {
+		"llmsTitle": "Aena data leak",
+		"llmsDescription": "Aena said it learned on 14 December 2026 of unauthorized external access and a leak from document repositories. It notified the AEPD and published no headcount.",
+		"title": "Aena data breach: what happened | HumanAuthn",
+		"description": "Aena said it learned on 14 December 2026 of unauthorized external access and a leak from document repositories. Airport operations in Spain were unaffected. Aena notified the AEPD and published no headcount.",
+		"h1": "Aena data breach: what happened",
+		"summary": "Aena, which manages 46 airports and 2 heliports in Spain, said on 16 December 2026 that it had learned on 14 December of an information-security incident. It said the incident had not affected operations at airports in its Spanish network. Its first findings pointed to unauthorized access by an external actor and the leak of information from different Aena document repositories. Aena said affected groups had been informed and given recommendations. It said the investigation was still under way to determine the final scope, including the volume of compromised data and the groups potentially affected. It said it had taken technical and organizational measures to contain the incident, limit its impact, and prevent further unauthorized access. It said it had informed the National Police, the Spanish Data Protection Agency (AEPD), CCN-CERT, the Cybersecurity Coordination Office, and the National Centre for Critical Infrastructure Protection. Aena has not published how many people were affected or a full list of data classes. Xataka reported that a notice received by a member of its staff identified Aena Parking as an affected service and listed name and surnames, email address, phone number, and vehicle registration plate, depending on the data given when each booking was made. Telemadrid, citing EFE, reported a similar parking notice. OCU later wrote that Aena Parking customer data appeared to include names, DNI numbers, and vehicle plates. Aena’s own statement does not list those classes.",
+		"facts": [
+			{
+				"label": "Aena learned of the incident",
+				"value": "14 December 2026",
+				"note": "Aena’s 16 December statement said it had learned of the information-security incident on 14 December."
+			},
+			{
+				"label": "Public statement",
+				"value": "16 December 2026",
+				"note": "Aena published a press statement. Europa Press reported the same day that the company gave no further detail on the object of the leak or who was harmed."
+			},
+			{
+				"label": "Airport operations",
+				"value": "Unaffected in Spain",
+				"note": "Aena said the incident had not affected operations at airports in its Spanish network, which continued to run normally."
+			},
+			{
+				"label": "Company headcount",
+				"value": "Not published",
+				"note": "Aena said the investigation was still determining the volume of compromised data and the groups potentially affected."
+			},
+			{
+				"label": "AEPD notice",
+				"value": "Reported by Aena",
+				"note": "Aena said it had informed the AEPD, along with the National Police, CCN-CERT, the OCC, and CNPIC."
+			}
+		],
+		"timeline": [
+			{
+				"id": "incident-2026",
+				"latest": true,
+				"date": "December 2026",
+				"datePill": "DECEMBER 2026",
+				"kicker": "Known 14 Dec; statement 16 Dec",
+				"metaPill": "Statement Dec 16, 2026",
+				"impact": "Headcount not published",
+				"title": "Unauthorized access and a leak from document repositories",
+				"summary": "Aena said it learned on 14 December 2026 of unauthorized external access and a leak from document repositories. It published a statement on 16 December. Airport operations in Spain were unaffected, and no headcount was published.",
+				"body": "Aena said it learned on 14 December 2026 of unauthorized external access and a leak from document repositories. It published a statement on 16 December. Airport operations in Spain were unaffected, and no headcount was published.",
+				"exposed": [
+					"Information from Aena document repositories, per Aena",
+					"Aena Parking booking data, as reported from customer notices",
+					"Name, email, phone, and vehicle plate, in the notice cited by Xataka"
+				]
+			}
+		],
+		"compromised": [
+			{
+				"id": "data-2026",
+				"heading": "December 2026 incident",
+				"confirmedLabel": "Confirmed by Aena in its 16 December statement",
+				"confirmed": [
+					"Aena learned of an information-security incident on 14 December 2026",
+					"First findings pointed to unauthorized access by an external actor",
+					"Information was leaked from different Aena document repositories",
+					"Airport operations in Aena’s Spanish network were not affected",
+					"Affected groups were informed and given protection recommendations",
+					"The investigation was still determining the volume of data and the groups potentially affected",
+					"Aena said it had taken measures to contain the incident and prevent further unauthorized access",
+					"Aena said it informed the National Police, the AEPD, CCN-CERT, the OCC, and CNPIC"
+				],
+				"hibpLabel": "",
+				"hibp": [],
+				"hibpNote": "",
+				"notConfirmedLabel": "Reported customer-notice details and items Aena has not published",
+				"notConfirmed": [
+					"How many people were affected",
+					"A complete list of data classes in Aena’s own statement",
+					"How the external actor gained access",
+					"Who Aena says was behind the access",
+					"Xataka, citing a customer email, listed Aena Parking data: name and surnames, email, phone, and vehicle plate, depending on the booking",
+					"Xataka said Aena told customers it had no evidence that the information had been made public on the platforms it monitors",
+					"OCU wrote that Aena Parking data appeared to include names, DNI numbers, and vehicle plates. Aena’s statement does not list DNI numbers",
+					"Whether workers’ data, mentioned in Aena’s apology, were among the leaked records"
+				],
+				"extra": "Aena’s statement apologized to clients, users, and workers. Xataka reported that Aena warned it would not ask for passwords, bank details, or payments in connection with the incident. Europa Press reported that Aena had already informed those affected. The 46-airport figure is Aena’s published description of its Spanish network, not a count of airports whose systems were accessed."
+			}
+		],
+		"sources": [
+			{
+				"title": "Comunicado de prensa, 16 de diciembre de 2026",
+				"url": "https://www.aena.es/doc/detalleprensa/261216-aena-comunicado-prensa.pdf",
+				"publisher": "Aena"
+			},
+			{
+				"title": "Aena sufre un acceso no autorizado externo y la filtración de datos",
+				"url": "https://www.europapress.es/economia/noticia-aena-sufre-acceso-no-autorizado-externo-filtracion-datos-20261216195521.html",
+				"publisher": "Europa Press"
+			},
+			{
+				"title": "Aena y SEUR confirman incidentes de seguridad en plena oleada de ciberataques contra empresas españolas",
+				"url": "https://www.xataka.com/seguridad/aena-seur-confirman-incidentes-seguridad-plena-oleada-ciberataques-empresas-espanolas",
+				"publisher": "Xataka"
+			},
+			{
+				"title": "Aena sufrió un ciberataque que no afectó la operativa pero expuso datos de clientes",
+				"url": "https://www.telemadrid.es/noticias/economia/aena-sufrio-ciberataque-no-afecto_1_2879705.html",
+				"publisher": "Telemadrid / EFE"
+			},
+			{
+				"title": "Filtración de datos, ¿cómo actuar?",
+				"url": "https://www.ocu.org/tecnologia/ciberseguridad/consejos/filtraciones-datos-ciberataque",
+				"publisher": "OCU"
+			},
+			{
+				"title": "Perfil de la compañía",
+				"url": "https://www.aena.es/es/corporativa/sobre-aena/perfil-de-la-compania.html",
+				"publisher": "Aena"
+			}
+		],
+		"related": [
+			{ "href": "/data-breaches/", "label": "Data Breaches register" },
+			{ "href": "/data-breaches/spain/", "label": "Aena in the Spain register" },
+			{ "href": "/learning/identity/multi-factor-authentication/", "label": "Multi-factor authentication" },
+			{ "href": "/under-attack/", "label": "Under attack?" },
+			{ "href": "/solutions/customer-iam/", "label": "Customer IAM" }
+		]
+	},
+	"es": {
+		"llmsTitle": "Filtración de datos de Aena",
+		"llmsDescription": "Aena dijo que el 14 de diciembre de 2026 tuvo conocimiento de un acceso no autorizado externo y de una filtración de repositorios documentales. Avisó a la AEPD y no publicó un recuento.",
+		"title": "Brecha de datos de Aena: qué ocurrió | HumanAuthn",
+		"description": "Aena dijo que el 14 de diciembre de 2026 tuvo conocimiento de un acceso no autorizado externo y de una filtración de repositorios documentales. La operativa aeroportuaria en España no se vio afectada. Aena avisó a la AEPD y no publicó un recuento.",
+		"h1": "Brecha de datos de Aena: qué ocurrió",
+		"summary": "Aena, que gestiona 46 aeropuertos y 2 helipuertos en España, dijo el 16 de diciembre de 2026 que el 14 de diciembre había tenido conocimiento de un incidente de seguridad de la información. Dijo que el incidente no había afectado a la operativa de los aeropuertos de su red en España. Sus primeras investigaciones apuntaban a un acceso no autorizado por parte de un agente externo y a la filtración de información de diferentes repositorios documentales de Aena. Dijo que se había informado a los colectivos afectados y se les habían facilitado recomendaciones. Dijo que la investigación seguía en curso para determinar el alcance definitivo, tanto el volumen de datos comprometidos como los colectivos potencialmente afectados. Dijo que había adoptado medidas técnicas y organizativas para contener el incidente, limitar su impacto y prevenir nuevos accesos no autorizados. Dijo que había informado a la Policía Nacional, a la Agencia Española de Protección de Datos (AEPD), al CCN-CERT, a la Oficina de Coordinación de Ciberseguridad y al Centro Nacional de Protección de Infraestructuras Críticas. Aena no ha publicado cuántas personas resultaron afectadas ni una lista completa de clases de datos. Xataka informó que un aviso recibido por un miembro de su redacción identificaba Aena Parking como servicio afectado y listaba nombre y apellidos, correo, teléfono y matrícula, según los datos facilitados en cada reserva. Telemadrid, citando a EFE, informó de un aviso de aparcamiento similar. OCU escribió después que los datos de clientes de Aena Parking parecían incluir nombres, DNI y matrículas. El comunicado de Aena no lista esas clases.",
+		"facts": [
+			{
+				"label": "Aena tuvo conocimiento",
+				"value": "14 de diciembre de 2026",
+				"note": "El comunicado de Aena del 16 de diciembre dijo que había tenido conocimiento del incidente de seguridad de la información el 14 de diciembre."
+			},
+			{
+				"label": "Comunicado público",
+				"value": "16 de diciembre de 2026",
+				"note": "Aena publicó un comunicado. Europa Press informó ese día que la empresa no dio más detalles sobre el objeto de la filtración ni sobre quién resultó perjudicado."
+			},
+			{
+				"label": "Operativa aeroportuaria",
+				"value": "No afectada en España",
+				"note": "Aena dijo que el incidente no había afectado a la operativa de los aeropuertos de su red en España, que seguía funcionando con normalidad."
+			},
+			{
+				"label": "Recuento de la empresa",
+				"value": "No publicado",
+				"note": "Aena dijo que la investigación seguía determinando el volumen de datos comprometidos y los colectivos potencialmente afectados."
+			},
+			{
+				"label": "Aviso a la AEPD",
+				"value": "Comunicado por Aena",
+				"note": "Aena dijo que había informado a la AEPD, además de a la Policía Nacional, al CCN-CERT, a la OCC y al CNPIC."
+			}
+		],
+		"timeline": [
+			{
+				"id": "incidente-2026",
+				"latest": true,
+				"date": "Diciembre 2026",
+				"datePill": "DICIEMBRE 2026",
+				"kicker": "Conocido el 14 dic; comunicado el 16 dic",
+				"metaPill": "Comunicado el 16 dic 2026",
+				"impact": "Recuento no publicado",
+				"title": "Acceso no autorizado y filtración de repositorios documentales",
+				"summary": "Aena dijo que el 14 de diciembre de 2026 tuvo conocimiento de un acceso no autorizado externo y de una filtración de repositorios documentales. Publicó un comunicado el 16 de diciembre. La operativa en España no se vio afectada y no se publicó un recuento.",
+				"body": "Aena dijo que el 14 de diciembre de 2026 tuvo conocimiento de un acceso no autorizado externo y de una filtración de repositorios documentales. Publicó un comunicado el 16 de diciembre. La operativa en España no se vio afectada y no se publicó un recuento.",
+				"exposed": [
+					"Información de repositorios documentales de Aena, según Aena",
+					"Datos de reservas de Aena Parking, según avisos a clientes recogidos en prensa",
+					"Nombre, correo, teléfono y matrícula, en el aviso citado por Xataka"
+				]
+			}
+		],
+		"compromised": [
+			{
+				"id": "datos-2026",
+				"heading": "Incidente de diciembre de 2026",
+				"confirmedLabel": "Confirmado por Aena en su comunicado del 16 de diciembre",
+				"confirmed": [
+					"Aena tuvo conocimiento de un incidente de seguridad de la información el 14 de diciembre de 2026",
+					"Las primeras investigaciones apuntaban a un acceso no autorizado de un agente externo",
+					"Se filtró información de diferentes repositorios documentales de Aena",
+					"La operativa de los aeropuertos de la red de Aena en España no se vio afectada",
+					"Se informó a los colectivos afectados y se les facilitaron recomendaciones de protección",
+					"La investigación seguía determinando el volumen de datos y los colectivos potencialmente afectados",
+					"Aena dijo que había adoptado medidas para contener el incidente y prevenir nuevos accesos no autorizados",
+					"Aena dijo que informó a la Policía Nacional, a la AEPD, al CCN-CERT, a la OCC y al CNPIC"
+				],
+				"hibpLabel": "",
+				"hibp": [],
+				"hibpNote": "",
+				"notConfirmedLabel": "Detalles de avisos a clientes recogidos en prensa y puntos que Aena no ha publicado",
+				"notConfirmed": [
+					"Cuántas personas resultaron afectadas",
+					"Una lista completa de clases de datos en el propio comunicado de Aena",
+					"Cómo obtuvo el acceso el agente externo",
+					"Quién dice Aena que estuvo detrás del acceso",
+					"Xataka, citando un correo a un cliente, listó datos de Aena Parking: nombre y apellidos, correo, teléfono y matrícula, según la reserva",
+					"Xataka dijo que Aena comunicó a los clientes que no tenía constancia de que esa información se hubiera hecho pública en las plataformas que monitoriza",
+					"OCU escribió que los datos de Aena Parking parecían incluir nombres, DNI y matrículas. El comunicado de Aena no lista el DNI",
+					"Si los datos de trabajadores, mencionados en la disculpa de Aena, estaban entre los registros filtrados"
+				],
+				"extra": "El comunicado de Aena pidió disculpas a clientes, usuarios y trabajadores. Xataka informó que Aena advirtió que no solicitaría contraseñas, datos bancarios ni pagos en relación con el incidente. Europa Press informó que Aena ya había informado a los afectados. La cifra de 46 aeropuertos es la descripción publicada por Aena de su red en España, no un recuento de aeropuertos cuyos sistemas fueron accedidos."
+			}
+		],
+		"sources": [
+			{
+				"title": "Comunicado de prensa, 16 de diciembre de 2026",
+				"url": "https://www.aena.es/doc/detalleprensa/261216-aena-comunicado-prensa.pdf",
+				"publisher": "Aena"
+			},
+			{
+				"title": "Aena sufre un acceso no autorizado externo y la filtración de datos",
+				"url": "https://www.europapress.es/economia/noticia-aena-sufre-acceso-no-autorizado-externo-filtracion-datos-20261216195521.html",
+				"publisher": "Europa Press"
+			},
+			{
+				"title": "Aena y SEUR confirman incidentes de seguridad en plena oleada de ciberataques contra empresas españolas",
+				"url": "https://www.xataka.com/seguridad/aena-seur-confirman-incidentes-seguridad-plena-oleada-ciberataques-empresas-espanolas",
+				"publisher": "Xataka"
+			},
+			{
+				"title": "Aena sufrió un ciberataque que no afectó la operativa pero expuso datos de clientes",
+				"url": "https://www.telemadrid.es/noticias/economia/aena-sufrio-ciberataque-no-afecto_1_2879705.html",
+				"publisher": "Telemadrid / EFE"
+			},
+			{
+				"title": "Filtración de datos, ¿cómo actuar?",
+				"url": "https://www.ocu.org/tecnologia/ciberseguridad/consejos/filtraciones-datos-ciberataque",
+				"publisher": "OCU"
+			},
+			{
+				"title": "Perfil de la compañía",
+				"url": "https://www.aena.es/es/corporativa/sobre-aena/perfil-de-la-compania.html",
+				"publisher": "Aena"
+			}
+		],
+		"related": [
+			{ "href": "/es/brechas/", "label": "Registro de brechas de datos" },
+			{ "href": "/es/brechas/espana/", "label": "Aena en el registro de España" },
+			{ "href": "/es/aprendizaje/identity/multi-factor-authentication/", "label": "Autenticación multifactor" },
+			{ "href": "/es/bajo-ataque/", "label": "¿Bajo ataque?" },
+			{ "href": "/es/solutions/customer-iam/", "label": "IAM de clientes" }
+		]
+	}
+}

@@ -1,5 +1,99 @@
 [
   {
+    "id": "us-apollo-global-management-2026-12-23",
+    "country": "US",
+    "date": "2026-12-23",
+    "organization": "Apollo Global Management",
+    "domain": "apollo.com",
+    "sector": "Asset management",
+    "org_type": "private",
+    "data_types": [
+      "Personal data (not specified)"
+    ],
+    "data_types_es": [
+      "Datos personales (sin detallar)"
+    ],
+    "records_affected": null,
+    "risk": "medium",
+    "status": "unconfirmed",
+    "summary_en": "Paradox listed Apollo Global Management on 23 December 2026 and claimed 160.23 GB, with a publication deadline of 24 December 2026. The listing does not describe the data. Apollo has not confirmed the claim. The August 2026 Apollo breach and the 2018 apollo.io exposure are different incidents.",
+    "summary_es": "Paradox listó a Apollo Global Management el 23 de diciembre de 2026 y afirmó 160,23 GB, con un plazo de publicación del 24 de diciembre de 2026. El listado no describe los datos. Apollo no ha confirmado la reclamación. La brecha de Apollo de agosto de 2026 y la exposición de apollo.io de 2018 son incidentes distintos.",
+    "sources": [
+      {
+        "title": "Ransomware.live: Apollo Global Management",
+        "url": "https://ransomware.live/id/QXBvbGxvIEdsb2JhbCBNYW5hZ2VtZW50QFBhcmFkb3g",
+        "publisher": "Ransomware.live"
+      },
+      {
+        "title": "Paradox claims 160 GB breach of Apollo Global Management",
+        "url": "https://www.securityyy.com/en/incidents/1ff2vw8wyo",
+        "publisher": "The Night Desk"
+      },
+      {
+        "title": "Private equity firm Apollo confirms data breach amid hacking wave targeting financial giants",
+        "url": "https://techcrunch.com/2026/08/21/private-equity-firm-apollo-confirms-data-breach-amid-hacking-wave-targeting-financial-giants/",
+        "publisher": "TechCrunch"
+      }
+    ],
+    "records_note": "160.23 GB is an alleged volume claimed by Paradox. It is not an Apollo confirmation and not a count of people.",
+    "flags": [
+      "scope_unconfirmed"
+    ],
+    "date_basis": "Paradox listing recorded by Ransomware.live on 23 Dec 2026, with a publication deadline of 24 Dec 2026",
+    "company_slug": "apollo-global-management"
+  },
+  {
+    "id": "us-stanley-black-decker-2026-12-23",
+    "country": "US",
+    "date": "2026-12-23",
+    "organization": "Stanley Black & Decker",
+    "domain": "stanleyblackanddecker.com",
+    "sector": "Manufacturing",
+    "org_type": "private",
+    "data_types": [
+      "Email addresses",
+      "Names",
+      "Phone numbers",
+      "Contact details (phone, address)",
+      "Purchase / order history"
+    ],
+    "data_types_es": [
+      "Direcciones de correo electrónico",
+      "Nombres",
+      "Números de teléfono",
+      "Datos de contacto (teléfono, dirección)",
+      "Historial de compras o pedidos"
+    ],
+    "records_affected": 4571203,
+    "risk": "high",
+    "status": "confirmed",
+    "summary_en": "Have I Been Pwned added a verified Stanley Black & Decker dataset on 23 December 2026 with 4,571,203 email addresses, plus names, phone numbers, physical addresses, support tickets and warranty claims. Redwire claimed the data around 17 December. The company has not published a customer incident notice. The HIBP figure is a dataset count, not a company headcount.",
+    "summary_es": "Have I Been Pwned añadió el 23 de diciembre de 2026 un conjunto verificado de Stanley Black & Decker con 4.571.203 correos, además de nombres, teléfonos, direcciones físicas, tickets de soporte y reclamaciones de garantía. Redwire reclamó los datos hacia el 17 de diciembre. La empresa no ha publicado un aviso de incidente para clientes. La cifra de HIBP es un recuento de conjunto, no un recuento de la empresa.",
+    "sources": [
+      {
+        "title": "Have I Been Pwned: Stanley Black & Decker",
+        "url": "https://haveibeenpwned.com/Breach/StanleyBlackAndDecker",
+        "publisher": "Have I Been Pwned"
+      },
+      {
+        "title": "Redwire Claims 9.2M Stanley Black & Decker Customer Records",
+        "url": "https://breachnews.com/breaches/stanley-black-decker-redwire-data-leak-claim/",
+        "publisher": "BreachNews"
+      },
+      {
+        "title": "Stanley Black & Decker data breach entry lists 4.6 million email addresses",
+        "url": "https://developerscodex.com/stanley-black-decker-data-breach/",
+        "publisher": "Developers Codex"
+      }
+    ],
+    "records_note": "4,571,203 is the Have I Been Pwned count of email addresses. Redwire claimed about 9.2 million customer records and about 7.2 million support tickets. Those Redwire figures are attacker claims. Stanley Black & Decker has not published a headcount.",
+    "flags": [
+      "scope_unconfirmed"
+    ],
+    "date_basis": "Have I Been Pwned added the verified dataset on 23 Dec 2026; BreachNews reported the Redwire listing on 17 Dec 2026. HIBP uses 17 Dec 2026 as the breach date.",
+    "company_slug": "stanley-black-decker"
+  },
+  {
     "id": "us-w3c-2026-12-21",
     "country": "US",
     "date": "2026-12-21",

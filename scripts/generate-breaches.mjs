@@ -59,8 +59,8 @@ function write(file, contents) {
 export function generateBreachPages(targetRoot = root) {
 	const breaches = JSON.parse(readFileSync(join(dataDir, "breaches.json"), "utf8"));
 	const context = readFileSync(join(dataDir, "country_context.json"), "utf8");
-	if (!Array.isArray(breaches) || breaches.length !== 130) {
-		throw new Error(`Expected 130 incidents, found ${breaches.length}`);
+	if (!Array.isArray(breaches) || breaches.length !== 136) {
+		throw new Error(`Expected 136 incidents, found ${breaches.length}`);
 	}
 	const globeSummary = join(dataDir, "globe-summary.json");
 	try {

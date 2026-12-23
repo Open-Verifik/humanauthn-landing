@@ -1,0 +1,254 @@
+{
+	"slug": "agencia-tributaria",
+	"company": "Agencia Tributaria",
+	"datePublished": "2026-12-23",
+	"dateModified": "2026-12-23",
+	"paths": {
+		"en": "/data-breach/agencia-tributaria/",
+		"es": "/es/brechas/agencia-tributaria/"
+	},
+	"en": {
+		"llmsTitle": "Agencia Tributaria unauthorized NIF lookups",
+		"llmsDescription": "Spain’s tax agency said unauthorized mass lookups from 4 to 9 December 2026 returned names tied to tax ID numbers. It published no headcount.",
+		"title": "Agencia Tributaria data incident: what happened | HumanAuthn",
+		"description": "The Agencia Tributaria said unauthorized mass lookups ran from 4 to 9 December 2026 on a Modelo 289 help tool. The lookups returned the name tied to a NIF. The agency published no headcount.",
+		"h1": "Agencia Tributaria data incident: what happened",
+		"summary": "Spain’s Agencia Tributaria said that between 4 and 9 December 2026, unauthorized mass lookups were made through a help system used to file Modelo 289 on its electronic office. Access required authentication. The agency said the detected accesses used valid electronic certificates of social collaborators, and that those certificates may have been stolen by the people responsible. When a NIF was entered, the help tool filled in the person’s name and surnames or, for an entity, its corporate name. The agency said the lookups could also affect people who had never filed that form. It blocked the detected accesses and closed the form. It said the help tool showed only the identity tied to the NIF, and that tax returns, bank accounts, and passwords could not be consulted that way. It also said a NIF and a name alone do not allow someone to sign in to the electronic office or complete procedures in another person’s name. The agency published the notice on 17 December 2026 and has not said how many taxpayers were affected. El País reported that a spokesperson said the episode was not a hack of the agency’s security systems, because the requests appeared to come from social collaborators. El País also reported that the agency contacted the Spanish Data Protection Agency, filed a complaint, described the leak as massive, and chose a public notice rather than individual letters because of the volume and the limited sensitivity of the data.",
+		"facts": [
+			{
+				"label": "Lookup window",
+				"value": "4–9 December 2026",
+				"note": "The Agencia Tributaria said the unauthorized mass lookups took place between those dates."
+			},
+			{
+				"label": "Public notice",
+				"value": "17 December 2026",
+				"note": "The agency published the notice on its electronic office. El País reported the same day that no headcount was given."
+			},
+			{
+				"label": "Confirmed exposed data",
+				"value": "Name tied to a NIF",
+				"note": "The agency said the help tool showed only the identity associated with the NIF entered, including a corporate name for an entity."
+			},
+			{
+				"label": "Company headcount",
+				"value": "Not published",
+				"note": "The Agencia Tributaria has not said how many taxpayers were affected. El País reported that Hacienda described the leak as massive."
+			},
+			{
+				"label": "Access method, per the agency",
+				"value": "Social-collaborator certificates",
+				"note": "The agency said detected accesses used valid certificates of social collaborators, which may have been stolen."
+			}
+		],
+		"timeline": [
+			{
+				"id": "incident-2026",
+				"latest": true,
+				"date": "December 2026",
+				"datePill": "DECEMBER 2026",
+				"kicker": "Lookups 4–9 Dec; notice 17 Dec",
+				"metaPill": "Notice Dec 17, 2026",
+				"impact": "Headcount not published",
+				"title": "Unauthorized NIF-to-name lookups",
+				"summary": "The Agencia Tributaria said unauthorized mass lookups ran from 4 to 9 December 2026 through a Modelo 289 help tool. It published a notice on 17 December and has not given a headcount.",
+				"body": "The Agencia Tributaria said unauthorized mass lookups ran from 4 to 9 December 2026 through a Modelo 289 help tool. It published a notice on 17 December and has not given a headcount.",
+				"exposed": [
+					"Name and surnames tied to a NIF",
+					"Corporate name, for an entity",
+					"The NIF that was entered"
+				]
+			}
+		],
+		"compromised": [
+			{
+				"id": "data-2026",
+				"heading": "December 2026 incident",
+				"confirmedLabel": "Confirmed by the Agencia Tributaria",
+				"confirmed": [
+					"Unauthorized mass lookups between 4 and 9 December 2026",
+					"The lookups used a help system for filing Modelo 289",
+					"Access required authentication on the electronic office",
+					"Detected accesses used valid electronic certificates of social collaborators",
+					"The agency said those certificates may have been stolen",
+					"Entering a NIF filled in the name and surnames, or a corporate name",
+					"Lookups could affect people who had never filed Modelo 289",
+					"The agency blocked the detected accesses and closed the form",
+					"The help tool showed only the identity tied to the NIF",
+					"Tax returns, bank accounts, and passwords could not be consulted that way",
+					"A NIF and a name alone do not allow sign-in or filings in another person’s name",
+					"The help tool did not show an email address or a phone number"
+				],
+				"hibpLabel": "",
+				"hibp": [],
+				"hibpNote": "",
+				"notConfirmedLabel": "Items the agency has not published, and later reporting",
+				"notConfirmed": [
+					"How many taxpayers were affected",
+					"Who the agency says stole the certificates",
+					"El País reported that a spokesperson said the incident was not a hack of the agency, because no security scheme was broken",
+					"El País reported that the agency contacted the AEPD and filed a complaint",
+					"El País reported that Hacienda described the leak as massive and chose a public notice instead of individual letters",
+					"Whether email addresses or phone numbers were obtained by another route"
+				],
+				"extra": "The Agencia Tributaria warned that a message containing a person’s name and NIF does not prove it comes from the agency. It said that if someone obtains contact details another way, those names and NIFs could be used to make phishing more credible, including fake refund notices or messages inviting people to check whether their data was affected. It told people not to open links or attachments in such messages, to enter the electronic office directly, and not to share passwords, verification codes, or bank details. It said the agency never asks by email for confidential, economic, or personal information, or for account or card numbers. El País reported on 18 December that an anomalous flood of requests first looked like a routine collaborator-system fault, that IP blocks were applied, and that new connections led the agency to block the automatic lookup on 9 December. Gestha, the Hacienda technicians’ group, advised extra caution with emails, messages, or calls that use personal data to impersonate the agency."
+			}
+		],
+		"sources": [
+			{
+				"title": "Consulta no autorizada de nombres y apellidos a partir del NIF en la Sede electrónica",
+				"url": "https://sede.agenciatributaria.gob.es/Sede/todas-noticias/2026/diciembre/17/consulta-no-autorizada-nombres-apellidos-electronica.html",
+				"publisher": "Agencia Tributaria"
+			},
+			{
+				"title": "La Agencia Tributaria alerta de consultas masivas no autorizadas de datos de contribuyentes en su web",
+				"url": "https://elpais.com/economia/2026-12-17/la-agencia-tributaria-alerta-de-consultas-masivas-no-autorizadas-de-datos-de-contribuyentes-en-su-web.html",
+				"publisher": "El País"
+			},
+			{
+				"title": "Una avalancha de peticiones anómala alertó a Hacienda de la fuga masiva de datos de la Agencia Tributaria",
+				"url": "https://elpais.com/economia/2026-12-18/una-avalancha-de-peticiones-anomala-alerto-a-hacienda-de-la-fuga-masiva-de-datos-de-la-agencia-tributaria.html",
+				"publisher": "El País"
+			},
+			{
+				"title": "La Agencia Tributaria reconoce consultas no autorizadas de nombres y apellidos a partir del NIF",
+				"url": "https://www.xataka.com/seguridad/hacienda-ha-detectado-su-web-consultas-masivas-no-autorizadas-nombres-apellidos-usando-solo-nif",
+				"publisher": "Xataka"
+			},
+			{
+				"title": "Técnicos de Hacienda aconsejan extremar las precauciones ante los últimos ciberataques a la Agencia Tributaria",
+				"url": "https://www.20minutos.es/nacional/tecnicos-hacienda-aconsejan-extremar-las-precauciones-ante-los-ultimos-ciberataques-agencia-tributaria_7075503_0.html",
+				"publisher": "20minutos"
+			}
+		],
+		"related": [
+			{ "href": "/data-breaches/", "label": "Data Breaches register" },
+			{ "href": "/data-breaches/spain/", "label": "Agencia Tributaria in the Spain register" },
+			{ "href": "/learning/identity/multi-factor-authentication/", "label": "Multi-factor authentication" },
+			{ "href": "/under-attack/", "label": "Under attack?" },
+			{ "href": "/solutions/customer-iam/", "label": "Customer IAM" }
+		]
+	},
+	"es": {
+		"llmsTitle": "Consultas no autorizadas de la Agencia Tributaria",
+		"llmsDescription": "Hacienda dijo que entre el 4 y el 9 de diciembre de 2026 hubo consultas masivas no autorizadas que devolvían el nombre asociado a un NIF. No publicó un recuento.",
+		"title": "Incidente de datos de la Agencia Tributaria: qué ocurrió | HumanAuthn",
+		"description": "La Agencia Tributaria dijo que entre el 4 y el 9 de diciembre de 2026 hubo consultas masivas no autorizadas en una ayuda del modelo 289. Las consultas devolvían el nombre asociado a un NIF. No publicó un recuento.",
+		"h1": "Incidente de datos de la Agencia Tributaria: qué ocurrió",
+		"summary": "La Agencia Tributaria dijo que entre el 4 y el 9 de diciembre de 2026 se realizaron consultas masivas no autorizadas mediante un sistema de ayuda a la presentación del modelo 289 en la Sede electrónica. Para acceder era necesario autenticarse. El organismo dijo que en los accesos detectados se utilizaron certificados electrónicos válidos de colaboradores sociales, y que esos certificados podrían haber sido sustraídos por los responsables del incidente. Al introducir el NIF, la ayuda completaba el nombre y los apellidos o, en el caso de una entidad, su razón social. Dijo que la consulta podía afectar también a personas que nunca habían presentado ese modelo. Bloqueó los accesos detectados y cerró el formulario. Dijo que la ayuda solo mostraba la identidad asociada al NIF, y que por esa vía no se podían consultar declaraciones tributarias, cuentas bancarias ni contraseñas. También dijo que el NIF y el nombre, por sí solos, no permiten identificarse en la Sede ni hacer trámites en nombre de otra persona. Publicó el aviso el 17 de diciembre de 2026 y no ha dicho cuántos contribuyentes resultaron afectados. El País informó que un portavoz dijo que el episodio no puede calificarse como hackeo de los sistemas de seguridad de la agencia, porque las peticiones figuraban como hechas por colaboradores sociales. El País también informó que la agencia se puso en contacto con la Agencia Española de Protección de Datos, presentó denuncia, describió la fuga como masiva y optó por un aviso público en lugar de cartas individuales por el volumen y la sensibilidad limitada de los datos.",
+		"facts": [
+			{
+				"label": "Ventana de las consultas",
+				"value": "4–9 de diciembre de 2026",
+				"note": "La Agencia Tributaria dijo que las consultas masivas no autorizadas se realizaron entre esas fechas."
+			},
+			{
+				"label": "Aviso público",
+				"value": "17 de diciembre de 2026",
+				"note": "El organismo publicó el aviso en su Sede electrónica. El País informó ese mismo día que no se dio un recuento."
+			},
+			{
+				"label": "Dato confirmado como expuesto",
+				"value": "Nombre asociado a un NIF",
+				"note": "La agencia dijo que la ayuda solo mostraba la identidad asociada al NIF introducido, incluida la razón social de una entidad."
+			},
+			{
+				"label": "Recuento del organismo",
+				"value": "No publicado",
+				"note": "La Agencia Tributaria no ha dicho cuántos contribuyentes resultaron afectados. El País informó que Hacienda describió la fuga como masiva."
+			},
+			{
+				"label": "Vía de acceso, según la agencia",
+				"value": "Certificados de colaboradores sociales",
+				"note": "La agencia dijo que los accesos detectados usaron certificados válidos de colaboradores sociales, que podrían haber sido sustraídos."
+			}
+		],
+		"timeline": [
+			{
+				"id": "incidente-2026",
+				"latest": true,
+				"date": "Diciembre 2026",
+				"datePill": "DICIEMBRE 2026",
+				"kicker": "Consultas 4–9 dic; aviso 17 dic",
+				"metaPill": "Aviso el 17 dic 2026",
+				"impact": "Recuento no publicado",
+				"title": "Consultas no autorizadas de NIF a nombre",
+				"summary": "La Agencia Tributaria dijo que las consultas masivas no autorizadas se produjeron del 4 al 9 de diciembre de 2026 mediante una ayuda del modelo 289. Publicó un aviso el 17 de diciembre y no ha dado un recuento.",
+				"body": "La Agencia Tributaria dijo que las consultas masivas no autorizadas se produjeron del 4 al 9 de diciembre de 2026 mediante una ayuda del modelo 289. Publicó un aviso el 17 de diciembre y no ha dado un recuento.",
+				"exposed": [
+					"Nombre y apellidos asociados a un NIF",
+					"Razón social, en el caso de una entidad",
+					"El NIF que se introducía"
+				]
+			}
+		],
+		"compromised": [
+			{
+				"id": "datos-2026",
+				"heading": "Incidente de diciembre de 2026",
+				"confirmedLabel": "Confirmado por la Agencia Tributaria",
+				"confirmed": [
+					"Consultas masivas no autorizadas entre el 4 y el 9 de diciembre de 2026",
+					"Las consultas usaron un sistema de ayuda para presentar el modelo 289",
+					"El acceso exigía autenticarse en la Sede electrónica",
+					"Los accesos detectados usaron certificados electrónicos válidos de colaboradores sociales",
+					"La agencia dijo que esos certificados podrían haber sido sustraídos",
+					"Al introducir un NIF se completaban el nombre y los apellidos, o la razón social",
+					"Las consultas podían afectar a personas que nunca habían presentado el modelo 289",
+					"La agencia bloqueó los accesos detectados y cerró el formulario",
+					"La ayuda solo mostraba la identidad asociada al NIF",
+					"Por esa vía no se podían consultar declaraciones tributarias, cuentas bancarias ni contraseñas",
+					"El NIF y el nombre, por sí solos, no permiten identificarse ni presentar trámites en nombre de otra persona",
+					"La ayuda no mostraba el correo ni el teléfono"
+				],
+				"hibpLabel": "",
+				"hibp": [],
+				"hibpNote": "",
+				"notConfirmedLabel": "Puntos que la agencia no ha publicado, e información posterior",
+				"notConfirmed": [
+					"Cuántos contribuyentes resultaron afectados",
+					"Quién dice la agencia que sustrajo los certificados",
+					"El País informó que un portavoz dijo que el incidente no puede calificarse como hackeo de la agencia, porque no se habían roto esquemas de seguridad",
+					"El País informó que la agencia contactó con la AEPD y presentó denuncia",
+					"El País informó que Hacienda describió la fuga como masiva y optó por un aviso público en lugar de cartas individuales",
+					"Si se obtuvieron correos o teléfonos por otra vía"
+				],
+				"extra": "La Agencia Tributaria advirtió que un mensaje con el nombre y el NIF de una persona no demuestra que proceda del organismo. Dijo que si alguien obtiene los datos de contacto por otra vía, esos nombres y NIF podrían usarse para dar credibilidad a un intento de phishing, por ejemplo con una falsa devolución o una invitación a comprobar si los datos se han visto afectados. Pidió no abrir enlaces ni adjuntos en esos mensajes, entrar directamente en la Sede electrónica y no facilitar contraseñas, códigos de verificación ni datos bancarios. Dijo que la agencia nunca solicita por correo información confidencial, económica o personal, ni números de cuenta o de tarjeta. El País informó el 18 de diciembre que una avalancha anómala de peticiones pareció al principio un fallo habitual de los sistemas de colaboradores, que se bloquearon direcciones IP y que nuevas conexiones llevaron a bloquear la consulta automática el 9 de diciembre. Gestha, el sindicato de técnicos de Hacienda, aconsejó extremar las precauciones ante correos, mensajes o llamadas que usen datos personales para suplantar a la agencia."
+			}
+		],
+		"sources": [
+			{
+				"title": "Consulta no autorizada de nombres y apellidos a partir del NIF en la Sede electrónica",
+				"url": "https://sede.agenciatributaria.gob.es/Sede/todas-noticias/2026/diciembre/17/consulta-no-autorizada-nombres-apellidos-electronica.html",
+				"publisher": "Agencia Tributaria"
+			},
+			{
+				"title": "La Agencia Tributaria alerta de consultas masivas no autorizadas de datos de contribuyentes en su web",
+				"url": "https://elpais.com/economia/2026-12-17/la-agencia-tributaria-alerta-de-consultas-masivas-no-autorizadas-de-datos-de-contribuyentes-en-su-web.html",
+				"publisher": "El País"
+			},
+			{
+				"title": "Una avalancha de peticiones anómala alertó a Hacienda de la fuga masiva de datos de la Agencia Tributaria",
+				"url": "https://elpais.com/economia/2026-12-18/una-avalancha-de-peticiones-anomala-alerto-a-hacienda-de-la-fuga-masiva-de-datos-de-la-agencia-tributaria.html",
+				"publisher": "El País"
+			},
+			{
+				"title": "La Agencia Tributaria reconoce consultas no autorizadas de nombres y apellidos a partir del NIF",
+				"url": "https://www.xataka.com/seguridad/hacienda-ha-detectado-su-web-consultas-masivas-no-autorizadas-nombres-apellidos-usando-solo-nif",
+				"publisher": "Xataka"
+			},
+			{
+				"title": "Técnicos de Hacienda aconsejan extremar las precauciones ante los últimos ciberataques a la Agencia Tributaria",
+				"url": "https://www.20minutos.es/nacional/tecnicos-hacienda-aconsejan-extremar-las-precauciones-ante-los-ultimos-ciberataques-agencia-tributaria_7075503_0.html",
+				"publisher": "20minutos"
+			}
+		],
+		"related": [
+			{ "href": "/es/brechas/", "label": "Registro de brechas de datos" },
+			{ "href": "/es/brechas/espana/", "label": "Agencia Tributaria en el registro de España" },
+			{ "href": "/es/aprendizaje/identity/multi-factor-authentication/", "label": "Autenticación multifactor" },
+			{ "href": "/es/bajo-ataque/", "label": "¿Bajo ataque?" },
+			{ "href": "/es/solutions/customer-iam/", "label": "IAM de clientes" }
+		]
+	}
+}

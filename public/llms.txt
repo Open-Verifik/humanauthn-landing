@@ -130,7 +130,7 @@ HumanAuthn is a face verification product from Verifik. It checks a live person 
 
 ## Tools and registers
 
-- [Data Breaches Map](https://humanauthn.com/data-breaches/): Interactive 3D Data Breaches Map covering 604 cited data breaches and IAM hacks across 57 countries, combining HumanAuthn and HIBP records.
+- [Data Breaches Map](https://humanauthn.com/data-breaches/): Interactive 3D Data Breaches Map covering 610 cited data breaches and IAM hacks across 57 countries, combining HumanAuthn and HIBP records.
 - [Data breaches in Spain](https://humanauthn.com/data-breaches/spain/): Cited data breaches in Spain from the HumanAuthn register.
 - [Data breaches in Brazil](https://humanauthn.com/data-breaches/brazil/): Cited data breaches in Brazil from the HumanAuthn register.
 - [Data breaches in Colombia](https://humanauthn.com/data-breaches/colombia/): Cited data breaches in Colombia from the HumanAuthn register.
@@ -139,6 +139,10 @@ HumanAuthn is a face verification product from Verifik. It checks a live person 
 - [Data breaches in USA](https://humanauthn.com/data-breaches/usa/): Cited data breaches in USA from the HumanAuthn register.
 - [Data breaches in UK](https://humanauthn.com/data-breaches/uk/): Cited data breaches in UK from the HumanAuthn register.
 - [23andMe data breach](https://humanauthn.com/data-breach/23andme/): What happened in the 2023 23andMe credential-stuffing incident, and what to do next.
+- [Adecco Group alleged Falcon claim](https://humanauthn.com/data-breach/adecco-group/): Falcon listed Adecco Group AG on 23 December 2026 with a final-deadline warning and no data type or volume. Adecco said it was investigating a possible incident and did not say whether data was taken.
+- [Aena data leak](https://humanauthn.com/data-breach/aena/): Aena said it learned on 14 December 2026 of unauthorized external access and a leak from document repositories. It notified the AEPD and published no headcount.
+- [Agencia Tributaria unauthorized NIF lookups](https://humanauthn.com/data-breach/agencia-tributaria/): Spain’s tax agency said unauthorized mass lookups from 4 to 9 December 2026 returned names tied to tax ID numbers. It published no headcount.
+- [Apollo Global Management alleged Paradox claim](https://humanauthn.com/data-breach/apollo-global-management/): Paradox listed Apollo Global Management on 23 December 2026 and claimed 160.23 GB. The listing does not describe the data. Apollo has not confirmed the claim.
 - [AT&T data breach](https://humanauthn.com/data-breach/att/): What happened in the AT&T incidents disclosed in 2024, and what to do next.
 - [Avant data breach](https://humanauthn.com/data-breach/avant/): Avant disclosed a breach affecting 10,986,148 people. An unauthorised third party used a vendor’s credentials from 8 April 2026. Data varies by person and can include SSNs and bank details.
 - [Booking.com data breach](https://humanauthn.com/data-breach/booking-com/): Booking.com’s April 2026 reservation-data incident, the December 2026 identity-verification vendor notice, and the 2018 UAE hotel-account breach.
@@ -157,9 +161,11 @@ HumanAuthn is a face verification product from Verifik. It checks a live person 
 - [LaLiga fan data breach](https://humanauthn.com/data-breach/laliga/): LaLiga said a fan-services platform was accessed in November 2026 and that registered users’ data, including DNI where provided, was extracted. No affected-fan count was published.
 - [Nestlé data breach](https://humanauthn.com/data-breach/nestle/): Nestlé confirmed unauthorized access to employee, consumer, and partner data. Have I Been Pwned indexed over 1 million unique emails. Nestlé published no headcount.
 - [Nubank alleged data breach](https://humanauthn.com/data-breach/nubank/): The unverified 18 December 2026 claim of 120 million Nubank records, and Nubank’s 19 December denial.
+- [Pelayo Seguros alleged data claim](https://humanauthn.com/data-breach/pelayo/): TakeOver listed Pelayo Seguros on 23 December 2026. The claimed payment, CRM, policy, DNI, and bank-account figures are unverified. Pelayo confirmed a separate November 2026 customer-data incident.
 - [Redsys card-data breach](https://humanauthn.com/data-breach/redsys/): Redsys said a 30 November 2026 attack exposed card number, expiry, and CVV for about 500,000 cards typed by hand in online shops. Banking sources cited 2 to 3 million cards.
 - [Ryanair data breach via APEXX](https://humanauthn.com/data-breach/ryanair/): Ryanair confirmed on 11 December 2026 that a breach at payment provider APEXX affected about 500,000 passengers’ names, contact details, and booking references. No payment data was exposed.
 - [Santander data breach](https://humanauthn.com/data-breach/santander/): What Santander confirmed in its May 14, 2024 statement, and what to do next.
+- [Stanley Black & Decker data breach](https://humanauthn.com/data-breach/stanley-black-decker/): Have I Been Pwned added a verified Stanley Black & Decker dataset on 23 December 2026 with 4,571,203 email addresses. The company has not confirmed the incident.
 - [T-Mobile data breach](https://humanauthn.com/data-breach/t-mobile/): What happened in the T-Mobile breaches disclosed in 2021 and 2023, and what to do next.
 - [Ticketmaster data breach](https://humanauthn.com/data-breach/ticketmaster/): What happened in the Ticketmaster incidents of 2024 and 2026, and what to do next.
 - [Uber data breach](https://humanauthn.com/data-breach/uber/): What happened in the Uber incidents of 2016 and 2022, and what to do next.
@@ -287,7 +293,7 @@ HumanAuthn is a face verification product from Verifik. It checks a live person 
 
 ### Herramientas y registros
 
-- [Mapa de brechas de datos](https://humanauthn.com/es/brechas/): Mapa 3D interactivo de brechas de datos con 604 incidentes y ataques IAM citados en 57 países, combinando el registro de HumanAuthn y HIBP.
+- [Mapa de brechas de datos](https://humanauthn.com/es/brechas/): Mapa 3D interactivo de brechas de datos con 610 incidentes y ataques IAM citados en 57 países, combinando el registro de HumanAuthn y HIBP.
 - [Brechas en España](https://humanauthn.com/es/brechas/espana/): Brechas de datos citadas en España del registro de HumanAuthn.
 - [Brechas en Brasil](https://humanauthn.com/es/brechas/brasil/): Brechas de datos citadas en Brasil del registro de HumanAuthn.
 - [Brechas en Colombia](https://humanauthn.com/es/brechas/colombia/): Brechas de datos citadas en Colombia del registro de HumanAuthn.
@@ -296,6 +302,10 @@ HumanAuthn is a face verification product from Verifik. It checks a live person 
 - [Brechas en Estados Unidos](https://humanauthn.com/es/brechas/estados-unidos/): Brechas de datos citadas en Estados Unidos del registro de HumanAuthn.
 - [Brechas en Reino Unido](https://humanauthn.com/es/brechas/reino-unido/): Brechas de datos citadas en Reino Unido del registro de HumanAuthn.
 - [Brecha de datos de 23andMe](https://humanauthn.com/es/brechas/23andme/): Qué ocurrió en el incidente de credential stuffing de 23andMe en 2023 y qué hacer a continuación.
+- [Presunta reclamación de Falcon contra Adecco Group](https://humanauthn.com/es/brechas/adecco-group/): Falcon listó a Adecco Group AG el 23 de diciembre de 2026 con un aviso de plazo final y sin tipo ni volumen de datos. Adecco dijo que investigaba un posible incidente y no dijo si se habían sustraído datos.
+- [Filtración de datos de Aena](https://humanauthn.com/es/brechas/aena/): Aena dijo que el 14 de diciembre de 2026 tuvo conocimiento de un acceso no autorizado externo y de una filtración de repositorios documentales. Avisó a la AEPD y no publicó un recuento.
+- [Consultas no autorizadas de la Agencia Tributaria](https://humanauthn.com/es/brechas/agencia-tributaria/): Hacienda dijo que entre el 4 y el 9 de diciembre de 2026 hubo consultas masivas no autorizadas que devolvían el nombre asociado a un NIF. No publicó un recuento.
+- [Presunta reclamación de Paradox contra Apollo Global Management](https://humanauthn.com/es/brechas/apollo-global-management/): Paradox listó a Apollo Global Management el 23 de diciembre de 2026 y afirmó 160,23 GB. El listado no describe los datos. Apollo no ha confirmado la reclamación.
 - [Brecha de datos de AT&T](https://humanauthn.com/es/brechas/att/): Qué ocurrió en los incidentes de AT&T revelados en 2024 y qué hacer a continuación.
 - [Brecha de datos de Avant](https://humanauthn.com/es/brechas/avant/): Avant comunicó una brecha que afecta a 10.986.148 personas. Un tercero no autorizado usó credenciales de un proveedor desde el 8 de abril de 2026. Los datos varían por persona e incluyen números de la Seguridad Social y datos bancarios.
 - [Brecha de datos de Booking.com](https://humanauthn.com/es/brechas/booking-com/): El incidente de datos de reservas de Booking.com en abril de 2026, el aviso de diciembre de 2026 sobre un proveedor de verificación de identidad y la brecha de 2018 en cuentas de hoteles de EAU.
@@ -314,9 +324,11 @@ HumanAuthn is a face verification product from Verifik. It checks a live person 
 - [Brecha de datos de aficionados de LaLiga](https://humanauthn.com/es/brechas/laliga/): LaLiga dijo que una plataforma de servicios a aficionados fue accedida en noviembre de 2026 y que se extrajeron datos de usuarios registrados, incluido el DNI cuando se había facilitado. No se publicó un recuento de aficionados afectados.
 - [Brecha de datos de Nestlé](https://humanauthn.com/es/brechas/nestle/): Nestlé confirmó un acceso no autorizado a datos de empleados, consumidores y socios. Have I Been Pwned indexó más de 1 millón de correos únicos. Nestlé no publicó un recuento.
 - [Presunta brecha de datos de Nubank](https://humanauthn.com/es/brechas/nubank/): La afirmación no verificada del 18 de diciembre de 2026 sobre 120 millones de registros de Nubank, y la negativa de Nubank del 19 de diciembre.
+- [Presunta reclamación de datos de Pelayo Seguros](https://humanauthn.com/es/brechas/pelayo/): TakeOver listó a Pelayo Seguros el 23 de diciembre de 2026. Las cifras reclamadas de pagos, CRM, pólizas, DNI y cuentas bancarias no están verificadas. Pelayo confirmó un incidente distinto en noviembre de 2026.
 - [Brecha de datos de tarjetas de Redsys](https://humanauthn.com/es/brechas/redsys/): Redsys dijo que un ataque del 30 de noviembre de 2026 expuso número, caducidad y CVV de unas 500.000 tarjetas tecleadas a mano en tiendas en línea. Fuentes bancarias citaron de 2 a 3 millones de tarjetas.
 - [Brecha de datos de Ryanair a través de APEXX](https://humanauthn.com/es/brechas/ryanair/): Ryanair confirmó el 11 de diciembre de 2026 que una brecha en el proveedor de pagos APEXX afectó a nombres, datos de contacto y localizadores de unos 500.000 pasajeros. No se expusieron datos de pago.
 - [Brecha de datos de Santander](https://humanauthn.com/es/brechas/santander/): Qué confirmó Santander en su declaración del 14 de mayo de 2024 y qué hacer a continuación.
+- [Brecha de datos de Stanley Black & Decker](https://humanauthn.com/es/brechas/stanley-black-decker/): Have I Been Pwned añadió el 23 de diciembre de 2026 un conjunto verificado de Stanley Black & Decker con 4.571.203 correos. La empresa no ha confirmado el incidente.
 - [Brecha de datos de T-Mobile](https://humanauthn.com/es/brechas/t-mobile/): Qué ocurrió en las brechas de T-Mobile reveladas en 2021 y 2023 y qué hacer a continuación.
 - [Brecha de datos de Ticketmaster](https://humanauthn.com/es/brechas/ticketmaster/): Qué ocurrió en los incidentes de Ticketmaster de 2024 y 2026 y qué hacer a continuación.
 - [Brecha de datos de Uber](https://humanauthn.com/es/brechas/uber/): Qué ocurrió en los incidentes de Uber de 2016 y 2022 y qué hacer a continuación.

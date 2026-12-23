@@ -196,6 +196,48 @@ export const WAVE1_COMPANIES = [
 		domains: ["laliga.com"],
 		country: "ES",
 	},
+	{
+		slug: "stanley-black-decker",
+		company: "Stanley Black & Decker",
+		names: ["stanleyblackdecker", "stanleyblackanddecker"],
+		domains: ["stanleyblackanddecker.com"],
+		country: "US",
+	},
+	{
+		slug: "agencia-tributaria",
+		company: "Agencia Tributaria",
+		names: ["agenciatributaria", "aeat", "agenciaestataldeadministraciontributaria"],
+		domains: ["agenciatributaria.gob.es", "agenciatributaria.es", "sede.agenciatributaria.gob.es"],
+		country: "ES",
+	},
+	{
+		slug: "aena",
+		company: "Aena",
+		names: ["aena"],
+		domains: ["aena.es"],
+		country: "ES",
+	},
+	{
+		slug: "pelayo",
+		company: "Pelayo Seguros",
+		names: ["pelayo", "pelayoseguros"],
+		domains: ["pelayo.com"],
+		country: "ES",
+	},
+	{
+		slug: "adecco-group",
+		company: "Adecco Group",
+		names: ["adeccogroup", "adeccogroupag"],
+		domains: [],
+		country: "CH",
+	},
+	{
+		slug: "apollo-global-management",
+		company: "Apollo Global Management",
+		names: ["apolloglobalmanagement", "apollogroupmanagement"],
+		domains: ["apollo.com"],
+		country: "US",
+	},
 ];
 
 export function normalizeCompanyToken(value) {
