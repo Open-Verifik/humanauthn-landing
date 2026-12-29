@@ -1,7 +1,7 @@
 /** Passport-certificate RSA article. Facts come from Hanno Böck's 28 December 2026 post and the cited sources. */
 
 export const PASSPORT_SLUG = "china-passport-issuing-certificates-rsa-keys";
-export const PASSPORT_PUBLISHED = "2026-12-29";
+export const PASSPORT_PUBLISHED = "2026-12-28";
 
 export const passportPostEn = {
 	slug: PASSPORT_SLUG,
@@ -13,7 +13,7 @@ export const passportPostEn = {
 	summary:
 		"On 28 December 2026, Hanno Böck published private keys for 58 Chinese passport-issuing certificates. Twenty RSA keys fall to Fermat factorization. Thirty-eight share a prime factor. A verifier that checks only the chip signature, and skips the revocation list, could accept chip data signed with those keys.",
 	minutes: 14,
-	dateLabel: "December 29, 2026",
+	dateLabel: "December 28, 2026",
 };
 
 export const passportPostEs = {
@@ -26,7 +26,7 @@ export const passportPostEs = {
 	summary:
 		"El 28 de diciembre de 2026, Hanno Böck publicó las claves privadas de 58 certificados de emisión de pasaportes de China. Veinte claves RSA ceden ante la factorización de Fermat. Treinta y ocho comparten un factor primo. Un verificador que solo comprueba la firma del chip, y omite la lista de revocación, podría aceptar datos firmados con esas claves.",
 	minutes: 14,
-	dateLabel: "29 de diciembre de 2026",
+	dateLabel: "28 de diciembre de 2026",
 };
 
 export const passportArticleEn = {

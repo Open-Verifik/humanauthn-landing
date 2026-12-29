@@ -84,13 +84,14 @@ function contentDates() {
 	]) {
 		dates.set(`${ORIGIN}${path}`, "2026-12-22");
 	}
+	for (const path of ["/blog/", "/es/blog/"]) {
+		dates.set(`${ORIGIN}${path}`, "2026-12-29");
+	}
 	for (const path of [
-		"/blog/",
-		"/es/blog/",
 		"/blog/china-passport-issuing-certificates-rsa-keys/",
 		"/es/blog/china-passport-issuing-certificates-rsa-keys/",
 	]) {
-		dates.set(`${ORIGIN}${path}`, "2026-12-29");
+		dates.set(`${ORIGIN}${path}`, "2026-12-28");
 	}
 	return dates;
 }
