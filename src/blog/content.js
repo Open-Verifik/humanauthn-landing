@@ -23,9 +23,9 @@ export const blogEn = {
 		crumbHome: "Home",
 		crumbBlog: "Blog",
 		kicker: "Blog",
-		heroTitle: "Breach reporting, with the counts labeled.",
+		heroTitle: "Identity and breach reporting, with the sources named.",
 		heroLead:
-			"Roundups and company analyses from the HumanAuthn register. Each figure is marked as a confirmed notification, a Have I Been Pwned dataset, an unverified claim, or a count the company did not publish.",
+			"Notes on identity checks, cryptography, and roundups from the HumanAuthn register. Breach figures stay marked as a confirmed notification, a Have I Been Pwned dataset, an unverified claim, or a count the company did not publish.",
 		langToggle: "Leer en español",
 		featured: "Featured",
 		latest: "Latest",
@@ -54,9 +54,9 @@ export const blogEn = {
 		footerBlog: "Blog",
 		footerLegal:
 			"Face ID is a trademark of Apple Inc. Okta and Auth0 are trademarks of Okta, Inc. HumanAuthn is not affiliated with either company.",
-		indexTitle: "Blog: Data Breach Roundups and Analyses | HumanAuthn",
+		indexTitle: "Blog: Identity Checks, Cryptography, and Breach Roundups | HumanAuthn",
 		indexDescription:
-			"HumanAuthn blog with cited breach roundups and company analyses. Compare confirmed counts, HIBP datasets, and unverified claims without mixing the figures.",
+			"HumanAuthn blog with cited notes on identity checks and cryptography, plus breach roundups that keep confirmed counts, HIBP datasets, and unverified claims labeled.",
 		dossierCta: "Open the full dossier",
 		dossierShort: "Dossier",
 		tableCaption: "Ten 2026 incidents in the HumanAuthn register, with each scope figure labeled by source type.",
@@ -104,9 +104,9 @@ export const blogEs = {
 		crumbHome: "Inicio",
 		crumbBlog: "Blog",
 		kicker: "Blog",
-		heroTitle: "Informes de brechas, con las cifras etiquetadas.",
+		heroTitle: "Identidad y brechas, con las fuentes nombradas.",
 		heroLead:
-			"Resúmenes y análisis por empresa del registro de HumanAuthn. Cada cifra se marca como notificación confirmada, conjunto de Have I Been Pwned, afirmación no verificada o recuento que la empresa no publicó.",
+			"Notas sobre comprobaciones de identidad, criptografía y resúmenes del registro de HumanAuthn. Las cifras de brechas siguen marcadas como notificación confirmada, conjunto de Have I Been Pwned, afirmación no verificada o recuento que la empresa no publicó.",
 		langToggle: "Read in English",
 		featured: "Destacado",
 		latest: "Lo último",
@@ -135,9 +135,9 @@ export const blogEs = {
 		footerBlog: "Blog",
 		footerLegal:
 			"Face ID es una marca de Apple Inc. Okta y Auth0 son marcas de Okta, Inc. HumanAuthn no está afiliado con ninguna de las dos.",
-		indexTitle: "Blog: resúmenes y análisis de brechas | HumanAuthn",
+		indexTitle: "Blog: identidad, criptografía y resúmenes de brechas | HumanAuthn",
 		indexDescription:
-			"Blog de HumanAuthn con resúmenes citados de brechas y análisis por empresa. Compara cifras confirmadas, conjuntos de HIBP y afirmaciones no verificadas.",
+			"Blog de HumanAuthn con notas citadas sobre comprobaciones de identidad y criptografía, y resúmenes de brechas que mantienen etiquetadas las cifras confirmadas, los conjuntos de HIBP y las afirmaciones no verificadas.",
 		dossierCta: "Abrir el dossier completo",
 		dossierShort: "Dossier",
 		tableCaption: "Diez incidentes de 2026 del registro de HumanAuthn, con cada cifra de alcance etiquetada según su tipo de fuente.",
