@@ -18,6 +18,21 @@
 	overflow-wrap: anywhere;
 }
 
+/* Prose link color/underline must not override violet CTA buttons. */
+.page-blog .ln-prose a.va-btn,
+.page-blog .ln-prose a.va-btn:hover,
+.page-blog .ln-prose a.va-btn:focus,
+.page-blog .ln-prose a.va-btn:focus-visible {
+	text-decoration: none;
+}
+
+.page-blog .ln-prose a.va-btn--violet,
+.page-blog .ln-prose a.va-btn--violet:hover,
+.page-blog .ln-prose a.va-btn--violet:focus,
+.page-blog .ln-prose a.va-btn--violet:focus-visible {
+	color: #fff;
+}
+
 .page-blog[data-page="article"] .ln-entry__grid,
 .page-blog[data-page="article"] .ln-prose,
 .page-blog[data-page="article"] .ln-prose li {
