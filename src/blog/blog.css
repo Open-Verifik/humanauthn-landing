@@ -15,6 +15,13 @@
 	font-weight: 600;
 	text-decoration: underline;
 	text-underline-offset: 2px;
+	overflow-wrap: anywhere;
+}
+
+.page-blog[data-page="article"] .ln-entry__grid,
+.page-blog[data-page="article"] .ln-prose,
+.page-blog[data-page="article"] .ln-prose li {
+	min-width: 0;
 }
 
 .page-blog .bl-badge {

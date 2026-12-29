@@ -6,6 +6,14 @@ import { articleEs } from "./article-es.js";
 import { CLUSTER_COUNTRIES, CLUSTER_PUBLISHED, countryPostPath } from "./cluster.js";
 import { countryArticle, countryPostMeta } from "./country-articles.js";
 import { blogEn, blogEs, PUBLISHED } from "./content.js";
+import {
+	PASSPORT_PUBLISHED,
+	PASSPORT_SLUG,
+	passportArticleEn,
+	passportArticleEs,
+	passportPostEn,
+	passportPostEs,
+} from "./passport-article.js";
 
 const SITE = "https://humanauthn.com";
 const OG_IMAGE = "https://humanauthn.com/og/og-humanauthn.png";
@@ -35,7 +43,54 @@ function clusterPosts(lang) {
 
 function bundleFor(lang) {
 	const base = lang === "es" ? { ...blogEs, article: articleEs } : { ...blogEn, article: articleEn };
-	return { ...base, cluster: clusterPosts(lang), published: PUBLISHED, altPostPath: base.altPostPath };
+	return {
+		...base,
+		cluster: clusterPosts(lang),
+		published: PUBLISHED,
+		altPostPath: base.altPostPath,
+		featured: passportIndexItem(lang),
+		news: [passportIndexItem(lang)],
+	};
+}
+
+function passportPath(lang) {
+	return lang === "es" ? `/es/blog/${PASSPORT_SLUG}/` : `/blog/${PASSPORT_SLUG}/`;
+}
+
+function passportIndexItem(lang) {
+	const post = lang === "es" ? passportPostEs : passportPostEn;
+	return {
+		post,
+		path: passportPath(lang),
+		altPath: passportPath(lang === "es" ? "en" : "es"),
+	};
+}
+
+function passportBundle(lang) {
+	const base = lang === "es" ? blogEs : blogEn;
+	const item = passportIndexItem(lang);
+	return {
+		...base,
+		article: lang === "es" ? passportArticleEs : passportArticleEn,
+		post: item.post,
+		postPath: item.path,
+		altPostPath: item.altPath,
+		cluster: clusterPosts(lang),
+		published: PASSPORT_PUBLISHED,
+		ui: {
+			...base.ui,
+			ctaTitle:
+				lang === "es"
+					? "Vincula la cuenta a la persona, no solo al documento."
+					: "Bind the account to the person, not only the document.",
+			ctaBody:
+				lang === "es"
+					? "Agenda una reunión para recorrer una verificación facial en vivo después de comprobar la identidad."
+					: "Book a meeting to walk a live face check after identity verification.",
+			ctaHref: lang === "es" ? "/es/products/face-authentication/" : "/products/face-authentication/",
+			ctaLinkLabel: lang === "es" ? "Autenticación facial" : "Face authentication",
+		},
+	};
 }
 
 function countryBundle(lang, item) {
@@ -260,8 +315,20 @@ function documentShell({ bundle, title, description, canonical, enUrl, esUrl, og
 `;
 }
 
+function indexCards(bundle) {
+	const news = bundle.news || [];
+	return [
+		...news.map((item) => ({ post: item.post, path: item.path })),
+		{ post: bundle.post, path: bundle.postPath },
+		...(bundle.cluster || []).map((item) => ({ post: item.post, path: item.path })),
+	];
+}
+
 function indexMain(bundle) {
-	const { ui, post } = bundle;
+	const { ui } = bundle;
+	const featured = bundle.featured || { post: bundle.post, path: bundle.postPath };
+	const featuredPost = featured.post;
+	const cards = indexCards(bundle);
 	const alt = bundle.lang === "es" ? blogEn.blogPath : blogEs.blogPath;
 	return `
 	<section class="ln-hero">
@@ -273,12 +340,12 @@ function indexMain(bundle) {
 				<p class="bl-lang"><a href="${esc(alt)}" hreflang="${bundle.lang === "es" ? "en" : "es"}">${esc(ui.langToggle)}</a></p>
 			</div>
 			<div class="ln-hero__feature">
-				<a class="ln-feature" href="${esc(bundle.postPath)}">
+				<a class="ln-feature" href="${esc(featured.path)}">
 					<span class="ln-feature__copy">
-						<span class="ln-kicker">${esc(ui.featured)} · ${esc(post.category)}</span>
-						<h2>${esc(post.title)}</h2>
-						<p>${esc(post.summary)}</p>
-						<span class="ln-card__meta"><span>${esc(`${post.minutes} ${ui.readSuffix}`)}</span><span>${esc(post.dateLabel)}</span><span class="ln-arrow" aria-hidden="true">${IA.arrow}</span></span>
+						<span class="ln-kicker">${esc(ui.featured)} · ${esc(featuredPost.category)}</span>
+						<h2>${esc(featuredPost.title)}</h2>
+						<p>${esc(featuredPost.summary)}</p>
+						<span class="ln-card__meta"><span>${esc(`${featuredPost.minutes} ${ui.readSuffix}`)}</span><span>${esc(featuredPost.dateLabel)}</span><span class="ln-arrow" aria-hidden="true">${IA.arrow}</span></span>
 					</span>
 					<span class="ln-signal" aria-hidden="true">
 						<span class="ln-signal__ring"></span>
@@ -286,7 +353,7 @@ function indexMain(bundle) {
 						<span class="ln-signal__ring ln-signal__ring--3"></span>
 						<span class="ln-signal__core"></span>
 						<span class="ln-signal__index">01</span>
-						<span class="ln-signal__cat">${esc(post.category)}</span>
+						<span class="ln-signal__cat">${esc(featuredPost.category)}</span>
 					</span>
 				</a>
 			</div>
@@ -297,21 +364,14 @@ function indexMain(bundle) {
 			<div class="ln-section__head">
 				<div>
 					<p class="ln-kicker">${esc(ui.latest)}</p>
-					<h2 id="posts-title">${esc(post.title)}</h2>
+					<h2 id="posts-title">${esc(featuredPost.title)}</h2>
 				</div>
 			</div>
 			<div class="ln-grid">
-				<a class="ln-card" href="${esc(bundle.postPath)}">
-					<span class="ln-card__index" aria-hidden="true">01</span>
-					<span class="ln-kicker">${esc(post.category)}</span>
-					<h3>${esc(post.title)}</h3>
-					<p>${esc(post.summary)}</p>
-					<span class="ln-card__meta"><span>${esc(post.dateLabel)}</span><span>${esc(`${post.minutes} ${ui.readSuffix}`)}</span><span class="ln-arrow" aria-hidden="true">${IA.arrow}</span></span>
-				</a>
-				${(bundle.cluster || [])
+				${cards
 					.map(
 						(item, index) => `<a class="ln-card" href="${esc(item.path)}">
-					<span class="ln-card__index" aria-hidden="true">${String(index + 2).padStart(2, "0")}</span>
+					<span class="ln-card__index" aria-hidden="true">${String(index + 1).padStart(2, "0")}</span>
 					<span class="ln-kicker">${esc(item.post.category)}</span>
 					<h3>${esc(item.post.title)}</h3>
 					<p>${esc(item.post.summary)}</p>
@@ -335,12 +395,21 @@ function postMain(bundle) {
 	const takeaways = `<aside class="ln-takeaways" aria-labelledby="key-takeaways"><h2 id="key-takeaways">${bundle.lang === "es" ? "Conclusiones clave" : "Key takeaways"}</h2><ul>${article.takeaways
 		.map((item) => `<li>${esc(item)}</li>`)
 		.join("")}</ul></aside>`;
+	const listHtml = (items, ordered) => {
+		if (!items || !items.length) return "";
+		const tag = ordered ? "ol" : "ul";
+		return `<${tag}>${items.map((item) => `<li>${item}</li>`).join("")}</${tag}>`;
+	};
 	const body = article.sections
 		.map((section) => {
 			const inner =
 				section.html === "TABLE"
 					? comparisonTable(bundle)
-					: `${(section.paragraphs || []).map((paragraph) => `<p>${paragraph}</p>`).join("")}${
+					: `${(section.paragraphs || []).map((paragraph) => `<p>${paragraph}</p>`).join("")}${listHtml(section.list, section.ordered)}${(section.paragraphsAfter || [])
+							.map((paragraph) => `<p>${paragraph}</p>`)
+							.join("")}${listHtml(section.listAfter, false)}${(section.closing || [])
+							.map((paragraph) => `<p>${paragraph}</p>`)
+							.join("")}${
 							section.cta
 								? `<p class="bl-cta"><a class="va-btn va-btn--violet" href="${esc(section.cta.href)}">${esc(section.cta.label)}</a></p>`
 								: ""
@@ -389,7 +458,7 @@ function postMain(bundle) {
 				<div>
 					<p class="ln-kicker">${esc(ui.ctaKicker)}</p>
 					<h2 id="ln-cta-title">${esc(ui.ctaTitle)}</h2>
-					<p>${esc(ui.ctaBody)} <a href="${esc(bundle.breachesHref)}">${esc(ui.footerBreaches)}</a>.</p>
+					<p>${esc(ui.ctaBody)}${ui.ctaHref ? ` <a href="${esc(ui.ctaHref)}">${esc(ui.ctaLinkLabel)}</a>.` : ` <a href="${esc(bundle.breachesHref)}">${esc(ui.footerBreaches)}</a>.`}</p>
 				</div>
 				<a class="va-btn va-btn--violet va-btn--lg" href="${esc(bundle.bookHref)}">${esc(ui.ctaButton)} ${IA.circleChevron}</a>
 			</div>
@@ -414,20 +483,12 @@ function indexJsonLd(bundle) {
 			publisher: orgRef(),
 			mainEntity: {
 				"@type": "ItemList",
-				itemListElement: [
-					{
-						"@type": "ListItem",
-						position: 1,
-						url: abs(bundle.postPath),
-						name: bundle.post.title,
-					},
-					...(bundle.cluster || []).map((item, index) => ({
-						"@type": "ListItem",
-						position: index + 2,
-						url: abs(item.path),
-						name: item.post.title,
-					})),
-				],
+				itemListElement: indexCards(bundle).map((item, index) => ({
+					"@type": "ListItem",
+					position: index + 1,
+					url: abs(item.path),
+					name: item.post.title,
+				})),
 			},
 		},
 	]);
@@ -493,6 +554,21 @@ export function blogPages() {
 			ogType: "article",
 			jsonLd: postJsonLd(bundle),
 			main: postMain(bundle),
+			progress: true,
+			page: "article",
+		});
+		const passport = passportBundle(lang);
+		const passportCanonical = abs(passport.postPath);
+		pages[`${passport.postPath.replace(/^\//, "")}index.html`] = documentShell({
+			bundle: passport,
+			title: passport.post.metaTitle,
+			description: passport.post.description,
+			canonical: passportCanonical,
+			enUrl: abs(passportPath("en")),
+			esUrl: abs(passportPath("es")),
+			ogType: "article",
+			jsonLd: postJsonLd(passport),
+			main: postMain(passport),
 			progress: true,
 			page: "article",
 		});

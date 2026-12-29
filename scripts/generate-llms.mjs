@@ -136,7 +136,12 @@ function renderLlms(root = defaultRoot) {
 		"",
 		"## Blog",
 		"",
-		link("/blog/", "HumanAuthn Blog", "Cited breach roundups and company analyses, with confirmed counts, HIBP datasets, and unverified claims labeled separately."),
+		link("/blog/", "HumanAuthn Blog", "Cited notes on identity checks and cryptography, plus breach roundups with confirmed counts, HIBP datasets, and unverified claims labeled separately."),
+		link(
+			"/blog/china-passport-issuing-certificates-rsa-keys/",
+			"Weak RSA Keys in China's Passport-Issuing Certificates",
+			"Hanno Böck recovered private keys for 58 Chinese passport Document Signer certificates. Passive Authentication, revocation checks, and why remote onboarding should not rest on one signed document.",
+		),
 		link(
 			"/blog/biggest-data-breaches-of-2026/",
 			"Biggest Data Breaches of 2026",
@@ -202,7 +207,12 @@ function renderLlms(root = defaultRoot) {
 		"",
 		"### Blog",
 		"",
-		link("/es/blog/", "Blog de HumanAuthn", "Resúmenes citados de brechas y análisis por empresa, con cifras confirmadas, conjuntos de HIBP y afirmaciones no verificadas etiquetadas por separado."),
+		link("/es/blog/", "Blog de HumanAuthn", "Notas citadas sobre comprobaciones de identidad y criptografía, y resúmenes de brechas con cifras confirmadas, conjuntos de HIBP y afirmaciones no verificadas etiquetadas por separado."),
+		link(
+			"/es/blog/china-passport-issuing-certificates-rsa-keys/",
+			"Claves RSA débiles en los certificados de emisión de pasaportes de China",
+			"Hanno Böck recuperó las claves privadas de 58 certificados Document Signer de pasaportes chinos. Autenticación pasiva, listas de revocación y por qué el alta remota no debe apoyarse en un solo documento firmado.",
+		),
 		link(
 			"/es/blog/biggest-data-breaches-of-2026/",
 			"Las mayores brechas de datos de 2026",

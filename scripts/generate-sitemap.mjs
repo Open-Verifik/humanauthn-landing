@@ -84,12 +84,21 @@ function contentDates() {
 	]) {
 		dates.set(`${ORIGIN}${path}`, "2026-12-22");
 	}
+	for (const path of [
+		"/blog/",
+		"/es/blog/",
+		"/blog/china-passport-issuing-certificates-rsa-keys/",
+		"/es/blog/china-passport-issuing-certificates-rsa-keys/",
+	]) {
+		dates.set(`${ORIGIN}${path}`, "2026-12-29");
+	}
 	return dates;
 }
 
 function blogSitemapEntries() {
 	const pairs = [
 		["/blog/", "/es/blog/"],
+		["/blog/china-passport-issuing-certificates-rsa-keys/", "/es/blog/china-passport-issuing-certificates-rsa-keys/"],
 		["/blog/biggest-data-breaches-of-2026/", "/es/blog/biggest-data-breaches-of-2026/"],
 		...["colombia", "peru", "spain", "mexico", "brazil", "usa", "uk", "canada", "australia"].map((slug) => [
 			`/blog/biggest-data-breaches-of-2026-in-${slug}/`,
@@ -154,7 +163,7 @@ export function generateSitemap(root = defaultRoot) {
 	}
 	const known = contentDates();
 	const urls = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => match[1]);
-	const expected = 225 + companies.length * 2;
+	const expected = 227 + companies.length * 2;
 	if (urls.length !== expected) {
 		throw new Error(`Expected ${expected} sitemap URLs, found ${urls.length}`);
 	}

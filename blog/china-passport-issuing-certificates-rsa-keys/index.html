@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Weak RSA Keys in China&#39;s Passport Certificates | HumanAuthn</title>
+	<meta name="description" content="Hanno Böck recovered private keys for 58 Chinese passport Document Signer certificates. What Passive Authentication still proves, why revocation checks matter, and why remote onboarding should not rest on one signed document." />
+	<meta name="robots" content="index, follow" />
+	<link rel="canonical" href="https://humanauthn.com/blog/china-passport-issuing-certificates-rsa-keys/" />
+	<link rel="alternate" hreflang="en" href="https://humanauthn.com/blog/china-passport-issuing-certificates-rsa-keys/" />
+	<link rel="alternate" hreflang="es" href="https://humanauthn.com/es/blog/china-passport-issuing-certificates-rsa-keys/" />
+	<link rel="alternate" hreflang="x-default" href="https://humanauthn.com/blog/china-passport-issuing-certificates-rsa-keys/" />
+	<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+	<meta name="theme-color" content="#ffffff" />
+	<meta property="og:site_name" content="HumanAuthn" />
+	<meta property="og:type" content="article" />
+	<meta property="og:url" content="https://humanauthn.com/blog/china-passport-issuing-certificates-rsa-keys/" />
+	<meta property="og:title" content="Weak RSA Keys in China&#39;s Passport Certificates | HumanAuthn" />
+	<meta property="og:description" content="Hanno Böck recovered private keys for 58 Chinese passport Document Signer certificates. What Passive Authentication still proves, why revocation checks matter, and why remote onboarding should not rest on one signed document." />
+	<meta property="og:image" content="https://humanauthn.com/og/og-humanauthn.png" />
+	<meta property="og:image:width" content="1200" />
+	<meta property="og:image:height" content="630" />
+	<meta property="og:image:type" content="image/png" />
+	<meta property="og:image:alt" content="HumanAuthn: Know it&#39;s your customer, on any device, without storing their face." />
+	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:site" content="@humanauthn" />
+	<meta name="twitter:title" content="Weak RSA Keys in China&#39;s Passport Certificates | HumanAuthn" />
+	<meta name="twitter:description" content="Hanno Böck recovered private keys for 58 Chinese passport Document Signer certificates. What Passive Authentication still proves, why revocation checks matter, and why remote onboarding should not rest on one signed document." />
+	<meta name="twitter:image" content="https://humanauthn.com/og/og-humanauthn.png" />
+	<meta name="twitter:image:alt" content="HumanAuthn: Know it&#39;s your customer, on any device, without storing their face." />
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap" rel="stylesheet" />
+	<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://humanauthn.com/#organization","name":"HumanAuthn","url":"https://humanauthn.com/","logo":"https://humanauthn.com/og/og-humanauthn.png","parentOrganization":{"@type":"Organization","name":"Verifik","url":"https://verifik.co"},"sameAs":["https://www.linkedin.com/company/humanauthn/","https://www.youtube.com/channel/UCVe8WbruOzlGur3UJNiwxPg","https://x.com/humanauthn"],"contactPoint":{"@type":"ContactPoint","contactType":"sales","url":"https://humanauthn.com/en/book-meeting/"}},{"@type":"WebSite","@id":"https://humanauthn.com/#website","name":"HumanAuthn","url":"https://humanauthn.com/","publisher":{"@id":"https://humanauthn.com/#organization"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://humanauthn.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://humanauthn.com/blog/"},{"@type":"ListItem","position":3,"name":"Weak RSA Keys in China's Passport-Issuing Certificates","item":"https://humanauthn.com/blog/china-passport-issuing-certificates-rsa-keys/"}]},{"@type":"BlogPosting","headline":"Weak RSA Keys in China's Passport-Issuing Certificates","description":"Hanno Böck recovered private keys for 58 Chinese passport Document Signer certificates. What Passive Authentication still proves, why revocation checks matter, and why remote onboarding should not rest on one signed document.","image":"https://humanauthn.com/og/og-humanauthn.png","datePublished":"2026-12-29","dateModified":"2026-12-29","inLanguage":"en","author":{"@id":"https://humanauthn.com/#organization"},"publisher":{"@id":"https://humanauthn.com/#organization"},"mainEntityOfPage":"https://humanauthn.com/blog/china-passport-issuing-certificates-rsa-keys/","isPartOf":{"@id":"https://humanauthn.com/#website"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does this mean anyone can forge a Chinese passport?","acceptedAnswer":{"@type":"Answer","text":"No. The published keys can sign chip data that a Passive Authentication check would accept as coming from China's issuer, unless the verifier rejects the revoked certificate. That is not the same as producing a complete passport, and no source cited here says forged passports have been used."}},{"@type":"Question","name":"Was the weakness in the passport photo or the biometric check?","acceptedAnswer":{"@type":"Answer","text":"No. Böck found weak RSA key generation in passport-issuing certificates. Faces and biometrics are not the flaw. A face match against a photo stored on a forged chip would not catch an attacker who put their own photo on that chip."}},{"@type":"Question","name":"Have the affected certificates been revoked?","acceptedAnswer":{"@type":"Answer","text":"Böck reported that ICAO told him on 18 December 2026 that the affected certificates had been added to a Certificate Revocation List. On 29 December 2026, the China CRL at the CHN.crl addresses listed all 58 Document Signer serial numbers from his published China set. Verifiers still need to load that list."}},{"@type":"Question","name":"Would HumanID have detected these weak keys?","acceptedAnswer":{"@type":"Answer","text":"No. HumanID is a live face check with liveness and a 1:1 match. It does not inspect RSA key generation. Its role here is after document verification: bind later access and recovery to the enrolled person who is present."}}]}]}</script>
+</head>
+<body class="va page-learning page-blog" data-page="article">
+	<a class="ln-skip" href="#main">Skip to content</a>
+	
+	<header class="ln-header mega-host">
+		<div class="va-container ln-header__inner">
+			<a class="va-logo va-logo--play" href="/" aria-label="HumanAuthn home"><span class="va-logo__text">Human<span class="va-logo__lambda">Λ</span>uthn</span></a>
+			<nav class="mega-nav mega-nav--light" aria-label="Main"><button type="button" class="mega-trigger" id="mega-trigger-products" aria-expanded="false" aria-controls="mega-panel-products" aria-haspopup="true" data-mega-trigger>Products<span class="mega-chevron" aria-hidden="true">
+		<img class="mega-chevron__right mega-chevron__right--dark" src="/menu/nav-trigger-chevron-16.svg" alt="" width="16" height="16.6667" />
+		<img class="mega-chevron__down mega-chevron__down--dark" src="/menu/nav-trigger-chevron-active-16.svg" alt="" width="16" height="16.6667" />
+		<img class="mega-chevron__right mega-chevron__right--light" src="/menu/nav-trigger-chevron-active-16.svg" alt="" width="16" height="16.6667" />
+		<img class="mega-chevron__down mega-chevron__down--light" src="/menu/nav-trigger-chevron-16.svg" alt="" width="16" height="16.6667" />
+	</span></button><button type="button" class="mega-trigger" id="mega-trigger-solutions" aria-expanded="false" aria-controls="mega-panel-solutions" aria-haspopup="true" data-mega-trigger>Solutions<span class="mega-chevron" aria-hidden="true">
+		<img class="mega-chevron__right mega-chevron__right--dark" src="/menu/nav-trigger-chevron-16.svg" alt="" width="16" height="16.6667" />
+		<img class="mega-chevron__down mega-chevron__down--dark" src="/menu/nav-trigger-chevron-active-16.svg" alt="" width="16" height="16.6667" />
+		<img class="mega-chevron__right mega-chevron__right--light" src="/menu/nav-trigger-chevron-active-16.svg" alt="" width="16" height="16.6667" />
+		<img class="mega-chevron__down mega-chevron__down--light" src="/menu/nav-trigger-chevron-16.svg" alt="" width="16" height="16.6667" />
+	</span></button><button type="button" class="mega-trigger" id="mega-trigger-resources" aria-expanded="false" aria-controls="mega-panel-resources" aria-haspopup="true" data-mega-trigger>Resources<span class="mega-chevron" aria-hidden="true">
+		<img class="mega-chevron__right mega-chevron__right--dark" src="/menu/nav-trigger-chevron-16.svg" alt="" width="16" height="16.6667" />
+		<img class="mega-chevron__down mega-chevron__down--dark" src="/menu/nav-trigger-chevron-active-16.svg" alt="" width="16" height="16.6667" />
+		<img class="mega-chevron__right mega-chevron__right--light" src="/menu/nav-trigger-chevron-active-16.svg" alt="" width="16" height="16.6667" />
+		<img class="mega-chevron__down mega-chevron__down--light" src="/menu/nav-trigger-chevron-16.svg" alt="" width="16" height="16.6667" />
+	</span></button><button type="button" class="mega-trigger" id="mega-trigger-company" aria-expanded="false" aria-controls="mega-panel-company" aria-haspopup="true" data-mega-trigger>Company<span class="mega-chevron" aria-hidden="true">
+		<img class="mega-chevron__right mega-chevron__right--dark" src="/menu/nav-trigger-chevron-16.svg" alt="" width="16" height="16.6667" />
+		<img class="mega-chevron__down mega-chevron__down--dark" src="/menu/nav-trigger-chevron-active-16.svg" alt="" width="16" height="16.6667" />
+		<img class="mega-chevron__right mega-chevron__right--light" src="/menu/nav-trigger-chevron-active-16.svg" alt="" width="16" height="16.6667" />
+		<img class="mega-chevron__down mega-chevron__down--light" src="/menu/nav-trigger-chevron-16.svg" alt="" width="16" height="16.6667" />
+	</span></button></nav>
+			<div class="ln-header__actions"><div class="va-lang">
+		<button type="button" class="va-lang__btn" aria-label="Language" aria-expanded="false" aria-haspopup="true" data-dropdown><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span class="va-lang__code">EN</span></button>
+		<div class="va-nav__menu va-nav__menu--right">
+			<button type="button" data-lang="es" data-lang-href="/es/blog/china-passport-issuing-certificates-rsa-keys/" hreflang="es" lang="es">Español</button>
+			<button type="button" data-lang="en" class="is-active" hreflang="en" lang="en">English</button>
+		</div>
+	</div>
+				<a class="va-btn va-btn--violet va-btn--sm ln-book" href="/en/book-meeting/">Book a meeting</a>
+				<button type="button" class="ln-burger" aria-expanded="false" aria-controls="ln-mobile" data-menu data-label-open="Open menu" data-label-close="Close menu">
+					<span class="ln-sr">Open menu</span>
+					<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+				</button>
+			</div>
+		</div>
+		<div class="mega-slot"><div class="va-container mega-slot__inner"><div class="mega-panel mega-panel--wide" id="mega-panel-products" role="region" aria-labelledby="mega-trigger-products" inert>
+		<div class="mega-panel__card"><div class="mega-cols"><div class="mega-col">
+				<div class="mega-col__head"><img src="/menu/menu-icon-products-identity-access.svg" alt="" width="16" height="16" /><span class="mega-col__label mega-col__label--stack">IDENTITY &amp; ACCESS<br />MANAGEMENT</span></div>
+				<div class="mega-col__items"><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><a class="mega-link" href="/products/passwordless-login/">Passwordless Login</a></div><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><a class="mega-link" href="/products/passwordless-sso/">Single Sign On (SSO)</a></div><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><a class="mega-link" href="/products/face-authentication/">Face Authentication</a></div><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><a class="mega-link" href="/products/digital-id-platform/">Digital ID</a></div></div>
+			</div><div class="mega-col">
+				<div class="mega-col__head"><img src="/menu/menu-icon-lock-security-usecase.svg" alt="" width="16" height="16" /><span class="mega-col__label">SECURITY</span></div>
+				<div class="mega-col__items"><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><a class="mega-link" href="/products/data-encryption/">Data Encryption</a></div><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><a class="mega-link" href="/products/public-key-infrastructure/">Public Key Infrastructure (PKI)</a></div></div>
+			</div><div class="mega-col">
+				<div class="mega-col__head"><img src="/menu/menu-icon-products-capabilities.svg" alt="" width="16" height="16" /><span class="mega-col__label">CAPABILITIES</span></div>
+				<div class="mega-col__items"><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><a class="mega-link" href="/products/verifiable-credentials/">Verifiable Credentials</a></div><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">Proof of Humanity</span></div></div>
+			</div><div class="mega-feature">
+		<div class="mega-feature__head">
+			<span class="mega-feature__label">FEATURED</span>
+			<span class="mega-feature__slot" aria-hidden="true"></span>
+		</div>
+		<div class="mega-feature__body">
+			<div class="mega-card">
+				<div class="mega-card__copy">
+					<p class="mega-card__eyebrow">Discover Human Authn</p>
+					<p class="mega-card__title"><span>Secure every</span><span>digital interaction.</span></p>
+				</div>
+				<span class="mega-card__btn" aria-disabled="true"><img class="mega-card__glow" src="/menu/menu-featured-button-glow.svg" alt="" width="163" height="45" /><span>Explore solution</span><img class="mega-card__arrow" src="/menu/menu-featured-button-arrow-16.svg" alt="" width="16" height="16" /></span>
+			</div>
+			<p class="mega-card__caption">Explore identity, security and authentication in one place.</p>
+		</div>
+	</div></div><div class="mega-foot">
+		<p class="mega-foot__note">Identity · Authentication · Data security</p>
+		<span class="mega-foot__docs" aria-disabled="true"><span class="mega-foot__docs-label">Developer documentation </span><span class="mega-foot__arrow" aria-hidden="true">↗</span></span>
+	</div></div>
+	</div><div class="mega-panel mega-panel--wide" id="mega-panel-solutions" role="region" aria-labelledby="mega-trigger-solutions" inert>
+		<div class="mega-panel__card"><div class="mega-cols"><div class="mega-col">
+				<div class="mega-col__head"><img src="/menu/menu-icon-solutions-identity-type.svg" alt="" width="16" height="16" /><span class="mega-col__label">BY IDENTITY TYPE</span></div>
+				<div class="mega-col__items"><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><a class="mega-link" href="/solutions/customer-iam/">Customer IAM</a></div><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">Workforce IAM</span></div></div>
+			</div><div class="mega-col">
+				<div class="mega-col__head"><img src="/menu/menu-icon-lock-security-usecase.svg" alt="" width="16" height="16" /><span class="mega-col__label">BY USE CASE</span></div>
+				<div class="mega-col__items"><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">Reusable eKYC</span></div><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">Account Recovery</span></div><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">Fraud Prevention</span></div></div>
+			</div><div class="mega-col">
+				<div class="mega-col__head"><img src="/menu/menu-icon-solutions-industry.svg" alt="" width="16" height="16" /><span class="mega-col__label">BY INDUSTRY</span></div>
+				<div class="mega-col__items"><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">Banking</span></div><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">Fintech</span></div><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">Ticketing</span></div><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">E-commerce</span></div><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">eGaming &amp; Casinos</span></div><div class="mega-linkwrap"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">Crypto &amp; Web3</span></div></div>
+			</div><div class="mega-feature">
+		<div class="mega-feature__head">
+			<span class="mega-feature__label">FEATURED</span>
+			<span class="mega-feature__slot" aria-hidden="true"></span>
+		</div>
+		<div class="mega-feature__body">
+			<div class="mega-card">
+				<div class="mega-card__copy">
+					<p class="mega-card__eyebrow">Discover Human Authn</p>
+					<p class="mega-card__title"><span>Secure every</span><span>digital interaction.</span></p>
+				</div>
+				<a class="mega-card__btn" href="/products/digital-id-platform/"><img class="mega-card__glow" src="/menu/menu-featured-button-glow.svg" alt="" width="163" height="45" /><span>Digital ID</span><img class="mega-card__arrow" src="/menu/menu-featured-button-arrow-16.svg" alt="" width="16" height="16" /></a>
+			</div>
+			<p class="mega-card__caption">Explore identity, security and authentication in one place.</p>
+		</div>
+	</div></div><div class="mega-foot">
+		<p class="mega-foot__note">Identity · Authentication · Data security</p>
+		<span class="mega-foot__docs" aria-disabled="true"><span class="mega-foot__docs-label">Developer documentation </span><span class="mega-foot__arrow" aria-hidden="true">↗</span></span>
+	</div></div>
+	</div><div class="mega-panel mega-panel--narrow" id="mega-panel-resources" role="region" aria-labelledby="mega-trigger-resources" inert>
+		<div class="mega-panel__card"><div class="mega-cols mega-cols--narrow">
+		<div class="mega-col mega-col--links">
+			<div class="mega-col__spacer" aria-hidden="true"></div>
+			<div class="mega-col__items mega-col__items--narrow"><div class="mega-linkwrap mega-linkwrap--narrow"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><a class="mega-link" href="/blog/">Blog</a></div><div class="mega-linkwrap mega-linkwrap--narrow"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><a class="mega-link" href="/learning/">Learning Center</a></div><div class="mega-linkwrap mega-linkwrap--narrow"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><a class="mega-link" href="/signature-generator/">Signature Generator</a></div><div class="mega-linkwrap mega-linkwrap--narrow"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><a class="mega-link" href="/data-breaches/">Data Breaches</a></div><div class="mega-linkwrap mega-linkwrap--narrow"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">Documentation</span></div><div class="mega-linkwrap mega-linkwrap--narrow"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">Comparison</span></div><div class="mega-linkwrap mega-linkwrap--narrow"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">Case Studies</span></div><div class="mega-linkwrap mega-linkwrap--narrow"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">Security</span></div></div>
+		</div>
+		<div class="mega-feature">
+		<div class="mega-feature__head">
+			<span class="mega-feature__label">FEATURED</span>
+			<span class="mega-feature__slot" aria-hidden="true"></span>
+		</div>
+		<div class="mega-feature__body">
+			<div class="mega-card">
+				<div class="mega-card__copy">
+					<p class="mega-card__eyebrow">Discover Human Authn</p>
+					<p class="mega-card__title"><span>Secure every</span><span>digital interaction.</span></p>
+				</div>
+				<span class="mega-card__btn" aria-disabled="true"><img class="mega-card__glow" src="/menu/menu-featured-button-glow.svg" alt="" width="163" height="45" /><span>Explore solution</span><img class="mega-card__arrow" src="/menu/menu-featured-button-arrow-16.svg" alt="" width="16" height="16" /></span>
+			</div>
+			<p class="mega-card__caption">Explore identity, security and authentication in one place.</p>
+		</div>
+	</div>
+	</div><div class="mega-foot">
+		<p class="mega-foot__note">Identity · Authentication · Data security</p>
+		<span class="mega-foot__docs" aria-disabled="true"><span class="mega-foot__docs-label">Developer documentation </span><span class="mega-foot__arrow" aria-hidden="true">↗</span></span>
+	</div></div>
+	</div><div class="mega-panel mega-panel--narrow" id="mega-panel-company" role="region" aria-labelledby="mega-trigger-company" inert>
+		<div class="mega-panel__card"><div class="mega-cols mega-cols--narrow">
+		<div class="mega-col mega-col--links">
+			<div class="mega-col__spacer" aria-hidden="true"></div>
+			<div class="mega-col__items mega-col__items--narrow"><div class="mega-linkwrap mega-linkwrap--narrow"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">About Us</span></div><div class="mega-linkwrap mega-linkwrap--narrow"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">Contact</span></div><div class="mega-linkwrap mega-linkwrap--narrow"><img class="mega-link__glow" src="/menu/menu-item-hover-glow.svg" alt="" width="384" height="82" /><span class="mega-link" aria-disabled="true">Request Demo</span></div></div>
+		</div>
+		<div class="mega-feature">
+		<div class="mega-feature__head">
+			<span class="mega-feature__label">FEATURED</span>
+			<span class="mega-feature__slot" aria-hidden="true"></span>
+		</div>
+		<div class="mega-feature__body">
+			<div class="mega-card">
+				<div class="mega-card__copy">
+					<p class="mega-card__eyebrow">Discover Human Authn</p>
+					<p class="mega-card__title"><span>Secure every</span><span>digital interaction.</span></p>
+				</div>
+				<span class="mega-card__btn" aria-disabled="true"><img class="mega-card__glow" src="/menu/menu-featured-button-glow.svg" alt="" width="163" height="45" /><span>Explore solution</span><img class="mega-card__arrow" src="/menu/menu-featured-button-arrow-16.svg" alt="" width="16" height="16" /></span>
+			</div>
+			<p class="mega-card__caption">Explore identity, security and authentication in one place.</p>
+		</div>
+	</div>
+	</div><div class="mega-foot">
+		<p class="mega-foot__note">Identity · Authentication · Data security</p>
+		<span class="mega-foot__docs" aria-disabled="true"><span class="mega-foot__docs-label">Developer documentation </span><span class="mega-foot__arrow" aria-hidden="true">↗</span></span>
+	</div></div>
+	</div></div></div>
+		<div class="ln-mobile" id="ln-mobile" data-mobile-menu hidden>
+			<div class="mega-acc">
+			<button type="button" class="mega-acc__trigger" aria-expanded="false" aria-controls="mega-acc-products" data-mega-acc>Products<img class="mega-acc__chev" src="/menu/nav-trigger-chevron-active-16.svg" alt="" width="16" height="16.6667" /></button>
+			<div class="mega-acc__panel" id="mega-acc-products" hidden>
+				<p class="mega-acc__label">IDENTITY &amp; ACCESS MANAGEMENT</p><a class="mega-link" href="/products/passwordless-login/">Passwordless Login</a><a class="mega-link" href="/products/passwordless-sso/">Single Sign On (SSO)</a><a class="mega-link" href="/products/face-authentication/">Face Authentication</a><a class="mega-link" href="/products/digital-id-platform/">Digital ID</a><p class="mega-acc__label">SECURITY</p><a class="mega-link" href="/products/data-encryption/">Data Encryption</a><a class="mega-link" href="/products/public-key-infrastructure/">Public Key Infrastructure (PKI)</a><p class="mega-acc__label">CAPABILITIES</p><a class="mega-link" href="/products/verifiable-credentials/">Verifiable Credentials</a><span class="mega-link" aria-disabled="true">Proof of Humanity</span>
+				<p class="mega-acc__label">FEATURED</p>
+				<span class="mega-link" aria-disabled="true">Explore solution</span>
+				<span class="mega-link" aria-disabled="true">Developer documentation</span>
+			</div>
+		</div><div class="mega-acc">
+			<button type="button" class="mega-acc__trigger" aria-expanded="false" aria-controls="mega-acc-solutions" data-mega-acc>Solutions<img class="mega-acc__chev" src="/menu/nav-trigger-chevron-active-16.svg" alt="" width="16" height="16.6667" /></button>
+			<div class="mega-acc__panel" id="mega-acc-solutions" hidden>
+				<p class="mega-acc__label">BY IDENTITY TYPE</p><a class="mega-link" href="/solutions/customer-iam/">Customer IAM</a><span class="mega-link" aria-disabled="true">Workforce IAM</span><p class="mega-acc__label">BY USE CASE</p><span class="mega-link" aria-disabled="true">Reusable eKYC</span><span class="mega-link" aria-disabled="true">Account Recovery</span><span class="mega-link" aria-disabled="true">Fraud Prevention</span><p class="mega-acc__label">BY INDUSTRY</p><span class="mega-link" aria-disabled="true">Banking</span><span class="mega-link" aria-disabled="true">Fintech</span><span class="mega-link" aria-disabled="true">Ticketing</span><span class="mega-link" aria-disabled="true">E-commerce</span><span class="mega-link" aria-disabled="true">eGaming &amp; Casinos</span><span class="mega-link" aria-disabled="true">Crypto &amp; Web3</span>
+				<p class="mega-acc__label">FEATURED</p>
+				<a class="mega-link" href="/products/digital-id-platform/">Digital ID</a>
+				<span class="mega-link" aria-disabled="true">Developer documentation</span>
+			</div>
+		</div><div class="mega-acc">
+			<button type="button" class="mega-acc__trigger" aria-expanded="false" aria-controls="mega-acc-resources" data-mega-acc>Resources<img class="mega-acc__chev" src="/menu/nav-trigger-chevron-active-16.svg" alt="" width="16" height="16.6667" /></button>
+			<div class="mega-acc__panel" id="mega-acc-resources" hidden>
+				<a class="mega-link" href="/blog/">Blog</a><a class="mega-link" href="/learning/">Learning Center</a><a class="mega-link" href="/signature-generator/">Signature Generator</a><a class="mega-link" href="/data-breaches/">Data Breaches</a><span class="mega-link" aria-disabled="true">Documentation</span><span class="mega-link" aria-disabled="true">Comparison</span><span class="mega-link" aria-disabled="true">Case Studies</span><span class="mega-link" aria-disabled="true">Security</span>
+				<p class="mega-acc__label">FEATURED</p>
+				<span class="mega-link" aria-disabled="true">Explore solution</span>
+				<span class="mega-link" aria-disabled="true">Developer documentation</span>
+			</div>
+		</div><div class="mega-acc">
+			<button type="button" class="mega-acc__trigger" aria-expanded="false" aria-controls="mega-acc-company" data-mega-acc>Company<img class="mega-acc__chev" src="/menu/nav-trigger-chevron-active-16.svg" alt="" width="16" height="16.6667" /></button>
+			<div class="mega-acc__panel" id="mega-acc-company" hidden>
+				<span class="mega-link" aria-disabled="true">About Us</span><span class="mega-link" aria-disabled="true">Contact</span><span class="mega-link" aria-disabled="true">Request Demo</span>
+				<p class="mega-acc__label">FEATURED</p>
+				<span class="mega-link" aria-disabled="true">Explore solution</span>
+				<span class="mega-link" aria-disabled="true">Developer documentation</span>
+			</div>
+		</div>
+			<div class="va-lang">
+		<button type="button" class="va-lang__btn" aria-label="Language" aria-expanded="false" aria-haspopup="true" data-dropdown><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span class="va-lang__code">EN</span></button>
+		<div class="va-nav__menu va-nav__menu--right">
+			<button type="button" data-lang="es" data-lang-href="/es/blog/china-passport-issuing-certificates-rsa-keys/" hreflang="es" lang="es">Español</button>
+			<button type="button" data-lang="en" class="is-active" hreflang="en" lang="en">English</button>
+		</div>
+	</div>
+			<a class="va-btn va-btn--violet" href="/en/book-meeting/">Book a meeting</a>
+		</div>
+	</header>
+	<div class="ln-progress" aria-hidden="true"><span data-progress></span></div>
+	<main id="main">
+		
+	<article class="ln-entry">
+		<header class="ln-entry__head">
+			<div class="va-container ln-entry__intro">
+				<nav class="ln-crumbs" aria-label="Breadcrumb">
+					<ol>
+						<li><a href="/">Home</a></li>
+						<li><a href="/blog/">Blog</a></li>
+						<li aria-current="page">Weak RSA Keys in China&#39;s Passport-Issuing Certificates</li>
+					</ol>
+				</nav>
+				<p class="ln-kicker"><a href="/blog/">Passport security</a></p>
+				<h1>Weak RSA Keys in China&#39;s Passport-Issuing Certificates</h1>
+				<p class="ln-byline">
+					<time datetime="2026-12-29">December 29, 2026</time>
+					<span>14 min read</span>
+					<a rel="author" href="/">HumanAuthn</a>
+					<a class="bl-lang" href="/es/blog/china-passport-issuing-certificates-rsa-keys/" hreflang="es">Leer en español</a>
+				</p>
+				<p class="ln-definition">On 28 December 2026, Hanno Böck published private keys for 58 Chinese passport-issuing certificates. Twenty RSA keys fall to Fermat factorization. Thirty-eight share a prime factor. A verifier that checks only the chip signature, and skips the revocation list, could accept chip data signed with those keys.</p>
+			</div>
+		</header>
+		<div class="va-container ln-entry__grid">
+			<nav class="ln-toc" aria-label="On this page">
+				<p class="ln-toc__label">On this page</p>
+				<button type="button" class="ln-toc__toggle" aria-expanded="true" aria-controls="ln-toc-list">On this page</button>
+				<ol id="ln-toc-list"><li><a href="#summary">Short summary</a></li><li><a href="#chip-checks">What a passport chip signature actually proves</a></li><li><a href="#fermat">Fermat factorization, in plain language</a></li><li><a href="#gcd">Shared primes and the GCD calculation</a></li><li><a href="#scope">What this finding does and does not mean</a></li><li><a href="#timeline">Disclosure timeline</a></li><li><a href="#crl">Revocation lists and the broken CRL addresses</a></li><li><a href="#roca">A separate ROCA finding for a North Korean CSCA</a></li><li><a href="#verifiers">What organizations that verify passports should do</a></li><li><a href="#humanid">Where HumanID fits after the document check</a></li><li><a href="#faq">FAQ</a></li><li><a href="#sources">Sources</a></li></ol>
+			</nav>
+			<div class="ln-prose"><div class="ln-prose__intro"><p>On 28 December 2026, security researcher Hanno Böck published <a href="https://blog.hboeck.de/archives/911-Insecure-RSA-Keys-in-Chinas-Passport-issuing-certificates.html">Insecure RSA Keys in China's Passport-issuing certificates</a>. He reported two separate flaws in RSA keys used by passport-issuing certificates for China. Both flaws let him recover the private key. He published the affected certificates and the recovered private keys.</p><p>The accurate reading is narrower than viral summaries that say anyone can forge a Chinese passport. With these private keys, an attacker could produce chip data that a verifier relying only on Passive Authentication signature checks would accept as signed by China's issuer, unless the verifier checks the revocation list. The weakness is in key generation for issuing certificates. It is not a flaw in faces or biometrics. No source cited here says forged passports have been used.</p></div><aside class="ln-takeaways" aria-labelledby="key-takeaways"><h2 id="key-takeaways">Key takeaways</h2><ul><li>Passport chips carry data signed by a Document Signer. ICAO publishes those issuance certificates and the revocation lists used to check them.</li><li>Böck found 20 Chinese passport-issuing certificates whose RSA primes sit too close together, so Fermat factorization recovers the private key.</li><li>He found 38 further certificates that share a prime factor with another key, so a greatest-common-divisor calculation recovers the private key.</li><li>ICAO told him on 18 December 2026 that the affected certificates had been added to a Certificate Revocation List. A verifier that skips that list can still treat a signature from a revoked key as valid.</li><li>The CRL addresses written into the affected certificates return 404. The working China CRL files end in CHN.crl. Böck does not know whether passport-checking systems follow the embedded URLs.</li><li>A live face match against the photo on the chip does not catch this case if the forged chip carries the attacker&#39;s own photo. Remote onboarding should not rest on one signed document.</li><li>HumanID does not detect weak issuer keys. After identity is verified, it binds later access and recovery to a live, enrolled person.</li></ul></aside><section><h2 id="summary">Short summary</h2><p>Modern passport chips hold cryptographically signed data. The International Civil Aviation Organization publishes the certificates used to issue those signatures, and the Certificate Revocation Lists that say which certificates should no longer be trusted. Böck examined China's published passport-issuing certificates and found two key-generation failures.</p><p>Twenty certificates use RSA keys that Fermat factorization can break, because the two prime factors are too close together. Thirty-eight certificates share a prime factor with another key, so the private key can be recovered with a greatest-common-divisor calculation. He used Nadia Heninger's fastgcd tool for that search. In both cases the private key follows once the primes are known.</p><p>He reported both findings to ICAO and to China's CNCERT on 24 and 26 October 2026. ICAO replied on 18 December 2026 that the affected certificates had been added to a Certificate Revocation List, and asked him to consider not disclosing. He declined. His open-source tool <a href="https://badkeys.info/">badkeys</a> detects the flaws described in the post. Shared primes are detected only when badkeys already knows the prime factors. He added the China passport factors in the latest release.</p></section><section><h2 id="chip-checks">What a passport chip signature actually proves</h2><p>ICAO Doc 9303 describes Passive Authentication as a signature check. The chip stores a Document Security Object. That object holds hashes of the chip's data groups and is signed by the issuing State. An inspection system verifies the Document Signer certificate, then uses that public key to verify the signature, then hashes the data groups and compares them with the signed hashes. Passive Authentication shows that the signed contents are authentic and unchanged. Doc 9303 also states that it does not prevent an exact copy of the chip contents or chip substitution.</p><p>ICAO's PKD FAQ describes the same chain of trust: check the chip signature with the Document Signer certificate, validate that certificate against the country's Country Signing CA, and prove that the certificates used do not appear on a current Certificate Revocation List. Doc 9303 Part 12 requires each Country Signing CA to issue a CRL at least every 90 days.</p><p>Active Authentication and Chip Authentication are separate checks. They ask the chip to prove it holds a private key of its own. Passive Authentication does not do that. A signature that verifies only shows that someone with the Document Signer private key signed those hashes.</p></section><section><h2 id="fermat">Fermat factorization, in plain language</h2><p>An RSA public key includes a large number, the modulus, made by multiplying two secret primes. The private key can be rebuilt if those primes are recovered. For well-generated primes, that split is hard. Fermat's method is a shortcut that works only when the two primes sit unusually close together.</p><p>The idea is simple. The square root of the modulus is a good first guess for the midpoint between two close primes. The algorithm starts there and walks outward until it finds a split. Böck notes that the method is straightforward to implement, and that the square root of such a modulus is already a good guess for the factors. This is a failure of key generation. A correctly generated RSA key of the same size is not broken by this shortcut. The site's <a href="/learning/glossary/rsa-2048/">RSA-2048</a> glossary entry and the guide <a href="/learning/cybersecurity/if-rsa-2048-were-broken/">If RSA-2048 Were Broken</a> cover ordinary RSA key size separately from this generation bug.</p><p>In 2022 Böck found a similar flaw in keys generated by printers that used Rambus's SafeZone library. He does not know whether the Chinese passport certificates came from that library or from another implementation with a similar bug.</p></section><section><h2 id="gcd">Shared primes and the GCD calculation</h2><p>The second flaw is different. If two distinct RSA keys share one prime, the greatest common divisor of the two moduli is that shared prime. Once one prime is known, the other prime of each key follows by division, and both private keys can be rebuilt. Böck used Nadia Heninger's fastgcd tool to find the shared factors among the China certificates.</p><p>He does not know which product generated these keys. He notes that shared primes are often linked to early-boot entropy weaknesses in old Linux kernels, and that similar flaws have appeared elsewhere. In 2013, researchers showed that some government chip cards in Taiwan shared primes. Böck adds that those Taiwanese primes contained repeating byte patterns he has not seen in the China passport factors.</p></section><section><h2 id="scope">What this finding does and does not mean</h2><p>The recovered keys belong to passport-issuing certificates, the Document Signer certificates that sign chip data. They are not a break of RSA as a general algorithm, and they are not a break of China's Country Signing CA in Böck's report. The certificates he published list China Passport Country Signing Certificate as the issuer.</p><p>A verifier that checks the Document Signer signature, and that does not reject a revoked certificate, could accept chip data signed with one of these keys as signed by China's issuer. That is the Passive Authentication risk. It is not a demonstration that a complete passport booklet, a border interview, or every national inspection system would accept a forgery. No source cited here reports that forged passports have been used.</p><p>A reader comment on Böck's post, not a finding by Böck, noted that many banks and fintech apps open accounts remotely by reading an ePassport over NFC. That observation matters because a remote flow may rely on the chip signature and the photo stored on the chip. If a forged chip carries the attacker's own photo, a face match against that photo alone would not catch the forgery. The live person would match the photo the attacker placed on the chip.</p></section><section><h2 id="timeline">Disclosure timeline</h2><p>The dates below are the dates Böck published, plus two checks made for this article on 29 December 2026.</p><ol><li>24 and 26 October 2026: Böck reported both China key flaws to ICAO and to China's CNCERT.</li><li>18 December 2026: ICAO replied that the affected certificates had been added to a Certificate Revocation List, and asked him to consider not disclosing. He declined.</li><li>28 December 2026: Böck published the findings, the affected certificates, and the recovered private keys.</li><li>29 December 2026: a GET request to the CRL addresses embedded in the affected certificates, ending in CHN_CHN.crl, returned 404. The addresses ending in CHN.crl returned a CRL. All 58 Document Signer serial numbers in Böck's published China set appear on that list, with revocation dates of 29 November 2026. The CRL last-update time is 29 November 2026.</li></ol></section><section><h2 id="crl">Revocation lists and the broken CRL addresses</h2><p>X.509 certificates can embed CRL addresses. Böck found these addresses in the affected certificates:</p><ul><li><a href="https://pkddownload1.icao.int/CRLs/CHN_CHN.crl">https://pkddownload1.icao.int/CRLs/CHN_CHN.crl</a></li><li><a href="https://pkddownload2.icao.int/CRLs/CHN_CHN.crl">https://pkddownload2.icao.int/CRLs/CHN_CHN.crl</a></li></ul><p>He reported that those addresses return 404, and that the working addresses are:</p><ul><li><a href="https://pkddownload1.icao.int/CRLs/CHN.crl">https://pkddownload1.icao.int/CRLs/CHN.crl</a></li><li><a href="https://pkddownload2.icao.int/CRLs/CHN.crl">https://pkddownload2.icao.int/CRLs/CHN.crl</a></li></ul><p>He does not know whether passport-checking systems use the embedded CRL addresses in practice. CRLs are also part of the eMRTD PKI Objects download on the ICAO PKD site. A verifier that never loads a current CRL, or that only follows the embedded address and treats a 404 as "no revocation information," can miss the revocation.</p></section><section><h2 id="roca">A separate ROCA finding for a North Korean CSCA</h2><p>Böck also reported that a North Korean Country Signing CA uses a 4096-bit RSA key affected by ROCA, the 2017 Infineon key-generation flaw. He was apparently not the first to find it. Unlike the Fermat and GCD cases, large ROCA keys cannot be broken easily. This finding is separate from the China Document Signer keys. It does not mean the North Korean CA key has been recovered.</p></section><section><h2 id="verifiers">What organizations that verify passports should do</h2><p>A document signature is only as strong as the issuer key that produced it, and as the checks that decide whether that key is still trusted. Organizations that read passport chips should treat the following as current operational work, not as a product claim.</p><ul><li>Load current ICAO PKD material, including Document Signer certificates, Country Signing CA certificates, and CRLs. Do not rely only on a CRL address embedded in a certificate.</li><li>Reject a Document Signer certificate that appears on the current CRL, even if the chip signature itself verifies.</li><li>Scan issuer certificates with a weak-key tool such as badkeys. Fermat and ROCA keys can be detected from the public key. Shared primes can be detected when the tool already knows the factors.</li><li>Where the chip supports it, run Active Authentication or Chip Authentication in addition to Passive Authentication. Those checks address chip substitution. They do not replace a CRL check of the Document Signer.</li><li>Cross-check the document data with other sources required by the organization's own identity-proofing rules. A single signed chip is one input.</li></ul></section><section><h2 id="humanid">Where HumanID fits after the document check</h2><p>Remote onboarding should not rest on one signed document. The China finding is a reminder that the issuer key can fail even when the signature math is implemented correctly. HumanID does not scan certificates, does not run Fermat or GCD tests, and would not have detected these weak keys.</p><p>A face match against the chip photo is also the wrong sole defense here. If forged chip data carries the attacker's photo, that match can succeed. The useful later step is to bind the account to a real, present person after the document has been checked.</p><p><a href="/products/face-authentication/">HumanAuthn face authentication</a> checks a live face with liveness and a 1:1 match. Fuzzy extractors rebuild a key from that live face. No face template is stored. The resulting tokens can be revoked and reissued, and the product pages describe them as unlinkable across services. Encryption is described as quantum-safe. The <a href="/products/digital-id-platform/">digital ID platform</a> uses the same live check so a verified identity can be reused, which the site calls reusable eKYC. <a href="/products/verifiable-credentials/">Verifiable credentials</a> add a live 1:1 face check that proves the holder. <a href="/products/public-key-infrastructure/">HumanAuthn PKI</a> rebuilds keys from a live face rather than tying them to one device.</p><p>That is a different job from passport cryptography. After verification, later login and recovery can depend on the enrolled person being present, rather than on reading the same document again. A related border-system case, where encryption did not save records after an access-check failure, is covered in <a href="/learning/cybersecurity/god-mode-at-the-border/">God Mode at the Border</a>.</p><p class="bl-cta"><a class="va-btn va-btn--violet" href="/en/book-meeting/">Book a meeting</a></p></section><section class="ln-faq" id="faq" aria-labelledby="faq-title">
+		<h2 id="faq-title">FAQ</h2>
+		<details class="ln-faq__item" id="faq-forge" open>
+			<summary>
+				<h3>Does this mean anyone can forge a Chinese passport?</h3>
+				<span class="ln-faq__icon" aria-hidden="true"><span class="ln-faq__plus">+</span><span class="ln-faq__times">×</span></span>
+			</summary>
+			<div class="ln-faq__answer"><p>No. The published keys can sign chip data that a Passive Authentication check would accept as coming from China&#39;s issuer, unless the verifier rejects the revoked certificate. That is not the same as producing a complete passport, and no source cited here says forged passports have been used.</p></div>
+		</details><details class="ln-faq__item" id="faq-biometric">
+			<summary>
+				<h3>Was the weakness in the passport photo or the biometric check?</h3>
+				<span class="ln-faq__icon" aria-hidden="true"><span class="ln-faq__plus">+</span><span class="ln-faq__times">×</span></span>
+			</summary>
+			<div class="ln-faq__answer"><p>No. Böck found weak RSA key generation in passport-issuing certificates. Faces and biometrics are not the flaw. A face match against a photo stored on a forged chip would not catch an attacker who put their own photo on that chip.</p></div>
+		</details><details class="ln-faq__item" id="faq-revoked">
+			<summary>
+				<h3>Have the affected certificates been revoked?</h3>
+				<span class="ln-faq__icon" aria-hidden="true"><span class="ln-faq__plus">+</span><span class="ln-faq__times">×</span></span>
+			</summary>
+			<div class="ln-faq__answer"><p>Böck reported that ICAO told him on 18 December 2026 that the affected certificates had been added to a Certificate Revocation List. On 29 December 2026, the China CRL at the CHN.crl addresses listed all 58 Document Signer serial numbers from his published China set. Verifiers still need to load that list.</p></div>
+		</details><details class="ln-faq__item" id="faq-humanid">
+			<summary>
+				<h3>Would HumanID have detected these weak keys?</h3>
+				<span class="ln-faq__icon" aria-hidden="true"><span class="ln-faq__plus">+</span><span class="ln-faq__times">×</span></span>
+			</summary>
+			<div class="ln-faq__answer"><p>No. HumanID is a live face check with liveness and a 1:1 match. It does not inspect RSA key generation. Its role here is after document verification: bind later access and recovery to the enrolled person who is present.</p></div>
+		</details>
+	</section><section><h2 id="sources">Sources</h2><ol class="ln-refs"><li><a href="https://blog.hboeck.de/archives/911-Insecure-RSA-Keys-in-Chinas-Passport-issuing-certificates.html" rel="noopener noreferrer">Hanno Böck: Insecure RSA Keys in China&#39;s Passport-issuing certificates, 28 December 2026</a></li><li><a href="https://github.com/hannob/passportcerts" rel="noopener noreferrer">Hanno Böck: passportcerts, affected certificates and recovered private keys</a></li><li><a href="https://badkeys.info/" rel="noopener noreferrer">badkeys: checking cryptographic public keys for known vulnerabilities</a></li><li><a href="https://fermatattack.secvuln.info/" rel="noopener noreferrer">Hanno Böck: Fermat Attack on RSA, 2022 printer and SafeZone findings</a></li><li><a href="https://factorable.net/resources.html" rel="noopener noreferrer">Nadia Heninger: fastgcd and related factoring resources</a></li><li><a href="https://www.icao.int/icao-pkd/frequently-asked-questions" rel="noopener noreferrer">ICAO PKD FAQ: certificates, CRLs, and the eMRTD chain of trust</a></li><li><a href="https://www.icao.int/sites/default/files/publications/DocSeries/9303_p11_cons_en.pdf" rel="noopener noreferrer">ICAO Doc 9303 Part 11: Passive Authentication, Active Authentication, and Chip Authentication</a></li><li><a href="https://www.icao.int/sites/default/files/publications/DocSeries/9303_p12_cons_en.pdf" rel="noopener noreferrer">ICAO Doc 9303 Part 12: CSCA, Document Signer certificates, and CRLs</a></li><li><a href="https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Publications/TechGuidelines/TR03110/BSI_TR-03110_Part-1_V2-2.pdf?__blob=publicationFile&amp;v=1" rel="noopener noreferrer">BSI TR-03110: advanced security mechanisms for machine-readable travel documents</a></li><li><a href="https://pkddownload1.icao.int/CRLs/CHN.crl" rel="noopener noreferrer">ICAO PKD download: China CRL, CHN.crl</a></li><li><a href="https://www.usenix.org/conference/usenixsecurity12/technical-sessions/presentation/heninger" rel="noopener noreferrer">Heninger, Durumeric, Wustrow, and Halderman: Mining Your Ps and Qs, USENIX Security 2012</a></li><li><a href="https://eprint.iacr.org/2013/599" rel="noopener noreferrer">Bernstein and others: Factoring RSA keys from certified smart cards, 2013</a></li><li><a href="https://crocs.fi.muni.cz/public/papers/rsa_ccs17" rel="noopener noreferrer">CRoCS: ROCA, Return of Coppersmith&#39;s Attack, CVE-2017-15361</a></li></ol></section></div>
+		</div>
+	</article>
+	<section class="ln-cta" aria-labelledby="ln-cta-title">
+		<div class="va-container">
+			<div class="ln-cta__panel">
+				<div>
+					<p class="ln-kicker">Next step</p>
+					<h2 id="ln-cta-title">Bind the account to the person, not only the document.</h2>
+					<p>Book a meeting to walk a live face check after identity verification. <a href="/products/face-authentication/">Face authentication</a>.</p>
+				</div>
+				<a class="va-btn va-btn--violet va-btn--lg" href="/en/book-meeting/">Book a meeting <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10.5 8.5L14 12l-3.5 3.5"/></svg></a>
+			</div>
+		</div>
+	</section>
+	</main>
+	
+	<footer class="va-foot" id="footer">
+		<div class="va-container va-foot__inner">
+			<div class="va-foot__brand">
+				<a class="va-logo va-logo--lg" href="/" aria-label="HumanAuthn home"><span class="va-logo__text">Human<span class="va-logo__lambda">Λ</span>uthn</span></a>
+				<p>Authentication that checks the person, not the device. Built by Verifik.</p>
+				<div class="va-foot__social"><a href="https://www.linkedin.com/company/humanauthn/" target="_blank" rel="noopener noreferrer" aria-label="HumanAuthn on LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM3.3 9h3.4v11.5H3.3zM9 9h3.3v1.6c.5-.9 1.7-1.9 3.5-1.9 3.6 0 4.3 2.4 4.3 5.4v6.4h-3.4v-5.7c0-1.4 0-3.1-1.9-3.1s-2.2 1.5-2.2 3v5.8H9z"/></svg></a><a href="https://www.youtube.com/channel/UCVe8WbruOzlGur3UJNiwxPg" target="_blank" rel="noopener noreferrer" aria-label="HumanAuthn on YouTube"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.6 2.6 0 0 0 2.4 7.2 27 27 0 0 0 2 12a27 27 0 0 0 .4 4.8 2.6 2.6 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.6 2.6 0 0 0 1.8-1.8A27 27 0 0 0 22 12a27 27 0 0 0-.4-4.8zM10 15V9l5.2 3z"/></svg></a><a href="https://x.com/humanauthn" target="_blank" rel="noopener noreferrer" aria-label="HumanAuthn on X"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.727-8.835L1.254 2.25H8.08l4.253 5.622L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a></div>
+			</div>
+			<div class="va-foot__cols">
+				<div class="va-foot__col">
+					<h4>Learning</h4>
+					<a href="/learning/">Learning</a>
+					<a href="/learning/glossary/">Glossary</a>
+					<a href="/blog/">Blog</a>
+				</div>
+				<div class="va-foot__col">
+					<h4>Product</h4>
+					<a href="/">Home</a>
+					<a href="/en/book-meeting/">Book a meeting</a>
+					<a href="https://docs.verifik.co/" target="_blank" rel="noopener">Developer docs</a>
+					<a href="https://verifik.co/en/" target="_blank" rel="noopener">About Verifik</a>
+					<a href="https://ai.verifik.co/human-authn">Log in</a>
+					<h4 class="va-foot__follow">Free Tools</h4>
+					<a href="https://sign.humanauthn.com/" target="_blank" rel="noopener">Document Signing</a>
+					<a href="/signature-generator/">Signature Generator</a>
+					<a href="/data-breaches/">Data Breaches</a>
+				</div>
+			</div>
+		</div>
+		<div class="va-foot__bar">
+			<div class="va-container va-foot__bar-inner">
+				<span>© 2026 HumanAuthn. All rights reserved.</span>
+				<span>Face ID is a trademark of Apple Inc. Okta and Auth0 are trademarks of Okta, Inc. HumanAuthn is not affiliated with either company.</span>
+			</div>
+		</div>
+	</footer>
+	<script type="module" src="/src/blog/ui.js"></script>
+</body>
+</html>
