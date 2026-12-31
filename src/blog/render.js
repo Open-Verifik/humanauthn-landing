@@ -14,6 +14,14 @@ import {
 	passportPostEn,
 	passportPostEs,
 } from "./passport-article.js";
+import {
+	NIST_PUBLISHED,
+	NIST_SLUG,
+	nistArticleEn,
+	nistArticleEs,
+	nistPostEn,
+	nistPostEs,
+} from "./nist-transition-article.js";
 
 const SITE = "https://humanauthn.com";
 const OG_IMAGE = "https://humanauthn.com/og/og-humanauthn.png";
@@ -48,8 +56,48 @@ function bundleFor(lang) {
 		cluster: clusterPosts(lang),
 		published: PUBLISHED,
 		altPostPath: base.altPostPath,
-		featured: passportIndexItem(lang),
-		news: [passportIndexItem(lang)],
+		featured: nistIndexItem(lang),
+		news: [nistIndexItem(lang), passportIndexItem(lang)],
+	};
+}
+
+function nistPath(lang) {
+	return lang === "es" ? `/es/blog/${NIST_SLUG}/` : `/blog/${NIST_SLUG}/`;
+}
+
+function nistIndexItem(lang) {
+	const post = lang === "es" ? nistPostEs : nistPostEn;
+	return {
+		post,
+		path: nistPath(lang),
+		altPath: nistPath(lang === "es" ? "en" : "es"),
+	};
+}
+
+function nistBundle(lang) {
+	const base = lang === "es" ? blogEs : blogEn;
+	const item = nistIndexItem(lang);
+	return {
+		...base,
+		article: lang === "es" ? nistArticleEs : nistArticleEn,
+		post: item.post,
+		postPath: item.path,
+		altPostPath: item.altPath,
+		cluster: clusterPosts(lang),
+		published: NIST_PUBLISHED,
+		ui: {
+			...base.ui,
+			ctaTitle:
+				lang === "es"
+					? "Revisa el inicio de sesión con passkey y la verificación de la persona."
+					: "Review passkey login and the check of the person.",
+			ctaBody:
+				lang === "es"
+					? "Agenda una reunión para recorrer un inicio de sesión con passkey y una verificación facial en vivo."
+					: "Book a meeting to walk a passkey login and a live face check.",
+			ctaHref: lang === "es" ? "/es/products/passwordless-login/" : "/products/passwordless-login/",
+			ctaLinkLabel: lang === "es" ? "Inicio de sesión sin contraseña" : "Passwordless login",
+		},
 	};
 }
 
@@ -554,6 +602,21 @@ export function blogPages() {
 			ogType: "article",
 			jsonLd: postJsonLd(bundle),
 			main: postMain(bundle),
+			progress: true,
+			page: "article",
+		});
+		const nist = nistBundle(lang);
+		const nistCanonical = abs(nist.postPath);
+		pages[`${nist.postPath.replace(/^\//, "")}index.html`] = documentShell({
+			bundle: nist,
+			title: nist.post.metaTitle,
+			description: nist.post.description,
+			canonical: nistCanonical,
+			enUrl: abs(nistPath("en")),
+			esUrl: abs(nistPath("es")),
+			ogType: "article",
+			jsonLd: postJsonLd(nist),
+			main: postMain(nist),
 			progress: true,
 			page: "article",
 		});

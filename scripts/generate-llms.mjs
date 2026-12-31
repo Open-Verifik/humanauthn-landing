@@ -138,6 +138,11 @@ function renderLlms(root = defaultRoot) {
 		"",
 		link("/blog/", "HumanAuthn Blog", "Cited notes on identity checks and cryptography, plus breach roundups with confirmed counts, HIBP datasets, and unverified claims labeled separately."),
 		link(
+			"/blog/nist-accelerates-cryptographic-algorithm-transition/",
+			"NIST Moves the Cryptographic Transition Dates Forward",
+			"NIST deprecated elliptic-curve cryptography on curves smaller than 384 bits, including P-256 and Ed25519, on 30 December 2026. The new dates, where those curves sit, and what engineering teams can inventory first.",
+		),
+		link(
 			"/blog/china-passport-issuing-certificates-rsa-keys/",
 			"Weak RSA Keys in China's Passport-Issuing Certificates",
 			"Hanno Böck recovered private keys for 58 Chinese passport Document Signer certificates. Passive Authentication, revocation checks, and why remote onboarding should not rest on one signed document.",
@@ -208,6 +213,11 @@ function renderLlms(root = defaultRoot) {
 		"### Blog",
 		"",
 		link("/es/blog/", "Blog de HumanAuthn", "Notas citadas sobre comprobaciones de identidad y criptografía, y resúmenes de brechas con cifras confirmadas, conjuntos de HIBP y afirmaciones no verificadas etiquetadas por separado."),
+		link(
+			"/es/blog/nist-accelerates-cryptographic-algorithm-transition/",
+			"El NIST adelanta las fechas de la transición criptográfica",
+			"El NIST dejó en desuso la criptografía de curva elíptica en curvas de menos de 384 bits, incluidas P-256 y Ed25519, el 30 de diciembre de 2026. Las fechas nuevas, dónde están esas curvas y qué pueden inventariar primero los equipos de ingeniería.",
+		),
 		link(
 			"/es/blog/china-passport-issuing-certificates-rsa-keys/",
 			"Claves RSA débiles en los certificados de emisión de pasaportes de China",
